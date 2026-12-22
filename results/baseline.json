@@ -29,6 +29,15 @@
    "un_returns_something": 35
   },
   {
+   "engine": "titles only",
+   "set": "new, typed",
+   "answerable": 68,
+   "first": 38,
+   "top3": 41,
+   "unanswerable": 77,
+   "un_returns_something": 62
+  },
+  {
    "engine": "titles and scripts",
    "set": "faq, typed",
    "answerable": 14,
@@ -54,6 +63,15 @@
    "top3": 12,
    "unanswerable": 39,
    "un_returns_something": 38
+  },
+  {
+   "engine": "titles and scripts",
+   "set": "new, typed",
+   "answerable": 68,
+   "first": 39,
+   "top3": 52,
+   "unanswerable": 77,
+   "un_returns_something": 76
   }
  ]
 }

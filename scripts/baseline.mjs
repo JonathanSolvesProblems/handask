@@ -11,7 +11,7 @@ const index = (textOf) => {
 };
 const engines = { 'titles only': index((v) => v.title), 'titles and scripts': index((v) => `${v.title} ${v.title} ${v.words}`) };
 const signed = new Map(load('eval/test_signed.json').map((s) => [s.id, s.read]));
-const sets = { 'faq, typed': [load('eval/faq_questions.json'), load('eval/faq_key.json').labels, (q) => q.question], 'ita, typed': [load('eval/test_questions.json'), load('eval/test_key.json').labels, (q) => q.question], 'ita, signed': [load('eval/test_questions.json'), load('eval/test_key.json').labels, (q) => signed.get(q.id)] };
+const sets = { 'faq, typed': [load('eval/faq_questions.json'), load('eval/faq_key.json').labels, (q) => q.question], 'ita, typed': [load('eval/test_questions.json'), load('eval/test_key.json').labels, (q) => q.question], 'ita, signed': [load('eval/test_questions.json'), load('eval/test_key.json').labels, (q) => signed.get(q.id)], 'new, typed': [load('eval/new_questions.json').questions, load('eval/new_questions.json').questions, (q) => q.question] };
 const runs = [];
 for (const [engine, find] of Object.entries(engines)) for (const [set, [Q, K, textOf]] of Object.entries(sets)) {
   const key = new Map(K.map((k) => [k.id, k])), r = { engine, set, answerable: 0, first: 0, top3: 0, unanswerable: 0, un_returns_something: 0 };

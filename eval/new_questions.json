@@ -1,0 +1,1093 @@
+{
+ "how": "150 everyday questions written by an AI that read nothing in this project, after the search was frozen (tag eval-freeze-3). Two more AI agents then read the 70 scripts and marked, without seeing any result, which videos answer each question. An answer counts when both named it. A question where they share no answer but one found some is disputed and left out.",
+ "questions": [
+  {
+   "id": 1,
+   "question": "Where is my refund",
+   "answers": [
+    "LstwbSg2eaY",
+    "tMZ5T5ILq1o"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 2,
+   "question": "How long does it take to get my tax refund",
+   "answers": [
+    "LstwbSg2eaY",
+    "tMZ5T5ILq1o",
+    "bVfRAUYKusg"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 3,
+   "question": "My refund says still processing and it's been two months",
+   "answers": [
+    "LstwbSg2eaY",
+    "tMZ5T5ILq1o"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 4,
+   "question": "Why is my refund smaller than I expected",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 5,
+   "question": "I got less money back than the software said",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 6,
+   "question": "My refund went to a closed bank account",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 7,
+   "question": "How do I change the bank account for my refund",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 8,
+   "question": "The IRS took my refund for child support",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 9,
+   "question": "Where's My Refund shows no information",
+   "answers": [
+    "LstwbSg2eaY",
+    "tMZ5T5ILq1o"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 10,
+   "question": "I never got my paper check",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 11,
+   "question": "How long does an amended return take",
+   "answers": [
+    "p2bQ1zNGo0A"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 12,
+   "question": "Does getting the earned income credit delay my refund",
+   "answers": [
+    "LstwbSg2eaY",
+    "tMZ5T5ILq1o",
+    "hJagjLycxoI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 13,
+   "question": "I owe taxes and can't pay it all",
+   "answers": [
+    "f1Uh4vgHTno",
+    "cMYuiPjkaT0",
+    "AI-8QWh5WfM",
+    "ndhqb8KbY3k"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 14,
+   "question": "How do I set up a payment plan",
+   "answers": [
+    "AI-8QWh5WfM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 15,
+   "question": "Can I pay my taxes with a credit card",
+   "answers": [
+    "LnWdvyujiUs",
+    "i6JWKxnoWR8"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 16,
+   "question": "What happens if I don't pay on time",
+   "answers": [
+    "cMYuiPjkaT0",
+    "f1Uh4vgHTno"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 17,
+   "question": "Why do I owe this year when I always got a refund",
+   "answers": [
+    "yLjisqkknHA"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 18,
+   "question": "Can the IRS take money out of my paycheck",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 19,
+   "question": "I want to settle my tax debt for less than I owe",
+   "answers": [],
+   "disputed": true
+  },
+  {
+   "id": 20,
+   "question": "Can the penalty be removed if this is my first time",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 21,
+   "question": "How do I make an estimated tax payment",
+   "answers": [
+    "lcCWObnwMJI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 22,
+   "question": "I got a letter saying I owe money and I don't think I do",
+   "answers": [
+    "nAQi-k1pPYA",
+    "aBReSfGiJq8"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 23,
+   "question": "What is a CP2000 notice",
+   "answers": [
+    "nAQi-k1pPYA"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 24,
+   "question": "I got a letter asking me to verify my identity",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 25,
+   "question": "The IRS says my income doesn't match what I reported",
+   "answers": [
+    "nAQi-k1pPYA"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 26,
+   "question": "I'm being audited what do I do",
+   "answers": [
+    "ls1TvywJgps",
+    "-s7VtdIV3L4"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 27,
+   "question": "How do I respond to an IRS letter",
+   "answers": [
+    "nAQi-k1pPYA",
+    "ls1TvywJgps",
+    "aBReSfGiJq8",
+    "-s7VtdIV3L4"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 28,
+   "question": "Someone called saying I'll be arrested if I don't pay",
+   "answers": [
+    "v2DyeW1-5Dg",
+    "abj5oDhyRUU",
+    "LHYB-g-pTTc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 29,
+   "question": "I got a text about a tax refund with a link",
+   "answers": [
+    "YUgzqbRqbwA",
+    "abj5oDhyRUU"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 30,
+   "question": "Someone filed a tax return using my social security number",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 31,
+   "question": "How do I get an identity protection PIN",
+   "answers": [
+    "hLImhh11q8E"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 32,
+   "question": "My W-2 never came",
+   "answers": [
+    "p2bQ1zNGo0A"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 33,
+   "question": "My old boss won't send my W-2",
+   "answers": [
+    "p2bQ1zNGo0A"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 34,
+   "question": "How do I fill out a W-4",
+   "answers": [
+    "yLjisqkknHA",
+    "oN5G-J_DVnM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 35,
+   "question": "How many dependents should I put so they take out more",
+   "answers": [
+    "yLjisqkknHA"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 36,
+   "question": "I got a 1099-K from selling my old stuff",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 37,
+   "question": "Can I claim my girlfriend as a dependent",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 38,
+   "question": "Who gets to claim our son if we're divorced",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 39,
+   "question": "My ex claimed my kid and I have custody",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 40,
+   "question": "How much is the child tax credit now",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 41,
+   "question": "Can I claim my parents if I send them money",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 42,
+   "question": "My daughter is 19 and works can I still claim her",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 43,
+   "question": "Do I get a credit for daycare",
+   "answers": [
+    "TxgNzyfxCzI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 44,
+   "question": "We just had a baby what changes on our taxes",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 45,
+   "question": "Should we file jointly or separately",
+   "answers": [
+    "2N8uqag9kcI",
+    "wOwlx__5HsM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 46,
+   "question": "I got married this year do I need to tell the IRS",
+   "answers": [
+    "wOwlx__5HsM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 47,
+   "question": "My husband died how do I file this year",
+   "answers": [
+    "2N8uqag9kcI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 48,
+   "question": "I drive for Uber how do I do my taxes",
+   "answers": [
+    "3eGvT-BvvFA",
+    "lcCWObnwMJI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 49,
+   "question": "Do I have to report money I get on Venmo",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 50,
+   "question": "I made a few thousand babysitting do I owe anything",
+   "answers": [
+    "lcCWObnwMJI",
+    "oN5G-J_DVnM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 51,
+   "question": "What can I write off for my side hustle",
+   "answers": [],
+   "disputed": true
+  },
+  {
+   "id": 52,
+   "question": "Do I have to pay self employment tax",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 53,
+   "question": "I sold some crypto do I have to report it",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 54,
+   "question": "Do I pay tax on gambling winnings",
+   "answers": [
+    "yU501EkNmTo",
+    "1goXXX6GIqg"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 55,
+   "question": "Is my social security taxable",
+   "answers": [
+    "YM8T7p2Cwe0",
+    "lIY_WrGoLYc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 56,
+   "question": "Is there really no tax on social security now",
+   "answers": [
+    "YM8T7p2Cwe0",
+    "lIY_WrGoLYc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 57,
+   "question": "I took money out of my 401k early",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 58,
+   "question": "When do I have to start taking money out of my retirement account",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 59,
+   "question": "What is a 1095-A and why do I need it",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 60,
+   "question": "Do I get penalized for not having health insurance",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 61,
+   "question": "I have to pay back my marketplace premium credit",
+   "answers": [
+    "hVb-nlii6ho"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 62,
+   "question": "Can I deduct my medical bills",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 63,
+   "question": "Can I deduct my mortgage interest",
+   "answers": [
+    "QF4TY7JVfbM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 64,
+   "question": "I sold my house do I owe taxes on the profit",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 65,
+   "question": "Did the limit on deducting property taxes go up",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 66,
+   "question": "Can I deduct student loan interest",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 67,
+   "question": "How do I claim the education credit for college",
+   "answers": [
+    "wlSmZ-cTIFI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 68,
+   "question": "How do I get an EIN for my business",
+   "answers": [
+    "zAUWcZqY8sg"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 69,
+   "question": "Should my small business be an LLC or an S corp",
+   "answers": [],
+   "disputed": true
+  },
+  {
+   "id": 70,
+   "question": "Do I need to send a 1099 to the guy who painted my shop",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 71,
+   "question": "Is it true there's no tax on tips now",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 72,
+   "question": "How does the no tax on overtime thing work",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 73,
+   "question": "Can I deduct the interest on my new car loan",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 74,
+   "question": "What are those new Trump accounts for kids",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 75,
+   "question": "This is my first time filing taxes where do I start",
+   "answers": [
+    "byptBf2ve78"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 76,
+   "question": "Do I even have to file if I only made a little",
+   "answers": [
+    "UuOMnw4w3aU"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 77,
+   "question": "I haven't filed in three years",
+   "answers": [
+    "UuOMnw4w3aU"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 78,
+   "question": "I missed the deadline what happens now",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 79,
+   "question": "How do I file an extension",
+   "answers": [
+    "ndhqb8KbY3k",
+    "cMYuiPjkaT0"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 80,
+   "question": "I can't get anyone on the phone at the IRS",
+   "answers": [
+    "m0jA-EfaA60"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 81,
+   "question": "TAX REFUND WHEN ARRIVE",
+   "answers": [
+    "LstwbSg2eaY",
+    "tMZ5T5ILq1o",
+    "bVfRAUYKusg"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 82,
+   "question": "MY REFUND WHERE",
+   "answers": [
+    "LstwbSg2eaY",
+    "tMZ5T5ILq1o"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 83,
+   "question": "REFUND MONEY LESS WHY",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 84,
+   "question": "BANK ACCOUNT CHANGE REFUND CAN",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 85,
+   "question": "IRS LETTER ME RECEIVE UNDERSTAND NOT",
+   "answers": [],
+   "disputed": true
+  },
+  {
+   "id": 86,
+   "question": "OWE TAX MONEY PAY CANNOT",
+   "answers": [
+    "f1Uh4vgHTno",
+    "cMYuiPjkaT0",
+    "AI-8QWh5WfM",
+    "ndhqb8KbY3k"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 87,
+   "question": "PAYMENT PLAN HOW SIGN UP",
+   "answers": [
+    "AI-8QWh5WfM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 88,
+   "question": "LATE FILE PENALTY HOW MUCH",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 89,
+   "question": "PHONE PERSON SAY IRS ARREST ME REAL",
+   "answers": [
+    "v2DyeW1-5Dg",
+    "abj5oDhyRUU",
+    "LHYB-g-pTTc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 90,
+   "question": "EMAIL FROM IRS FAKE HOW KNOW",
+   "answers": [
+    "abj5oDhyRUU",
+    "YUgzqbRqbwA"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 91,
+   "question": "MY W2 NOT COME WHAT DO",
+   "answers": [
+    "p2bQ1zNGo0A"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 92,
+   "question": "BOSS GIVE 1099 NOT W2 WHY",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 93,
+   "question": "CHILD TAX CREDIT HOW MUCH",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 94,
+   "question": "BABY NEW BORN TAX HELP WHAT",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 95,
+   "question": "MY SON 18 CLAIM CAN STILL",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 96,
+   "question": "DIVORCE FINISH KIDS CLAIM WHO",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 97,
+   "question": "SIDE JOB CASH TAX PAY MUST",
+   "answers": [
+    "lcCWObnwMJI",
+    "oN5G-J_DVnM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 98,
+   "question": "FIRST TIME TAX FILE HOW",
+   "answers": [
+    "byptBf2ve78"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 99,
+   "question": "DEADLINE TAX WHEN",
+   "answers": [
+    "cMYuiPjkaT0",
+    "UuOMnw4w3aU"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 100,
+   "question": "MORE TIME FILE WANT HOW",
+   "answers": [
+    "ndhqb8KbY3k",
+    "cMYuiPjkaT0"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 101,
+   "question": "DEAF ME IRS CONTACT HOW",
+   "answers": [
+    "CFoRU7NH-o0"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 102,
+   "question": "IRS OFFICE VISIT INTERPRETER HAVE",
+   "answers": [
+    "RYQmG46ZBtM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 103,
+   "question": "FREE TAX HELP NEAR ME WHERE",
+   "answers": [
+    "YRI30K2uwgc",
+    "PB7CPE6UkPE",
+    "m0jA-EfaA60",
+    "RYQmG46ZBtM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 104,
+   "question": "DISABILITY MONEY TAX PAY NEED",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 105,
+   "question": "HEARING AID COST TAX DEDUCT CAN",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 106,
+   "question": "SSI MONEY REPORT MUST",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 107,
+   "question": "HOUSE BUY FIRST TAX CREDIT HAVE",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 108,
+   "question": "SCHOOL COLLEGE PAY TAX BACK CAN",
+   "answers": [
+    "wlSmZ-cTIFI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 109,
+   "question": "TIPS TAX NONE NOW TRUE",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 110,
+   "question": "LAST YEAR TAX PAPER COPY NEED",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 111,
+   "question": "wheres my refnd its been 6 weeks",
+   "answers": [
+    "LstwbSg2eaY",
+    "tMZ5T5ILq1o"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 112,
+   "question": "how do i chek my refund status",
+   "answers": [
+    "LstwbSg2eaY",
+    "tMZ5T5ILq1o"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 113,
+   "question": "i cant pay what i owe can i do payments",
+   "answers": [
+    "AI-8QWh5WfM",
+    "f1Uh4vgHTno",
+    "cMYuiPjkaT0",
+    "ndhqb8KbY3k"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 114,
+   "question": "got a leter from the irs what does it mean",
+   "answers": [],
+   "disputed": true
+  },
+  {
+   "id": 115,
+   "question": "is this irs text mesage real",
+   "answers": [
+    "YUgzqbRqbwA",
+    "abj5oDhyRUU"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 116,
+   "question": "i didnt get my w2 yet",
+   "answers": [
+    "p2bQ1zNGo0A"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 117,
+   "question": "whats the standard deducton for 2025",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 118,
+   "question": "can i clam my boyfriends kid",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 119,
+   "question": "do i have to file if im a studnet",
+   "answers": [
+    "oN5G-J_DVnM",
+    "UuOMnw4w3aU"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 120,
+   "question": "i forgot to add a 1099 how do i fix it",
+   "answers": [
+    "7nQNjO3NSXg"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 121,
+   "question": "when is the last day to file taxs",
+   "answers": [
+    "cMYuiPjkaT0",
+    "UuOMnw4w3aU"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 122,
+   "question": "how much do you have to make befor you file",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 123,
+   "question": "my tax return got rejected becuse of my agi",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 124,
+   "question": "dont have last years agi where do i find it",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 125,
+   "question": "im self employed how much should i set aside",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 126,
+   "question": "can i deduct working from home if im an employe",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 127,
+   "question": "whats my tax braket",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 128,
+   "question": "i moved to a diffrent state how do i file",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 129,
+   "question": "is unemploymet taxable",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 130,
+   "question": "how do i updat my address with the irs",
+   "answers": [
+    "wOwlx__5HsM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 131,
+   "question": "How do I renew my passport",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 132,
+   "question": "When does my state refund come",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 133,
+   "question": "How do I apply for Social Security",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 134,
+   "question": "Why is my property tax bill so high",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 135,
+   "question": "How do I get food stamps",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 136,
+   "question": "I need a new social security card",
+   "answers": [
+    "GdC19D_Jzb0"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 137,
+   "question": "How do I register to vote",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 138,
+   "question": "Where can I renew my drivers license",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 139,
+   "question": "How do I sign up for Medicare",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 140,
+   "question": "My unemployment check didn't come this week",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 141,
+   "question": "How do I change my name after getting married",
+   "answers": [
+    "GdC19D_Jzb0",
+    "wOwlx__5HsM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": 142,
+   "question": "What's the sales tax rate where I live",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 143,
+   "question": "How do I fight a parking ticket",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 144,
+   "question": "STUDENT LOAN PAYMENT HOW LOWER",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 145,
+   "question": "where do i get a birth certifcate",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 146,
+   "question": "How much is a stamp right now",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 147,
+   "question": "How do I get a REAL ID",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 148,
+   "question": "Who do I call about a broken streetlight",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 149,
+   "question": "How do I apply for disability benefits",
+   "answers": [],
+   "disputed": false
+  },
+  {
+   "id": 150,
+   "question": "My package says delivered but it isn't here",
+   "answers": [],
+   "disputed": false
+  }
+ ]
+}

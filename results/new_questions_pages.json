@@ -1,0 +1,485 @@
+{
+ "how": "The pages the frozen search linked, judged by the same two agents after their answer key was finished: yes (about what was asked), partly (same subject, other question), no (another subject).",
+ "pages": [
+  {
+   "id": 1,
+   "beside_a_video": true,
+   "page": "https://www.irs.gov/faqs/irs-procedures",
+   "title": "I lost my refund check. How do I get a new one?",
+   "labels": [
+    "partly",
+    "partly"
+   ]
+  },
+  {
+   "id": 6,
+   "beside_a_video": true,
+   "page": "https://www.irs.gov/refunds",
+   "title": "Refunds",
+   "labels": [
+    "partly",
+    "partly"
+   ]
+  },
+  {
+   "id": 7,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/faqs/irs-procedures/refund-inquiries",
+   "title": "Can I change my bank account information after I filed my tax return?",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 11,
+   "beside_a_video": true,
+   "page": "https://www.irs.gov/help/ita/should-i-file-an-amended-return",
+   "title": "Should I file an amended return?",
+   "labels": [
+    "partly",
+    "partly"
+   ]
+  },
+  {
+   "id": 21,
+   "beside_a_video": true,
+   "page": "https://www.irs.gov/help/ita/am-i-required-to-make-estimated-tax-payments",
+   "title": "Am I required to make estimated tax payments?",
+   "labels": [
+    "partly",
+    "partly"
+   ]
+  },
+  {
+   "id": 22,
+   "beside_a_video": true,
+   "page": "https://www.irs.gov/individuals/understanding-your-irs-notice-or-letter",
+   "title": "Understanding your IRS notice or letter",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 23,
+   "beside_a_video": true,
+   "page": "https://www.irs.gov/individuals/understanding-your-cp2000-series-notice",
+   "title": "Understanding your CP2000 notice",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 24,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/individuals/understanding-your-irs-notice-or-letter",
+   "title": "Understanding your IRS notice or letter",
+   "labels": [
+    "partly",
+    "partly"
+   ]
+  },
+  {
+   "id": 27,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/individuals/understanding-your-irs-notice-or-letter",
+   "title": "Understanding your IRS notice or letter",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 30,
+   "beside_a_video": true,
+   "page": "https://www.irs.gov/faqs/electronic-filing-e-file",
+   "title": "My electronic tax return keeps getting rejected because one of my dependent's Social Security numbers (SSN) was used on another return. What should I do?",
+   "labels": [
+    "partly",
+    "partly"
+   ]
+  },
+  {
+   "id": 31,
+   "beside_a_video": true,
+   "page": "https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin",
+   "title": "Get an identity protection PIN",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 33,
+   "beside_a_video": true,
+   "page": "https://www.irs.gov/faqs/irs-procedures",
+   "title": "I received an incorrect Form W-2. My former employer won’t issue me a corrected Form W-2. What should I do?",
+   "labels": [
+    "partly",
+    "partly"
+   ]
+  },
+  {
+   "id": 35,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/faqs/filing-requirements-status-dependents/dependents",
+   "title": "Dependents",
+   "labels": [
+    "no",
+    "partly"
+   ]
+  },
+  {
+   "id": 36,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/businesses/understanding-your-form-1099-k",
+   "title": "Understanding your Form 1099-K",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 37,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/help/ita/whom-may-i-claim-as-a-dependent",
+   "title": "Whom may I claim as a dependent?",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 40,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit-and-credit-for-other-dependents",
+   "title": "Child Tax Credit and Credit for Other Dependents",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 43,
+   "beside_a_video": true,
+   "page": "https://www.irs.gov/help/ita/am-i-eligible-to-claim-the-child-and-dependent-care-credit",
+   "title": "Am I eligible to claim the Child and Dependent Care Credit?",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 45,
+   "beside_a_video": true,
+   "page": "https://www.irs.gov/faqs/irs-procedures/refund-inquiries",
+   "title": "If I am filing a joint return with my spouse, must our refund be deposited to a jointly-held account?",
+   "labels": [
+    "no",
+    "no"
+   ]
+  },
+  {
+   "id": 47,
+   "beside_a_video": true,
+   "page": "https://www.irs.gov/help/ita/how-do-i-file-a-deceased-persons-tax-return",
+   "title": "How do I file a deceased person's tax return?",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 52,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/help/ita/do-i-have-income-subject-to-self-employment-tax",
+   "title": "Do I have income subject to self-employment tax?",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 53,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/filing/digital-assets",
+   "title": "Digital assets",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 54,
+   "beside_a_video": true,
+   "page": "https://www.irs.gov/help/ita/as-a-nonresident-alien-are-my-gambling-winnings-exempt-from-federal-income-tax",
+   "title": "As a nonresident alien, are my gambling winnings exempt from federal income tax?",
+   "labels": [
+    "partly",
+    "partly"
+   ]
+  },
+  {
+   "id": 55,
+   "beside_a_video": true,
+   "page": "https://www.irs.gov/help/ita/are-my-social-security-or-railroad-retirement-tier-i-benefits-taxable",
+   "title": "Are my Social Security or railroad retirement tier I benefits taxable?",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 57,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/taxtopics/tc424",
+   "title": "401(k) plans",
+   "labels": [
+    "partly",
+    "partly"
+   ]
+  },
+  {
+   "id": 62,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/help/ita/can-i-deduct-my-medical-and-dental-expenses",
+   "title": "Can I deduct my medical and dental expenses?",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 63,
+   "beside_a_video": true,
+   "page": "https://www.irs.gov/help/ita/can-i-deduct-my-mortgage-related-expenses",
+   "title": "Can I deduct my mortgage-related expenses?",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 64,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/taxtopics/tc701",
+   "title": "Sale of your home",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 66,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/help/ita/can-i-claim-a-deduction-for-student-loan-interest",
+   "title": "Can I claim a deduction for student loan interest?",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 67,
+   "beside_a_video": true,
+   "page": "https://www.irs.gov/help/ita/am-i-eligible-to-claim-an-education-credit",
+   "title": "Am I eligible to claim an education credit?",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 71,
+   "beside_a_video": true,
+   "page": "https://www.irs.gov/help/ita/is-my-tip-income-taxable",
+   "title": "Is my tip income taxable?",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 72,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/newsroom/working-families-tax-cuts",
+   "title": "Working Families Tax Cuts",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 74,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/newsroom/working-families-tax-cuts",
+   "title": "Working Families Tax Cuts",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 77,
+   "beside_a_video": true,
+   "page": "https://www.irs.gov/businesses/small-businesses-self-employed/filing-past-due-tax-returns",
+   "title": "Filing past due tax returns",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 84,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/faqs/irs-procedures/refund-inquiries",
+   "title": "Can I change my bank account information after I filed my tax return?",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 85,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/individuals/understanding-your-irs-notice-or-letter",
+   "title": "Understanding your IRS notice or letter",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 93,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/faqs/filing-requirements-status-dependents/dependents",
+   "title": "My daughter was born on December 31. May I claim the child tax credit for her?",
+   "labels": [
+    "partly",
+    "partly"
+   ]
+  },
+  {
+   "id": 99,
+   "beside_a_video": true,
+   "page": "https://www.irs.gov/taxtopics/tc301",
+   "title": "When, how and where to file",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 109,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/taxtopics/tc761",
+   "title": "Tips – withholding and reporting",
+   "labels": [
+    "partly",
+    "partly"
+   ]
+  },
+  {
+   "id": 110,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/taxtopics/tc156",
+   "title": "How to get a transcript or copy of your tax return",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 120,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/taxtopics/tc308",
+   "title": "Amended returns",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 121,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/taxtopics/tc301",
+   "title": "When, how and where to file",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 122,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/individuals/check-if-you-need-to-file-a-tax-return",
+   "title": "Check if you need to file a tax return",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 123,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/faqs/electronic-filing-e-file",
+   "title": "I filed electronically and my tax return was rejected. What do I do now?",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 125,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/taxtopics/tc554",
+   "title": "Self-employment tax",
+   "labels": [
+    "partly",
+    "partly"
+   ]
+  },
+  {
+   "id": 126,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/taxtopics/tc509",
+   "title": "Business use of home",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 128,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/taxtopics/tc157",
+   "title": "Change your address – How to notify the IRS",
+   "labels": [
+    "partly",
+    "partly"
+   ]
+  },
+  {
+   "id": 130,
+   "beside_a_video": true,
+   "page": "https://www.irs.gov/faqs/irs-procedures/address-changes",
+   "title": "How do I notify the IRS my address has changed?",
+   "labels": [
+    "yes",
+    "yes"
+   ]
+  },
+  {
+   "id": 144,
+   "beside_a_video": false,
+   "page": "https://www.irs.gov/taxtopics/tc456",
+   "title": "Student loan interest deduction",
+   "labels": [
+    "partly",
+    "no"
+   ]
+  }
+ ]
+}
