@@ -46,5 +46,373 @@
   "confidence": 0.9955186302683854,
   "read_with_hint": "Which form should I use to verify my taxes?",
   "confidence_with_hint": 0.9955186302683854
+ },
+ {
+  "id": "ita07",
+  "asked": "Whom may I claim as a dependent?",
+  "read": "Who can I claim as a dependent?",
+  "confidence": 0.9940910504458984,
+  "read_with_hint": "Who can I claim as a dependent?",
+  "confidence_with_hint": 0.9940910504458984
+ },
+ {
+  "id": "ita08",
+  "asked": "What is my filing status?",
+  "read": "What's my top status?",
+  "confidence": 0.9548380238573506,
+  "read_with_hint": "What's my top status?",
+  "confidence_with_hint": 0.9548380238573506
+ },
+ {
+  "id": "ita09",
+  "asked": "Do I meet an exception to the additional tax on early distributions from IRAs or retirement plans?",
+  "read": "So, I met with you about the exceptions to additional taxes on early withdrawals from IRAs or retirement plans.",
+  "confidence": 0.995781846118202,
+  "read_with_hint": "There are exceptions to the additional tax on early withdrawals from IRAs or retirement plans.",
+  "confidence_with_hint": 0.9985298870264734
+ },
+ {
+  "id": "ita10",
+  "asked": "How do I correct an excess salary deferral to my 401(k)?",
+  "read": "How do I properly salary default my booklet?",
+  "confidence": 0.9972311747657816,
+  "read_with_hint": "How do I properly salary default my booklet?",
+  "confidence_with_hint": 0.9972311747657816
+ },
+ {
+  "id": "ita11",
+  "asked": "Is my pension or annuity payment taxable?",
+  "read": "My pension or annuity payment is taxable.",
+  "confidence": 0.997943411512726,
+  "read_with_hint": "My pension or annuity payment is taxable.",
+  "confidence_with_hint": 0.997943411512726
+ },
+ {
+  "id": "ita12",
+  "asked": "Do I need to report the transfer or rollover of an IRA or retirement plan on my tax return?",
+  "read": "Do I need to report a transfer or rollover of my retirement plan on my tax return?",
+  "confidence": 0.9988318596045784,
+  "read_with_hint": "Do I need to report a transfer or rollover of my retirement plan on my tax return?",
+  "confidence_with_hint": 0.9988318596045784
+ },
+ {
+  "id": "ita13",
+  "asked": "Is the distribution from my Roth account taxable?",
+  "read": "The distribution from my Roth account is taxable.",
+  "confidence": 0.9995522266497582,
+  "read_with_hint": "The distribution from my Roth account is taxable.",
+  "confidence_with_hint": 0.9995522266497582
+ },
+ {
+  "id": "ita14",
+  "asked": "Is the distribution from my traditional, SEP or SIMPLE IRA taxable?",
+  "read": "It's from my traditional SEP IRA (Simplified Employee Pension IRA).",
+  "confidence": 0.6338423058069556,
+  "read_with_hint": "It's from my traditional SEP IRA.",
+  "confidence_with_hint": 0.9577487931743696
+ },
+ {
+  "id": "ita15",
+  "asked": "Are my Social Security or railroad retirement tier I benefits taxable?",
+  "read": "My Social Security and Railroad Retirement Tier benefits.",
+  "confidence": 0.992013316398796,
+  "read_with_hint": "My Social Security and Railroad Retirement Tier benefits help me.",
+  "confidence_with_hint": 0.9789337326403132
+ },
+ {
+  "id": "ita16",
+  "asked": "Are the fees I receive as an executor or administrator of an estate taxable?",
+  "read": "The fees I receive as an executor or administrator of an estate.",
+  "confidence": 0.908792824024866,
+  "read_with_hint": "The fees I receive as an executor or administrator of an estate.",
+  "confidence_with_hint": 0.908792824024866
+ },
+ {
+  "id": "ita17",
+  "asked": "How do I claim my gambling winnings and/or losses?",
+  "read": "How do I claim my gambling wins or losses?",
+  "confidence": 0.9878412376678596,
+  "read_with_hint": "How do I claim my gambling wins or losses?",
+  "confidence_with_hint": 0.9878412376678596
+ },
+ {
+  "id": "ita18",
+  "asked": "Is the gift I received taxable?",
+  "read": "I got a taxable gift.",
+  "confidence": 0.9988692910944622,
+  "read_with_hint": "I got a taxable gift.",
+  "confidence_with_hint": 0.9988692910944622
+ },
+ {
+  "id": "ita19",
+  "asked": "Is the inheritance I received taxable?",
+  "read": "With the inheritance, I got taxed.",
+  "confidence": 0.7304327942697317,
+  "read_with_hint": "Inheritance — I received it, and it's taxable.",
+  "confidence_with_hint": 0.8553467938009082
+ },
+ {
+  "id": "ita20",
+  "asked": "Is the payment I received for jury duty taxable?",
+  "read": "I received a payment for a fairy pumpkin taxable.",
+  "confidence": 0.9999351024910546,
+  "read_with_hint": "I received a payment for a ferry, and it's taxable.",
+  "confidence_with_hint": 0.9705674924940836
+ },
+ {
+  "id": "ita21",
+  "asked": "Are the life insurance proceeds I received taxable?",
+  "read": "Life is a process. I get taxed.",
+  "confidence": 0.9110086804859876,
+  "read_with_hint": "Life is a process. I get taxed.",
+  "confidence_with_hint": 0.9110086804859876
+ },
+ {
+  "id": "ita22",
+  "asked": "Is the prize or award I received taxable?",
+  "read": "I received an award or a prize.",
+  "confidence": 0.9792540336891096,
+  "read_with_hint": "I received an award or a prize.",
+  "confidence_with_hint": 0.9792540336891096
+ },
+ {
+  "id": "ita23",
+  "asked": "Is my residential rental income taxable and/or are my expenses deductible?",
+  "read": "My living situation: my rent, my income (which is taxable), and my spending.",
+  "confidence": 0.94368715123775,
+  "read_with_hint": "My living situation is rented, my income is taxable, and my spending...",
+  "confidence_with_hint": 0.9791095819521136
+ },
+ {
+  "id": "ita24",
+  "asked": "Do I include my scholarship, fellowship, or education grant as income on my tax return?",
+  "read": "I include my scholarship, fellowship, or education grant as income on my tax return.",
+  "confidence": 0.9994745259895949,
+  "read_with_hint": "Do I have to report my scholarship, fellowship, or education grant as income on my tax return?",
+  "confidence_with_hint": 0.995561148780814
+ },
+ {
+  "id": "ita25",
+  "asked": "Do I have income subject to self-employment tax?",
+  "read": "I have a self-employed job.",
+  "confidence": 0.9596568457825084,
+  "read_with_hint": "I have a self-employment job.",
+  "confidence_with_hint": 0.91240428660914
+ },
+ {
+  "id": "ita26",
+  "asked": "Is my tip income taxable?",
+  "read": "Is my tip income taxable?",
+  "confidence": 0.9857351939649712,
+  "read_with_hint": "Is my tip income taxable?",
+  "confidence_with_hint": 0.9857351939649712
+ },
+ {
+  "id": "ita27",
+  "asked": "Are payments I receive for being unemployed taxable?",
+  "read": "The unemployment payment I received is taxable.",
+  "confidence": 0.8356422174744362,
+  "read_with_hint": "The unemployment payments I received are taxable.",
+  "confidence_with_hint": 0.8269460452459831
+ },
+ {
+  "id": "ita28",
+  "asked": "Can I deduct my charitable contributions?",
+  "read": "Can I deduct my charitable gift?",
+  "confidence": 0.9924952032316222,
+  "read_with_hint": "Can I deduct my charitable gift?",
+  "confidence_with_hint": 0.9924952032316222
+ },
+ {
+  "id": "ita29",
+  "asked": "Can I deduct my medical and dental expenses?",
+  "read": "Can I deduct my prescription and dental expenses?",
+  "confidence": 0.9989944267105226,
+  "read_with_hint": "Can I deduct my prescription and dental expenses?",
+  "confidence_with_hint": 0.9989944267105226
+ },
+ {
+  "id": "ita30",
+  "asked": "Can I claim my expenses as miscellaneous itemized deductions on Schedule A?",
+  "read": "Can I claim my spending as a miscellaneous deduction on Schedule A?",
+  "confidence": 0.9650134792344638,
+  "read_with_hint": "Can I call my spending as a misclancous substance deductible on Schedule A?",
+  "confidence_with_hint": 0.9983915098536807
+ },
+ {
+  "id": "ita31",
+  "asked": "Can I deduct my mortgage-related expenses?",
+  "read": "Can I deduct my mortgage expenses?",
+  "confidence": 0.9856980881689136,
+  "read_with_hint": "Can I deduct my mortgage expenses?",
+  "confidence_with_hint": 0.9856980881689136
+ },
+ {
+  "id": "ita32",
+  "asked": "Can I deduct my moving expenses?",
+  "read": "Can I deduct my moving expenses?",
+  "confidence": 0.99907074537527,
+  "read_with_hint": "Can I deduct my moving expenses?",
+  "confidence_with_hint": 0.99907074537527
+ },
+ {
+  "id": "ita33",
+  "asked": "Can I deduct personal taxes that I pay as an itemized deduction on Schedule A?",
+  "read": "Can I deduct the personal taxes I pay as an itemized deduction on the schedule?",
+  "confidence": 0.9992591174569468,
+  "read_with_hint": "Can I deduct personal taxes I pay as an itemized deduction on the schedule?",
+  "confidence_with_hint": 0.9995061597601872
+ },
+ {
+  "id": "ita34",
+  "asked": "Can I claim a deduction for student loan interest?",
+  "read": "Can I actually check on student loan interest?",
+  "confidence": 0.995192907947786,
+  "read_with_hint": "Can I actually check for student loan interest?",
+  "confidence_with_hint": 0.9971115700634616
+ },
+ {
+  "id": "ita35",
+  "asked": "Are my work-related education expenses deductible?",
+  "read": "My work is related to education and expenses.",
+  "confidence": 0.9956835878656842,
+  "read_with_hint": "My work is related to education expenses.",
+  "confidence_with_hint": 0.9951749777446056
+ },
+ {
+  "id": "ita36",
+  "asked": "Am I eligible to claim a credit for adopting a child or to exclude employer-provided adoption benefits from my employer?",
+  "read": "I have a benefit for adopting a child, or an employee who gets adoption benefits from my job.",
+  "confidence": 0.97941940946561,
+  "read_with_hint": "I have a benefit for adopting a child, or an employee who provides adoption benefits from my job.",
+  "confidence_with_hint": 0.9896101096482292
+ },
+ {
+  "id": "ita37",
+  "asked": "Am I eligible to claim the Child and Dependent Care Credit?",
+  "read": "Claim the child and dependent care credit.",
+  "confidence": 0.999591031985572,
+  "read_with_hint": "Claim the child and dependent care credit.",
+  "confidence_with_hint": 0.999591031985572
+ },
+ {
+  "id": "ita38",
+  "asked": "Does my child/dependent qualify for the child tax credit or the credit for other dependents?",
+  "read": "Does my child qualify for the child tax credit or the credit for other dependents?",
+  "confidence": 0.995679613396341,
+  "read_with_hint": "Does my child qualify for the Child Tax Credit or the Credit for Other Dependents?",
+  "confidence_with_hint": 0.9902516844325426
+ },
+ {
+  "id": "ita39",
+  "asked": "Do I qualify for the credit for the elderly or disabled?",
+  "read": "Do I qualify for the credit for the elderly or disabled?",
+  "confidence": 0.9537112986744304,
+  "read_with_hint": "I qualify for the credit for the elderly or disabled.",
+  "confidence_with_hint": 0.983403505122648
+ },
+ {
+  "id": "ita40",
+  "asked": "Am I eligible to claim an education credit?",
+  "read": "I am the Chair of the Educational Benefit Claim.",
+  "confidence": 0.7985531868883717,
+  "read_with_hint": "I am the Chair of the Educational Benefit Claim.",
+  "confidence_with_hint": 0.7985531868883717
+ },
+ {
+  "id": "ita41",
+  "asked": "Do I need to repay the First-Time Homebuyer Credit?",
+  "read": "Do I need to repay the First-Time Homebuyer Credit?",
+  "confidence": 0.9951042699532696,
+  "read_with_hint": "Do I need to repay the First-Time Homebuyer Credit?",
+  "confidence_with_hint": 0.9951042699532696
+ },
+ {
+  "id": "ita42",
+  "asked": "Am I eligible to claim the foreign tax credit?",
+  "read": "I'm claiming foreign tax credits.",
+  "confidence": 0.9938812565501222,
+  "read_with_hint": "I'm claiming foreign tax credits.",
+  "confidence_with_hint": 0.9938812565501222
+ },
+ {
+  "id": "ita43",
+  "asked": "Am I eligible to claim the premium tax credit?",
+  "read": "I handle premium cost benefits.",
+  "confidence": 0.995661181065562,
+  "read_with_hint": "I'm responsible for the premium cost benefits.",
+  "confidence_with_hint": 0.9888013108171566
+ },
+ {
+  "id": "ita44",
+  "asked": "Do I qualify for the Retirement Savings Contributions Credit?",
+  "read": "Am I eligible for the Saver's Credit?",
+  "confidence": 0.681933664621389,
+  "read_with_hint": "Am I eligible for the Saver's Credit?",
+  "confidence_with_hint": 0.681933664621389
+ },
+ {
+  "id": "ita45",
+  "asked": "Is federal income tax withholding required on the disposition of U.S. property interest by a nonresident alien?",
+  "read": "The federal income tax reporting requirements on disposition of U.S. real property interests.",
+  "confidence": 0.998144847391912,
+  "read_with_hint": "Federal income tax reporting requirements on disposition of U.S. real property interests.",
+  "confidence_with_hint": 0.9982719446964706
+ },
+ {
+  "id": "ita46",
+  "asked": "Can I exclude income earned in a foreign country?",
+  "read": "Can I earn income in a foreign country?",
+  "confidence": 0.9985378237354058,
+  "read_with_hint": "Can I earn income in a foreign country?",
+  "confidence_with_hint": 0.9985378237354058
+ },
+ {
+  "id": "ita47",
+  "asked": "As a nonresident alien, are my gambling winnings exempt from federal income tax?",
+  "read": "Also, I'm a non-resident alien, so my gambling winnings are exempt from federal income tax.",
+  "confidence": 0.9524857375933647,
+  "read_with_hint": "Also, I'm a non-resident alien, so my gambling winnings are exempt from federal income tax.",
+  "confidence_with_hint": 0.9524857375933647
+ },
+ {
+  "id": "ita48",
+  "asked": "Am I eligible to apply for an individual taxpayer identification number?",
+  "read": "I applied for an Individual Taxpayer Identification Number.",
+  "confidence": 0.9771392116917942,
+  "read_with_hint": "I applied for an Individual Taxpayer Identification Number.",
+  "confidence_with_hint": 0.9771392116917942
+ },
+ {
+  "id": "ita49",
+  "asked": "As a U.S. citizen or resident alien married to a nonresident alien, what's my filing status?",
+  "read": "As a U.S. citizen or a resident alien, married to a resident alien.",
+  "confidence": 0.994247289267084,
+  "read_with_hint": "As a U.S. citizen or a resident alien, if you are married to a resident alien, you may be imprisoned.",
+  "confidence_with_hint": 0.9275469184282542
+ },
+ {
+  "id": "ita50",
+  "asked": "Am I required to file a nonresident alien U.S. individual tax return?",
+  "read": "I'm going to show you an example of a nonresident alien U.S. individual tax return.",
+  "confidence": 0.9645987397316323,
+  "read_with_hint": "I'm going to show you an example of a nonresident alien U.S. individual income tax return.",
+  "confidence_with_hint": 0.9509774392061172
+ },
+ {
+  "id": "ita51",
+  "asked": "As a resident or nonresident alien, am I required to obtain a departure permit to leave the United States?",
+  "read": "As a resident or non-resident alien, I am required to obtain a permit to leave the U.S.",
+  "confidence": 0.9878767454606064,
+  "read_with_hint": "As a resident or non-resident alien, I am required to get a permit in order to leave the U.S.",
+  "confidence_with_hint": 0.9762830192679632
+ },
+ {
+  "id": "ita52",
+  "asked": "Am I required to make estimated tax payments?",
+  "read": "I am required to make an estimated tax payment.",
+  "confidence": 0.9874022365779876,
+  "read_with_hint": "I am required to make an estimated tax payment.",
+  "confidence_with_hint": 0.9874022365779876
  }
 ]

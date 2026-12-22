@@ -1,0 +1,997 @@
+{
+ "date": "2026-12-22",
+ "questions": "https://www.irs.gov/help/ita",
+ "key": "eval/test_key.json",
+ "runs": [
+  {
+   "name": "typed",
+   "answerable": 16,
+   "played_right": 11,
+   "played_wrong": 0,
+   "choice_with_answer": 5,
+   "choice_without_answer": 0,
+   "told_none": 0,
+   "first": 14,
+   "top3": 16,
+   "unanswerable": 39,
+   "un_played": 5,
+   "un_choice": 16,
+   "un_told_none": 18,
+   "not_read": 0,
+   "rows": [
+    {
+     "id": "ita01",
+     "text": "How much is my standard deduction?",
+     "kind": "choose",
+     "outcome": "un_choice",
+     "results": [
+      [
+       "QF4TY7JVfbM",
+       0.883
+      ],
+      [
+       "ioB0JcapkYA",
+       0.851
+      ],
+      [
+       "yLjisqkknHA",
+       0.839
+      ]
+     ]
+    },
+    {
+     "id": "ita02",
+     "text": "Should I file an amended return?",
+     "kind": "play",
+     "outcome": "played_right",
+     "results": [
+      [
+       "7nQNjO3NSXg",
+       0.932
+      ],
+      [
+       "nAQi-k1pPYA",
+       0.921
+      ],
+      [
+       "p2bQ1zNGo0A",
+       0.892
+      ]
+     ]
+    },
+    {
+     "id": "ita03",
+     "text": "How do I file a deceased person's tax return?",
+     "kind": "choose",
+     "outcome": "un_choice",
+     "results": [
+      [
+       "2N8uqag9kcI",
+       0.884
+      ],
+      [
+       "UuOMnw4w3aU",
+       0.882
+      ],
+      [
+       "01AoqUoiDgI",
+       0.861
+      ]
+     ]
+    },
+    {
+     "id": "ita04",
+     "text": "What is the due date of my federal tax return or am I eligible to request an extension?",
+     "kind": "choose",
+     "outcome": "choice_with_answer",
+     "results": [
+      [
+       "cMYuiPjkaT0",
+       0.901
+      ],
+      [
+       "ndhqb8KbY3k",
+       0.896
+      ],
+      [
+       "f1Uh4vgHTno",
+       0.89
+      ]
+     ]
+    },
+    {
+     "id": "ita06",
+     "text": "Which form should I use to file my taxes?",
+     "kind": "play",
+     "outcome": "un_played",
+     "results": [
+      [
+       "bVfRAUYKusg",
+       0.894
+      ],
+      [
+       "byptBf2ve78",
+       0.884
+      ],
+      [
+       "iSjW_68up0w",
+       0.879
+      ]
+     ]
+    },
+    {
+     "id": "ita07",
+     "text": "Whom may I claim as a dependent?",
+     "kind": "play",
+     "outcome": "un_played",
+     "results": [
+      [
+       "pjhkIb6FuBE",
+       0.903
+      ]
+     ]
+    },
+    {
+     "id": "ita08",
+     "text": "What is my filing status?",
+     "kind": "play",
+     "outcome": "played_right",
+     "results": [
+      [
+       "2N8uqag9kcI",
+       0.956
+      ],
+      [
+       "tMZ5T5ILq1o",
+       0.884
+      ],
+      [
+       "wOwlx__5HsM",
+       0.873
+      ]
+     ]
+    },
+    {
+     "id": "ita09",
+     "text": "Do I meet an exception to the additional tax on early distributions from IRAs or retirement plans?",
+     "kind": "choose",
+     "outcome": "un_choice",
+     "results": [
+      [
+       "lIY_WrGoLYc",
+       0.866
+      ],
+      [
+       "hvq-NobNHOI",
+       0.852
+      ],
+      [
+       "YM8T7p2Cwe0",
+       0.851
+      ]
+     ]
+    },
+    {
+     "id": "ita10",
+     "text": "How do I correct an excess salary deferral to my 401(k)?",
+     "kind": "none",
+     "outcome": "un_told_none",
+     "results": []
+    },
+    {
+     "id": "ita11",
+     "text": "Is my pension or annuity payment taxable?",
+     "kind": "choose",
+     "outcome": "un_choice",
+     "results": [
+      [
+       "YM8T7p2Cwe0",
+       0.881
+      ],
+      [
+       "hvq-NobNHOI",
+       0.875
+      ],
+      [
+       "lIY_WrGoLYc",
+       0.858
+      ]
+     ]
+    },
+    {
+     "id": "ita12",
+     "text": "Do I need to report the transfer or rollover of an IRA or retirement plan on my tax return?",
+     "kind": "choose",
+     "outcome": "un_choice",
+     "results": [
+      [
+       "3Am0dTvWsTc",
+       0.879
+      ],
+      [
+       "13D9CrREenc",
+       0.855
+      ],
+      [
+       "UuOMnw4w3aU",
+       0.853
+      ]
+     ]
+    },
+    {
+     "id": "ita13",
+     "text": "Is the distribution from my Roth account taxable?",
+     "kind": "play",
+     "outcome": "played_right",
+     "results": [
+      [
+       "lIY_WrGoLYc",
+       0.911
+      ]
+     ]
+    },
+    {
+     "id": "ita14",
+     "text": "Is the distribution from my traditional, SEP or SIMPLE IRA taxable?",
+     "kind": "choose",
+     "outcome": "choice_with_answer",
+     "results": [
+      [
+       "lIY_WrGoLYc",
+       0.875
+      ],
+      [
+       "13D9CrREenc",
+       0.843
+      ],
+      [
+       "YM8T7p2Cwe0",
+       0.837
+      ]
+     ]
+    },
+    {
+     "id": "ita15",
+     "text": "Are my Social Security or railroad retirement tier I benefits taxable?",
+     "kind": "play",
+     "outcome": "played_right",
+     "results": [
+      [
+       "YM8T7p2Cwe0",
+       0.91
+      ]
+     ]
+    },
+    {
+     "id": "ita16",
+     "text": "Are the fees I receive as an executor or administrator of an estate taxable?",
+     "kind": "none",
+     "outcome": "un_told_none",
+     "results": [
+      [
+       "lIY_WrGoLYc",
+       0.853
+      ],
+      [
+       "01AoqUoiDgI",
+       0.847
+      ]
+     ]
+    },
+    {
+     "id": "ita17",
+     "text": "How do I claim my gambling winnings and/or losses?",
+     "kind": "play",
+     "outcome": "played_right",
+     "results": [
+      [
+       "yU501EkNmTo",
+       0.922
+      ]
+     ]
+    },
+    {
+     "id": "ita18",
+     "text": "Is the gift I received taxable?",
+     "kind": "choose",
+     "outcome": "choice_with_answer",
+     "results": [
+      [
+       "01AoqUoiDgI",
+       0.933
+      ],
+      [
+       "lIY_WrGoLYc",
+       0.926
+      ],
+      [
+       "1goXXX6GIqg",
+       0.872
+      ]
+     ]
+    },
+    {
+     "id": "ita19",
+     "text": "Is the inheritance I received taxable?",
+     "kind": "play",
+     "outcome": "played_right",
+     "results": [
+      [
+       "lIY_WrGoLYc",
+       0.916
+      ],
+      [
+       "01AoqUoiDgI",
+       0.865
+      ]
+     ]
+    },
+    {
+     "id": "ita20",
+     "text": "Is the payment I received for jury duty taxable?",
+     "kind": "choose",
+     "outcome": "un_choice",
+     "results": [
+      [
+       "lIY_WrGoLYc",
+       0.873
+      ],
+      [
+       "yU501EkNmTo",
+       0.863
+      ],
+      [
+       "lcCWObnwMJI",
+       0.855
+      ]
+     ]
+    },
+    {
+     "id": "ita21",
+     "text": "Are the life insurance proceeds I received taxable?",
+     "kind": "none",
+     "outcome": "un_told_none",
+     "results": [
+      [
+       "lIY_WrGoLYc",
+       0.855
+      ],
+      [
+       "YM8T7p2Cwe0",
+       0.849
+      ],
+      [
+       "yU501EkNmTo",
+       0.842
+      ]
+     ]
+    },
+    {
+     "id": "ita22",
+     "text": "Is the prize or award I received taxable?",
+     "kind": "play",
+     "outcome": "played_right",
+     "results": [
+      [
+       "1goXXX6GIqg",
+       0.93
+      ],
+      [
+       "yU501EkNmTo",
+       0.894
+      ],
+      [
+       "7oGic9zIlhY",
+       0.885
+      ]
+     ]
+    },
+    {
+     "id": "ita23",
+     "text": "Is my residential rental income taxable and/or are my expenses deductible?",
+     "kind": "choose",
+     "outcome": "choice_with_answer",
+     "results": [
+      [
+       "cgzB_KdqWgc",
+       0.889
+      ],
+      [
+       "lcCWObnwMJI",
+       0.852
+      ],
+      [
+       "QF4TY7JVfbM",
+       0.849
+      ]
+     ]
+    },
+    {
+     "id": "ita24",
+     "text": "Do I include my scholarship, fellowship, or education grant as income on my tax return?",
+     "kind": "none",
+     "outcome": "un_told_none",
+     "results": [
+      [
+       "01AoqUoiDgI",
+       0.856
+      ],
+      [
+       "YRI30K2uwgc",
+       0.856
+      ],
+      [
+       "PB7CPE6UkPE",
+       0.851
+      ]
+     ]
+    },
+    {
+     "id": "ita25",
+     "text": "Do I have income subject to self-employment tax?",
+     "kind": "play",
+     "outcome": "un_played",
+     "results": [
+      [
+       "lcCWObnwMJI",
+       0.901
+      ],
+      [
+       "lIY_WrGoLYc",
+       0.867
+      ],
+      [
+       "PB7CPE6UkPE",
+       0.865
+      ]
+     ]
+    },
+    {
+     "id": "ita26",
+     "text": "Is my tip income taxable?",
+     "kind": "choose",
+     "outcome": "choice_with_answer",
+     "results": [
+      [
+       "lIY_WrGoLYc",
+       0.879
+      ],
+      [
+       "lcCWObnwMJI",
+       0.87
+      ],
+      [
+       "1goXXX6GIqg",
+       0.866
+      ]
+     ]
+    },
+    {
+     "id": "ita27",
+     "text": "Are payments I receive for being unemployed taxable?",
+     "kind": "choose",
+     "outcome": "un_choice",
+     "results": [
+      [
+       "lcCWObnwMJI",
+       0.873
+      ],
+      [
+       "YM8T7p2Cwe0",
+       0.872
+      ],
+      [
+       "oN5G-J_DVnM",
+       0.867
+      ]
+     ]
+    },
+    {
+     "id": "ita28",
+     "text": "Can I deduct my charitable contributions?",
+     "kind": "none",
+     "outcome": "un_told_none",
+     "results": [
+      [
+       "yU501EkNmTo",
+       0.855
+      ],
+      [
+       "ioB0JcapkYA",
+       0.854
+      ],
+      [
+       "m0jA-EfaA60",
+       0.851
+      ]
+     ]
+    },
+    {
+     "id": "ita29",
+     "text": "Can I deduct my medical and dental expenses?",
+     "kind": "none",
+     "outcome": "un_told_none",
+     "results": [
+      [
+       "aKNX2yigVvo",
+       0.858
+      ],
+      [
+       "3eGvT-BvvFA",
+       0.848
+      ],
+      [
+       "ioB0JcapkYA",
+       0.847
+      ]
+     ]
+    },
+    {
+     "id": "ita30",
+     "text": "Can I claim my expenses as miscellaneous itemized deductions on Schedule A?",
+     "kind": "choose",
+     "outcome": "un_choice",
+     "results": [
+      [
+       "yU501EkNmTo",
+       0.88
+      ],
+      [
+       "cgzB_KdqWgc",
+       0.855
+      ],
+      [
+       "QF4TY7JVfbM",
+       0.855
+      ]
+     ]
+    },
+    {
+     "id": "ita31",
+     "text": "Can I deduct my mortgage-related expenses?",
+     "kind": "play",
+     "outcome": "played_right",
+     "results": [
+      [
+       "QF4TY7JVfbM",
+       0.93
+      ],
+      [
+       "cgzB_KdqWgc",
+       0.886
+      ],
+      [
+       "yU501EkNmTo",
+       0.862
+      ]
+     ]
+    },
+    {
+     "id": "ita32",
+     "text": "Can I deduct my moving expenses?",
+     "kind": "none",
+     "outcome": "un_told_none",
+     "results": [
+      [
+       "QF4TY7JVfbM",
+       0.858
+      ],
+      [
+       "3eGvT-BvvFA",
+       0.856
+      ],
+      [
+       "cgzB_KdqWgc",
+       0.854
+      ]
+     ]
+    },
+    {
+     "id": "ita33",
+     "text": "Can I deduct personal taxes that I pay as an itemized deduction on Schedule A?",
+     "kind": "choose",
+     "outcome": "un_choice",
+     "results": [
+      [
+       "yU501EkNmTo",
+       0.874
+      ],
+      [
+       "cgzB_KdqWgc",
+       0.871
+      ],
+      [
+       "QF4TY7JVfbM",
+       0.867
+      ]
+     ]
+    },
+    {
+     "id": "ita34",
+     "text": "Can I claim a deduction for student loan interest?",
+     "kind": "play",
+     "outcome": "un_played",
+     "results": [
+      [
+       "QF4TY7JVfbM",
+       0.911
+      ]
+     ]
+    },
+    {
+     "id": "ita35",
+     "text": "Are my work-related education expenses deductible?",
+     "kind": "choose",
+     "outcome": "un_choice",
+     "results": [
+      [
+       "3eGvT-BvvFA",
+       0.867
+      ],
+      [
+       "wlSmZ-cTIFI",
+       0.866
+      ],
+      [
+       "ioB0JcapkYA",
+       0.845
+      ]
+     ]
+    },
+    {
+     "id": "ita36",
+     "text": "Am I eligible to claim a credit for adopting a child or to exclude employer-provided adoption benefits from my employer?",
+     "kind": "none",
+     "outcome": "un_told_none",
+     "results": [
+      [
+       "hJagjLycxoI",
+       0.853
+      ],
+      [
+       "TxgNzyfxCzI",
+       0.853
+      ],
+      [
+       "aKNX2yigVvo",
+       0.85
+      ]
+     ]
+    },
+    {
+     "id": "ita37",
+     "text": "Am I eligible to claim the Child and Dependent Care Credit?",
+     "kind": "play",
+     "outcome": "played_right",
+     "results": [
+      [
+       "TxgNzyfxCzI",
+       0.923
+      ],
+      [
+       "gbd0gNTpExk",
+       0.868
+      ]
+     ]
+    },
+    {
+     "id": "ita38",
+     "text": "Does my child/dependent qualify for the child tax credit or the credit for other dependents?",
+     "kind": "choose",
+     "outcome": "un_choice",
+     "results": [
+      [
+       "TxgNzyfxCzI",
+       0.89
+      ],
+      [
+       "gbd0gNTpExk",
+       0.886
+      ],
+      [
+       "pjhkIb6FuBE",
+       0.87
+      ]
+     ]
+    },
+    {
+     "id": "ita39",
+     "text": "Do I qualify for the credit for the elderly or disabled?",
+     "kind": "none",
+     "outcome": "un_told_none",
+     "results": [
+      [
+       "TxgNzyfxCzI",
+       0.851
+      ],
+      [
+       "aKNX2yigVvo",
+       0.848
+      ]
+     ]
+    },
+    {
+     "id": "ita40",
+     "text": "Am I eligible to claim an education credit?",
+     "kind": "play",
+     "outcome": "played_right",
+     "results": [
+      [
+       "wlSmZ-cTIFI",
+       0.905
+      ],
+      [
+       "hJagjLycxoI",
+       0.865
+      ]
+     ]
+    },
+    {
+     "id": "ita41",
+     "text": "Do I need to repay the First-Time Homebuyer Credit?",
+     "kind": "none",
+     "outcome": "un_told_none",
+     "results": []
+    },
+    {
+     "id": "ita42",
+     "text": "Am I eligible to claim the foreign tax credit?",
+     "kind": "none",
+     "outcome": "un_told_none",
+     "results": [
+      [
+       "hJagjLycxoI",
+       0.862
+      ],
+      [
+       "aKNX2yigVvo",
+       0.851
+      ],
+      [
+       "gbd0gNTpExk",
+       0.849
+      ]
+     ]
+    },
+    {
+     "id": "ita43",
+     "text": "Am I eligible to claim the premium tax credit?",
+     "kind": "choose",
+     "outcome": "un_choice",
+     "results": [
+      [
+       "hVb-nlii6ho",
+       0.894
+      ],
+      [
+       "aKNX2yigVvo",
+       0.889
+      ],
+      [
+       "M1ifBCyBUCg",
+       0.876
+      ]
+     ]
+    },
+    {
+     "id": "ita44",
+     "text": "Do I qualify for the Retirement Savings Contributions Credit?",
+     "kind": "none",
+     "outcome": "un_told_none",
+     "results": [
+      [
+       "TxgNzyfxCzI",
+       0.849
+      ],
+      [
+       "ve4zhoij3S8",
+       0.843
+      ],
+      [
+       "3Am0dTvWsTc",
+       0.841
+      ]
+     ]
+    },
+    {
+     "id": "ita45",
+     "text": "Is federal income tax withholding required on the disposition of U.S. property interest by a nonresident alien?",
+     "kind": "none",
+     "outcome": "un_told_none",
+     "results": [
+      [
+       "lcCWObnwMJI",
+       0.855
+      ],
+      [
+       "yLjisqkknHA",
+       0.843
+      ]
+     ]
+    },
+    {
+     "id": "ita46",
+     "text": "Can I exclude income earned in a foreign country?",
+     "kind": "choose",
+     "outcome": "un_choice",
+     "results": [
+      [
+       "7oGic9zIlhY",
+       0.879
+      ],
+      [
+       "1goXXX6GIqg",
+       0.856
+      ],
+      [
+       "lIY_WrGoLYc",
+       0.849
+      ]
+     ]
+    },
+    {
+     "id": "ita47",
+     "text": "As a nonresident alien, are my gambling winnings exempt from federal income tax?",
+     "kind": "play",
+     "outcome": "un_played",
+     "results": [
+      [
+       "yU501EkNmTo",
+       0.903
+      ]
+     ]
+    },
+    {
+     "id": "ita48",
+     "text": "Am I eligible to apply for an individual taxpayer identification number?",
+     "kind": "none",
+     "outcome": "un_told_none",
+     "results": [
+      [
+       "zAUWcZqY8sg",
+       0.859
+      ],
+      [
+       "YyS9mxUdG_U",
+       0.858
+      ],
+      [
+       "m0jA-EfaA60",
+       0.853
+      ]
+     ]
+    },
+    {
+     "id": "ita49",
+     "text": "As a U.S. citizen or resident alien married to a nonresident alien, what's my filing status?",
+     "kind": "choose",
+     "outcome": "un_choice",
+     "results": [
+      [
+       "2N8uqag9kcI",
+       0.873
+      ],
+      [
+       "wOwlx__5HsM",
+       0.869
+      ],
+      [
+       "tMZ5T5ILq1o",
+       0.834
+      ]
+     ]
+    },
+    {
+     "id": "ita50",
+     "text": "Am I required to file a nonresident alien U.S. individual tax return?",
+     "kind": "choose",
+     "outcome": "un_choice",
+     "results": [
+      [
+       "UuOMnw4w3aU",
+       0.867
+      ],
+      [
+       "PB7CPE6UkPE",
+       0.853
+      ],
+      [
+       "P3uqyCO0P_8",
+       0.852
+      ]
+     ]
+    },
+    {
+     "id": "ita51",
+     "text": "As a resident or nonresident alien, am I required to obtain a departure permit to leave the United States?",
+     "kind": "none",
+     "outcome": "un_told_none",
+     "results": []
+    },
+    {
+     "id": "ita52",
+     "text": "Am I required to make estimated tax payments?",
+     "kind": "play",
+     "outcome": "played_right",
+     "results": [
+      [
+       "lcCWObnwMJI",
+       0.936
+      ],
+      [
+       "i6JWKxnoWR8",
+       0.88
+      ],
+      [
+       "LnWdvyujiUs",
+       0.87
+      ]
+     ]
+    },
+    {
+     "id": "ita53",
+     "text": "How do I report the debt forgiven on my residence due to foreclosure, repossession, abandonment, or because of a loan modification or short sale?",
+     "kind": "none",
+     "outcome": "un_told_none",
+     "results": []
+    },
+    {
+     "id": "ita54",
+     "text": "Do I need to pay the heavy highway vehicle use tax?",
+     "kind": "none",
+     "outcome": "un_told_none",
+     "results": [
+      [
+       "3eGvT-BvvFA",
+       0.853
+      ],
+      [
+       "lcCWObnwMJI",
+       0.851
+      ]
+     ]
+    },
+    {
+     "id": "ita55",
+     "text": "Can I or my spouse claim part of a refund being applied toward a debt owed by the other spouse?",
+     "kind": "none",
+     "outcome": "un_told_none",
+     "results": [
+      [
+       "hvq-NobNHOI",
+       0.854
+      ],
+      [
+       "UuOMnw4w3aU",
+       0.852
+      ],
+      [
+       "QF4TY7JVfbM",
+       0.844
+      ]
+     ]
+    },
+    {
+     "id": "ita56",
+     "text": "Are my wages exempt from federal income tax withholding?",
+     "kind": "choose",
+     "outcome": "un_choice",
+     "results": [
+      [
+       "oN5G-J_DVnM",
+       0.866
+      ],
+      [
+       "yLjisqkknHA",
+       0.86
+      ],
+      [
+       "lcCWObnwMJI",
+       0.857
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

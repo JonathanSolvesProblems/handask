@@ -1,0 +1,1062 @@
+{
+ "how": "Two labelers read all 70 scripts separately and did not see any search result. An answer counts when both named it. A question where only one of them found an answer is marked disputed and left out of the score.",
+ "labels": [
+  {
+   "id": "faq001",
+   "answers": [
+    "wOwlx__5HsM"
+   ],
+   "one_labeler_only": [],
+   "related": [
+    "zAUWcZqY8sg"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq002",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "p2bQ1zNGo0A"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq003",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "13D9CrREenc",
+    "LstwbSg2eaY",
+    "tMZ5T5ILq1o"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq004",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "LstwbSg2eaY",
+    "tMZ5T5ILq1o"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq005",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "p2bQ1zNGo0A"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq006",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "13D9CrREenc",
+    "LstwbSg2eaY",
+    "hvq-NobNHOI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq007",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "7nQNjO3NSXg"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq008",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "bVfRAUYKusg"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq009",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "AI-8QWh5WfM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq010",
+   "answers": [
+    "7nQNjO3NSXg"
+   ],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq011",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "UuOMnw4w3aU",
+    "bVfRAUYKusg",
+    "ndhqb8KbY3k"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq012",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "hLImhh11q8E",
+    "hvq-NobNHOI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq013",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "P3uqyCO0P_8",
+    "bVfRAUYKusg"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq014",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "bVfRAUYKusg",
+    "hvq-NobNHOI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq015",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "P3uqyCO0P_8",
+    "bVfRAUYKusg"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq016",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "bVfRAUYKusg",
+    "byptBf2ve78"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq017",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "13D9CrREenc",
+    "LstwbSg2eaY",
+    "tMZ5T5ILq1o"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq018",
+   "answers": [
+    "13D9CrREenc"
+   ],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq019",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "13D9CrREenc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq020",
+   "answers": [],
+   "one_labeler_only": [
+    "13D9CrREenc"
+   ],
+   "related": [
+    "13D9CrREenc"
+   ],
+   "disputed": true
+  },
+  {
+   "id": "faq021",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "LstwbSg2eaY",
+    "hVb-nlii6ho",
+    "hvq-NobNHOI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq022",
+   "answers": [
+    "13D9CrREenc"
+   ],
+   "one_labeler_only": [],
+   "related": [
+    "hvq-NobNHOI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq023",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq024",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "13D9CrREenc",
+    "LstwbSg2eaY"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq025",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq026",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "pjhkIb6FuBE"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq027",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "pjhkIb6FuBE"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq028",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq029",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "2N8uqag9kcI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq030",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "lIY_WrGoLYc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq031",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq032",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq033",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "7nQNjO3NSXg",
+    "ndhqb8KbY3k"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq034",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq035",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "2N8uqag9kcI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq036",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "UuOMnw4w3aU",
+    "byptBf2ve78",
+    "oN5G-J_DVnM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq037",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "p2bQ1zNGo0A"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq038",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "3eGvT-BvvFA",
+    "oN5G-J_DVnM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq039",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "3eGvT-BvvFA",
+    "oN5G-J_DVnM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq040",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "JRTW5gXnyg8",
+    "c7wESjXziUw",
+    "zAUWcZqY8sg"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq041",
+   "answers": [
+    "lcCWObnwMJI"
+   ],
+   "one_labeler_only": [],
+   "related": [
+    "JRTW5gXnyg8"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq042",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "7oGic9zIlhY"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq043",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq044",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "TxgNzyfxCzI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq045",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq046",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq047",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "lIY_WrGoLYc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq048",
+   "answers": [],
+   "one_labeler_only": [
+    "01AoqUoiDgI",
+    "lIY_WrGoLYc"
+   ],
+   "related": [
+    "01AoqUoiDgI",
+    "lIY_WrGoLYc"
+   ],
+   "disputed": true
+  },
+  {
+   "id": "faq049",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "1goXXX6GIqg",
+    "3eGvT-BvvFA",
+    "oN5G-J_DVnM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq050",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq051",
+   "answers": [
+    "lIY_WrGoLYc"
+   ],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq052",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "3eGvT-BvvFA",
+    "lcCWObnwMJI",
+    "oN5G-J_DVnM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq053",
+   "answers": [
+    "lcCWObnwMJI"
+   ],
+   "one_labeler_only": [],
+   "related": [
+    "3eGvT-BvvFA",
+    "oN5G-J_DVnM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq054",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "lIY_WrGoLYc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq055",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "TxgNzyfxCzI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq056",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "lIY_WrGoLYc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq057",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "lIY_WrGoLYc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq058",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq059",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "QF4TY7JVfbM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq060",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "wlSmZ-cTIFI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq061",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "2N8uqag9kcI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq062",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "wlSmZ-cTIFI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq063",
+   "answers": [
+    "QF4TY7JVfbM"
+   ],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq064",
+   "answers": [
+    "QF4TY7JVfbM"
+   ],
+   "one_labeler_only": [],
+   "related": [
+    "cgzB_KdqWgc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq065",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq066",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "wlSmZ-cTIFI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq067",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "3Am0dTvWsTc",
+    "lIY_WrGoLYc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq068",
+   "answers": [
+    "YM8T7p2Cwe0",
+    "lIY_WrGoLYc"
+   ],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq069",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "YM8T7p2Cwe0",
+    "lIY_WrGoLYc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq070",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "7nQNjO3NSXg",
+    "YM8T7p2Cwe0"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq071",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq072",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "TxgNzyfxCzI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq073",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "TxgNzyfxCzI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq074",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "wlSmZ-cTIFI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq075",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq076",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "TxgNzyfxCzI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq077",
+   "answers": [
+    "wlSmZ-cTIFI"
+   ],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq078",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "TxgNzyfxCzI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq079",
+   "answers": [],
+   "one_labeler_only": [
+    "wlSmZ-cTIFI"
+   ],
+   "related": [
+    "wlSmZ-cTIFI"
+   ],
+   "disputed": true
+  },
+  {
+   "id": "faq080",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "hJagjLycxoI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq081",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "hJagjLycxoI",
+    "lIY_WrGoLYc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq082",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "hJagjLycxoI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq083",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "hJagjLycxoI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq084",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "JRTW5gXnyg8",
+    "lcCWObnwMJI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq085",
+   "answers": [
+    "lcCWObnwMJI"
+   ],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq086",
+   "answers": [
+    "lcCWObnwMJI"
+   ],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq087",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "lcCWObnwMJI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq088",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "lcCWObnwMJI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq089",
+   "answers": [
+    "lcCWObnwMJI"
+   ],
+   "one_labeler_only": [],
+   "related": [
+    "3eGvT-BvvFA"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq090",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "lcCWObnwMJI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq091",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "lcCWObnwMJI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq092",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "lcCWObnwMJI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq093",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq094",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq095",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq096",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq097",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq098",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq099",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "01AoqUoiDgI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq100",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq101",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq102",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq103",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "cgzB_KdqWgc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq104",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq105",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq106",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq107",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "cgzB_KdqWgc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq108",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq109",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq110",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq111",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq112",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "iSjW_68up0w"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq113",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "3Am0dTvWsTc",
+    "lIY_WrGoLYc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq114",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "faq115",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "lIY_WrGoLYc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq116",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "lIY_WrGoLYc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq117",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "3m00utYuncs"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "faq118",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "3Am0dTvWsTc",
+    "lIY_WrGoLYc"
+   ],
+   "disputed": false
+  }
+ ]
+}

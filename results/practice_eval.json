@@ -3,10 +3,10 @@
  "first": 62,
  "top3": 68,
  "outcomes": {
-  "in choose right": 29,
-  "in play right": 37,
+  "in choose right": 47,
+  "in play right": 19,
   "in none": 3,
-  "in play wrong": 1,
+  "in choose wrong": 1,
   "out none": 41,
   "out choose": 9
  }

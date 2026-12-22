@@ -1,0 +1,592 @@
+[
+ {
+  "id": "faq001",
+  "question": "How do I notify the IRS my address has changed?",
+  "source": "https://www.irs.gov/faqs/irs-procedures/address-changes"
+ },
+ {
+  "id": "faq002",
+  "question": "Can I get a transcript or copy of Form W-2, Wage and Tax Statement, from the IRS?",
+  "source": "https://www.irs.gov/faqs/irs-procedures"
+ },
+ {
+  "id": "faq003",
+  "question": "What if I entered the correct account and routing numbers, but there was an issue in depositing my refund?",
+  "source": "https://www.irs.gov/faqs/irs-procedures"
+ },
+ {
+  "id": "faq004",
+  "question": "I lost my refund check. How do I get a new one?",
+  "source": "https://www.irs.gov/faqs/irs-procedures"
+ },
+ {
+  "id": "faq005",
+  "question": "I received an incorrect Form W-2. My former employer won’t issue me a corrected Form W-2. What should I do?",
+  "source": "https://www.irs.gov/faqs/irs-procedures"
+ },
+ {
+  "id": "faq006",
+  "question": "What should I do if I entered an incorrect routing or account number for direct deposit of my refund?",
+  "source": "https://www.irs.gov/faqs/irs-procedures"
+ },
+ {
+  "id": "faq007",
+  "question": "How can I check the status of my amended return?",
+  "source": "https://www.irs.gov/faqs/irs-procedures"
+ },
+ {
+  "id": "faq008",
+  "question": "Can I file my return electronically even though I am filing a Form 8379, Injured Spouse Allocation?",
+  "source": "https://www.irs.gov/faqs/irs-procedures"
+ },
+ {
+  "id": "faq009",
+  "question": "Can I receive a tax refund if I am currently making payments under an installment agreement or payment plan for another federal tax period?",
+  "source": "https://www.irs.gov/faqs/irs-procedures"
+ },
+ {
+  "id": "faq010",
+  "question": "Can I file an amended Form 1040-X electronically?",
+  "source": "https://www.irs.gov/faqs/electronic-filing-e-file/amended-returns"
+ },
+ {
+  "id": "faq011",
+  "question": "I don't owe taxes. Can I file electronically after April 15?",
+  "source": "https://www.irs.gov/faqs/electronic-filing-e-file"
+ },
+ {
+  "id": "faq012",
+  "question": "My electronic tax return keeps getting rejected because one of my dependent's Social Security numbers (SSN) was used on another return. What should I do?",
+  "source": "https://www.irs.gov/faqs/electronic-filing-e-file"
+ },
+ {
+  "id": "faq013",
+  "question": "My spouse and I will be filing an original joint Form 1040 series tax return. Can we file our return electronically?",
+  "source": "https://www.irs.gov/faqs/electronic-filing-e-file"
+ },
+ {
+  "id": "faq014",
+  "question": "I filed electronically and my tax return was rejected. What do I do now?",
+  "source": "https://www.irs.gov/faqs/electronic-filing-e-file"
+ },
+ {
+  "id": "faq015",
+  "question": "What software is endorsed or approved by the IRS for IRS e-file?",
+  "source": "https://www.irs.gov/faqs/electronic-filing-e-file"
+ },
+ {
+  "id": "faq016",
+  "question": "If I file my Form 1040 or 1040-SR electronically, what do I do with my Forms W-2?",
+  "source": "https://www.irs.gov/faqs/electronic-filing-e-file"
+ },
+ {
+  "id": "faq017",
+  "question": "Is it possible to find out where my federal tax refund was deposited?",
+  "source": "https://www.irs.gov/faqs/irs-procedures/refund-inquiries"
+ },
+ {
+  "id": "faq018",
+  "question": "What is a split refund?",
+  "source": "https://www.irs.gov/faqs/irs-procedures/refund-inquiries"
+ },
+ {
+  "id": "faq019",
+  "question": "If I am filing a joint return with my spouse, must our refund be deposited to a jointly-held account?",
+  "source": "https://www.irs.gov/faqs/irs-procedures/refund-inquiries"
+ },
+ {
+  "id": "faq020",
+  "question": "May I direct part or all of my refund to apply as a contribution for the prior year to my individual retirement account (IRA) on Form 8888?",
+  "source": "https://www.irs.gov/faqs/irs-procedures/refund-inquiries"
+ },
+ {
+  "id": "faq021",
+  "question": "Are there conditions that could change the amount of my refund?",
+  "source": "https://www.irs.gov/faqs/irs-procedures/refund-inquiries"
+ },
+ {
+  "id": "faq022",
+  "question": "How can I ensure my refund is deposited as I designate?",
+  "source": "https://www.irs.gov/faqs/irs-procedures/refund-inquiries"
+ },
+ {
+  "id": "faq023",
+  "question": "How can I collect child support from the noncustodial parent?",
+  "source": "https://www.irs.gov/faqs/irs-procedures/refund-inquiries"
+ },
+ {
+  "id": "faq024",
+  "question": "Can I change my bank account information after I filed my tax return?",
+  "source": "https://www.irs.gov/faqs/irs-procedures/refund-inquiries"
+ },
+ {
+  "id": "faq025",
+  "question": "I am adopting a child and don't yet have a Social Security number for the child. How may I claim the child as my dependent?",
+  "source": "https://www.irs.gov/faqs/filing-requirements-status-dependents/dependents"
+ },
+ {
+  "id": "faq026",
+  "question": "My spouse and I have provided a home for my niece and her son for the past seven months. They had no income and we provided all of their support during the year. Can I claim both my niece and her son as dependents?",
+  "source": "https://www.irs.gov/faqs/filing-requirements-status-dependents/dependents"
+ },
+ {
+  "id": "faq027",
+  "question": "Is there an age limit on claiming my child as a dependent?",
+  "source": "https://www.irs.gov/faqs/filing-requirements-status-dependents/dependents"
+ },
+ {
+  "id": "faq028",
+  "question": "We’re the divorced or legally separated parents of one child. May each parent claim the child as a dependent for a different part of the tax year?",
+  "source": "https://www.irs.gov/faqs/filing-requirements-status-dependents/dependents"
+ },
+ {
+  "id": "faq029",
+  "question": "My spouse and I are filing as married filing separately. We both contributed to the support of our son. Can we both claim him as a dependent on our separate returns?",
+  "source": "https://www.irs.gov/faqs/filing-requirements-status-dependents/dependents"
+ },
+ {
+  "id": "faq030",
+  "question": "Are child support payments deductible by the payer and may the payer claim the child as a dependent?",
+  "source": "https://www.irs.gov/faqs/filing-requirements-status-dependents/dependents"
+ },
+ {
+  "id": "faq031",
+  "question": "Can a state court determine who may claim a child as a dependent on a federal income tax return?",
+  "source": "https://www.irs.gov/faqs/filing-requirements-status-dependents/dependents"
+ },
+ {
+  "id": "faq032",
+  "question": "My daughter was born on December 31. May I claim the child tax credit for her?",
+  "source": "https://www.irs.gov/faqs/filing-requirements-status-dependents/dependents"
+ },
+ {
+  "id": "faq033",
+  "question": "My daughter was born at the end of the year. We're still waiting for a Social Security number. May I file my return now and provide her Social Security number later?",
+  "source": "https://www.irs.gov/faqs/filing-requirements-status-dependents/dependents"
+ },
+ {
+  "id": "faq034",
+  "question": "My child was stillborn. May I claim my child as a dependent on my tax return?",
+  "source": "https://www.irs.gov/faqs/filing-requirements-status-dependents/dependents"
+ },
+ {
+  "id": "faq035",
+  "question": "If the parents of a year-old child never married but live together with the child for the tax year, and both contribute to the cost of maintaining the household for the child and themselves, may they both file as head of household?",
+  "source": "https://www.irs.gov/faqs/filing-requirements-status-dependents"
+ },
+ {
+  "id": "faq036",
+  "question": "How much income can an unmarried dependent student make before he or she must file an income tax return?",
+  "source": "https://www.irs.gov/faqs/filing-requirements-status-dependents"
+ },
+ {
+  "id": "faq037",
+  "question": "May my employer provide me my Form W-2 electronically?",
+  "source": "https://www.irs.gov/faqs/irs-procedures/w-2-additional-incorrect-lost-non-receipt-omitted"
+ },
+ {
+  "id": "faq038",
+  "question": "What's the difference between a Form W-2 and a Form 1099-MISC or Form 1099-NEC?",
+  "source": "https://www.irs.gov/faqs/small-business-self-employed-other-business/form-1099-nec-and-independent-contractors"
+ },
+ {
+  "id": "faq039",
+  "question": "How do you determine if a worker is an employee or an independent contractor?",
+  "source": "https://www.irs.gov/faqs/small-business-self-employed-other-business/form-1099-nec-and-independent-contractors"
+ },
+ {
+  "id": "faq040",
+  "question": "We're about to hire employees and need to know how much federal income tax to withhold and where to send this money along with other employment taxes?",
+  "source": "https://www.irs.gov/faqs/small-business-self-employed-other-business"
+ },
+ {
+  "id": "faq041",
+  "question": "I just started a small business and want to know if I must pay my income taxes quarterly or at the end of the year?",
+  "source": "https://www.irs.gov/faqs/small-business-self-employed-other-business"
+ },
+ {
+  "id": "faq042",
+  "question": "Are business gifts deductible?",
+  "source": "https://www.irs.gov/faqs/small-business-self-employed-other-business"
+ },
+ {
+  "id": "faq043",
+  "question": "I use my home for business. Can I deduct the expenses?",
+  "source": "https://www.irs.gov/faqs/small-business-self-employed-other-business"
+ },
+ {
+  "id": "faq044",
+  "question": "We hired a nanny to look after our child while we work. How do we pay her Social Security taxes and properly report her income?",
+  "source": "https://www.irs.gov/faqs/small-business-self-employed-other-business"
+ },
+ {
+  "id": "faq045",
+  "question": "How do you distinguish between a business and a hobby?",
+  "source": "https://www.irs.gov/faqs/small-business-self-employed-other-business"
+ },
+ {
+  "id": "faq046",
+  "question": "Can a married couple operate a business as a sole proprietorship or do they need to be a partnership?",
+  "source": "https://www.irs.gov/faqs/small-business-self-employed-other-business"
+ },
+ {
+  "id": "faq047",
+  "question": "Is money received from the sale of inherited property considered taxable income?",
+  "source": "https://www.irs.gov/faqs/interest-dividends-other-types-of-income/gifts-inheritances"
+ },
+ {
+  "id": "faq048",
+  "question": "My mother transferred the title of her home to me. Do I need to report this transaction to the IRS?",
+  "source": "https://www.irs.gov/faqs/interest-dividends-other-types-of-income/gifts-inheritances"
+ },
+ {
+  "id": "faq049",
+  "question": "I received a Form 1099-NEC instead of a Form W-2. I'm not self-employed and don't have a business. How do I report this income?",
+  "source": "https://www.irs.gov/faqs/interest-dividends-other-types-of-income"
+ },
+ {
+  "id": "faq050",
+  "question": "I'm a minister and receive a salary plus a housing allowance. Is the housing allowance considered income and where do I report it?",
+  "source": "https://www.irs.gov/faqs/interest-dividends-other-types-of-income"
+ },
+ {
+  "id": "faq051",
+  "question": "Are child support payments or alimony payments considered taxable income?",
+  "source": "https://www.irs.gov/faqs/interest-dividends-other-types-of-income"
+ },
+ {
+  "id": "faq052",
+  "question": "I received a Form 1099-NEC with an amount in box 1 for nonemployee compensation. What forms and schedules should I use to report income earned as an independent contractor?",
+  "source": "https://www.irs.gov/faqs/interest-dividends-other-types-of-income"
+ },
+ {
+  "id": "faq053",
+  "question": "Must I file quarterly forms to report income as an independent contractor?",
+  "source": "https://www.irs.gov/faqs/interest-dividends-other-types-of-income"
+ },
+ {
+  "id": "faq054",
+  "question": "Do I report proceeds paid under a life insurance contract as taxable income?",
+  "source": "https://www.irs.gov/faqs/interest-dividends-other-types-of-income"
+ },
+ {
+  "id": "faq055",
+  "question": "Should I include the amount in box 10, Dependent Care Benefits, of my Form W-2 when calculating my income?",
+  "source": "https://www.irs.gov/faqs/interest-dividends-other-types-of-income"
+ },
+ {
+  "id": "faq056",
+  "question": "I received dividends from my credit union. How do I report this income?",
+  "source": "https://www.irs.gov/faqs/interest-dividends-other-types-of-income"
+ },
+ {
+  "id": "faq057",
+  "question": "I received a Form 1099-G reporting the state tax refund I received during the year. Do I have to include this as income on my federal tax return?",
+  "source": "https://www.irs.gov/faqs/interest-dividends-other-types-of-income"
+ },
+ {
+  "id": "faq058",
+  "question": "Are all ministers treated as self-employed for Social Security purposes?",
+  "source": "https://www.irs.gov/faqs/interest-dividends-other-types-of-income/ministers-compensation-housing-allowance"
+ },
+ {
+  "id": "faq059",
+  "question": "If I must deduct points over the life of my mortgage, and I have a 30-year mortgage, should I divide the points paid by 30 and enter that amount on Schedule A of Form 1040?",
+  "source": "https://www.irs.gov/faqs/itemized-deductions-standard-deduction"
+ },
+ {
+  "id": "faq060",
+  "question": "Last year, my parents and I both took out student loans to pay for my education. We both received Form 1098-E for our separate loans. I wasn't their dependent last year. Can we both claim student loan interest on our tax returns?",
+  "source": "https://www.irs.gov/faqs/itemized-deductions-standard-deduction"
+ },
+ {
+  "id": "faq061",
+  "question": "My spouse and I are filing separate returns. How do we split our itemized deductions?",
+  "source": "https://www.irs.gov/faqs/itemized-deductions-standard-deduction"
+ },
+ {
+  "id": "faq062",
+  "question": "My university required incoming freshmen to come to school with their own computer. Am I allowed a deduction for the cost of the computer in computing my tax liability if I pay for the computer in the year that I enroll?",
+  "source": "https://www.irs.gov/faqs/itemized-deductions-standard-deduction"
+ },
+ {
+  "id": "faq063",
+  "question": "Is interest paid on a home equity loan or a home equity line of credit (HELOC) deductible?",
+  "source": "https://www.irs.gov/faqs/itemized-deductions-standard-deduction"
+ },
+ {
+  "id": "faq064",
+  "question": "Is the mortgage interest and real property tax I pay on a second residence deductible?",
+  "source": "https://www.irs.gov/faqs/itemized-deductions-standard-deduction"
+ },
+ {
+  "id": "faq065",
+  "question": "My father is in a nursing home and I pay for the entire cost. Can I deduct these expenses on my tax return?",
+  "source": "https://www.irs.gov/faqs/itemized-deductions-standard-deduction"
+ },
+ {
+  "id": "faq066",
+  "question": "May I claim my job-related education expenses as an itemized deduction or an education credit on my tax return?",
+  "source": "https://www.irs.gov/faqs/itemized-deductions-standard-deduction"
+ },
+ {
+  "id": "faq067",
+  "question": "Does the IRS have information that addresses retirement plans?",
+  "source": "https://www.irs.gov/faqs/retirement-plans"
+ },
+ {
+  "id": "faq068",
+  "question": "I retired last year and started receiving Social Security payments. Do I have to pay taxes on my Social Security benefits?",
+  "source": "https://www.irs.gov/faqs/social-security-income"
+ },
+ {
+  "id": "faq069",
+  "question": "Are Social Security survivor benefits for children considered taxable income?",
+  "source": "https://www.irs.gov/faqs/social-security-income"
+ },
+ {
+  "id": "faq070",
+  "question": "I received Social Security benefits this year that were back benefits for prior years. Do I amend my returns for those prior years? Are the back benefits paid in this year for past years taxable this year?",
+  "source": "https://www.irs.gov/faqs/social-security-income"
+ },
+ {
+  "id": "faq071",
+  "question": "May a noncustodial parent claim the child tax credit for his or her child?",
+  "source": "https://www.irs.gov/faqs/childcare-credit-other-credits"
+ },
+ {
+  "id": "faq072",
+  "question": "May I claim the child tax credit/additional child tax credit or the credit for other dependents as well as the child and dependent care credit?",
+  "source": "https://www.irs.gov/faqs/childcare-credit-other-credits"
+ },
+ {
+  "id": "faq073",
+  "question": "My spouse and I both work and are eligible for the child and dependent care credit. May I include my 5-year-old son's private kindergarten tuition as a qualified expense on Form 2441, Child and Dependent Care Expenses?",
+  "source": "https://www.irs.gov/faqs/childcare-credit-other-credits"
+ },
+ {
+  "id": "faq074",
+  "question": "Do tuition and related expenses paid to attend a private high school qualify for an education credit?",
+  "source": "https://www.irs.gov/faqs/childcare-credit-other-credits"
+ },
+ {
+  "id": "faq075",
+  "question": "I heard there's a credit for hiring certain groups of workers, such as veterans or ex-felons. Is that the same thing as the work opportunity tax credit?",
+  "source": "https://www.irs.gov/faqs/childcare-credit-other-credits"
+ },
+ {
+  "id": "faq076",
+  "question": "My babysitter refused to provide me with her Social Security number. May I still claim the amount I paid her for childcare while I worked? If so, how do I claim these childcare expenses on my tax return?",
+  "source": "https://www.irs.gov/faqs/childcare-credit-other-credits"
+ },
+ {
+  "id": "faq077",
+  "question": "What expenses qualify for an education credit?",
+  "source": "https://www.irs.gov/faqs/childcare-credit-other-credits"
+ },
+ {
+  "id": "faq078",
+  "question": "Why does my Form W-2 report a benefit of $5,000 in box 10 when my employer set aside $5,000 in wages for dependent care expenses under a dependent care assistance program?",
+  "source": "https://www.irs.gov/faqs/childcare-credit-other-credits"
+ },
+ {
+  "id": "faq079",
+  "question": "Who can claim the American opportunity tax credit?",
+  "source": "https://www.irs.gov/faqs/childcare-credit-other-credits"
+ },
+ {
+  "id": "faq080",
+  "question": "To claim my child as my qualifying child for the earned income credit, must I be entitled to also claim that child as a dependent?",
+  "source": "https://www.irs.gov/faqs/earned-income-tax-credit"
+ },
+ {
+  "id": "faq081",
+  "question": "Is child support considered earned income when calculating the earned income credit?",
+  "source": "https://www.irs.gov/faqs/earned-income-tax-credit"
+ },
+ {
+  "id": "faq082",
+  "question": "If both parents who were never married want to claim the earned income credit, which parent is entitled to claim the credit as an eligible individual with a qualifying child?",
+  "source": "https://www.irs.gov/faqs/earned-income-tax-credit"
+ },
+ {
+  "id": "faq083",
+  "question": "My child was born and only lived 40 minutes. Can this child be my qualifying child for the earned income credit and the child tax credit?",
+  "source": "https://www.irs.gov/faqs/earned-income-tax-credit"
+ },
+ {
+  "id": "faq084",
+  "question": "When are quarterly estimated tax payments due?",
+  "source": "https://www.irs.gov/faqs/estimated-tax"
+ },
+ {
+  "id": "faq085",
+  "question": "If I anticipate a sizable capital gain on the sale of an investment during the year, do I need to make a quarterly estimated tax payment during the tax year?",
+  "source": "https://www.irs.gov/faqs/estimated-tax"
+ },
+ {
+  "id": "faq086",
+  "question": "How do I know if I have to make quarterly individual estimated tax payments?",
+  "source": "https://www.irs.gov/faqs/estimated-tax"
+ },
+ {
+  "id": "faq087",
+  "question": "When I file my personal tax return, how do I report the estimated payments I made during the year?",
+  "source": "https://www.irs.gov/faqs/estimated-tax"
+ },
+ {
+  "id": "faq088",
+  "question": "Are there any special provisions related to estimated tax payments for income from farming and fishing?",
+  "source": "https://www.irs.gov/faqs/estimated-tax"
+ },
+ {
+  "id": "faq089",
+  "question": "Should self-employment taxes be paid quarterly or yearly?",
+  "source": "https://www.irs.gov/faqs/estimated-tax"
+ },
+ {
+  "id": "faq090",
+  "question": "How do partnerships file and pay quarterly estimated tax payments?",
+  "source": "https://www.irs.gov/faqs/estimated-tax"
+ },
+ {
+  "id": "faq091",
+  "question": "Is an S corporation required to pay quarterly estimated tax?",
+  "source": "https://www.irs.gov/faqs/estimated-tax"
+ },
+ {
+  "id": "faq092",
+  "question": "What is meant by \"no tax liability\" in the exceptions to the estimated tax penalty?",
+  "source": "https://www.irs.gov/faqs/estimated-tax"
+ },
+ {
+  "id": "faq093",
+  "question": "Is the loss on the sale of my home deductible?",
+  "source": "https://www.irs.gov/faqs/capital-gains-losses-and-sale-of-home"
+ },
+ {
+  "id": "faq094",
+  "question": "I own stock that became worthless last year. Is this a bad debt? How do I report my loss?",
+  "source": "https://www.irs.gov/faqs/capital-gains-losses-and-sale-of-home"
+ },
+ {
+  "id": "faq095",
+  "question": "I received a 1099-DIV showing a capital gain. Why do I have to report capital gains from my mutual funds if I never sold any shares of that mutual fund?",
+  "source": "https://www.irs.gov/faqs/capital-gains-losses-and-sale-of-home"
+ },
+ {
+  "id": "faq096",
+  "question": "I purchased stock from my employer under a § 423 employee stock purchase plan and received a Form 1099-B for selling it. How do I report this?",
+  "source": "https://www.irs.gov/faqs/capital-gains-losses-and-sale-of-home"
+ },
+ {
+  "id": "faq097",
+  "question": "How do I figure the cost basis when the shares I'm selling were purchased at various times and at different prices?",
+  "source": "https://www.irs.gov/faqs/capital-gains-losses-and-sale-of-home"
+ },
+ {
+  "id": "faq098",
+  "question": "How do I report the sale of my second residence?",
+  "source": "https://www.irs.gov/faqs/capital-gains-losses-and-sale-of-home"
+ },
+ {
+  "id": "faq099",
+  "question": "What is the basis of property received as a gift?",
+  "source": "https://www.irs.gov/faqs/capital-gains-losses-and-sale-of-home"
+ },
+ {
+  "id": "faq100",
+  "question": "If I exclude the gain on the sale of my former main home this year, can I take the exclusion again if I sell my new main home in the future?",
+  "source": "https://www.irs.gov/faqs/capital-gains-losses-and-sale-of-home"
+ },
+ {
+  "id": "faq101",
+  "question": "How are reinvested dividends reported on my tax return?",
+  "source": "https://www.irs.gov/faqs/capital-gains-losses-and-sale-of-home"
+ },
+ {
+  "id": "faq102",
+  "question": "I sold stock I received over several years through a dividend reinvestment plan. How do I compute the basis for this stock?",
+  "source": "https://www.irs.gov/faqs/capital-gains-losses-and-sale-of-home"
+ },
+ {
+  "id": "faq103",
+  "question": "I am renting a house to my son and daughter-in-law. Can I claim rental expenses?",
+  "source": "https://www.irs.gov/faqs/sale-or-trade-of-business-depreciation-rentals"
+ },
+ {
+  "id": "faq104",
+  "question": "What form(s) do we need to fill out to report the sale of rental property?",
+  "source": "https://www.irs.gov/faqs/sale-or-trade-of-business-depreciation-rentals"
+ },
+ {
+  "id": "faq105",
+  "question": "Can we move into our rental property, live there as our main home for two years, and sell it without having to pay capital gains tax?",
+  "source": "https://www.irs.gov/faqs/sale-or-trade-of-business-depreciation-rentals"
+ },
+ {
+  "id": "faq106",
+  "question": "What forms do we file to report a loss on the sale of rental real estate, like a building or land?",
+  "source": "https://www.irs.gov/faqs/sale-or-trade-of-business-depreciation-rentals"
+ },
+ {
+  "id": "faq107",
+  "question": "I purchased a rental property last year. What closing costs can I deduct?",
+  "source": "https://www.irs.gov/faqs/sale-or-trade-of-business-depreciation-rentals"
+ },
+ {
+  "id": "faq108",
+  "question": "On what form do I deduct the standard mileage rate for my business travel, and do I also need to figure depreciation of the vehicle?",
+  "source": "https://www.irs.gov/faqs/sale-or-trade-of-business-depreciation-rentals"
+ },
+ {
+  "id": "faq109",
+  "question": "I have a home office. Can I deduct expenses like mortgage, utilities, etc., but not deduct depreciation so that when I sell this house the basis won't be affected?",
+  "source": "https://www.irs.gov/faqs/sale-or-trade-of-business-depreciation-rentals"
+ },
+ {
+  "id": "faq110",
+  "question": "Does the IRS have information that addresses U.S. resident aliens and citizens living abroad?",
+  "source": "https://www.irs.gov/faqs/us-resident-aliens-and-citizens-living-abroad"
+ },
+ {
+  "id": "faq111",
+  "question": "I have a small business. Am I required to file Forms W-2 electronically?",
+  "source": "https://www.irs.gov/faqs/electronic-filers"
+ },
+ {
+  "id": "faq112",
+  "question": "How do I request approval to file information returns electronically?",
+  "source": "https://www.irs.gov/faqs/electronic-filers"
+ },
+ {
+  "id": "faq113",
+  "question": "I must start receiving distributions from my traditional (Non-Roth) IRA & 401(k) accounts. How do I determine the amount I must withdraw each year to avoid a penalty?",
+  "source": "https://www.irs.gov/faqs/other"
+ },
+ {
+  "id": "faq114",
+  "question": "How do I deduct the administration expenses of my father's estate?",
+  "source": "https://www.irs.gov/faqs/other"
+ },
+ {
+  "id": "faq115",
+  "question": "I exercised my rights to receive life insurance distributions before death. Are these proceeds taxable?",
+  "source": "https://www.irs.gov/faqs/other"
+ },
+ {
+  "id": "faq116",
+  "question": "Are the proceeds I receive from a reverse mortgage taxable to me?",
+  "source": "https://www.irs.gov/faqs/other"
+ },
+ {
+  "id": "faq117",
+  "question": "How can I recognize an abusive tax avoidance transaction?",
+  "source": "https://www.irs.gov/faqs/other"
+ },
+ {
+  "id": "faq118",
+  "question": "Does the IRS have information that addresses individual retirement arrangements (IRAs)?",
+  "source": "https://www.irs.gov/faqs/individual-retirement-arrangements-iras"
+ }
+]

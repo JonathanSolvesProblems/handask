@@ -27,13 +27,13 @@ h3 { font-size: 1.2rem; }
 :focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; border-radius: 6px; }
 
 .top, main, footer { width: min(100% - 2 * clamp(18px, 4vw, 48px), var(--page)); margin-inline: auto; }
-.top { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding-top: 22px; }
+.top { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding-top: 22px; }
 .mark { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.035em; text-decoration: none; }
 .top nav { display: flex; gap: 22px; font-size: 0.94rem; }
 .top nav a { text-decoration: none; padding: 6px 0; }
 .top nav a:hover { text-decoration: underline; }
 
-h1 { font-size: clamp(2rem, 4.1vw, 3.1rem); letter-spacing: -0.03em; margin: 18px 0 20px; }
+h1 { position: relative; z-index: 1; font-size: clamp(2rem, 4.1vw, 3.1rem); letter-spacing: -0.03em; margin: 18px 0 20px; }
 h1 span { display: inline-block; }
 
 /* ---------- the room ---------- */
@@ -53,7 +53,7 @@ h1 span { display: inline-block; }
 .again { position: absolute; right: 12px; bottom: 9px; }
 .them iframe { display: block; width: 100%; height: 100%; border: 0; }
 .still { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
-.still img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.still img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.14); }
 .play { position: absolute; left: 22px; bottom: 22px; width: 62px; height: 62px; border-radius: 50%; background: var(--lamp); }
 .play::after { content: ""; position: absolute; left: 25px; top: 19px; border-left: 19px solid var(--lamp-ink); border-block: 12px solid transparent; }
 .still:hover .play { transform: scale(1.06); }
