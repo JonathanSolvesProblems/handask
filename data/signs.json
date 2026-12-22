@@ -1,0 +1,104 @@
+{
+ "hello": {
+  "english": "Hello. Sign your question. I will find a video that answers it.",
+  "avatar": "v2-subject-1",
+  "read_back": "Hello, sign your question and I'll find a video that answers it.",
+  "confidence": 0.9835081630922626,
+  "made": "2026-12-22"
+ },
+ "consent": {
+  "english": "Your video goes to a company named Sign-Speak. They keep it. Is that okay with you?",
+  "avatar": "v2-subject-1",
+  "read_back": "This video is about a company's name sign. They keep him okay with it.",
+  "confidence": 0.9587311411618644,
+  "made": "2026-12-22",
+  "used": false
+ },
+ "choose": {
+  "english": "Which video is closer to your question?",
+  "avatar": "v2-subject-1",
+  "read_back": "Which video is near your question?",
+  "confidence": 0.9998149954363856,
+  "made": "2026-12-22"
+ },
+ "none": {
+  "english": "I did not find a video in ASL that answers that question.",
+  "avatar": "v2-subject-1",
+  "read_back": "I didn't find the video in ASL to answer that question.",
+  "confidence": 0.9822096255030356,
+  "made": "2026-12-22"
+ },
+ "again": {
+  "english": "Sorry, I did not understand. Please sign your question again.",
+  "avatar": "v2-subject-1",
+  "read_back": "Sorry, I don't understand. Please repeat your question.",
+  "confidence": 0.9407818463322536,
+  "made": "2026-12-22"
+ },
+ "ask-relay-scam": {
+  "english": "Someone called me on video relay and said I owe the IRS money. Is it real?",
+  "avatar": "v2-subject-2",
+  "read_back": "Someone called me on a video relay service and said I owe the IRS money.",
+  "confidence": 0.9875681413217154,
+  "made": "2026-12-22"
+ },
+ "ask-w2": {
+  "english": "I never got my W-2 from my old job. What do I do?",
+  "avatar": "v2-subject-3",
+  "read_back": "I never got my W-2 from my old job. What do I do?",
+  "confidence": 0.968382625708638,
+  "made": "2026-12-22"
+ },
+ "ask-cannot-pay": {
+  "english": "I can't pay my taxes all at once. What can I do?",
+  "avatar": "v2-subject-2",
+  "read_back": "I can't pay my taxes all at once. What can I do?",
+  "confidence": 0.8829927365028868,
+  "made": "2026-12-22"
+ },
+ "ask-uber": {
+  "english": "I drive for Uber on weekends. Do I pay tax on that?",
+  "avatar": "v2-subject-3",
+  "read_back": "I drive for Uber on weekends. Do I have to pay taxes on that?",
+  "confidence": 0.9724565510684255,
+  "made": "2026-12-22"
+ },
+ "ask-free-help": {
+  "english": "Can I get free help with my taxes?",
+  "avatar": "v2-subject-2",
+  "read_back": "Can I get free help with my taxes?",
+  "confidence": 0.996354124804197,
+  "made": "2026-12-22"
+ },
+ "ask-passport": {
+  "english": "How do I renew my passport?",
+  "avatar": "v2-subject-3",
+  "read_back": "How do I renew my passport?",
+  "confidence": 0.989451244942686,
+  "made": "2026-12-22"
+ },
+ "consent-a": {
+  "english": "The camera will record you. A company will keep the video. Do you agree?",
+  "avatar": "v2-subject-1",
+  "read_back": "The glasses will record, and the company will keep the video.",
+  "confidence": 0.9916778409092868,
+  "made": "2026-12-22",
+  "used": false
+ },
+ "consent-b": {
+  "english": "If you use the camera, a company keeps your video. Is that okay?",
+  "avatar": "v2-subject-1",
+  "read_back": "If you're wearing glasses for the company, keep your video back.",
+  "confidence": 0.9833459042534092,
+  "made": "2026-12-22",
+  "used": false
+ },
+ "consent-c": {
+  "english": "A company will get your video and keep it. Do you want to continue?",
+  "avatar": "v2-subject-1",
+  "read_back": "The company will receive your video and keep you posted.",
+  "confidence": 0.9881030578405988,
+  "made": "2026-12-22",
+  "used": false
+ }
+}

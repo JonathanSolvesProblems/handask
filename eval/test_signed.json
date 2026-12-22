@@ -1,0 +1,50 @@
+[
+ {
+  "id": "ita01",
+  "asked": "How much is my standard deduction?",
+  "read": "How much is deducted for complaints?",
+  "confidence": 0.8238135344759581,
+  "read_with_hint": "How many complaints are deducted?",
+  "confidence_with_hint": 0.9564440187634362
+ },
+ {
+  "id": "ita02",
+  "asked": "Should I file an amended return?",
+  "read": "Should I verify one of Mendel's roles?",
+  "confidence": 0.947185501588004,
+  "read_with_hint": "Should I verify one of Mendel's roles?",
+  "confidence_with_hint": 0.947185501588004
+ },
+ {
+  "id": "ita03",
+  "asked": "How do I file a deceased person's tax return?",
+  "read": "How do I file a tax return?",
+  "confidence": 0.6590699318208985,
+  "read_with_hint": "How do I file a tax return?",
+  "confidence_with_hint": 0.6590699318208985
+ },
+ {
+  "id": "ita04",
+  "asked": "What is the due date of my federal tax return or am I eligible to request an extension?",
+  "read": "What is the due date for my tax return, or should I request an extension?",
+  "confidence": 0.9131813424365935,
+  "read_with_hint": "What is the due date for my tax return, or should I request an extension?",
+  "confidence_with_hint": 0.9131813424365935
+ },
+ {
+  "id": "ita05",
+  "asked": "Do I need to file a tax return?",
+  "read": "Do I need proof for a tax return?",
+  "confidence": 0.9920666083077652,
+  "read_with_hint": "Do I need proof for a tax return?",
+  "confidence_with_hint": 0.9920666083077652
+ },
+ {
+  "id": "ita06",
+  "asked": "Which form should I use to file my taxes?",
+  "read": "Which form should I use to verify my taxes?",
+  "confidence": 0.9955186302683854,
+  "read_with_hint": "Which form should I use to verify my taxes?",
+  "confidence_with_hint": 0.9955186302683854
+ }
+]

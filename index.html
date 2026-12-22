@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Handask: ask in ASL, a real person signs the answer</title>
+    <meta name="description" content="Sign a question to your camera. Handask finds the official IRS video that answers it, signed in ASL by a real person, and plays it from the right moment." />
+    <meta name="theme-color" content="#3E6A5C" />
+    <meta property="og:title" content="Handask" />
+    <meta property="og:description" content="Ask in ASL. A real person signs the answer." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#ask">Skip to the question</a>
+    <header class="top">
+      <a class="mark" href="/" aria-label="Handask, start again"><span aria-hidden="true">handask</span></a>
+      <nav aria-label="Page">
+        <a href="#library">All signed videos</a>
+        <a href="#unsigned">Not signed yet</a>
+        <a href="#privacy">Your video and privacy</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Ask in ASL. <span>A real person signs the answer.</span></h1>
+
+      <section id="ask" class="room" data-floor="you" data-state="idle" aria-label="Ask a question">
+        <div class="side you">
+          <div class="frame" id="you-frame">
+            <video id="prompt" class="clip" playsinline muted preload="auto"></video>
+            <video id="self" class="clip self" playsinline muted hidden></video>
+            <p class="badge" id="you-badge"></p>
+            <button type="button" class="again" id="replay" hidden>Sign that again</button>
+          </div>
+          <div class="under" id="you-under"></div>
+        </div>
+
+        <div class="side them">
+          <div class="frame" id="them-frame"></div>
+          <div class="under" id="them-under"></div>
+        </div>
+        <p class="sr" id="say" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="tries" aria-labelledby="tries-h">
+        <h2 id="tries-h">No camera? Play a question</h2>
+        <p class="note">A computer signer asks these. The people who answer are real.</p>
+        <ul id="samples"></ul>
+      </section>
+
+      <section id="library" class="library" aria-labelledby="library-h">
+        <div class="head">
+          <h2 id="library-h">Every signed video</h2>
+          <label>Find a topic <input id="filter" type="search" autocomplete="off" placeholder="refund, scam, letter" /></label>
+        </div>
+        <ul id="videos"></ul>
+        <p id="videos-none" class="note" hidden>No title has that word. Try signing the question instead.</p>
+      </section>
+
+      <section id="unsigned" class="unsigned" aria-labelledby="unsigned-h">
+        <h2 id="unsigned-h">Asked, and not signed yet</h2>
+        <p id="gap-line"></p>
+        <p class="note">When Handask finds no answer, a person can add their question here too. The list shows agencies what to sign next.</p>
+        <ol id="asks"></ol>
+      </section>
+
+      <section id="privacy" class="privacy" aria-labelledby="privacy-h">
+        <h2 id="privacy-h">Your video and privacy</h2>
+        <dl>
+          <div><dt>Who sees your video</dt><dd>Sign-Speak, the company whose software reads the ASL. It goes from your browser to them. Handask never receives it.</dd></div>
+          <div><dt>What they may do with it</dt><dd>Keep it, and use it to train their software. That is in their terms. If you do not want this, play a question or type one.</dd></div>
+          <div><dt>What Handask keeps</dt><dd>Nothing, unless you press the button that adds your question to the public list. Then it keeps the English text only.</dd></div>
+          <div><dt>What Handask gets wrong</dt><dd>It can misread signs and sound sure about it. That is why it shows what it understood and lets you pick another video.</dd></div>
+          <div><dt>Who signs the prompts</dt><dd>A computer signer made by Sign-Speak. No Deaf person has checked those clips yet.</dd></div>
+          <div><dt>Tax advice</dt><dd>Handask only finds videos. The IRS made them, and each one shows the date the IRS last reviewed it. Handask is not part of the IRS.</dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made by Jonathan Andrei, who is hearing. The signing is read by <a href="https://www.sign-speak.com">Sign-Speak IRIS 5</a>. The answers are <a href="https://www.irs.gov/newsroom/irs-videos">IRS videos</a> on YouTube.</p>
+    </footer>
+
+    <dialog id="consent" aria-labelledby="consent-h">
+      <h2 id="consent-h">Before the camera opens</h2>
+      <p>Your video goes to a company, Sign-Speak. They read the ASL. They keep the video and may use it to train their software.</p>
+      <p>Do not sign your Social Security number or bank details. You must be 13 or older.</p>
+      <p class="note">This notice is in English only. The computer signer got it wrong when it was tested, and this has to be right.</p>
+      <div class="row">
+        <button type="button" class="go" id="consent-yes">Yes, open my camera</button>
+        <button type="button" class="quiet" id="consent-no">No, go back</button>
+      </div>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

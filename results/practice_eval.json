@@ -1,0 +1,13 @@
+{
+ "questions": 120,
+ "first": 62,
+ "top3": 68,
+ "outcomes": {
+  "in choose right": 29,
+  "in play right": 37,
+  "in none": 3,
+  "in play wrong": 1,
+  "out none": 41,
+  "out choose": 9
+ }
+}

@@ -1,0 +1,508 @@
+{
+ "how": "Two labelers read all 70 scripts separately and did not see any search result. An answer counts when both named it. A question where only one of them found an answer is marked disputed and left out of the score.",
+ "labels": [
+  {
+   "id": "ita01",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita02",
+   "answers": [
+    "7nQNjO3NSXg"
+   ],
+   "one_labeler_only": [],
+   "related": [
+    "nAQi-k1pPYA",
+    "p2bQ1zNGo0A"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita03",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita04",
+   "answers": [
+    "ndhqb8KbY3k"
+   ],
+   "one_labeler_only": [
+    "cMYuiPjkaT0"
+   ],
+   "related": [
+    "JRTW5gXnyg8",
+    "byptBf2ve78",
+    "cMYuiPjkaT0",
+    "f1Uh4vgHTno"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita05",
+   "answers": [],
+   "one_labeler_only": [
+    "UuOMnw4w3aU"
+   ],
+   "related": [
+    "UuOMnw4w3aU",
+    "byptBf2ve78",
+    "oN5G-J_DVnM"
+   ],
+   "disputed": true
+  },
+  {
+   "id": "ita06",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "byptBf2ve78"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita07",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "pjhkIb6FuBE"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita08",
+   "answers": [
+    "2N8uqag9kcI"
+   ],
+   "one_labeler_only": [],
+   "related": [
+    "hvq-NobNHOI",
+    "wOwlx__5HsM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita09",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "lIY_WrGoLYc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita10",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita11",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "lIY_WrGoLYc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita12",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "3Am0dTvWsTc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita13",
+   "answers": [
+    "lIY_WrGoLYc"
+   ],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita14",
+   "answers": [
+    "lIY_WrGoLYc"
+   ],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita15",
+   "answers": [
+    "YM8T7p2Cwe0"
+   ],
+   "one_labeler_only": [
+    "lIY_WrGoLYc"
+   ],
+   "related": [
+    "lIY_WrGoLYc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita16",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "lIY_WrGoLYc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita17",
+   "answers": [
+    "yU501EkNmTo"
+   ],
+   "one_labeler_only": [],
+   "related": [
+    "1goXXX6GIqg"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita18",
+   "answers": [
+    "lIY_WrGoLYc"
+   ],
+   "one_labeler_only": [],
+   "related": [
+    "01AoqUoiDgI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita19",
+   "answers": [
+    "lIY_WrGoLYc"
+   ],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita20",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "1goXXX6GIqg",
+    "lIY_WrGoLYc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita21",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "lIY_WrGoLYc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita22",
+   "answers": [
+    "1goXXX6GIqg"
+   ],
+   "one_labeler_only": [],
+   "related": [
+    "7oGic9zIlhY",
+    "yU501EkNmTo"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita23",
+   "answers": [
+    "cgzB_KdqWgc"
+   ],
+   "one_labeler_only": [],
+   "related": [
+    "3eGvT-BvvFA"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita24",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "lIY_WrGoLYc",
+    "wlSmZ-cTIFI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita25",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "3eGvT-BvvFA",
+    "lcCWObnwMJI",
+    "oN5G-J_DVnM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita26",
+   "answers": [
+    "lIY_WrGoLYc"
+   ],
+   "one_labeler_only": [],
+   "related": [
+    "1goXXX6GIqg"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita27",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "lIY_WrGoLYc"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita28",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita29",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita30",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita31",
+   "answers": [
+    "QF4TY7JVfbM"
+   ],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita32",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita33",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita34",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "wlSmZ-cTIFI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita35",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "wlSmZ-cTIFI"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita36",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita37",
+   "answers": [
+    "TxgNzyfxCzI"
+   ],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita38",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "gbd0gNTpExk"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita39",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita40",
+   "answers": [
+    "wlSmZ-cTIFI"
+   ],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita41",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita42",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita43",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "hVb-nlii6ho"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita44",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita45",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita46",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita47",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "yU501EkNmTo"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita48",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita49",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "2N8uqag9kcI",
+    "wOwlx__5HsM"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita50",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita51",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita52",
+   "answers": [
+    "lcCWObnwMJI"
+   ],
+   "one_labeler_only": [],
+   "related": [
+    "3eGvT-BvvFA",
+    "yLjisqkknHA"
+   ],
+   "disputed": false
+  },
+  {
+   "id": "ita53",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita54",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita55",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [],
+   "disputed": false
+  },
+  {
+   "id": "ita56",
+   "answers": [],
+   "one_labeler_only": [],
+   "related": [
+    "oN5G-J_DVnM",
+    "yLjisqkknHA"
+   ],
+   "disputed": false
+  }
+ ]
+}

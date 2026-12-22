@@ -1,0 +1,29 @@
+{
+  "name": "handask",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ask in ASL. A real person signs the answer.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/fetch-models.mjs && tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "index": "node scripts/build-index.mjs",
+    "claims": "python scripts/check_claims.py"
+  },
+  "dependencies": {
+    "@fontsource/andika": "^5.3.1",
+    "@huggingface/transformers": "^4.3.2",
+    "@vercel/blob": "^3.0.1",
+    "@vercel/functions": "^4.0.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

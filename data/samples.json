@@ -1,0 +1,44 @@
+[
+ {
+  "name": "ask-relay-scam",
+  "label": "Someone called me on video relay and said I owe the IRS money. Is it real?",
+  "english": "Someone called me on video relay and said I owe the IRS money. Is it real?",
+  "saved": "Someone called me on a video relay service and said I owe the IRS money.",
+  "savedOn": "December 22, 2026"
+ },
+ {
+  "name": "ask-w2",
+  "label": "I never got my W-2 from my old job. What do I do?",
+  "english": "I never got my W-2 from my old job. What do I do?",
+  "saved": "I never got my W-2 from my old job. What do I do?",
+  "savedOn": "December 22, 2026"
+ },
+ {
+  "name": "ask-cannot-pay",
+  "label": "I can't pay my taxes all at once. What can I do?",
+  "english": "I can't pay my taxes all at once. What can I do?",
+  "saved": "I can't pay my taxes all at once. What can I do?",
+  "savedOn": "December 22, 2026"
+ },
+ {
+  "name": "ask-uber",
+  "label": "I drive for Uber on weekends. Do I pay tax on that?",
+  "english": "I drive for Uber on weekends. Do I pay tax on that?",
+  "saved": "I drive for Uber on weekends. Do I have to pay taxes on that?",
+  "savedOn": "December 22, 2026"
+ },
+ {
+  "name": "ask-free-help",
+  "label": "Can I get free help with my taxes?",
+  "english": "Can I get free help with my taxes?",
+  "saved": "Can I get free help with my taxes?",
+  "savedOn": "December 22, 2026"
+ },
+ {
+  "name": "ask-passport",
+  "label": "How do I renew my passport?",
+  "english": "How do I renew my passport?",
+  "saved": "How do I renew my passport?",
+  "savedOn": "December 22, 2026"
+ }
+]

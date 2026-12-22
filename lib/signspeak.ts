@@ -1,0 +1,52 @@
+// The only file that talks to Sign-Speak. The secret key stays on the server.
+const BASE = 'https://api.sign-speak.com/v1';
+const key = () => { const k = process.env.SIGNSPEAK_API_KEY; if (!k) throw new Error('SIGNSPEAK_API_KEY is not set'); return k; };
+
+export class SignSpeakError extends Error {
+  status: number; code: string;
+  constructor(status: number, code: string) { super(`Sign-Speak answered ${status} (${code})`); this.status = status; this.code = code; }
+}
+
+async function call(method: string, path: string, body?: unknown, headers: Record<string, string> = {}): Promise<Response> {
+  const res = await fetch(BASE + path, {
+    method, signal: AbortSignal.timeout(15_000),
+    headers: { Authorization: `Bearer ${key()}`, ...(body === undefined ? {} : { 'Content-Type': 'application/json' }), ...headers },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  });
+  if (!res.ok) { const j = (await res.json().catch(() => null)) as { error?: { code?: string } } | null; throw new SignSpeakError(res.status, j?.error?.code ?? 'unknown'); }
+  return res;
+}
+
+export interface LiveSecret { client_secret: { value: string; expires_at: number }; ice_servers: RTCIceServer[] }
+
+/** One live reading session: iris.5.glance for the final text, iris.5.glimpse for the words shown while signing. */
+export async function mintLiveSecret(): Promise<LiveSecret> {
+  const session = {
+    modalities: ['slr'],
+    slr: { model: 'iris.5.glance', interim: { model: 'iris.5.glimpse', rate_hz: 3 }, sign_activity_detection: { enabled: true, autotrigger: true } },
+  };
+  return (await call('POST', '/realtime/client_secrets', { expires_after_seconds: 60, session }, { 'Sign-Speak-Beta': 'sign-activity-detection' })).json() as Promise<LiveSecret>;
+}
+
+export async function openLiveCall(secret: string, offer: string): Promise<{ answer: string; callId: string }> {
+  const res = await fetch(BASE + '/realtime/calls', { method: 'POST', signal: AbortSignal.timeout(20_000), headers: { Authorization: `Bearer ${secret}`, 'Content-Type': 'application/sdp' }, body: offer });
+  if (!res.ok) { const j = (await res.json().catch(() => null)) as { error?: { code?: string } } | null; throw new SignSpeakError(res.status, j?.error?.code ?? 'unknown'); }
+  const callId = (res.headers.get('Location') ?? '').split('/').pop() ?? '';
+  return { answer: await res.text(), callId };
+}
+
+export async function endLiveCall(callId: string): Promise<void> {
+  if (!/^[\w-]+$/.test(callId)) return;
+  await call('DELETE', `/realtime/calls/${callId}`).catch((e: unknown) => { if (!(e instanceof SignSpeakError && e.status === 404)) throw e; });
+}
+
+/** Seconds of signing billed since midnight UTC, and in the last 30 days, read from Sign-Speak's own meter. */
+export async function usage(): Promise<{ today: number; month: number; monthLimit: number }> {
+  const midnight = Math.floor(Date.now() / 86_400_000) * 86_400;
+  const j = (await (await call('GET', `/usage?start_time=${midnight}`)).json()) as { data: { line: string | null; input_seconds: number }[]; quota: { input_seconds: { limit_seconds: number; used_seconds: number } } };
+  return { today: j.data.filter((d) => d.line === null).reduce((a, d) => a + d.input_seconds, 0), month: j.quota.input_seconds.used_seconds, monthLimit: j.quota.input_seconds.limit_seconds };
+}
+
+export async function sendFeedback(segment_id: string, rating: 'good' | 'bad', correction?: string): Promise<void> {
+  await call('POST', '/feedback', { segment_id, rating, ...(correction ? { correction } : {}) });
+}

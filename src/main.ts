@@ -1,0 +1,238 @@
+import '@fontsource/andika/latin-400.css';
+import '@fontsource/andika/latin-700.css';
+import library from '../data/videos.json';
+import samples from '../data/samples.json';
+import gap from '../data/gap.json';
+import { clipTrack, LiveError, readSigning, type LiveCall, type Reading, type Segment } from './live.ts';
+
+interface Found { id: string; title: string; signer: string | null; seconds: number; start: number | null; page: string; reviewed: string }
+interface Answer { kind: 'play' | 'choose' | 'none'; results: Found[] }
+interface Sample { name: string; label: string; english: string; saved: string; savedOn: string }
+interface Asked { text: string; how: 'camera' | 'live clip' | 'saved clip' | 'typed'; savedOn?: string; segments: Segment[] }
+type State = 'idle' | 'connecting' | 'ready' | 'signing' | 'reading' | 'answer';
+
+const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+const room = $('ask'), prompt = $<HTMLVideoElement>('prompt'), self = $<HTMLVideoElement>('self');
+const youUnder = $('you-under'), themFrame = $('them-frame'), themUnder = $('them-under'), badge = $('you-badge'), replay = $<HTMLButtonElement>('replay'), say = $('say');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const videos = library as Found[], byId = new Map(videos.map((v) => [v.id, v]));
+const FEATURED = 'LHYB-g-pTTc';
+
+type Child = Node | string | null | false | undefined;
+function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<Record<string, unknown>> = {}, ...kids: Child[]): HTMLElementTagNameMap[K] {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) { if (v == null || v === false) continue; if (k.startsWith('on')) n.addEventListener(k.slice(2), v as EventListener); else if (k === 'class') n.className = String(v); else n.setAttribute(k, v === true ? '' : String(v)); }
+  n.append(...kids.filter((k): k is Node | string => Boolean(k)));
+  return n;
+}
+const button = (text: string, cls: string, onclick: () => void) => el('button', { type: 'button', class: cls, onclick }, text);
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const still = (id: string, n = 'hq2') => `https://i.ytimg.com/vi/${id}/${n}.jpg`;
+
+let run = 0; // every new question gets a number, so a late reply to an old one is ignored
+let live: LiveCall | null = null, camera: MediaStream | null = null, stopClip: (() => void) | null = null;
+
+/* ---------- the room ---------- */
+function floor(who: 'you' | 'them', state: State) {
+  const moved = room.dataset.floor !== who; room.dataset.floor = who; room.dataset.state = state;
+  // Turning the lights up is how you get attention in a Deaf home. Here it marks whose turn it is.
+  if (moved && who === 'them' && !calm.matches) document.body.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(1.16)' }, { filter: 'brightness(1)' }], { duration: 650, easing: 'ease-in-out' });
+}
+function announce(t: string) { say.textContent = t; }
+
+function showClip(name: string, label: string, sound = false) {
+  void sound; self.hidden = true; prompt.hidden = false; replay.hidden = true; badge.textContent = label;
+  prompt.src = `/signs/${name}.mp4`; prompt.currentTime = 0; prompt.onended = () => { replay.hidden = false; };
+  if (calm.matches) { replay.textContent = 'Play the signing'; replay.hidden = false; } else { replay.textContent = 'Sign that again'; void prompt.play().catch(() => { replay.textContent = 'Play the signing'; replay.hidden = false; }); }
+}
+replay.onclick = () => { replay.hidden = true; prompt.currentTime = 0; void prompt.play(); };
+
+function stopAll() {
+  run++; live?.cancel(); live?.result.catch(() => undefined); live = null; stopClip?.(); stopClip = null;
+  camera?.getTracks().forEach((t) => t.stop()); camera = null; self.srcObject = null;
+}
+
+function idle() {
+  stopAll(); floor('you', 'idle'); showClip('hello', 'Computer signer');
+  youUnder.replaceChildren(
+    el('div', { class: 'row' }, button('Open my camera', 'go', () => openConsent()), button('Type it instead', 'quiet', () => typing())),
+  );
+  poster(byId.get(FEATURED)!);
+}
+
+/* ---------- the answer side ---------- */
+const signerLine = (v: Found) => (v.signer ? `${v.signer}, at the IRS` : 'Signed for the IRS');
+
+function poster(v: Found) {
+  themFrame.replaceChildren(el('button', { type: 'button', class: 'still', onclick: () => { stopAll(); floor('them', 'answer'); play(v, 0); themUnder.replaceChildren(facts(v, null)); }, 'aria-label': `Play ${v.title}` }, el('img', { src: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, alt: '', width: 480, height: 360 }), el('span', { class: 'play', 'aria-hidden': 'true' })));
+  themUnder.replaceChildren(el('p', { class: 'title' }, v.title), el('p', { class: 'note' }, `${signerLine(v)}. One of ${videos.length} videos Handask can answer with.`));
+}
+
+function play(v: Found, start: number) {
+  const q = new URLSearchParams({ start: String(Math.max(0, Math.floor(start))), autoplay: '1', mute: '1', cc_load_policy: '1', playsinline: '1', rel: '0' });
+  themFrame.replaceChildren(el('iframe', { src: `https://www.youtube-nocookie.com/embed/${v.id}?${q}`, title: `${v.title}, IRS video in ASL`, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' }));
+}
+
+function facts(v: Found, start: number | null): HTMLElement {
+  return el('div', { class: 'facts' },
+    el('p', { class: 'title' }, v.title),
+    el('p', { class: 'note' }, `${signerLine(v)}. ${start ? `Starts at ${clock(start)} of ${clock(v.seconds)}` : clock(v.seconds)}. IRS reviewed it ${v.reviewed}. `, el('a', { href: v.page, target: '_blank', rel: 'noopener' }, 'Read it on IRS.gov')),
+    start ? button('Play from the beginning', 'quiet', () => play(v, 0)) : null);
+}
+
+const card = (v: Found, onclick: () => void) => el('li', {}, el('button', { type: 'button', class: 'card', onclick }, el('span', { class: 'thumb' }, el('img', { src: still(v.id), alt: '', loading: 'lazy', width: 480, height: 360 })), el('span', { class: 'name' }, v.title), el('span', { class: 'len' }, clock(v.seconds))));
+
+function show(a: Answer, asked: Asked, picked = 0) {
+  floor('them', 'answer');
+  const v = a.results[picked];
+  if (a.kind === 'play' && v) {
+    play(v, v.start ?? 0); announce(`${v.title}. Signed video playing.`);
+    const others = a.results.filter((r) => r !== v);
+    themUnder.replaceChildren(facts(v, v.start), others.length ? el('div', { class: 'others' }, el('h3', {}, 'Or one of these'), el('ul', { class: 'cards' }, ...others.map((o) => card(o, () => show(a, asked, a.results.indexOf(o)))))) : '', nothingFits(asked));
+    return;
+  }
+  if (a.kind === 'choose') {
+    announce('Two or three videos are close. Pick one.');
+    themFrame.replaceChildren(el('div', { class: 'choose' }, el('h3', {}, 'Which video is closer?'), el('ul', { class: 'cards' }, ...a.results.map((o, i) => card(o, () => show({ kind: 'play', results: a.results }, asked, i))))));
+    showClip('choose', 'Computer signer'); themUnder.replaceChildren(nothingFits(asked)); return;
+  }
+  none(asked, a.results);
+}
+
+const nothingFits = (asked: Asked) => el('p', { class: 'fits' }, button('None of these answers it', 'link', () => none(asked, [])));
+
+function none(asked: Asked, near: Found[]) {
+  floor('them', 'answer'); showClip('none', 'Computer signer'); announce('No signed video answers this.');
+  const status = el('p', { class: 'note', role: 'status' });
+  const add = button('Add my question to the public list', 'go', () => {
+    add.disabled = true;
+    void fetch('/api/unanswered', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: asked.text }) })
+      .then((r) => { if (!r.ok) throw new Error(); add.remove(); status.textContent = 'Added. A person reads each question before it shows on the list.'; })
+      .catch(() => { add.disabled = false; status.textContent = 'That did not save. Please try again.'; });
+  });
+  themFrame.replaceChildren(el('div', { class: 'gap' }, el('h3', {}, 'No signed video answers this'), el('p', { class: 'theirs' }, asked.text), el('p', {}, 'Handask only plays videos that exist. It does not write an answer of its own.'), add, status));
+  themUnder.replaceChildren(near.length ? el('div', { class: 'others' }, el('h3', {}, 'The nearest topics'), el('ul', { class: 'cards' }, ...near.map((o) => card(o, () => show({ kind: 'play', results: near }, asked, near.indexOf(o)))))) : '');
+}
+
+/* ---------- what was understood ---------- */
+function understood(asked: Asked) {
+  const how = { camera: 'Read live from your camera.', 'live clip': 'Read live from this clip, just now.', 'saved clip': `Live reading is closed right now. This is the reading saved on ${asked.savedOn}.`, typed: '' }[asked.how];
+  youUnder.replaceChildren(
+    el('p', { class: 'heard-h' }, asked.how === 'typed' ? 'You asked' : 'Handask understood'), el('p', { class: 'heard' }, asked.text), how ? el('p', { class: 'note' }, how) : '',
+    el('div', { class: 'row' }, asked.how === 'camera' ? button('Sign it again', 'go', () => void openCamera()) : button('Ask another', 'go', idle), asked.how === 'typed' ? null : button('That is wrong', 'quiet', () => fix(asked))));
+}
+
+function fix(asked: Asked) {
+  const input = el('textarea', { id: 'fix', rows: 2, maxlength: 300 }); input.value = asked.text;
+  const form = el('form', { class: 'fix', onsubmit: (e: Event) => {
+    e.preventDefault(); const text = input.value.trim(); if (!text) return;
+    const seg = asked.segments[0];
+    if (seg && text !== asked.text) void fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ segment_id: seg.id, correction: text }) }).catch(() => undefined);
+    void answer({ text, how: 'typed', segments: [] });
+  } }, el('label', { for: 'fix' }, 'What did you sign?'), input, el('p', { class: 'note' }, 'Your correction also goes to Sign-Speak, so their reading can improve.'), el('div', { class: 'row' }, el('button', { class: 'go' }, 'Ask this'), button('Go back', 'quiet', () => understood(asked))));
+  youUnder.replaceChildren(form); input.focus();
+}
+
+function typing() {
+  const input = el('input', { id: 'typed', type: 'text', maxlength: 300, autocomplete: 'off' });
+  youUnder.replaceChildren(el('form', { class: 'fix', onsubmit: (e: Event) => { e.preventDefault(); const t = input.value.trim(); if (t) { stopAll(); void answer({ text: t, how: 'typed', segments: [] }); } } }, el('label', { for: 'typed' }, 'Your question'), input, el('div', { class: 'row' }, el('button', { class: 'go' }, 'Find the video'), button('Go back', 'quiet', idle))));
+  input.focus();
+}
+
+async function answer(asked: Asked) {
+  const me = ++run; room.dataset.state = 'reading'; understood(asked);
+  try {
+    const r = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: asked.text }) });
+    if (!r.ok) throw new Error(); const a = (await r.json()) as Answer & { text: string }; if (me !== run) return;
+    if (a.text !== asked.text) understood({ ...asked, text: a.text });
+    show(a, { ...asked, text: a.text });
+  } catch { if (me === run) trouble('Handask could not search just now. Your question is still here.', () => void answer(asked)); }
+}
+
+function trouble(text: string, retry: () => void) {
+  announce(text); room.dataset.state = 'idle';
+  youUnder.replaceChildren(el('p', { class: 'heard' }, text), el('div', { class: 'row' }, button('Try again', 'go', retry), button('Go back', 'quiet', idle)));
+}
+
+/* ---------- signing ---------- */
+function signingPanel(status: string, words = '') {
+  youUnder.replaceChildren(el('p', { class: 'heard-h' }, status), el('p', { class: 'heard live' }, words));
+}
+function listen(track: MediaStreamTrack, onReady?: () => void): Promise<Reading> {
+  const me = run; let words = '';
+  live = readSigning(track, {
+    onReady: () => { if (me !== run) return; floor('you', 'ready'); if (camera) panelCamera('Sign your question', ''); onReady?.(); },
+    onSigning: (on) => { if (me !== run) return; room.dataset.state = on ? 'signing' : 'reading'; if (camera) panelCamera(on ? 'Reading your signing' : 'One moment', words); },
+    onWords: (t) => { if (me !== run) return; words = t; if (camera) panelCamera('Reading your signing', t); else signingPanel('Reading the signing', t); },
+  });
+  return live.result;
+}
+function panelCamera(status: string, words: string) {
+  const had = youUnder.querySelector<HTMLElement>('.heard.live');
+  if (had && youUnder.querySelector('.stop')) { youUnder.querySelector('.heard-h')!.textContent = status; had.textContent = words; return; }
+  youUnder.replaceChildren(el('p', { class: 'heard-h' }, status), el('p', { class: 'heard live' }, words), el('div', { class: 'row' }, button('I am finished', 'go stop', () => live?.done()), button('Cancel', 'quiet', idle)), el('p', { class: 'note' }, 'Or put your hands down and wait. It stops by itself.'));
+}
+
+const consent = $<HTMLDialogElement>('consent');
+let agreed = false;
+function openConsent() {
+  if (agreed) return void openCamera();
+  consent.showModal();
+}
+$('consent-yes').onclick = () => { agreed = true; consent.close(); void openCamera(); };
+$('consent-no').onclick = () => consent.close();
+
+async function openCamera() {
+  stopAll(); const me = run; floor('you', 'connecting'); signingPanel('Opening your camera');
+  try { camera = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 }, facingMode: 'user' }, audio: false }); }
+  catch { return trouble('Your camera did not open. Allow it in the browser, or play a question below.', () => void openCamera()); }
+  if (me !== run) { camera?.getTracks().forEach((t) => t.stop()); return; }
+  prompt.pause(); prompt.hidden = true; replay.hidden = true; self.hidden = false; self.srcObject = camera; badge.textContent = 'You'; void self.play();
+  signingPanel('Connecting. Wait for the light');
+  try {
+    const r = await listen(camera.getVideoTracks()[0]!); if (me !== run) return;
+    freeze(); await answer({ text: r.text, how: 'camera', segments: r.segments });
+  } catch (e) {
+    if (me !== run) return; const why = e instanceof LiveError ? e.reason : 'no_connection'; freeze();
+    if (why === 'nothing_seen') { showClip('again', 'Computer signer'); return trouble('Handask did not see any signing. Move back so your hands and face are in the picture.', () => void openCamera()); }
+    trouble(why === 'live_closed' ? 'Live reading has reached its limit for today. You can type your question, or play one below.' : why === 'busy' ? 'Two people are signing right now. Please try again in a minute.' : 'The live connection did not open. Some networks block it.', () => (why === 'live_closed' ? typing() : void openCamera()));
+  }
+}
+/** The camera goes off as soon as the reading is in. */
+function freeze() { camera?.getTracks().forEach((t) => t.stop()); camera = null; }
+
+/* ---------- sample questions ---------- */
+async function playSample(s: Sample) {
+  stopAll(); const me = run; floor('you', 'connecting'); room.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'nearest' });
+  self.hidden = true; prompt.hidden = false; replay.hidden = true; badge.textContent = 'Computer signer'; prompt.onended = null; prompt.src = `/signs/${s.name}.mp4`; prompt.pause();
+  signingPanel('Opening a live reading'); await new Promise<void>((r) => { if (prompt.readyState >= 2) r(); else prompt.onloadeddata = () => r(); }); if (me !== run) return;
+  const c = clipTrack(prompt); stopClip = c.stop;
+  const roll = () => { signingPanel('Reading the signing'); prompt.currentTime = 0; void prompt.play().catch(() => undefined); };
+  try {
+    const r = await listen(c.track, roll); if (me !== run) return; c.stop();
+    await answer({ text: r.text, how: 'live clip', segments: r.segments });
+  } catch {
+    if (me !== run) return; c.stop(); signingPanel('Playing the question'); prompt.currentTime = 0;
+    await prompt.play().then(() => new Promise<void>((r) => { prompt.onended = () => r(); setTimeout(r, 9000); })).catch(() => undefined); if (me !== run) return;
+    await answer({ text: s.saved, how: 'saved clip', savedOn: s.savedOn, segments: [] });
+  }
+}
+$('samples').append(...(samples as Sample[]).map((s) => el('li', {}, el('button', { type: 'button', class: 'try', onclick: () => void playSample(s) }, el('video', { src: `/signs/${s.name}.mp4#t=1.2`, muted: true, playsinline: true, preload: 'metadata', 'aria-hidden': 'true', tabindex: '-1' }), el('span', {}, s.label)))));
+
+/* ---------- library and list ---------- */
+const list = $('videos'), filter = $<HTMLInputElement>('filter');
+const cards = videos.map((v) => ({ v, li: card(v, () => { stopAll(); floor('them', 'answer'); play(v, 0); themUnder.replaceChildren(facts(v, null)); youUnder.replaceChildren(el('div', { class: 'row' }, button('Ask a question', 'go', idle))); room.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); }) }));
+list.append(...cards.map((c) => c.li));
+filter.oninput = () => { const q = filter.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0; for (const c of cards) { const hit = q.every((w) => c.v.title.toLowerCase().includes(w)); c.li.hidden = !hit; if (hit) n++; } $('videos-none').hidden = n > 0; };
+
+$('gap-line').append('The IRS answers ', el('a', { href: gap.source, target: '_blank', rel: 'noopener' }, `${gap.asked} questions in writing`), ` in one of its online tools. Its signed videos answer ${gap.signed} of them. These are the others.`);
+const asksList = $('asks'), SHOWN = 9;
+const askRow = (text: string, from: string, href?: string) => el('li', {}, href ? el('a', { href, target: '_blank', rel: 'noopener' }, text) : el('span', {}, text), el('small', {}, from));
+const gapRows = gap.questions.map((q) => askRow(q.text, 'IRS list', q.page));
+gapRows.slice(SHOWN).forEach((r) => (r.hidden = true)); asksList.append(...gapRows);
+const more = button(`Show all ${gapRows.length}`, 'quiet', () => { gapRows.forEach((r) => (r.hidden = false)); more.remove(); }); asksList.after(more); more.classList.add('more');
+void fetch('/api/unanswered').then((r) => r.json() as Promise<{ asks: { text: string; day: string }[] }>).then(({ asks }) => asksList.prepend(...asks.map((a) => askRow(a.text, `Asked here, ${a.day}`)))).catch(() => undefined);
+
+document.querySelector<HTMLAnchorElement>('.mark')!.onclick = (e) => { e.preventDefault(); idle(); scrollTo({ top: 0 }); };
+addEventListener('pagehide', stopAll);
+idle();

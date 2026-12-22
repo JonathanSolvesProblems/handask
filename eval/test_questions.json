@@ -1,0 +1,282 @@
+[
+ {
+  "id": "ita01",
+  "question": "How much is my standard deduction?",
+  "source": "https://www.irs.gov/help/ita/how-much-is-my-standard-deduction"
+ },
+ {
+  "id": "ita02",
+  "question": "Should I file an amended return?",
+  "source": "https://www.irs.gov/help/ita/should-i-file-an-amended-return"
+ },
+ {
+  "id": "ita03",
+  "question": "How do I file a deceased person's tax return?",
+  "source": "https://www.irs.gov/help/ita/how-do-i-file-a-deceased-persons-tax-return"
+ },
+ {
+  "id": "ita04",
+  "question": "What is the due date of my federal tax return or am I eligible to request an extension?",
+  "source": "https://www.irs.gov/help/ita/what-is-the-due-date-of-my-federal-tax-return-or-am-i-eligible-to-request-an-extension"
+ },
+ {
+  "id": "ita05",
+  "question": "Do I need to file a tax return?",
+  "source": "https://www.irs.gov/help/ita/do-i-need-to-file-a-tax-return"
+ },
+ {
+  "id": "ita06",
+  "question": "Which form should I use to file my taxes?",
+  "source": "https://www.irs.gov/help/ita/which-form-should-i-use-to-file-my-taxes"
+ },
+ {
+  "id": "ita07",
+  "question": "Whom may I claim as a dependent?",
+  "source": "https://www.irs.gov/help/ita/whom-may-i-claim-as-a-dependent"
+ },
+ {
+  "id": "ita08",
+  "question": "What is my filing status?",
+  "source": "https://www.irs.gov/help/ita/what-is-my-filing-status"
+ },
+ {
+  "id": "ita09",
+  "question": "Do I meet an exception to the additional tax on early distributions from IRAs or retirement plans?",
+  "source": "https://www.irs.gov/help/ita/do-i-meet-an-exception-to-the-additional-tax-on-early-distributions-from-iras-or-retirement-plans"
+ },
+ {
+  "id": "ita10",
+  "question": "How do I correct an excess salary deferral to my 401(k)?",
+  "source": "https://www.irs.gov/help/ita/how-do-i-correct-an-excess-salary-deferral-to-my-401k"
+ },
+ {
+  "id": "ita11",
+  "question": "Is my pension or annuity payment taxable?",
+  "source": "https://www.irs.gov/help/ita/is-my-pension-or-annuity-payment-taxable"
+ },
+ {
+  "id": "ita12",
+  "question": "Do I need to report the transfer or rollover of an IRA or retirement plan on my tax return?",
+  "source": "https://www.irs.gov/help/ita/do-i-need-to-report-the-transfer-or-rollover-of-an-ira-or-retirement-plan-on-my-tax-return"
+ },
+ {
+  "id": "ita13",
+  "question": "Is the distribution from my Roth account taxable?",
+  "source": "https://www.irs.gov/help/ita/is-the-distribution-from-my-roth-account-taxable"
+ },
+ {
+  "id": "ita14",
+  "question": "Is the distribution from my traditional, SEP or SIMPLE IRA taxable?",
+  "source": "https://www.irs.gov/help/ita/is-the-distribution-from-my-traditional-sep-or-simple-ira-taxable"
+ },
+ {
+  "id": "ita15",
+  "question": "Are my Social Security or railroad retirement tier I benefits taxable?",
+  "source": "https://www.irs.gov/help/ita/are-my-social-security-or-railroad-retirement-tier-i-benefits-taxable"
+ },
+ {
+  "id": "ita16",
+  "question": "Are the fees I receive as an executor or administrator of an estate taxable?",
+  "source": "https://www.irs.gov/help/ita/are-the-fees-i-receive-as-an-executor-or-administrator-of-an-estate-taxable"
+ },
+ {
+  "id": "ita17",
+  "question": "How do I claim my gambling winnings and/or losses?",
+  "source": "https://www.irs.gov/help/ita/how-do-i-claim-my-gambling-winnings-andor-losses"
+ },
+ {
+  "id": "ita18",
+  "question": "Is the gift I received taxable?",
+  "source": "https://www.irs.gov/help/ita/is-the-gift-i-received-taxable"
+ },
+ {
+  "id": "ita19",
+  "question": "Is the inheritance I received taxable?",
+  "source": "https://www.irs.gov/help/ita/is-the-inheritance-i-received-taxable"
+ },
+ {
+  "id": "ita20",
+  "question": "Is the payment I received for jury duty taxable?",
+  "source": "https://www.irs.gov/help/ita/is-the-payment-i-received-for-jury-duty-taxable"
+ },
+ {
+  "id": "ita21",
+  "question": "Are the life insurance proceeds I received taxable?",
+  "source": "https://www.irs.gov/help/ita/are-the-life-insurance-proceeds-i-received-taxable"
+ },
+ {
+  "id": "ita22",
+  "question": "Is the prize or award I received taxable?",
+  "source": "https://www.irs.gov/help/ita/is-the-prize-or-award-i-received-taxable"
+ },
+ {
+  "id": "ita23",
+  "question": "Is my residential rental income taxable and/or are my expenses deductible?",
+  "source": "https://www.irs.gov/help/ita/is-my-residential-rental-income-taxable-and-or-are-my-expenses-deductible"
+ },
+ {
+  "id": "ita24",
+  "question": "Do I include my scholarship, fellowship, or education grant as income on my tax return?",
+  "source": "https://www.irs.gov/help/ita/do-i-include-my-scholarship-fellowship-or-education-grant-as-income-on-my-tax-return"
+ },
+ {
+  "id": "ita25",
+  "question": "Do I have income subject to self-employment tax?",
+  "source": "https://www.irs.gov/help/ita/do-i-have-income-subject-to-self-employment-tax"
+ },
+ {
+  "id": "ita26",
+  "question": "Is my tip income taxable?",
+  "source": "https://www.irs.gov/help/ita/is-my-tip-income-taxable"
+ },
+ {
+  "id": "ita27",
+  "question": "Are payments I receive for being unemployed taxable?",
+  "source": "https://www.irs.gov/help/ita/are-payments-i-receive-for-being-unemployed-taxable"
+ },
+ {
+  "id": "ita28",
+  "question": "Can I deduct my charitable contributions?",
+  "source": "https://www.irs.gov/help/ita/can-i-deduct-my-charitable-contributions"
+ },
+ {
+  "id": "ita29",
+  "question": "Can I deduct my medical and dental expenses?",
+  "source": "https://www.irs.gov/help/ita/can-i-deduct-my-medical-and-dental-expenses"
+ },
+ {
+  "id": "ita30",
+  "question": "Can I claim my expenses as miscellaneous itemized deductions on Schedule A?",
+  "source": "https://www.irs.gov/help/ita/can-i-claim-my-expenses-as-miscellaneous-itemized-deductions-on-schedule-a"
+ },
+ {
+  "id": "ita31",
+  "question": "Can I deduct my mortgage-related expenses?",
+  "source": "https://www.irs.gov/help/ita/can-i-deduct-my-mortgage-related-expenses"
+ },
+ {
+  "id": "ita32",
+  "question": "Can I deduct my moving expenses?",
+  "source": "https://www.irs.gov/help/ita/can-i-deduct-my-moving-expenses"
+ },
+ {
+  "id": "ita33",
+  "question": "Can I deduct personal taxes that I pay as an itemized deduction on Schedule A?",
+  "source": "https://www.irs.gov/help/ita/can-i-deduct-personal-taxes-that-i-pay-as-an-itemized-deduction-on-schedule-a"
+ },
+ {
+  "id": "ita34",
+  "question": "Can I claim a deduction for student loan interest?",
+  "source": "https://www.irs.gov/help/ita/can-i-claim-a-deduction-for-student-loan-interest"
+ },
+ {
+  "id": "ita35",
+  "question": "Are my work-related education expenses deductible?",
+  "source": "https://www.irs.gov/help/ita/are-my-work-related-education-expenses-deductible"
+ },
+ {
+  "id": "ita36",
+  "question": "Am I eligible to claim a credit for adopting a child or to exclude employer-provided adoption benefits from my employer?",
+  "source": "https://www.irs.gov/help/ita/am-i-eligible-to-claim-a-credit-for-adopting-a-child-or-to-exclude-employer-provided-adoption-benefits-from-my-employer"
+ },
+ {
+  "id": "ita37",
+  "question": "Am I eligible to claim the Child and Dependent Care Credit?",
+  "source": "https://www.irs.gov/help/ita/am-i-eligible-to-claim-the-child-and-dependent-care-credit"
+ },
+ {
+  "id": "ita38",
+  "question": "Does my child/dependent qualify for the child tax credit or the credit for other dependents?",
+  "source": "https://www.irs.gov/help/ita/does-my-childdependent-qualify-for-the-child-tax-credit-or-the-credit-for-other-dependents"
+ },
+ {
+  "id": "ita39",
+  "question": "Do I qualify for the credit for the elderly or disabled?",
+  "source": "https://www.irs.gov/help/ita/do-i-qualify-for-the-credit-for-the-elderly-or-disabled"
+ },
+ {
+  "id": "ita40",
+  "question": "Am I eligible to claim an education credit?",
+  "source": "https://www.irs.gov/help/ita/am-i-eligible-to-claim-an-education-credit"
+ },
+ {
+  "id": "ita41",
+  "question": "Do I need to repay the First-Time Homebuyer Credit?",
+  "source": "https://www.irs.gov/help/ita/do-i-need-to-repay-the-first-time-homebuyer-credit"
+ },
+ {
+  "id": "ita42",
+  "question": "Am I eligible to claim the foreign tax credit?",
+  "source": "https://www.irs.gov/help/ita/am-i-eligible-to-claim-the-foreign-tax-credit"
+ },
+ {
+  "id": "ita43",
+  "question": "Am I eligible to claim the premium tax credit?",
+  "source": "https://www.irs.gov/help/ita/am-i-eligible-to-claim-the-premium-tax-credit"
+ },
+ {
+  "id": "ita44",
+  "question": "Do I qualify for the Retirement Savings Contributions Credit?",
+  "source": "https://www.irs.gov/help/ita/do-i-qualify-for-the-retirement-savings-contributions-credit"
+ },
+ {
+  "id": "ita45",
+  "question": "Is federal income tax withholding required on the disposition of U.S. property interest by a nonresident alien?",
+  "source": "https://www.irs.gov/help/ita/is-federal-income-tax-withholding-required-on-the-disposition-of-us-property-interest-by-a-nonresident-alien"
+ },
+ {
+  "id": "ita46",
+  "question": "Can I exclude income earned in a foreign country?",
+  "source": "https://www.irs.gov/help/ita/can-i-exclude-income-earned-in-a-foreign-country"
+ },
+ {
+  "id": "ita47",
+  "question": "As a nonresident alien, are my gambling winnings exempt from federal income tax?",
+  "source": "https://www.irs.gov/help/ita/as-a-nonresident-alien-are-my-gambling-winnings-exempt-from-federal-income-tax"
+ },
+ {
+  "id": "ita48",
+  "question": "Am I eligible to apply for an individual taxpayer identification number?",
+  "source": "https://www.irs.gov/help/ita/am-i-eligible-to-apply-for-an-individual-taxpayer-identification-number"
+ },
+ {
+  "id": "ita49",
+  "question": "As a U.S. citizen or resident alien married to a nonresident alien, what's my filing status?",
+  "source": "https://www.irs.gov/help/ita/as-a-us-citizen-or-resident-alien-married-to-a-nonresident-alien-whats-my-filing-status"
+ },
+ {
+  "id": "ita50",
+  "question": "Am I required to file a nonresident alien U.S. individual tax return?",
+  "source": "https://www.irs.gov/help/ita/am-i-required-to-file-a-nonresident-alien-us-individual-tax-return"
+ },
+ {
+  "id": "ita51",
+  "question": "As a resident or nonresident alien, am I required to obtain a departure permit to leave the United States?",
+  "source": "https://www.irs.gov/help/ita/as-a-resident-or-nonresident-alien-am-i-required-to-obtain-a-departure-permit-to-leave-the-united-states"
+ },
+ {
+  "id": "ita52",
+  "question": "Am I required to make estimated tax payments?",
+  "source": "https://www.irs.gov/help/ita/am-i-required-to-make-estimated-tax-payments"
+ },
+ {
+  "id": "ita53",
+  "question": "How do I report the debt forgiven on my residence due to foreclosure, repossession, abandonment, or because of a loan modification or short sale?",
+  "source": "https://www.irs.gov/help/ita/how-do-i-report-the-debt-forgiven-on-my-residence-due-to-foreclosure-repossession-abandonment-or-because-of-a-loan-modification-or-short-sale"
+ },
+ {
+  "id": "ita54",
+  "question": "Do I need to pay the heavy highway vehicle use tax?",
+  "source": "https://www.irs.gov/help/ita/do-i-need-to-pay-the-heavy-highway-vehicle-use-tax"
+ },
+ {
+  "id": "ita55",
+  "question": "Can I or my spouse claim part of a refund being applied toward a debt owed by the other spouse?",
+  "source": "https://www.irs.gov/help/ita/can-i-or-my-spouse-claim-part-of-a-refund-being-applied-toward-a-debt-owed-by-the-other-spouse"
+ },
+ {
+  "id": "ita56",
+  "question": "Are my wages exempt from federal income tax withholding?",
+  "source": "https://www.irs.gov/help/ita/are-my-wages-exempt-from-federal-income-tax-withholding"
+ }
+]
