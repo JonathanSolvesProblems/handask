@@ -4,6 +4,7 @@ import library from '../data/videos.json';
 import samples from '../data/samples.json';
 import gap from '../data/gap.json';
 import { clipTrack, LiveError, readSigning, type LiveCall, type Reading, type Segment } from './live.ts';
+import { plainDate, quoted, tells } from './tells.ts';
 
 interface Found { id: string; title: string; signer: string | null; seconds: number; start: number | null; page: string; reviewed: string; unsaid?: string[] }
 interface Answer { kind: 'play' | 'choose' | 'none'; results: Found[] }
@@ -73,30 +74,32 @@ function play(v: Found, start: number) {
   themFrame.replaceChildren(el('iframe', { src: `https://www.youtube-nocookie.com/embed/${v.id}?${q}`, title: `${v.title}, IRS video in ASL`, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' }));
 }
 
-function facts(v: Found, start: number | null): HTMLElement {
+function facts(v: Found, start: number | null, missing: string[] = []): HTMLElement {
   return el('div', { class: 'facts' },
-    el('p', { class: 'title' }, v.title),
-    el('p', { class: 'note' }, `${signerLine(v)}. ${start ? `Starts at ${clock(start)} of ${clock(v.seconds)}` : clock(v.seconds)}. IRS reviewed it ${v.reviewed}. `, el('a', { href: v.page, target: '_blank', rel: 'noopener' }, 'Read it on IRS.gov')), lacks(v),
+    el('p', { class: 'title', tabindex: '-1' }, v.title),
+    el('p', { class: 'note' }, `${signerLine(v)}. ${start ? `Starts at ${clock(start)} of ${clock(v.seconds)}` : clock(v.seconds)}. The IRS last reviewed it on ${plainDate(v.reviewed)}. `, el('a', { href: v.page, target: '_blank', rel: 'noopener' }, 'Read it on IRS.gov')), lacks(missing),
     start ? button('Play from the beginning', 'quiet', () => play(v, 0)) : null);
 }
 
-/** Says so when a video never uses a word that mattered in the question. */
-const lacks = (v: Found) => (v.unsaid?.length ? el('span', { class: 'lacks' }, `Never says ${v.unsaid.slice(0, 3).map((w) => `“${w}”`).join(' or ')}`) : null);
-const card = (v: Found, onclick: () => void) => el('li', {}, el('button', { type: 'button', class: 'card', onclick }, el('span', { class: 'thumb' }, el('img', { src: still(v.id), alt: '', loading: 'lazy', width: 480, height: 360 })), el('span', { class: 'name' }, v.title), el('span', { class: 'len' }, clock(v.seconds)), lacks(v)));
+/** Says so when a video never uses a word that mattered in the question, and another one on offer does. */
+const lacks = (missing: string[]) => (missing.length ? el('span', { class: 'lacks' }, `Never says ${quoted(missing)}`) : null);
+const card = (v: Found, onclick: () => void, missing: string[] = []) => el('li', {}, el('button', { type: 'button', class: 'card', onclick }, el('span', { class: 'thumb' }, el('img', { src: still(v.id), alt: '', loading: 'lazy', width: 480, height: 360 })), el('span', { class: 'name' }, v.title), el('span', { class: 'len' }, clock(v.seconds)), lacks(missing)));
+/** The button someone just pressed is gone once the answer is up, so the keyboard goes to the answer. */
+function land() { if (!document.activeElement || document.activeElement === document.body) room.querySelector<HTMLElement>('.them [tabindex="-1"]')?.focus({ preventScroll: true }); }
 
 function show(a: Answer, asked: Asked, picked = 0) {
   floor('them', 'answer');
-  const v = a.results[picked];
+  const v = a.results[picked], t = tells(a.results, asked.text), missing = (r: Found) => t.each.get(r.id) ?? [];
   if (a.kind === 'play' && v) {
     play(v, v.start ?? 0); announce(`${v.title}. Signed video playing.`);
     const others = a.results.filter((r) => r !== v);
-    themUnder.replaceChildren(facts(v, v.start), others.length ? el('div', { class: 'others' }, el('h3', {}, 'Or one of these'), el('ul', { class: 'cards' }, ...others.map((o) => card(o, () => show(a, asked, a.results.indexOf(o)))))) : '', nothingFits(asked));
+    themUnder.replaceChildren(facts(v, v.start, missing(v)), others.length ? el('div', { class: 'others' }, el('h3', {}, 'Or one of these'), el('ul', { class: 'cards' }, ...others.map((o) => card(o, () => show(a, asked, a.results.indexOf(o)), missing(o))))) : '', nothingFits(asked)); land();
     return;
   }
   if (a.kind === 'choose') {
     announce('Handask is not sure. Pick the closer video.');
-    themFrame.replaceChildren(el('div', { class: 'choose' }, el('h3', {}, 'Which video is closer?'), el('p', { class: 'note' }, 'Handask was not sure enough to pick for you.'), el('ul', { class: 'cards' }, ...a.results.map((o, i) => card(o, () => show({ kind: 'play', results: a.results }, asked, i))))));
-    showClip('choose', 'Computer signer'); themUnder.replaceChildren(nothingFits(asked)); return;
+    themFrame.replaceChildren(el('div', { class: 'choose' }, el('h3', { tabindex: '-1' }, 'Which video is closer?'), el('p', { class: 'note' }, `Handask was not sure enough to pick for you.${t.none.length ? ` None of them says ${quoted(t.none)}.` : ''}`), el('ul', { class: 'cards' }, ...a.results.map((o, i) => card(o, () => show({ kind: 'play', results: a.results }, asked, i), missing(o))))));
+    showClip('choose', 'Computer signer'); themUnder.replaceChildren(nothingFits(asked)); land(); return;
   }
   none(asked, a.results);
 }
@@ -112,8 +115,8 @@ function none(asked: Asked, near: Found[]) {
       .then((r) => { if (!r.ok) throw new Error(); add.remove(); status.textContent = 'Added. A person reads each question before it shows on the list.'; })
       .catch(() => { add.disabled = false; status.textContent = 'That did not save. Please try again.'; });
   });
-  themFrame.replaceChildren(el('div', { class: 'gap' }, el('h3', {}, 'No signed video answers this'), el('p', { class: 'theirs' }, asked.text), el('p', {}, 'Handask only plays videos that exist. It does not write an answer of its own.'), add, status));
-  themUnder.replaceChildren(near.length ? el('div', { class: 'others' }, el('h3', {}, 'The nearest topics'), el('ul', { class: 'cards' }, ...near.map((o) => card(o, () => show({ kind: 'play', results: near }, asked, near.indexOf(o)))))) : '');
+  themFrame.replaceChildren(el('div', { class: 'gap' }, el('h3', { tabindex: '-1' }, 'No signed video answers this'), el('p', { class: 'theirs' }, asked.text), el('p', {}, 'Handask only plays videos that exist. It does not write an answer of its own.'), add, status));
+  themUnder.replaceChildren(near.length ? el('div', { class: 'others' }, el('h3', {}, 'The nearest topics'), el('ul', { class: 'cards' }, ...near.map((o) => card(o, () => show({ kind: 'play', results: near }, asked, near.indexOf(o)))))) : ''); land();
 }
 
 /* ---------- what was understood ---------- */

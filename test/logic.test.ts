@@ -1,3 +1,5 @@
+import { plainDate, tells } from '../src/tells.ts';
+import { sharpFromTheStart } from '../src/live.ts';
 import { test } from 'node:test'; import assert from 'node:assert/strict';
 process.env.SIGNSPEAK_API_KEY = 'test-key';
 const { tidy, decide } = await import('../lib/match.ts');
@@ -32,4 +34,14 @@ test('a ticket opens once sealed, and not when expired or changed', () => {
 test('one address cannot open calls back to back', () => {
   const r = new Request('http://x', { headers: { 'x-real-ip': '1.2.3.4' } }), o = new Request('http://x', { headers: { 'x-real-ip': '5.6.7.8' } });
   assert.deepEqual([1, 2, 3].map(() => tooMany(r, 't', 2, 1000)), [false, false, true]); assert.equal(tooMany(o, 't', 2, 1000), false);
+});
+
+test('a missing word is shown on a video only when another one uses it, spelled as the person wrote it', () => {
+  const t = tells([{ id: 'a', unsaid: ['job'] }, { id: 'b', unsaid: ['w-2', 'job'] }], 'I never got my W-2 from my old job.');
+  assert.deepEqual(t.none, ['job']); assert.deepEqual(t.each.get('a'), []); assert.deepEqual(t.each.get('b'), ['W-2']);
+});
+test('dates read as people write them', () => { assert.equal(plainDate('03-Mar-2026'), 'March 3, 2026'); assert.equal(plainDate('unknown'), 'unknown'); });
+test('a call asks for a sharp picture on every video codec and leaves the audio alone', () => {
+  const out = sharpFromTheStart(['m=audio 9 X 111', 'a=rtpmap:111 opus/48000/2', 'm=video 9 X 96 102', 'a=rtpmap:96 VP8/90000', 'a=rtpmap:97 rtx/90000', 'a=rtpmap:102 H264/90000', 'a=fmtp:102 packetization-mode=1', ''].join('\r\n'));
+  assert.match(out, /a=fmtp:96 x-google-start-bitrate=2000/); assert.match(out, /a=fmtp:102 packetization-mode=1;x-google-start-bitrate=2000/); assert.doesNotMatch(out, /fmtp:(97|111)/);
 });
