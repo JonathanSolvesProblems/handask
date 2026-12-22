@@ -12,6 +12,9 @@
     "api/live.ts": {
       "maxDuration": 90
     },
+    "api/recording.ts": {
+      "maxDuration": 40
+    },
     "api/unanswered.ts": {
       "includeFiles": "data/asks.json"
     }

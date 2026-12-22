@@ -1,3 +1,4 @@
+import { withDuration } from '../src/webm.ts';
 import { loose, monthYear, tells } from '../src/tells.ts';
 import { sharpFromTheStart } from '../src/live.ts';
 import { readFileSync } from 'node:fs'; import { test } from 'node:test'; import assert from 'node:assert/strict';
@@ -54,4 +55,23 @@ test('no question on the "not signed yet" list plays a video', async () => {
   const { match } = await import('../lib/match.ts'), list = JSON.parse(readFileSync('data/gap.json', 'utf8')).questions as { text: string }[], shown: string[] = [];
   for (const q of list) if ((await match(q.text)).kind !== 'none') shown.push(q.text);
   assert.deepEqual(shown, []);
+});
+test('a browser recording gets its length, and other files are left alone', () => {
+  const head = [0x1a, 0x45, 0xdf, 0xa3, 0x82, 1, 2], seg = [0x18, 0x53, 0x80, 0x67, 0x01, 255, 255, 255, 255, 255, 255, 255];
+  const info = [0x15, 0x49, 0xa9, 0x66, 0x87, 0x2a, 0xd7, 0xb1, 0x83, 0x0f, 0x42, 0x40], rest = [0x16, 0x54, 0xae, 0x6b, 0x81, 9];
+  const file = new Uint8Array([...head, ...seg, ...info, ...rest]), out = withDuration(file, 4500);
+  const d = out.findIndex((x, i) => x === 0x44 && out[i + 1] === 0x89);
+  assert.equal(new DataView(out.buffer).getFloat64(d + 3), 4500); assert.equal(out[30], 18); assert.deepEqual([...out.slice(-6)], rest); // 7 bytes of Info became 18
+  assert.equal(withDuration(out, 9000), out); const mp4 = new Uint8Array([0, 0, 0, 24, 0x66, 0x74, 0x79, 0x70]); assert.equal(withDuration(mp4, 1), mp4);
+});
+test('a recording is checked before it goes to Sign-Speak, and the job id stays sealed', async () => {
+  const { GET, POST } = await import('../api/recording.ts'), real = globalThis.fetch, sent: string[] = [];
+  globalThis.fetch = (async (u: string) => { sent.push(u); return Response.json(u.includes('/usage') ? { data: [], quota: { input_seconds: { limit_seconds: 36000, used_seconds: 0 } } } : u.endsWith('/translations') ? { id: 'slrtx_1' } : { status: 'completed', text: ' Where is my refund? ', confidence: 0.9, segments: [{ id: 'seg_1', text: 'x', start: 0 }] }); }) as typeof fetch;
+  const post = (body: Uint8Array) => POST(new Request('http://x/api/recording', { method: 'POST', body: body as BodyInit }));
+  try {
+    assert.equal((await post(new Uint8Array([1, 2, 3, 4]))).status, 415); assert.equal((await post(new Uint8Array(4_000_001))).status, 413); assert.equal(sent.length, 0);
+    const r = await post(new Uint8Array([0x1a, 0x45, 0xdf, 0xa3, 0])), { job } = (await r.json()) as { job: string }; assert.equal(r.status, 202); assert.ok(!job.includes('slrtx'));
+    assert.deepEqual(await (await GET(new Request(`http://x/api/recording?job=${job}`))).json(), { status: 'done', text: 'Where is my refund?', confidence: 0.9, segments: [{ id: 'seg_1', text: 'x' }] });
+    assert.equal((await GET(new Request('http://x/api/recording?job=slrtx_1'))).status, 400);
+  } finally { globalThis.fetch = real; }
 });

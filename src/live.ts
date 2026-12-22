@@ -1,9 +1,11 @@
+import { withDuration } from './webm.ts';
+
 // One live reading session. Video goes from this browser straight to Sign-Speak over WebRTC.
-// The Handask server only passes the connection details, so it never receives the video.
+// The Handask server only passes the connection details. It sees video only in recordSigning(), the way in when both live places are taken.
 export interface Segment { id: string; text: string }
 export interface Reading { text: string; confidence: number | null; segments: Segment[]; ms: number }
 export interface LiveEvents { onReady?: () => void; onWaiting?: () => void; onSigning?: (on: boolean) => void; onWords?: (text: string) => void }
-export type LiveFailure = 'live_closed' | 'busy' | 'too_many' | 'no_connection' | 'nothing_seen';
+export type LiveFailure = 'live_closed' | 'busy' | 'too_many' | 'no_connection' | 'nothing_seen' | 'not_read';
 export class LiveError extends Error { reason: LiveFailure; constructor(reason: LiveFailure) { super(reason); this.reason = reason; } }
 
 const post = async (body: object): Promise<Record<string, unknown>> => {
@@ -81,6 +83,40 @@ export function readSigning(track: MediaStreamTrack, ev: LiveEvents = {}, { clip
   })().catch(fail);
 
   return { result, start: () => send('slr.start'), done: () => { if (stopping) return; stopping = true; asked = performance.now(); signing = false; send('slr.stop'); timers.push(setTimeout(finish, 8000)); }, cancel: () => { if (!closed) { close(); reject(new LiveError('nothing_seen')); } } };
+}
+
+const KINDS = ['video/webm;codecs=vp8', 'video/webm', 'video/mp4'];
+const recordKind = () => (typeof MediaRecorder === 'undefined' ? undefined : KINDS.find((k) => MediaRecorder.isTypeSupported(k)));
+export const canRecord = () => recordKind() !== undefined;
+/** 28 seconds at 1 Mbps stays under what the server accepts. */
+const RECORD_MS = 28_000;
+
+/** The way in when both live places are taken, or when a network blocks live video. The recording goes through the Handask server, which passes it on and does not keep it. */
+export function recordSigning(stream: MediaStream, onSent?: () => void): LiveCall {
+  const rec = new MediaRecorder(stream, { mimeType: recordKind(), videoBitsPerSecond: 1_000_000 }), chunks: Blob[] = [];
+  let over = false, resolve!: (r: Reading) => void, reject!: (e: unknown) => void;
+  const result = new Promise<Reading>((a, b) => { resolve = a; reject = b; });
+  const stop = () => { if (rec.state !== 'inactive') rec.stop(); }, limit = setTimeout(stop, RECORD_MS);
+  const ask = async (path: string, init?: RequestInit) => {
+    const r = await fetch('/api/recording' + path, init).catch(() => null), j = (await r?.json().catch(() => null)) as { job?: string; status?: string; text?: string; confidence?: number | null; segments?: Segment[]; error?: string } | null;
+    if (!r?.ok || !j) throw new LiveError(j?.error === 'live_closed' || j?.error === 'too_many' ? j.error : 'not_read');
+    return j;
+  };
+  const began = performance.now(); let length = 0;
+  const read = async (): Promise<Reading> => {
+    const asked = performance.now(), type = rec.mimeType.split(';')[0]!, file = withDuration(new Uint8Array(await new Blob(chunks).arrayBuffer()), length);
+    const { job } = await ask('', { method: 'POST', headers: { 'Content-Type': type }, body: new Blob([file as BlobPart], { type }) });
+    for (let i = 0; i < 4 && !over; i++) { // the server waits up to 20 seconds each time
+      const j = await ask(`?job=${encodeURIComponent(job!)}`);
+      if (j.status === 'done') { if (!j.text) throw new LiveError('nothing_seen'); return { text: j.text, confidence: j.confidence ?? null, segments: j.segments ?? [], ms: Math.round(performance.now() - asked) }; }
+      if (j.status === 'failed') break;
+    }
+    throw new LiveError('not_read');
+  };
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => { clearTimeout(limit); length = performance.now() - began; if (over) return; onSent?.(); read().then(resolve, reject); };
+  rec.start(1000);
+  return { result, start: () => undefined, done: stop, cancel: () => { if (over) return; over = true; stop(); reject(new LiveError('nothing_seen')); } };
 }
 
 /** Feed a recorded clip through the same live path a camera uses. */

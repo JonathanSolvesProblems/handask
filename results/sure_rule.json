@@ -1,0 +1,42 @@
+{
+ "questions": 290,
+ "first_video_right": 90,
+ "by_how_sure": [
+  {
+   "most_sure": 15,
+   "wrong": 1
+  },
+  {
+   "most_sure": 20,
+   "wrong": 2
+  },
+  {
+   "most_sure": 25,
+   "wrong": 3
+  },
+  {
+   "most_sure": 30,
+   "wrong": 5
+  },
+  {
+   "most_sure": 40,
+   "wrong": 5
+  },
+  {
+   "most_sure": 50,
+   "wrong": 7
+  },
+  {
+   "most_sure": 60,
+   "wrong": 11
+  },
+  {
+   "most_sure": 80,
+   "wrong": 19
+  },
+  {
+   "most_sure": 100,
+   "wrong": 32
+  }
+ ]
+}

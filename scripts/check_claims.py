@@ -12,7 +12,7 @@ bad = []
 
 videos = J('data/videos.json'); runs = {r['name']: r for r in J('results/search_eval.json')['runs']}
 faq, ita = J('eval/faq_key.json')['labels'], J('eval/test_key.json')['labels']
-cv, gap = J('results/refusal_cv.json'), J('data/gap.json')
+cv, gap = J('results/refusal_cv.json'), J('data/gap.json'); sure = next(r for r in J('results/sure_rule.json')['by_how_sure'] if r['most_sure'] == 50)
 un, si, ty = runs['faq, typed, unseen'], runs['ita, signed, no hint'], runs['ita, typed, seen']
 base = {(r['engine'], r['set']): r for r in J('results/baseline.json')['runs']}; kw, kws = base['titles and scripts', 'faq, typed'], base['titles and scripts', 'ita, signed']
 has = lambda ks: sum(bool(k['answers']) and not k['disputed'] for k in ks)
@@ -34,6 +34,7 @@ facts = {
     'Same questions typed, right video first': f"{ty['first']} of {ty['answerable']}",
     'Questions with no signed answer that Handask refuses': f"{f['refused_with_no_answer']} of {f['no_answer']}",
     'Questions with a signed answer that it refuses by mistake': f"{f['refused_with_answer']} of {f['has_answer']}",
+    'Wrong first videos among the 50 questions a "surely the answer" rule was surest about': f"{sure['wrong']} of {sure['most_sure']}",
     'Keyword search returns a video when none answers': f"{kw['un_returns_something']} of {kw['unanswerable']}",
 }
 rows = {m[1].strip(): m[2].strip() for m in re.finditer(r'^\| ([^|]+) \| ([^|]+) \|', T('devpost/sources.md'), re.M)}
@@ -41,7 +42,7 @@ for name, value in facts.items():
     if rows.get(name) != value: bad.append(f'sources.md says "{rows.get(name)}" for "{name}", the files say "{value}"')
 for name, value in re.findall(r'^\| ([^|]+) \| ([^|]+) \|', T('README.md').split('## Results')[1].split('## Limits')[0], re.M):
     if name.strip() not in {'Claim', '---'} and facts.get(name.strip()) != value.strip(): bad.append(f'README.md says "{value}" for "{name}", the files say "{facts.get(name.strip())}"')
-for text in (f"compares the question with {len(lib['passages'])} passages", f"has {len(videos)} tax videos in ASL"):
+for text in (f"compares the question with {len(lib['passages'])} passages", f"has {len(videos)} tax videos in ASL", f"Of the 50 questions it was surest about, the first video was wrong for {sure['wrong']}."):
     if text not in T('README.md'): bad.append(f'README.md should say "{text}"')
 for name in rows.keys() - facts.keys() - {'Claim', '---'}: bad.append(f'sources.md has a row nothing checks: "{name}"')
 

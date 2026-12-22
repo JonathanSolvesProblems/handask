@@ -40,6 +40,16 @@ export async function endLiveCall(callId: string): Promise<void> {
   await call('DELETE', `/realtime/calls/${callId}`).catch((e: unknown) => { if (!(e instanceof SignSpeakError && e.status === 404)) throw e; });
 }
 
+/** A recorded question, for when both live places are taken. Sign-Speak reads it as a background job, in about 15 seconds. */
+export async function sendRecording(bytes: Uint8Array, mime_type: string): Promise<string> {
+  return ((await (await call('POST', '/sign/translations', { model: 'iris.5.glance', input: { data: Buffer.from(bytes).toString('base64'), mime_type } })).json()) as { id: string }).id;
+}
+export interface RecordingReading { status: 'reading' | 'done' | 'failed'; text: string; confidence: number | null; segments: { id: string; text: string }[] }
+export async function recordingReading(id: string): Promise<RecordingReading> {
+  const j = (await (await call('GET', `/sign/translations/${encodeURIComponent(id)}`)).json()) as { status: string; text?: string | null; confidence?: number | null; segments?: { id: string; text: string }[] | null };
+  return { status: j.status === 'completed' ? 'done' : j.status === 'queued' || j.status === 'in_progress' ? 'reading' : 'failed', text: j.text?.trim() ?? '', confidence: j.confidence ?? null, segments: (j.segments ?? []).map(({ id, text }) => ({ id, text })) };
+}
+
 /** Seconds of signing billed since midnight UTC, and in the last 30 days, read from Sign-Speak's own meter. */
 export async function usage(): Promise<{ today: number; month: number; monthLimit: number }> {
   const midnight = Math.floor(Date.now() / 86_400_000) * 86_400;

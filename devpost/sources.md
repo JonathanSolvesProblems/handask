@@ -19,6 +19,7 @@ Checked by `python scripts/check_claims.py`, which fails when a number here or i
 | Same questions typed, right video first | 14 of 16 | `results/search_eval.json`, run "ita, typed, seen" |
 | Questions with no signed answer that Handask refuses | 112 of 190 | `results/refusal_cv.json`, 5-fold cross-validation, so each question is judged by a rule that never saw it |
 | Questions with a signed answer that it refuses by mistake | 2 of 100 | same file |
+| Wrong first videos among the 50 questions a "surely the answer" rule was surest about | 7 of 50 | `results/sure_rule.json`, 5-fold cross-validation over 290 questions. This is why Handask asks instead of deciding |
 | Keyword search returns a video when none answers | 101 of 101 | `results/baseline.json`, run "faq, typed" |
 
 All scores leave out the list of written IRS questions that the site also uses, because those are the test questions.

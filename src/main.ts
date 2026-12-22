@@ -3,14 +3,14 @@ import '@fontsource/andika/latin-700.css';
 import library from '../data/videos.json';
 import samples from '../data/samples.json';
 import gap from '../data/gap.json';
-import { clipTrack, LiveError, readSigning, type LiveCall, type LiveFailure, type Reading, type Segment } from './live.ts';
+import { canRecord, clipTrack, LiveError, readSigning, recordSigning, type LiveCall, type LiveFailure, type Reading, type Segment } from './live.ts';
 import { loose, monthYear, quoted, tells } from './tells.ts';
 
 interface Found { id: string; title: string; signer: string | null; seconds: number; start: number | null; page: string; published: string; caution?: string; unsaid?: string[] }
 interface Written { text: string; page: string; from: string }
 interface Answer { kind: 'found' | 'none'; results: Found[]; written: Written | null }
 interface Sample { name: string; label: string; english: string; saved: string; savedOn: string }
-interface Asked { text: string; how: 'camera' | 'live clip' | 'saved clip' | 'typed'; savedOn?: string; why?: LiveFailure; segments: Segment[] }
+interface Asked { text: string; how: 'camera' | 'recording' | 'live clip' | 'saved clip' | 'typed'; savedOn?: string; why?: LiveFailure; confidence?: number | null; segments: Segment[] }
 type State = 'idle' | 'connecting' | 'ready' | 'signing' | 'reading' | 'answer';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -47,7 +47,7 @@ function hush() { prompt.pause(); replay.hidden = true; }
 function showClip(name: string, label: string, sound = false) {
   void sound; self.hidden = true; prompt.hidden = false; replay.hidden = true; badge.textContent = label;
   prompt.src = `/signs/${name}.mp4`; prompt.currentTime = 0; prompt.onended = () => { replay.hidden = false; };
-  if (calm.matches) { replay.textContent = 'Play the signing'; replay.hidden = false; } else { replay.textContent = 'Sign that again'; void prompt.play().catch(() => { replay.textContent = 'Play the signing'; replay.hidden = false; }); }
+  if (calm.matches) { replay.textContent = 'Play the signing'; replay.hidden = false; } else { replay.textContent = 'Sign that again'; void prompt.play().catch((e: unknown) => { if ((e as DOMException).name !== 'NotAllowedError') return; replay.textContent = 'Play the signing'; replay.hidden = false; }); } // pausing also rejects play(), and that is not a refusal
 }
 replay.onclick = () => { replay.hidden = true; prompt.currentTime = 0; void prompt.play(); };
 
@@ -124,12 +124,15 @@ function none(asked: Asked, a: Answer) {
 }
 
 /* ---------- what was understood ---------- */
-const WHY: Record<LiveFailure, string> = { busy: 'Both live places were taken just now.', live_closed: 'Live reading has reached its limit for today.', too_many: 'Too many live readings from this network just now.', no_connection: 'The live reading did not open.', nothing_seen: 'The live reading did not come through.' };
+const WHY: Record<LiveFailure, string> = { busy: 'Both live places were taken just now.', live_closed: 'Live reading has reached its limit for today.', too_many: 'Too many live readings from this network just now.', no_connection: 'The live reading did not open.', nothing_seen: 'The live reading did not come through.', not_read: 'The recording could not be read.' };
+/** Right readings came back at 0.8 or more in my runs, and the two that made something up at 0.63 and 0.30. A high number is no proof, so nothing is said then. */
+const UNSURE = 0.7;
 function understood(asked: Asked) {
-  const how = { camera: 'Read live from your camera.', 'live clip': 'Read live from this clip, just now.', 'saved clip': `${WHY[asked.why ?? 'no_connection']} This is the reading saved on ${asked.savedOn}.`, typed: '' }[asked.how];
+  const how = { camera: 'Read live from your camera.', recording: 'Read from your recording.', 'live clip': 'Read live from this clip, just now.', 'saved clip': `${WHY[asked.why ?? 'no_connection']} This is the reading saved on ${asked.savedOn}.`, typed: '' }[asked.how];
   youUnder.replaceChildren(
     el('p', { class: 'heard-h' }, asked.how === 'typed' ? 'You asked' : 'Handask understood'), el('p', { class: 'heard' }, asked.text), how ? el('p', { class: 'note' }, how) : '',
-    el('div', { class: 'row' }, asked.how === 'camera' ? button('Sign it again', 'go', () => void openCamera()) : button('Ask another', 'go', idle), asked.how === 'typed' ? null : button('That is wrong', 'quiet', () => fix(asked))));
+    (asked.confidence ?? 1) < UNSURE ? el('p', { class: 'caution' }, 'Sign-Speak was not sure about this one. Check it, or sign it again.') : '',
+    el('div', { class: 'row' }, asked.how === 'camera' || asked.how === 'recording' ? button('Sign it again', 'go', () => void openCamera()) : button('Ask another', 'go', idle), asked.how === 'typed' ? null : button('That is wrong', 'quiet', () => fix(asked))));
 }
 
 function fix(asked: Asked) {
@@ -165,8 +168,8 @@ function trouble(text: string, retry: () => void) {
 }
 
 /* ---------- signing ---------- */
-function signingPanel(status: string, words = '') {
-  youUnder.replaceChildren(el('p', { class: 'heard-h' }, status), el('p', { class: 'heard live' }, words), camera ? el('div', { class: 'row' }, button('Cancel', 'quiet', idle)) : '');
+function signingPanel(status: string, words = '', cancel = Boolean(camera)) {
+  youUnder.replaceChildren(el('p', { class: 'heard-h' }, status), el('p', { class: 'heard live' }, words), cancel ? el('div', { class: 'row' }, button('Cancel', 'quiet', idle)) : '');
 }
 function listen(track: MediaStreamTrack, onReady?: () => void): Promise<Reading> {
   const clip = !camera;
@@ -176,13 +179,24 @@ function listen(track: MediaStreamTrack, onReady?: () => void): Promise<Reading>
     onWaiting: () => { if (me === run && !clip) signingPanel('Waiting for a free place. Keep your hands down for now'); },
     onSigning: (on) => { if (me !== run) return; room.dataset.state = on ? 'signing' : 'reading'; if (camera) panelCamera(on ? 'Reading your signing' : 'One moment', words); },
     onWords: (t) => { if (me !== run) return; words = t; if (camera) panelCamera('Reading your signing', t); else signingPanel('Reading the signing', t); },
-  }, { clip, waitMs: clip ? 6000 : 20_000 });
+  }, { clip, waitMs: clip ? 6000 : 3000 });
   return live.result;
 }
 function panelCamera(status: string, words: string) {
   const had = youUnder.querySelector<HTMLElement>('.heard.live');
   if (had && youUnder.querySelector('.stop')) { youUnder.querySelector('.heard-h')!.textContent = status; had.textContent = words; return; }
-  youUnder.replaceChildren(el('p', { class: 'heard-h' }, status), el('p', { class: 'heard live' }, words), el('div', { class: 'row' }, button('I am finished', 'go stop', () => live?.done()), button('Cancel', 'quiet', idle)), el('p', { class: 'note' }, 'Or put your hands down and wait. It stops by itself.'));
+  youUnder.replaceChildren(el('p', { class: 'heard-h' }, status), el('p', { class: 'heard live' }, words), el('div', { class: 'row' }, button('I am finished', 'go stop', () => live?.done()), button('Cancel', 'quiet', idle)), el('p', { class: 'note' }, 'Or put your hands down and wait. It stops by itself.')); reach();
+}
+/** On a short screen the button that ends the question must not be below the edge. */
+function reach() { youUnder.querySelector('.stop')?.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'nearest' }); }
+
+/** Nobody is turned away because two others are signing. This takes longer than a live reading, so the page says how long. */
+function record(stream: MediaStream, why: LiveFailure): Promise<Reading> {
+  const me = run; floor('you', 'ready');
+  youUnder.replaceChildren(el('p', { class: 'heard' }, 'Sign your question now'), el('p', { class: 'note' }, `${why === 'busy' ? 'Both live places are taken' : 'The live connection did not open'}, so this is a recording. Press the button when you are done. You have about 25 seconds.`),
+    el('div', { class: 'row' }, button('I am finished', 'go stop', () => live?.done()), button('Cancel', 'quiet', idle))); reach(); announce('Recording. Sign your question.');
+  live = recordSigning(stream, () => { if (me !== run) return; freeze(); room.dataset.state = 'reading'; signingPanel('Reading your recording. This takes about 15 seconds', '', true); announce('Reading your recording.'); });
+  return live.result;
 }
 
 const consent = $<HTMLDialogElement>('consent');
@@ -202,16 +216,23 @@ async function openCamera() {
   prompt.pause(); prompt.hidden = true; replay.hidden = true; self.hidden = false; self.srcObject = camera; badge.textContent = 'You'; void self.play();
   signingPanel('Connecting. Wait for the light');
   try {
-    const r = await listen(camera.getVideoTracks()[0]!); if (me !== run) return;
-    freeze(); await answer({ text: r.text, how: 'camera', segments: r.segments });
+    let how: Asked['how'] = 'camera';
+    const r = await listen(camera.getVideoTracks()[0]!).catch((e: unknown) => {
+      if (me !== run || !camera || !canRecord() || !(e instanceof LiveError) || (e.reason !== 'busy' && e.reason !== 'no_connection')) throw e;
+      how = 'recording'; return record(camera, e.reason);
+    }); if (me !== run) return;
+    freeze(); await answer({ text: r.text, how, confidence: r.confidence, segments: r.segments });
   } catch (e) {
     if (me !== run) return; const why = e instanceof LiveError ? e.reason : 'no_connection'; freeze(); self.hidden = true; prompt.hidden = false; badge.textContent = 'Computer signer';
     if (why === 'nothing_seen') { showClip('again', 'Computer signer'); return trouble('Handask did not see any signing. Move back so your hands and face are in the picture.', () => void openCamera()); }
-    trouble(why === 'live_closed' ? 'Live reading has reached its limit for today. You can type your question, or play one below.' : why === 'busy' ? 'Two people are signing right now. Please try again in a minute.' : why === 'too_many' ? 'Too many tries from this network. Wait a few minutes, or type your question.' : 'The live connection did not open. Some networks block it.', () => (why === 'live_closed' ? typing() : void openCamera()));
+    trouble(why === 'live_closed' ? 'Live reading has reached its limit for today. You can type your question, or play one below.' : why === 'busy' ? 'Two people are signing right now. Please try again in a minute.' : why === 'too_many' ? 'Too many tries from this network. Wait a few minutes, or type your question.' : why === 'not_read' ? 'Your recording could not be read just now. Try again, or type your question.' : 'The live connection did not open. Some networks block it.', () => (why === 'live_closed' ? typing() : void openCamera()));
   }
 }
-/** The camera goes off as soon as the reading is in. */
-function freeze() { camera?.getTracks().forEach((t) => t.stop()); camera = null; }
+/** The camera goes off as soon as it is not needed. The last picture stays, so the frame does not go black. */
+function freeze() {
+  if (camera && self.videoWidth) { const c = document.createElement('canvas'); c.width = self.videoWidth; c.height = self.videoHeight; c.getContext('2d')!.drawImage(self, 0, 0); self.poster = c.toDataURL('image/jpeg', 0.8); self.srcObject = null; self.load(); }
+  camera?.getTracks().forEach((t) => t.stop()); camera = null;
+}
 
 /* ---------- sample questions ---------- */
 async function playSample(s: Sample) {
@@ -227,7 +248,7 @@ async function playSample(s: Sample) {
   };
   try {
     const r = await listen(c.track, roll); if (me !== run) return; c.stop();
-    await answer({ text: r.text, how: 'live clip', segments: r.segments });
+    await answer({ text: r.text, how: 'live clip', confidence: r.confidence, segments: r.segments });
   } catch (e) {
     if (me !== run) return; c.stop(); signingPanel('Playing the question'); prompt.currentTime = 0;
     await prompt.play().then(() => new Promise<void>((r) => { prompt.onended = () => r(); setTimeout(r, 9000); })).catch(() => undefined); if (me !== run) return;

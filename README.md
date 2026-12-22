@@ -27,7 +27,7 @@ npm run typecheck
 npm run claims                               # recomputes every number on this page from the files
 node scripts/eval.mjs                        # scores the search again, about 10 seconds
 node scripts/baseline.mjs                    # keyword search on the same questions
-node scripts/check-live.mjs <site address>   # ten checks against a running site
+node scripts/check-live.mjs <site address>   # 13 checks against a running site
 ```
 
 ## Why
@@ -38,10 +38,10 @@ So the question should be signed too.
 
 ## How it works
 
-1. **The browser opens a live call to Sign-Speak** over WebRTC. The video goes straight from your browser to them. The Handask server passes on the connection details, encrypted, and never receives the video or gives the browser a key.
+1. **The browser opens a live call to Sign-Speak** over WebRTC. The video goes straight from your browser to them. The Handask server passes on the connection details, encrypted, and never gives the browser its key. If both live places are taken, or the network blocks live video, the browser records the question instead. The server passes the recording to Sign-Speak and does not keep it.
 2. **IRIS 5 reads the signing.** `iris.5.glimpse` shows words while you sign, and `iris.5.glance` writes the final text when you stop. With a camera, sign activity detection notices when you start and stop.
 3. **Handask searches 70 videos.** A small language-matching model (gte-small, on the server) compares the question with 693 passages from the IRS's own scripts and with ways people might ask for each video. There is no chatbot and no generated answer.
-4. **It plays the closest one, or refuses.** It starts two seconds before the passage that matched. I tried a rule for "this is surely the answer", and at its strictest it was still wrong about 1 time in 7. So Handask never claims to be sure. It asks, and the next video is one press away. A fitted rule refuses questions that no video answers.
+4. **It plays the closest one, or refuses.** It starts two seconds before the passage that matched. I tried a rule for "this is surely the answer". Of the 50 questions it was surest about, the first video was wrong for 7. So Handask never claims to be sure. It asks, and the next video is one press away. A fitted rule refuses questions that no video answers.
 5. **It knows 174 questions the IRS answers in writing.** When yours is close to one of them, you also get the link to that IRS page.
 6. **It tells you how old a video is.** One video from 2021 is about payments that have ended, so it is never offered as an answer.
 7. **You can correct it.** "That is wrong" lets you fix the reading, and the correction goes to Sign-Speak as feedback.
@@ -53,7 +53,7 @@ So the question should be signed too.
 | Realtime sign recognition (`iris.5.glance`, `iris.5.glimpse`) | Reads the signed question |
 | Sign activity detection | Knows when the person starts and stops signing, so there is no button to hold |
 | Sign generation (avatars) | Signs the prompts, and asks the sample questions. It never signs an answer |
-| Sign translation (upload) | Reads back every avatar clip before it is used. The clips that came back wrong were dropped |
+| Sign translation (upload) | Reads a recorded question when no live place is free, in about 15 seconds. Also read back every avatar clip before it was used, and the clips that came back wrong were dropped |
 | Feedback | Sends a person's correction for a misread segment |
 | Usage | Sets the daily limit from Sign-Speak's own meter |
 
@@ -84,20 +84,20 @@ The search was frozen in git before the unseen questions were scored (tag `eval-
 - **It refuses too little.** For 78 of 190 questions with no signed answer, it still plays the closest video and asks if that is it.
 - **Some videos are old.** 24 of the 70 were published in 2018 or earlier. Each one shows its date.
 - **13 videos start at the beginning,** because they have no captions to take times from.
-- **Two people can sign at once.** That is Sign-Speak's default limit for one account. A third person waits up to 20 seconds and is then offered typing.
+- **Two people can sign live at once.** That is Sign-Speak's default limit for one account. A third person gets the recorded way, which takes about 15 seconds longer.
 - **Tax only, for now.** The method works for any agency with signed videos and scripts, but only the IRS library is loaded.
-- **Not part of the IRS, and not tax advice.** Each video shows the date the IRS last reviewed it.
+- **Not part of the IRS, and not tax advice.** Each video shows when it was published.
 
 ## Your video
 
-Sign-Speak keeps the video it reads and may use it to train its software. Handask says this before the camera opens. If you would rather not, play a sample question or type one.
+Sign-Speak keeps the video it reads and may use it to train its software. Handask says this before the camera opens. Handask itself keeps no video. If you would rather not, play a sample question or type one.
 
 ## Where things are
 
 | Path | What |
 |---|---|
 | `src/` | The page. `live.ts` is the live call, `main.ts` the screens |
-| `api/` | Four small server functions: live, ask, unanswered, feedback |
+| `api/` | Five small server functions: live, recording, ask, unanswered, feedback |
 | `lib/` | `match.ts` finds the closest videos or refuses. `signspeak.ts` is the only file that talks to Sign-Speak |
 | `data/` | The video library, the search index, and the questions with no signed answer |
 | `eval/`, `results/` | The test questions, the answer keys, and every score |
