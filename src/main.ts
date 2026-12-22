@@ -5,7 +5,7 @@ import samples from '../data/samples.json';
 import gap from '../data/gap.json';
 import { clipTrack, LiveError, readSigning, type LiveCall, type Reading, type Segment } from './live.ts';
 
-interface Found { id: string; title: string; signer: string | null; seconds: number; start: number | null; page: string; reviewed: string }
+interface Found { id: string; title: string; signer: string | null; seconds: number; start: number | null; page: string; reviewed: string; unsaid?: string[] }
 interface Answer { kind: 'play' | 'choose' | 'none'; results: Found[] }
 interface Sample { name: string; label: string; english: string; saved: string; savedOn: string }
 interface Asked { text: string; how: 'camera' | 'live clip' | 'saved clip' | 'typed'; savedOn?: string; segments: Segment[] }
@@ -76,11 +76,13 @@ function play(v: Found, start: number) {
 function facts(v: Found, start: number | null): HTMLElement {
   return el('div', { class: 'facts' },
     el('p', { class: 'title' }, v.title),
-    el('p', { class: 'note' }, `${signerLine(v)}. ${start ? `Starts at ${clock(start)} of ${clock(v.seconds)}` : clock(v.seconds)}. IRS reviewed it ${v.reviewed}. `, el('a', { href: v.page, target: '_blank', rel: 'noopener' }, 'Read it on IRS.gov')),
+    el('p', { class: 'note' }, `${signerLine(v)}. ${start ? `Starts at ${clock(start)} of ${clock(v.seconds)}` : clock(v.seconds)}. IRS reviewed it ${v.reviewed}. `, el('a', { href: v.page, target: '_blank', rel: 'noopener' }, 'Read it on IRS.gov')), lacks(v),
     start ? button('Play from the beginning', 'quiet', () => play(v, 0)) : null);
 }
 
-const card = (v: Found, onclick: () => void) => el('li', {}, el('button', { type: 'button', class: 'card', onclick }, el('span', { class: 'thumb' }, el('img', { src: still(v.id), alt: '', loading: 'lazy', width: 480, height: 360 })), el('span', { class: 'name' }, v.title), el('span', { class: 'len' }, clock(v.seconds))));
+/** Says so when a video never uses a word that mattered in the question. */
+const lacks = (v: Found) => (v.unsaid?.length ? el('span', { class: 'lacks' }, `Never says ${v.unsaid.slice(0, 3).map((w) => `“${w}”`).join(' or ')}`) : null);
+const card = (v: Found, onclick: () => void) => el('li', {}, el('button', { type: 'button', class: 'card', onclick }, el('span', { class: 'thumb' }, el('img', { src: still(v.id), alt: '', loading: 'lazy', width: 480, height: 360 })), el('span', { class: 'name' }, v.title), el('span', { class: 'len' }, clock(v.seconds)), lacks(v)));
 
 function show(a: Answer, asked: Asked, picked = 0) {
   floor('them', 'answer');
@@ -92,8 +94,8 @@ function show(a: Answer, asked: Asked, picked = 0) {
     return;
   }
   if (a.kind === 'choose') {
-    announce('Two or three videos are close. Pick one.');
-    themFrame.replaceChildren(el('div', { class: 'choose' }, el('h3', {}, 'Which video is closer?'), el('ul', { class: 'cards' }, ...a.results.map((o, i) => card(o, () => show({ kind: 'play', results: a.results }, asked, i))))));
+    announce('Handask is not sure. Pick the closer video.');
+    themFrame.replaceChildren(el('div', { class: 'choose' }, el('h3', {}, 'Which video is closer?'), el('p', { class: 'note' }, 'Handask was not sure enough to pick for you.'), el('ul', { class: 'cards' }, ...a.results.map((o, i) => card(o, () => show({ kind: 'play', results: a.results }, asked, i))))));
     showClip('choose', 'Computer signer'); themUnder.replaceChildren(nothingFits(asked)); return;
   }
   none(asked, a.results);
@@ -116,7 +118,7 @@ function none(asked: Asked, near: Found[]) {
 
 /* ---------- what was understood ---------- */
 function understood(asked: Asked) {
-  const how = { camera: 'Read live from your camera.', 'live clip': 'Read live from this clip, just now.', 'saved clip': `Live reading is closed right now. This is the reading saved on ${asked.savedOn}.`, typed: '' }[asked.how];
+  const how = { camera: 'Read live from your camera.', 'live clip': 'Read live from this clip, just now.', 'saved clip': `No live place was free just now. This is the reading saved on ${asked.savedOn}.`, typed: '' }[asked.how];
   youUnder.replaceChildren(
     el('p', { class: 'heard-h' }, asked.how === 'typed' ? 'You asked' : 'Handask understood'), el('p', { class: 'heard' }, asked.text), how ? el('p', { class: 'note' }, how) : '',
     el('div', { class: 'row' }, asked.how === 'camera' ? button('Sign it again', 'go', () => void openCamera()) : button('Ask another', 'go', idle), asked.how === 'typed' ? null : button('That is wrong', 'quiet', () => fix(asked))));
@@ -159,12 +161,14 @@ function signingPanel(status: string, words = '') {
   youUnder.replaceChildren(el('p', { class: 'heard-h' }, status), el('p', { class: 'heard live' }, words));
 }
 function listen(track: MediaStreamTrack, onReady?: () => void): Promise<Reading> {
+  const clip = !camera;
   const me = run; let words = '';
   live = readSigning(track, {
     onReady: () => { if (me !== run) return; floor('you', 'ready'); if (camera) panelCamera('Sign your question', ''); onReady?.(); },
+    onWaiting: () => { if (me === run && !clip) signingPanel('Waiting for a free place. Keep your hands down for now'); },
     onSigning: (on) => { if (me !== run) return; room.dataset.state = on ? 'signing' : 'reading'; if (camera) panelCamera(on ? 'Reading your signing' : 'One moment', words); },
     onWords: (t) => { if (me !== run) return; words = t; if (camera) panelCamera('Reading your signing', t); else signingPanel('Reading the signing', t); },
-  });
+  }, { clip, waitMs: clip ? 6000 : 20_000 });
   return live.result;
 }
 function panelCamera(status: string, words: string) {
@@ -207,7 +211,12 @@ async function playSample(s: Sample) {
   self.hidden = true; prompt.hidden = false; replay.hidden = true; badge.textContent = 'Computer signer'; prompt.onended = null; prompt.src = `/signs/${s.name}.mp4`; prompt.pause();
   signingPanel('Opening a live reading'); await new Promise<void>((r) => { if (prompt.readyState >= 2) r(); else prompt.onloadeddata = () => r(); }); if (me !== run) return;
   const c = clipTrack(prompt); stopClip = c.stop;
-  const roll = () => { signingPanel('Reading the signing'); prompt.currentTime = 0; void prompt.play().catch(() => undefined); };
+  const roll = () => {
+    signingPanel('Reading the signing'); prompt.currentTime = 0;
+    // The clips stop with the hands still up, so nothing tells Sign-Speak the question is over. The page does.
+    prompt.onended = () => setTimeout(() => { if (me === run) live?.done(); }, 300);
+    room.dataset.state = 'signing'; live?.start(); void prompt.play().catch(() => undefined);
+  };
   try {
     const r = await listen(c.track, roll); if (me !== run) return; c.stop();
     await answer({ text: r.text, how: 'live clip', segments: r.segments });
@@ -225,10 +234,11 @@ const cards = videos.map((v) => ({ v, li: card(v, () => { stopAll(); floor('them
 list.append(...cards.map((c) => c.li));
 filter.oninput = () => { const q = filter.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0; for (const c of cards) { const hit = q.every((w) => c.v.title.toLowerCase().includes(w)); c.li.hidden = !hit; if (hit) n++; } $('videos-none').hidden = n > 0; };
 
-$('gap-line').append('The IRS answers ', el('a', { href: gap.source, target: '_blank', rel: 'noopener' }, `${gap.asked} questions in writing`), ` in one of its online tools. Its signed videos answer ${gap.signed} of them. These are the others.`);
+const src = (i: number, text: string) => el('a', { href: gap.sources[i], target: '_blank', rel: 'noopener' }, text);
+$('gap-line').append(`The IRS answers these ${gap.asked} questions in writing, in its `, src(0, 'FAQ'), ' and its ', src(1, 'online tax assistant'), `. A signed video answers ${gap.signed} of them, and ${gap.disputed} are unclear. The other ${gap.questions.length} have no signed video:`);
 const asksList = $('asks'), SHOWN = 9;
 const askRow = (text: string, from: string, href?: string) => el('li', {}, href ? el('a', { href, target: '_blank', rel: 'noopener' }, text) : el('span', {}, text), el('small', {}, from));
-const gapRows = gap.questions.map((q) => askRow(q.text, 'IRS list', q.page));
+const gapRows = gap.questions.map((q) => askRow(q.text, q.from, q.page));
 gapRows.slice(SHOWN).forEach((r) => (r.hidden = true)); asksList.append(...gapRows);
 const more = button(`Show all ${gapRows.length}`, 'quiet', () => { gapRows.forEach((r) => (r.hidden = false)); more.remove(); }); asksList.after(more); more.classList.add('more');
 void fetch('/api/unanswered').then((r) => r.json() as Promise<{ asks: { text: string; day: string }[] }>).then(({ asks }) => asksList.prepend(...asks.map((a) => askRow(a.text, `Asked here, ${a.day}`)))).catch(() => undefined);

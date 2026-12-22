@@ -16,3 +16,10 @@ export function unsaid(question: string, v: number, voc: Vocabulary): string[] {
   for (const w of tokens(question)) { const l = w.toLowerCase(); if (COMMON.has(l) || l.length < 3) continue; const s = stem(w); if (voc.general.has(s) || voc.perVideo[v]!.has(s) || !voc.known.has(s)) continue; out.set(s, l); }
   return [...out.values()];
 }
+
+/** How many words that matter in the question this video never uses, whether or not another video does. */
+export function missingCount(question: string, v: number, voc: Vocabulary): number {
+  const out = new Set<string>();
+  for (const w of tokens(question)) { const l = w.toLowerCase(), s = stem(w); if (!COMMON.has(l) && l.length > 2 && !voc.general.has(s) && !voc.perVideo[v]!.has(s)) out.add(s); }
+  return out.size;
+}

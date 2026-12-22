@@ -19,13 +19,13 @@ async function call(method: string, path: string, body?: unknown, headers: Recor
 
 export interface LiveSecret { client_secret: { value: string; expires_at: number }; ice_servers: RTCIceServer[] }
 
-/** One live reading session: iris.5.glance for the final text, iris.5.glimpse for the words shown while signing. */
-export async function mintLiveSecret(): Promise<LiveSecret> {
+/** One live reading session: iris.5.glance for the final text, iris.5.glimpse for the words shown while signing. With a camera, Sign-Speak also watches for the signing to start and stop. */
+export async function mintLiveSecret(watch = true): Promise<LiveSecret> {
   const session = {
     modalities: ['slr'],
-    slr: { model: 'iris.5.glance', interim: { model: 'iris.5.glimpse', rate_hz: 3 }, sign_activity_detection: { enabled: true, autotrigger: true } },
+    slr: { model: 'iris.5.glance', interim: { model: 'iris.5.glimpse', rate_hz: 3 }, ...(watch ? { sign_activity_detection: { enabled: true, autotrigger: true } } : {}) },
   };
-  return (await call('POST', '/realtime/client_secrets', { expires_after_seconds: 60, session }, { 'Sign-Speak-Beta': 'sign-activity-detection' })).json() as Promise<LiveSecret>;
+  return (await call('POST', '/realtime/client_secrets', { expires_after_seconds: 60, session }, watch ? { 'Sign-Speak-Beta': 'sign-activity-detection' } : {})).json() as Promise<LiveSecret>;
 }
 
 export async function openLiveCall(secret: string, offer: string): Promise<{ answer: string; callId: string }> {

@@ -3,7 +3,8 @@
 import { usage } from './signspeak.ts';
 
 export const LIVE_SECONDS_PER_DAY = Number(process.env.LIVE_SECONDS_PER_DAY ?? 2400);
-export const MAX_CALL_SECONDS = 45;
+/** Counted from the moment a call is placed, so it covers the wait for a free slot (20 s) and the signing (38 s). */
+export const MAX_CALL_SECONDS = 60;
 
 let cached: { at: number; value: Awaited<ReturnType<typeof usage>> } | null = null;
 

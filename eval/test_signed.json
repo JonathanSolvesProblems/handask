@@ -414,5 +414,37 @@
   "confidence": 0.9874022365779876,
   "read_with_hint": "I am required to make an estimated tax payment.",
   "confidence_with_hint": 0.9874022365779876
+ },
+ {
+  "id": "ita53",
+  "asked": "How do I report the debt forgiven on my residence due to foreclosure, repossession, abandonment, or because of a loan modification or short sale?",
+  "read": "How do I report this excuse for my absence, due to a veterinary leave or because of the care market shortage?",
+  "confidence": 0.9945283996668108,
+  "read_with_hint": "How do I report this absence from work because of a veterinary leave or because of a care market shortage?",
+  "confidence_with_hint": 0.970941979300932
+ },
+ {
+  "id": "ita54",
+  "asked": "Do I need to pay the heavy highway vehicle use tax?",
+  "read": "I need to pay the heavy vehicle use tax.",
+  "confidence": 0.9968217679678432,
+  "read_with_hint": "I need to pay the heavy vehicle use tax.",
+  "confidence_with_hint": 0.9968217679678432
+ },
+ {
+  "id": "ita55",
+  "asked": "Can I or my spouse claim part of a refund being applied toward a debt owed by the other spouse?",
+  "read": "Can my spouse claim part of the R&D application because of a bill?",
+  "confidence": 0.9963900710762136,
+  "read_with_hint": "Can my spouse claim part of the R&D application because of a bill?",
+  "confidence_with_hint": 0.9963900710762136
+ },
+ {
+  "id": "ita56",
+  "asked": "Are my wages exempt from federal income tax withholding?",
+  "read": "My wages are being withheld because of income tax.",
+  "confidence": 0.9257924489129956,
+  "read_with_hint": "My wages are being reduced because of income tax.",
+  "confidence_with_hint": 0.943223495056488
  }
 ]

@@ -86,6 +86,8 @@ button:disabled { opacity: 0.6; cursor: progress; }
 .card:hover .thumb, .try:hover video { box-shadow: 0 0 0 4px var(--lamp); }
 .name { font-size: 0.94rem; }
 .len { position: absolute; right: 8px; top: 8px; background: var(--well); font-size: 0.76rem; border-radius: 8px; padding: 1px 8px; }
+
+.lacks { justify-self: start; font-size: 0.86rem; background: var(--well); color: var(--bad); border-radius: 8px; padding: 2px 9px; }
 .others { margin-top: 20px; display: grid; gap: 12px; }
 .choose, .gap { height: 100%; padding: clamp(16px, 2.4vw, 30px); display: grid; gap: 14px; align-content: center; overflow: auto; }
 .choose h3, .gap h3 { font-size: 1.5rem; }

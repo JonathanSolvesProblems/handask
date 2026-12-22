@@ -1,4 +1,4 @@
-// GET: is live signing open today?  POST {}: prepare a call.  POST {ticket, sdp}: place it.  POST {end}: hang up.
+// GET: is live signing open today?  POST {clip?}: prepare a call.  POST {ticket, sdp}: place it.  POST {end}: hang up.
 import { waitUntil } from '@vercel/functions';
 import { endLiveCall, mintLiveSecret, openLiveCall } from '../lib/signspeak.ts';
 import { liveAllowance, MAX_CALL_SECONDS, tooMany } from '../lib/limits.ts';
@@ -13,7 +13,7 @@ export async function GET(): Promise<Response> {
 
 export async function POST(request: Request): Promise<Response> {
   try {
-    const body = (await readJson<{ ticket?: unknown; sdp?: unknown; end?: unknown }>(request)) ?? {};
+    const body = (await readJson<{ ticket?: unknown; sdp?: unknown; end?: unknown; clip?: unknown }>(request)) ?? {};
     if (typeof body.end === 'string') { const id = open(body.end); if (id) await endLiveCall(id); return json({ ended: Boolean(id) }); }
     if (typeof body.ticket === 'string' && typeof body.sdp === 'string') {
       const secret = open(body.ticket);
@@ -25,7 +25,7 @@ export async function POST(request: Request): Promise<Response> {
     }
     if (tooMany(request, 'live', 12, 10 * 60_000)) return json({ error: 'busy' }, 429);
     if (!(await liveAllowance()).open) return json({ error: 'live_closed' }, 503);
-    const s = await mintLiveSecret();
+    const s = await mintLiveSecret(body.clip !== true);
     return json({ ticket: seal(s.client_secret.value), ice: s.ice_servers, maxCallSeconds: MAX_CALL_SECONDS });
   } catch (e) { return failure(e); }
 }

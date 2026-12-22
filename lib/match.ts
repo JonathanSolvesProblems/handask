@@ -1,14 +1,18 @@
 // Finds the signed video that answers a question, or says that none does. It never writes an answer.
 import fs from 'node:fs'; import path from 'node:path';
 import { embed } from './embed.ts';
-import { unsaid, vocabulary, type Vocabulary } from './words.ts';
+import { missingCount, unsaid, vocabulary, type Vocabulary } from './words.ts';
 
 export interface Video { id: string; title: string; signer: string | null; seconds: number; page: string; reviewed: string }
-export interface Found extends Video { start: number | null; score: number; unsaid: string[] }
+export interface Found extends Video { start: number | null; score: number; unsaid: string[]; missing: number }
 export interface Answer { text: string; kind: 'play' | 'choose' | 'none'; results: Found[] }
 
 // Chosen on eval/dev_questions.json only, and frozen (git tag eval-freeze-2) before the IRS FAQ questions were scored.
-export const PLAY_SCORE = 0.884, PLAY_GAP = 0.004, NONE_SCORE = 0.862, NEAR_SCORE = 0.84;
+export const PLAY_SCORE = 0.884, PLAY_GAP = 0.004, NEAR_SCORE = 0.84;
+/** Fitted by scripts/fit-refusal.py, reported by cross-validation in results/refusal_cv.json. Below 0 means no video answers it. */
+export const REFUSE = { start: -44.877, score: 53.4874, lead: 15.3131, missing: -0.3314, words: -0.0729 };
+export const features = (text: string, r: Found[]) => ({ score: r[0]!.score, lead_over_third: r[0]!.score - r[2]!.score, missing_words: Math.min(r[0]!.missing, 5), question_words: Math.min(text.split(/\s+/).length, 30) });
+export function answerable(text: string, r: Found[]): boolean { const f = features(text, r); return REFUSE.start + REFUSE.score * f.score + REFUSE.lead * f.lead_over_third + REFUSE.missing * f.missing_words + REFUSE.words * f.question_words >= 0; }
 /** Signers often start a sentence a moment before its caption, so playback begins a little early. */
 const LEAD_SECONDS = 2;
 
@@ -35,14 +39,14 @@ export async function rank(text: string): Promise<Found[]> {
     let s = 0; for (let d = 0, o = i * dims; d < dims; d++) s += q![d]! * vecs[o + d]!;
     if (kind === 'w') { if (s > w[v]!) w[v] = s; } else if (s > p[v]!) { p[v] = s; start[v] = t; }
   });
-  return videos.map((v, i) => { const t = start[i]; return { ...v, score: (p[i]! + w[i]!) / 2, start: t != null && t - LEAD_SECONDS >= 8 ? Math.floor(t - LEAD_SECONDS) : null, unsaid: unsaid(text, i, words) }; }).sort((a, b) => b.score - a.score);
+  return videos.map((v, i) => { const t = start[i]; return { ...v, score: (p[i]! + w[i]!) / 2, start: t != null && t - LEAD_SECONDS >= 8 ? Math.floor(t - LEAD_SECONDS) : null, unsaid: unsaid(text, i, words), missing: missingCount(text, i, words) }; }).sort((a, b) => b.score - a.score);
 }
 
 /** Plays on its own only when the match is clear and the video uses the question's own words. Otherwise the person picks. */
 export function decide(text: string, ranked: Found[]): Answer {
   const [a, b, c] = ranked as [Found, Found, Found];
-  if (a.score >= PLAY_SCORE && a.score - b.score >= PLAY_GAP && !a.unsaid.length) return { text, kind: 'play', results: [a, b, c].filter((r) => r === a || r.score >= NONE_SCORE) };
-  if (a.score >= NONE_SCORE) return { text, kind: 'choose', results: [a, b, c] };
+  if (a.score >= PLAY_SCORE && a.score - b.score >= PLAY_GAP && !a.unsaid.length) return { text, kind: 'play', results: [a, b, c].filter((r) => r === a || r.score >= NEAR_SCORE) };
+  if (answerable(text, ranked)) return { text, kind: 'choose', results: [a, b, c] };
   return { text, kind: 'none', results: [a, b, c].filter((r) => r.score >= NEAR_SCORE) };
 }
 
