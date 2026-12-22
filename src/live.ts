@@ -3,14 +3,14 @@
 export interface Segment { id: string; text: string }
 export interface Reading { text: string; confidence: number | null; segments: Segment[]; ms: number }
 export interface LiveEvents { onReady?: () => void; onWaiting?: () => void; onSigning?: (on: boolean) => void; onWords?: (text: string) => void }
-export type LiveFailure = 'live_closed' | 'busy' | 'no_connection' | 'nothing_seen';
+export type LiveFailure = 'live_closed' | 'busy' | 'too_many' | 'no_connection' | 'nothing_seen';
 export class LiveError extends Error { reason: LiveFailure; constructor(reason: LiveFailure) { super(reason); this.reason = reason; } }
 
 const post = async (body: object): Promise<Record<string, unknown>> => {
   const r = await fetch('/api/live', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
   if (!r) throw new LiveError('no_connection');
   const j = (await r.json().catch(() => ({}))) as Record<string, unknown>;
-  if (!r.ok) throw new LiveError(j.error === 'live_closed' || j.error === 'busy' ? j.error : 'no_connection');
+  if (!r.ok) throw new LiveError(j.error === 'live_closed' || j.error === 'too_many' ? j.error : 'no_connection');
   return j;
 };
 
@@ -54,7 +54,7 @@ export function readSigning(track: MediaStreamTrack, ev: LiveEvents = {}, { clip
   const send = (type: string) => { if (dc.readyState === 'open') dc.send(JSON.stringify({ type, event_id: `h${++n}` })); };
 
   dc.onmessage = (e: MessageEvent<string>) => {
-    const m = JSON.parse(e.data) as { type: string; state?: string; text?: string; confidence?: number | null; segments?: Segment[]; fatal?: boolean; session?: { status: string } };
+    const m = JSON.parse(e.data) as { type: string; state?: string; text?: string; confidence?: number | null; segments?: Segment[]; fatal?: boolean; error?: { code?: string }; session?: { status: string } };
     if (m.type === 'session.waiting') { ev.onWaiting?.(); waiting ??= setTimeout(() => fail(new LiveError('busy')), waitMs); }
     else if (m.type === 'session.admitted' || (m.type === 'session.created' && m.session?.status === 'active')) { clearTimeout(waiting); ev.onReady?.(); timers.push(setTimeout(() => (parts.length ? finish() : fail(new LiveError('nothing_seen'))), 38_000)); }
     else if (m.type === 'sign_activity_detection.activity') { signing = m.state === 'signing'; ev.onSigning?.(signing); if (signing) clearTimeout(settle); else asked = performance.now(); }
@@ -62,7 +62,7 @@ export function readSigning(track: MediaStreamTrack, ev: LiveEvents = {}, { clip
     else if (m.type === 'slr.transcript.done') {
       if (m.text?.trim()) { parts.push({ text: m.text.trim(), confidence: m.confidence ?? null, segments: m.segments ?? [], ms: 0 }); ev.onWords?.(parts.map((p) => p.text).join(' ')); }
       clearTimeout(settle); if (stopping) finish(); else if (!signing) settle = setTimeout(finish, SETTLE_MS);
-    } else if (m.type === 'error' && m.fatal) fail(new LiveError('live_closed'));
+    } else if (m.type === 'error' && m.fatal) fail(new LiveError(/quota|credits|suspended/.test(m.error?.code ?? '') ? 'live_closed' : /waiting/.test(m.error?.code ?? '') ? 'busy' : 'no_connection'));
   };
   pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') fail(new LiveError('no_connection')); };
 

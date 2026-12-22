@@ -23,7 +23,7 @@ export async function POST(request: Request): Promise<Response> {
       waitUntil(new Promise<void>((r) => setTimeout(r, MAX_CALL_SECONDS * 1000)).then(() => endLiveCall(callId)).catch(() => undefined));
       return json({ sdp: answer, end: seal(callId, 10 * 60_000) });
     }
-    if (tooMany(request, 'live', 12, 10 * 60_000)) return json({ error: 'busy' }, 429);
+    if (tooMany(request, 'live', 40, 10 * 60_000)) return json({ error: 'too_many' }, 429); // several people often share one address
     if (!(await liveAllowance()).open) return json({ error: 'live_closed' }, 503);
     const s = await mintLiveSecret(body.clip !== true);
     return json({ ticket: seal(s.client_secret.value), ice: s.ice_servers, maxCallSeconds: MAX_CALL_SECONDS });

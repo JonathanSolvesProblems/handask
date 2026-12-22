@@ -2,7 +2,7 @@
 
 **Ask in ASL. A real person signs the answer.**
 
-You sign a question to your camera. Sign-Speak IRIS 5 reads it. Handask finds the official IRS video that answers it, already signed in ASL by a real person, and plays it from the moment that matters. If it is not sure, it shows two or three videos and you choose. If no signed video answers the question, it says so.
+You sign a tax question to your camera. Sign-Speak IRIS 5 reads it. Handask finds the IRS video that comes closest, already signed in ASL by a real person, plays it from the moment that matters, and asks: is this it? If not, you press once and the next one plays. If no signed video answers the question, it says so and links to the IRS page that answers it in English, when there is one.
 
 Handask never writes an answer of its own.
 
@@ -32,7 +32,7 @@ node scripts/check-live.mjs <site address>   # ten checks against a running site
 
 ## Why
 
-The IRS has 70 videos in ASL that Handask can answer with, and it signs warnings about scams that target people who use video relay. To find one, you have to read a long list of English titles or type an English search. For many people whose first language is ASL, that is the hard part.
+The IRS has 70 tax videos in ASL, and some of them warn about scams that target people who use video relay. To find one, you have to read a long list of English titles or type an English search. For many people whose first language is ASL, that is the hard part.
 
 So the question should be signed too.
 
@@ -41,9 +41,10 @@ So the question should be signed too.
 1. **The browser opens a live call to Sign-Speak** over WebRTC. The video goes straight from your browser to them. The Handask server passes on the connection details, encrypted, and never receives the video or gives the browser a key.
 2. **IRIS 5 reads the signing.** `iris.5.glimpse` shows words while you sign, and `iris.5.glance` writes the final text when you stop. With a camera, sign activity detection notices when you start and stop.
 3. **Handask searches 70 videos.** A small language-matching model (gte-small, on the server) compares the question with 693 passages from the IRS's own scripts and with ways people might ask for each video. There is no chatbot and no generated answer.
-4. **It decides: play, choose or refuse.** A video plays by itself only when the match is strong, clearly ahead of the next one, and the video uses the words that matter in the question. Otherwise you choose. A fitted rule refuses questions no video answers.
-5. **It starts at the right moment,** two seconds before the passage that matched.
-6. **You can correct it.** "That is wrong" lets you fix the reading, and the correction goes to Sign-Speak as feedback.
+4. **It plays the closest one, or refuses.** It starts two seconds before the passage that matched. I tried a rule for "this is surely the answer", and at its strictest it was still wrong about 1 time in 7. So Handask never claims to be sure. It asks, and the next video is one press away. A fitted rule refuses questions that no video answers.
+5. **It knows 174 questions the IRS answers in writing.** When yours is close to one of them, you also get the link to that IRS page.
+6. **It tells you how old a video is.** One video from 2021 is about payments that have ended, so it is never offered as an answer.
+7. **You can correct it.** "That is wrong" lets you fix the reading, and the correction goes to Sign-Speak as feedback.
 
 ## What each part of the Sign-Speak API does here
 
@@ -65,14 +66,14 @@ I wrote no test questions myself. They are the questions the IRS publishes in it
 | IRS written questions checked | 174 |
 | Of those, answered by a signed video | 30 |
 | Questions in the unseen test | 118 |
-| Right video ranked first on those | 14 of 14 |
-| Keyword search, right video first on the same unseen questions | 10 of 14 |
-| Wrong video played on those | 0 |
-| Questions with no signed answer where one was played anyway | 3 of 101 |
+| Right video first on the unseen questions that have one | 14 of 14 |
+| Keyword search, right video first on the same questions | 10 of 14 |
+| Signed questions, right video first | 12 of 16 |
+| Signed questions, right video in the first three | 15 of 16 |
+| Signed questions wrongly refused | 3 of 16 |
+| Same questions typed, right video first | 14 of 16 |
+| Questions with no signed answer that Handask refuses | 112 of 190 |
 | Keyword search returns a video when none answers | 101 of 101 |
-| Refusals with the formula, cross-validated | 112 of 190 |
-| Signed test questions that reach the right video | 13 of 16 |
-| Same questions typed | 16 of 16 |
 
 The search was frozen in git before the unseen questions were scored (tag `eval-freeze-2`).
 
@@ -80,7 +81,9 @@ The search was frozen in git before the unseen questions were scored (tag `eval-
 
 - **No Deaf person has tried it yet.** The signed tests and the sample questions use Sign-Speak's computer signer, not a person. Real signing will be harder to read.
 - **It can misread signs and still be confident.** One clear test question came back with a different meaning at 0.99 confidence. That is why it always shows what it understood.
-- **It refuses too little.** For many questions with no signed answer, it offers videos to choose from instead of saying no.
+- **It refuses too little.** For 78 of 190 questions with no signed answer, it still plays the closest video and asks if that is it.
+- **Some videos are old.** 24 of the 70 were published in 2018 or earlier. Each one shows its date.
+- **13 videos start at the beginning,** because they have no captions to take times from.
 - **Two people can sign at once.** That is Sign-Speak's default limit for one account. A third person waits up to 20 seconds and is then offered typing.
 - **Tax only, for now.** The method works for any agency with signed videos and scripts, but only the IRS library is loaded.
 - **Not part of the IRS, and not tax advice.** Each video shows the date the IRS last reviewed it.
@@ -95,6 +98,6 @@ Sign-Speak keeps the video it reads and may use it to train its software. Handas
 |---|---|
 | `src/` | The page. `live.ts` is the live call, `main.ts` the screens |
 | `api/` | Four small server functions: live, ask, unanswered, feedback |
-| `lib/` | `match.ts` decides play, choose or refuse. `signspeak.ts` is the only file that talks to Sign-Speak |
+| `lib/` | `match.ts` finds the closest videos or refuses. `signspeak.ts` is the only file that talks to Sign-Speak |
 | `data/` | The video library, the search index, and the questions with no signed answer |
 | `eval/`, `results/` | The test questions, the answer keys, and every score |

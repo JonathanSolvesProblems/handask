@@ -1,13 +1,9 @@
 {
  "questions": 120,
+ "answerable": 70,
  "first": 62,
  "top3": 68,
- "outcomes": {
-  "in choose right": 48,
-  "in play right": 19,
-  "in none": 2,
-  "in choose wrong": 1,
-  "out none": 40,
-  "out choose": 10
- }
+ "refused_wrongly": 2,
+ "unanswerable": 50,
+ "refused": 41
 }

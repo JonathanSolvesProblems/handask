@@ -20,7 +20,7 @@ const seen = new Map<string, number[]>();
 export function tooMany(request: Request, bucket: string, max: number, windowMs: number): boolean {
   const ip = request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'local';
   const k = `${bucket}:${ip}`, now = Date.now(), hits = (seen.get(k) ?? []).filter((t) => now - t < windowMs);
-  hits.push(now); seen.set(k, hits);
+  const full = hits.length >= max; if (!full) hits.push(now); seen.set(k, hits); // a refused try does not count, so waiting always helps
   if (seen.size > 5000) for (const [key, v] of seen) if (now - (v.at(-1) ?? 0) > windowMs) seen.delete(key);
-  return hits.length > max;
+  return full;
 }

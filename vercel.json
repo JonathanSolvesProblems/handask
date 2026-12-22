@@ -6,7 +6,7 @@
   "functions": {
     "api/ask.ts": {
       "maxDuration": 30,
-      "includeFiles": "{data/index.json,data/index.f32,data/videos.json,data/library.json,data/ways_to_ask.json,models/**}",
+      "includeFiles": "{data/*,models/**}",
       "excludeFiles": "node_modules/{onnxruntime-web/**,onnxruntime-node/bin/napi-v6/{darwin/**,win32/**,linux/arm64/**,linux/x64/*providers_*}}"
     },
     "api/live.ts": {

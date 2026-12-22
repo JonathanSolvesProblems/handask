@@ -41,11 +41,11 @@
   }
  },
  "formula": {
-  "start": -44.877,
-  "score": 53.4874,
-  "lead_over_third": 15.3131,
-  "missing_words": -0.3314,
-  "question_words": -0.0729
+  "start": -45.967,
+  "score": 54.7467,
+  "lead_over_third": 14.8444,
+  "missing_words": -0.3053,
+  "question_words": -0.0764
  },
  "rule": "refuse when the formula is below 0"
 }

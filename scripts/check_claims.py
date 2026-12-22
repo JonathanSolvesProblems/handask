@@ -16,33 +16,32 @@ cv, gap = J('results/refusal_cv.json'), J('data/gap.json')
 un, si, ty = runs['faq, typed, unseen'], runs['ita, signed, no hint'], runs['ita, typed, seen']
 base = {(r['engine'], r['set']): r for r in J('results/baseline.json')['runs']}; kw, kws = base['titles and scripts', 'faq, typed'], base['titles and scripts', 'ita, signed']
 has = lambda ks: sum(bool(k['answers']) and not k['disputed'] for k in ks)
-reach = lambda r: r['played_right'] + r['choice_with_answer']
+lib = J('data/library.json'); no_times = {p['v'] for p in lib['passages']} - {p['v'] for p in lib['passages'] if p['t'] is not None}; f = cv['formula_cross_validated']
 
 facts = {
-    'Signed IRS videos Handask can answer with': f"{len(videos)}",
-    'Questions in the unseen test': f"{len(faq)}",
-    'Of those, questions a signed video answers': f"{has(faq)}",
-    'Right video ranked first on those': f"{un['first']} of {un['answerable']}",
-    'Wrong video played on those': f"{un['played_wrong']}",
-    'Questions with no signed answer where one was played anyway': f"{un['un_played']} of {un['unanswerable']}",
-    'Refusals with the formula, cross-validated': f"{cv['formula_cross_validated']['refused_with_no_answer']} of {cv['formula_cross_validated']['no_answer']}",
-    'Refusals with the score alone': f"{cv['score_alone']['refused_with_no_answer']} of {cv['score_alone']['no_answer']}",
+    'Signed IRS videos in the library': f"{len(videos)}",
+    'Videos published in 2018 or earlier': f"{sum(v['published'] < '2019' for v in videos)}",
+    'Videos that can start at the matching moment': f"{len(videos) - len(no_times)}",
     'IRS written questions checked': f"{len(faq) + len(ita)}",
     'Of those, answered by a signed video': f"{has(faq) + has(ita)}",
-    'Signed test questions that reach the right video': f"{reach(si)} of {si['answerable']}",
-    'Keyword search, right video first on the same unseen questions': f"{kw['first']} of {kw['answerable']}",
-    'Keyword search returns a video when none answers': f"{kw['un_returns_something']} of {kw['unanswerable']}",
+    'Questions in the unseen test': f"{len(faq)}",
+    'Right video first on the unseen questions that have one': f"{un['first']} of {un['answerable']}",
+    'Keyword search, right video first on the same questions': f"{kw['first']} of {kw['answerable']}",
+    'Signed questions, right video first': f"{si['first']} of {si['answerable']}",
+    'Signed questions, right video in the first three': f"{si['top3']} of {si['answerable']}",
+    'Signed questions wrongly refused': f"{si['refused_wrongly']} of {si['answerable']}",
     'Keyword search, right video first on the signed questions': f"{kws['first']} of {kws['answerable']}",
-    'Handask, right video first on the signed questions': f"{si['first']} of {si['answerable']}",
-    'Same questions typed': f"{reach(ty)} of {ty['answerable']}",
+    'Same questions typed, right video first': f"{ty['first']} of {ty['answerable']}",
+    'Questions with no signed answer that Handask refuses': f"{f['refused_with_no_answer']} of {f['no_answer']}",
+    'Questions with a signed answer that it refuses by mistake': f"{f['refused_with_answer']} of {f['has_answer']}",
+    'Keyword search returns a video when none answers': f"{kw['un_returns_something']} of {kw['unanswerable']}",
 }
 rows = {m[1].strip(): m[2].strip() for m in re.finditer(r'^\| ([^|]+) \| ([^|]+) \|', T('devpost/sources.md'), re.M)}
 for name, value in facts.items():
     if rows.get(name) != value: bad.append(f'sources.md says "{rows.get(name)}" for "{name}", the files say "{value}"')
 for name, value in re.findall(r'^\| ([^|]+) \| ([^|]+) \|', T('README.md').split('## Results')[1].split('## Limits')[0], re.M):
     if name.strip() not in {'Claim', '---'} and facts.get(name.strip()) != value.strip(): bad.append(f'README.md says "{value}" for "{name}", the files say "{facts.get(name.strip())}"')
-lib = J('data/library.json')
-for text in (f"compares the question with {len(lib['passages'])} passages", f"has {len(videos)} videos in ASL"):
+for text in (f"compares the question with {len(lib['passages'])} passages", f"has {len(videos)} tax videos in ASL"):
     if text not in T('README.md'): bad.append(f'README.md should say "{text}"')
 for name in rows.keys() - facts.keys() - {'Claim', '---'}: bad.append(f'sources.md has a row nothing checks: "{name}"')
 
@@ -50,10 +49,9 @@ for name in rows.keys() - facts.keys() - {'Claim', '---'}: bad.append(f'sources.
 if gap['asked'] != len(faq) + len(ita): bad.append(f"data/gap.json counts {gap['asked']} questions, the keys hold {len(faq) + len(ita)}")
 if gap['signed'] != has(faq) + has(ita): bad.append(f"data/gap.json says {gap['signed']} are signed, the keys say {has(faq) + has(ita)}")
 
-# The refusal formula in the server must be the one that was measured.
-src = T('lib/match.ts'); f = cv['formula']
-live = [float(x) for x in re.search(r'REFUSE = \{ start: ([-\d.]+), score: ([-\d.]+), lead: ([-\d.]+), missing: ([-\d.]+), words: ([-\d.]+)', src).groups()]
-if live != [f['start'], f['score'], f['lead_over_third'], f['missing_words'], f['question_words']]: bad.append('the refusal numbers in lib/match.ts are not the ones in results/refusal_cv.json')
+# The rule the server uses must be the one that was measured.
+if J('data/rules.json')['refuse'] != cv['formula']: bad.append('data/rules.json is not the formula in results/refusal_cv.json')
+if any(v.get('expired') for v in videos if v['id'] in {i for q in J('data/written.json') for i in (q['videos'] or [])}): bad.append('an expired video is listed as an answer')
 
 # Every clip on the page must have been read back, and none that was read wrongly may be shipped.
 signs = J('data/signs.json')
@@ -63,7 +61,7 @@ for p in glob.glob('public/signs/*.mp4'):
 
 BANNED = {
     r'\bAI agent\b|\bagentic\b|\bour agent\b': 'nothing here is an agent',
-    r'\bthe first\b[^.]{0,40}\b(sign|ASL|Deaf)': 'being first cannot be shown',
+    r'\bthe first (?!three|two)[^.|]{0,40}\b(sign|ASL|Deaf)': 'being first cannot be shown',
     r'hearing[- ]impaired': 'use Deaf or hard of hearing',
     r'break(s|ing)? (down )?barriers': 'a phrase many Deaf readers object to',
     r'replac\w+ (an |the )?interpreter': 'Handask does not replace an interpreter',
