@@ -8,7 +8,7 @@ const { seal, open } = await import('../lib/ticket.ts');
 const { dailySeconds, tooMany } = await import('../lib/limits.ts');
 const { codes, hideNumbers, respell, unsaid, vocabulary } = await import('../lib/words.ts');
 const v = (id: string, score: number, unsaid: string[] = []) => ({ id, title: id, signer: null, seconds: 60, page: '', reviewed: '', published: '', start: null, score, unsaid, missing: unsaid.length, unnamed: false });
-const near = { other: () => 0.8, page: null, beside: () => null, signed: [], unsigned: () => false };
+const near = { other: () => 0.8, page: null, beside: () => null, signed: [], unsigned: () => false, top: 0 };
 
 test('the fingerspelled IRS read as Iris is put right', () => {
   assert.equal(tidy('Iris sent me a letter. What should I do?'), 'The IRS sent me a letter. What should I do?');

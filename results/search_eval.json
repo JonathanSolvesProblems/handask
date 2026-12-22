@@ -13,7 +13,7 @@
    "top3": 14,
    "refused_wrongly": 0,
    "unanswerable": 101,
-   "refused": 73,
+   "refused": 74,
    "not_read": 0,
    "rows": [
     {
@@ -266,7 +266,7 @@
     {
      "id": "faq014",
      "text": "I filed electronically and my tax return was rejected. What do I do now?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "hvq-NobNHOI",

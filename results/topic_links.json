@@ -1,8 +1,8 @@
 {
  "questions": 120,
- "right_page": 100,
- "wrong_page": 5,
+ "right_page": 98,
+ "wrong_page": 7,
  "no_link": 15,
  "off_topic": 40,
- "linked_for_nothing": 1
+ "linked_for_nothing": 2
 }

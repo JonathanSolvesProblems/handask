@@ -16,6 +16,7 @@ cv, gap = J('results/refusal_cv.json'), J('data/gap.json'); sure = next(r for r 
 un, si, ty = runs['faq, typed, unseen'], runs['ita, signed, no hint'], runs['ita, typed, seen']
 base = {(r['engine'], r['set']): r for r in J('results/baseline.json')['runs']}; kw, kws = base['titles and scripts', 'faq, typed'], base['titles and scripts', 'ita, signed']
 topics = J('data/topics.json')['topics']; tax = [t for t in topics if '/taxtopics/' in t['page']]; links = J('results/topic_links.json')
+new, now, pages, kwn = J('results/new_questions_frozen.json')['score'], J('results/new_questions.json')['score'], J('results/new_questions_pages.json')['pages'], base['titles and scripts', 'new, typed']
 has = lambda ks: sum(bool(k['answers']) and not k['disputed'] for k in ks)
 lib = J('data/library.json'); no_times = {p['v'] for p in lib['passages']} - {p['v'] for p in lib['passages'] if p['t'] is not None}; f = cv['formula_cross_validated']
 
@@ -25,8 +26,15 @@ facts = {
     'Videos that can start at the matching moment': f"{len(videos) - len(no_times)}",
     'IRS written questions checked': f"{len(faq) + len(ita)}",
     'Of those, answered by a signed video': f"{has(faq) + has(ita)}",
-    'Questions in the unseen test': f"{len(faq)}",
-    'Right video first on the unseen questions that have one': f"{un['first']} of {un['answerable']}",
+    'New questions with a signed answer, right video first': f"{new['first']} of {new['has_answer']}",
+    'New questions with a signed answer that Handask refuses by mistake': f"{new['refused_wrongly']} of {new['has_answer']}",
+    'New questions with no signed answer that Handask refuses': f"{new['refused']} of {new['no_answer']}",
+    'Keyword search on the same questions, right video first': f"{kwn['first']} of {kwn['answerable']}",
+    'Keyword search returns a video for those': f"{kwn['un_returns_something']} of {kwn['unanswerable']}",
+    'Written IRS pages it linked that both agents call right': f"{sum(p['labels'] == ['yes', 'yes'] for p in pages)} of {len(pages)}",
+    'The same 77 questions today': f"{now['refused']} of {now['no_answer']}",
+    'Of the 174, in the FAQ': f"{len(faq)}",
+    'Right video first on the FAQ questions that have one': f"{un['first']} of {un['answerable']}",
     'Keyword search, right video first on the same questions': f"{kw['first']} of {kw['answerable']}",
     'Keyword search, right video in the first three on the same questions': f"{kw['top3']} of {kw['answerable']}",
     'Signed questions, right video first': f"{si['first']} of {si['answerable']}",
@@ -52,7 +60,7 @@ for name, value in facts.items():
     if rows.get(name) != value: bad.append(f'sources.md says "{rows.get(name)}" for "{name}", the files say "{value}"')
 for name, value in re.findall(r'^\| ([^|]+) \| ([^|]+) \|', T('README.md').split('## Results')[1].split('## Limits')[0], re.M):
     if name.strip() not in {'Claim', '---'} and facts.get(name.strip()) != value.strip(): bad.append(f'README.md says "{value}" for "{name}", the files say "{facts.get(name.strip())}"')
-for text in (f"compares the question with {len(lib['passages'])} passages", f"which leaves {len(videos)} for Handask", f"compares the question with {len(topics)} IRS pages: the {len(tax)} Tax Topics, and {len(topics) - len(tax)} pages I added", f"it stops {cv['and_the_only_written_rule']['refused_with_no_answer'] - f['refused_with_no_answer']} more wrong videos", f"It knows {len(J('data/notices.json')['pages'])} letters and forms by number", f"were written by AI from the scripts, and {sum(q['group'] in ('out-gov', 'out-other') for q in J('eval/dev_questions.json'))} of those {f['by_set']['dev'][1]} are not about tax", f"Of the 50 questions it was surest about, the first video was wrong for {sure['wrong']}.", f"For {sum(f['by_set'][k][1] - f['by_set'][k][0] for k in ('faq', 'ita'))} of {sum(f['by_set'][k][1] for k in ('faq', 'ita'))} IRS questions with no signed answer", f"{sum(bool(v.get('caution')) and not v.get('expired') for v in videos)} others carry a note"):
+for text in (f"compares the question with {len(lib['passages'])} passages", f"which leaves {len(videos)} for Handask", f"compares the question with {len(topics)} IRS pages: the {len(tax)} Tax Topics, and {len(topics) - len(tax)} pages I added", f"Handask now refuses {now['refused']} of the {now['no_answer']}, with the same {now['first']} right", f"it stops {cv['and_the_only_written_rule']['refused_with_no_answer'] - f['refused_with_no_answer']} more wrong videos", f"It knows {len(J('data/notices.json')['pages'])} letters and forms by number", f"were written by AI from the scripts, and {sum(q['group'] in ('out-gov', 'out-other') for q in J('eval/dev_questions.json'))} of those {f['by_set']['dev'][1]} are not about tax", f"Of the 50 questions it was surest about, the first video was wrong for {sure['wrong']}.", f"For {sum(f['by_set'][k][1] - f['by_set'][k][0] for k in ('faq', 'ita'))} of {sum(f['by_set'][k][1] for k in ('faq', 'ita'))} IRS questions with no signed answer", f"{sum(bool(v.get('caution')) and not v.get('expired') for v in videos)} others carry a note"):
     if text not in T('README.md'): bad.append(f'README.md should say "{text}"')
 for name in rows.keys() - facts.keys() - {'Claim', '---'}: bad.append(f'sources.md has a row nothing checks: "{name}"')
 

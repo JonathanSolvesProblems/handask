@@ -13,17 +13,17 @@ export interface Answer { text: string; kind: 'found' | 'none'; results: Found[]
 
 /** Fitted by scripts/fit-refusal.py, which writes data/rules.json and reports the formula by cross-validation in results/refusal_cv.json. Below 0 means no video answers the question. */
 interface Rules { refuse: { start: number; score: number; other_topic: number; missing_words: number } }
-/** other: how close the question comes to a written Tax Topic that this video is not about. page: the closest topic, when it is close enough to link. beside: the same page, when the question is at least as close to it as to this video and the video is not already about it. signed: the videos both labelers found to be about that topic. unsigned: no video is about that topic, and the question is much closer to it than to the best video. */
-export interface Near { other(video: string): number; page: Written | null; beside(video: string, score: number): Written | null; signed: string[]; unsigned(score: number): boolean; top?: number }
+/** other: how close the question comes to a written Tax Topic that this video is not about. page: the closest topic, when it is close enough to link. beside: the same page, when the question is at least as close to it as to this video and the video is not already about it. signed: the videos both labelers found to be about that topic. unsigned: no video is about that topic, and the question is much closer to it than to the best video. top: how close that topic is. */
+export interface Near { other(video: string): number; page: Written | null; beside(video: string, score: number): Written | null; signed: string[]; unsigned(score: number): boolean; top: number }
 /** A video further away than this is not played or offered. No question that has a signed answer, typed or read well, came in below it. */
 export const NEAR_SCORE = 0.84;
 /** Two questions this close are about the same thing. Checked by eye on the practice questions: every pair above it was on topic. */
 export const SAME_QUESTION = 0.9;
 /** What the IRS's written questions tell about the videos only counts when the written question is closer than the closest video by this much. "I never got my W-2" is near "my W-2 is incorrect", but the video about a missing W-2 is nearer. */
 export const CLEARLY_CLOSER = 0.05;
-/** Below this, no written topic is linked. The line was chosen on 160 questions written for this, where it links the right page for 100 of 120, another one for 5, and one for 1 of the 40 that no page answers (results/topic_links.json). */
+/** Below this, no written topic is linked. The line was chosen on 160 questions written for this, where it links the right page for 98 of 120, another one for 7, and one for 2 of the 40 that no page answers (results/topic_links.json). */
 export const LINK_TOPIC = 0.87;
-/** When the closest page is about something no video covers, and it is closer than the best video by this much, the video would be wrong. "How much is the child tax credit?" then links the page instead of playing the one about day camp. On the 290 labeled questions this stops 4 more wrong videos and no right one. */
+/** When the closest page is about something no video covers, and it is closer than the best video by this much, the video would be wrong. "How much is the child tax credit?" then links the page instead of playing the one about day camp. On the 290 labeled questions this stops 5 more wrong videos and no right one. */
 export const ONLY_WRITTEN = 0.025;
 export const features = (r: Found[], near: Near) => ({ score: r[0]!.score, other_topic: near.other(r[0]!.id), missing_words: Math.min(r[0]!.missing, 5) });
 export function answerable(r: Found[], near: Near): boolean { const f = features(r, near), k = load().rules.refuse; return f.score >= NEAR_SCORE && k.start + k.score * f.score + k.other_topic * f.other_topic + k.missing_words * f.missing_words >= 0; }
@@ -95,7 +95,7 @@ export function decide(text: string, found: Found[], near: Near, same: Same | nu
   // "I got a CP14 notice" is close to every video about letters. A video that names another letter frightens, so one that names this letter goes first, or none plays.
   const inTitle = (r: Found) => codes(r.title).some((c) => codes(text).includes(c)), about = found.slice(0, 3).filter((r) => !r.unnamed).sort((a, b) => Number(inTitle(b)) - Number(inTitle(a))), ranked = about.length ? [...about, ...found.filter((r) => !about.includes(r))] : found;
 
-  const known = same && same.score - ranked[0]!.score >= CLEARLY_CLOSER ? same.videos : null, unsigned = same?.videos?.length === 0 && same.score >= ranked[0]!.score && ranked[0]!.missing > 0, written: Written | null = same ? { text: same.text, page: same.page, from: same.from, how: 'same' } : noticePage(text);
+  const known = same && same.score - ranked[0]!.score >= CLEARLY_CLOSER ? same.videos : null, unsigned = same?.videos?.length === 0 && same.score >= ranked[0]!.score && ranked[0]!.missing > 0, written: Written | null = same && same.score >= near.top ? { text: same.text, page: same.page, from: same.from, how: 'same' } : noticePage(text); // when a whole page is closer than the one written question, the page is linked instead
   if (known?.length) { const yes = ranked.filter((r) => known.includes(r.id)); return { text, kind: 'found', results: [...yes, ...ranked.filter((r) => !yes.includes(r))].slice(0, 3), written }; }
   if (vagueLetter(text)) return { text, kind: 'none', results: ranked.filter((r) => /letter|audit/i.test(r.title)).slice(0, 3), written, which: 'letter' };
   // The nearest written question has no signed answer, and the closest video never uses a word that matters here. "Student loan interest" is not "mortgage interest".

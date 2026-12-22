@@ -1,9 +1,9 @@
 {
  "made_by": "scripts/fit-refusal.py",
  "refuse": {
-  "start": -30.924,
-  "score": 75.1804,
-  "other_topic": -38.0878,
-  "missing_words": -0.6758
+  "start": -29.813,
+  "score": 74.5775,
+  "other_topic": -38.7461,
+  "missing_words": -0.6803
  }
 }
