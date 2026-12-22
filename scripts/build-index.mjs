@@ -1,8 +1,8 @@
 // Builds what the server searches: data/index.f32 (vectors), data/index.json (what each vector is) and data/videos.json (what the page shows).
-import fs from 'node:fs'; import { embed } from '../lib/embed.ts';
+import fs from 'node:fs'; import { embedAll } from './embed-saved.mjs';
 const lib = JSON.parse(fs.readFileSync('data/library.json', 'utf8')), ways = JSON.parse(fs.readFileSync('data/ways_to_ask.json', 'utf8'));
 const rows = [...lib.passages.map((p) => ({ v: p.v, k: 'p', t: p.t, x: `${lib.videos[p.v].title}. ${p.text}` })), ...lib.videos.map((v, i) => ({ v: i, k: 'p', t: 0, x: v.title })), ...lib.videos.flatMap((v, i) => ways[v.id].map((x) => ({ v: i, k: 'w', t: null, x })))];
-const vecs = []; for (let i = 0; i < rows.length; i += 16) vecs.push(...(await embed(rows.slice(i, i + 16).map((r) => r.x))));
+const vecs = await embedAll(rows.map((r) => r.x));
 const flat = new Float32Array(vecs.length * vecs[0].length); vecs.forEach((v, i) => flat.set(v, i * v.length));
 fs.writeFileSync('data/index.f32', Buffer.from(flat.buffer));
 fs.writeFileSync('data/index.json', JSON.stringify({ model: 'Xenova/gte-small q8', dims: vecs[0].length, rows: rows.map((r) => [r.v, r.k, r.t]) }));

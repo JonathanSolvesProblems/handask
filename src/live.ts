@@ -1,12 +1,13 @@
 import { withDuration } from './webm.ts';
 
 // One live reading session. Video goes from this browser straight to Sign-Speak over WebRTC.
-// The Handask server only passes the connection details. It sees video only in recordSigning(), the way in when both live places are taken.
+// The Handask server only passes the connection details. It sees video only in readFile(), the way in when no live call opens.
 export interface Segment { id: string; text: string }
 export interface Reading { text: string; confidence: number | null; segments: Segment[]; ms: number }
 export interface LiveEvents { onReady?: () => void; onWaiting?: () => void; onSigning?: (on: boolean) => void; onWords?: (text: string) => void }
 export type LiveFailure = 'live_closed' | 'busy' | 'too_many' | 'no_connection' | 'nothing_seen' | 'not_read';
-export class LiveError extends Error { reason: LiveFailure; constructor(reason: LiveFailure) { super(reason); this.reason = reason; } }
+/** file: the recording that could not be read, so it can be sent again. It stays in the browser. */
+export class LiveError extends Error { reason: LiveFailure; file?: Blob; constructor(reason: LiveFailure) { super(reason); this.reason = reason; } }
 
 const post = async (body: object): Promise<Record<string, unknown>> => {
   const r = await fetch('/api/live', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
@@ -91,32 +92,43 @@ export const canRecord = () => recordKind() !== undefined;
 /** 28 seconds at 1 Mbps stays under what the server accepts. */
 export const RECORD_MS = 28_000;
 
-/** The way in when both live places are taken, or when a network blocks live video. The recording goes through the Handask server, which passes it on and does not keep it. */
-export function recordSigning(stream: MediaStream, onSent?: () => void): LiveCall {
-  const rec = new MediaRecorder(stream, { mimeType: recordKind(), videoBitsPerSecond: 1_000_000 }), chunks: Blob[] = [];
+/** Sends a finished video file and waits for the reading. A failed one is sent once more by itself. If that fails too, the error carries the file, so nobody has to sign again. The file goes through the Handask server, which passes it on and does not keep it. */
+export function readFile(file: Blob): LiveCall {
   let over = false, resolve!: (r: Reading) => void, reject!: (e: unknown) => void;
-  const result = new Promise<Reading>((a, b) => { resolve = a; reject = b; });
-  const stop = () => { if (rec.state !== 'inactive') rec.stop(); }, limit = setTimeout(stop, RECORD_MS);
+  const result = new Promise<Reading>((a, b) => { resolve = a; reject = b; }), began = performance.now();
   const ask = async (path: string, init?: RequestInit) => {
     const r = await fetch('/api/recording' + path, init).catch(() => null), j = (await r?.json().catch(() => null)) as { job?: string; status?: string; text?: string; confidence?: number | null; segments?: Segment[]; error?: string } | null;
     if (!r?.ok || !j) throw new LiveError(j?.error === 'live_closed' || j?.error === 'too_many' ? j.error : 'not_read');
     return j;
   };
-  const began = performance.now(); let length = 0;
   const read = async (): Promise<Reading> => {
-    const asked = performance.now(), type = rec.mimeType.split(';')[0]!, file = withDuration(new Uint8Array(await new Blob(chunks).arrayBuffer()), length);
-    const { job } = await ask('', { method: 'POST', headers: { 'Content-Type': type }, body: new Blob([file as BlobPart], { type }) });
-    for (let i = 0; i < 4 && !over; i++) { // the server waits up to 20 seconds each time
-      const j = await ask(`?job=${encodeURIComponent(job!)}`);
-      if (j.status === 'done') { if (!j.text) throw new LiveError('nothing_seen'); return { text: j.text, confidence: j.confidence ?? null, segments: j.segments ?? [], ms: Math.round(performance.now() - asked) }; }
-      if (j.status === 'failed') break;
+    const { job } = await ask('', { method: 'POST', headers: { 'Content-Type': file.type }, body: file });
+    for (let i = 0, lost = 0; i < 4 && !over; i++) { // the server waits up to 20 seconds each time
+      const j = await ask(`?job=${encodeURIComponent(job!)}`).catch(async (e: unknown) => { if (lost++) throw e; await new Promise((r) => setTimeout(r, 1000)); return null; }); // one dropped request is not a failed reading
+      if (j?.status === 'done') { if (!j.text) throw new LiveError('nothing_seen'); return { text: j.text, confidence: j.confidence ?? null, segments: j.segments ?? [], ms: Math.round(performance.now() - began) }; }
+      if (j?.status === 'failed') break;
     }
     throw new LiveError('not_read');
   };
+  const failed = (e: unknown) => e instanceof LiveError && e.reason === 'not_read' && !over;
+  read().catch((e: unknown) => { if (failed(e)) return read(); throw e; }).then(resolve, (e: unknown) => { if (failed(e)) (e as LiveError).file = file; reject(e); });
+  return { result, start: () => undefined, done: () => undefined, cancel: () => { if (over) return; over = true; reject(new LiveError('nothing_seen')); } };
+}
+
+/** The way in when both live places are taken, or when a network blocks live video. */
+export function recordSigning(stream: MediaStream, onSent?: () => void): LiveCall {
+  const rec = new MediaRecorder(stream, { mimeType: recordKind(), videoBitsPerSecond: 1_000_000 }), chunks: Blob[] = [], began = performance.now();
+  let over = false, sent: LiveCall | null = null, resolve!: (r: Reading) => void, reject!: (e: unknown) => void;
+  const result = new Promise<Reading>((a, b) => { resolve = a; reject = b; });
+  const stop = () => { if (rec.state !== 'inactive') rec.stop(); }, limit = setTimeout(stop, RECORD_MS);
   rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
-  rec.onstop = () => { clearTimeout(limit); length = performance.now() - began; if (over) return; onSent?.(); read().then(resolve, reject); };
+  rec.onstop = async () => {
+    clearTimeout(limit); const ran = performance.now() - began; if (over) return; onSent?.();
+    const type = rec.mimeType.split(';')[0]!, file = withDuration(new Uint8Array(await new Blob(chunks).arrayBuffer()), ran); if (over) return;
+    sent = readFile(new Blob([file as BlobPart], { type })); sent.result.then(resolve, reject);
+  };
   rec.start(1000);
-  return { result, start: () => undefined, done: stop, cancel: () => { if (over) return; over = true; stop(); reject(new LiveError('nothing_seen')); } };
+  return { result, start: () => undefined, done: stop, cancel: () => { if (over) return; over = true; stop(); sent?.cancel(); reject(new LiveError('nothing_seen')); } };
 }
 
 /** Feed a recorded clip through the same live path a camera uses. */

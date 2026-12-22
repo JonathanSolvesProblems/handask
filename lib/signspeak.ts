@@ -46,7 +46,8 @@ export async function sendRecording(bytes: Uint8Array, mime_type: string): Promi
 }
 export interface RecordingReading { status: 'reading' | 'done' | 'failed'; text: string; confidence: number | null; segments: { id: string; text: string }[] }
 export async function recordingReading(id: string): Promise<RecordingReading> {
-  const j = (await (await call('GET', `/sign/translations/${encodeURIComponent(id)}`)).json()) as { status: string; text?: string | null; confidence?: number | null; segments?: { id: string; text: string }[] | null };
+  const j = (await (await call('GET', `/sign/translations/${encodeURIComponent(id)}`)).json()) as { status: string; text?: string | null; confidence?: number | null; segments?: { id: string; text: string }[] | null; error?: { code?: string; message?: string } | null };
+  if (j.error) console.error('sign-speak could not read a recording:', j.error.code, j.error.message); // about the file, never about what was signed
   return { status: j.status === 'completed' ? 'done' : j.status === 'queued' || j.status === 'in_progress' ? 'reading' : 'failed', text: j.text?.trim() ?? '', confidence: j.confidence ?? null, segments: (j.segments ?? []).map(({ id, text }) => ({ id, text })) };
 }
 

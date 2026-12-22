@@ -8,7 +8,7 @@ const { seal, open } = await import('../lib/ticket.ts');
 const { dailySeconds, tooMany } = await import('../lib/limits.ts');
 const { codes, hideNumbers, respell, unsaid, vocabulary } = await import('../lib/words.ts');
 const v = (id: string, score: number, unsaid: string[] = []) => ({ id, title: id, signer: null, seconds: 60, page: '', reviewed: '', published: '', start: null, score, unsaid, missing: unsaid.length, unnamed: false });
-const near = { other: () => 0.8, page: null };
+const near = { other: () => 0.8, page: null, beside: () => null, signed: [] };
 
 test('the fingerspelled IRS read as Iris is put right', () => {
   assert.equal(tidy('Iris sent me a letter. What should I do?'), 'The IRS sent me a letter. What should I do?');
@@ -28,7 +28,7 @@ test('a written question that is only nearby does not overrule a good video, but
 test('when the labelers disagreed, the search decides', () => assert.equal(decide('q', [v('a', 0.93), v('b', 0.9), v('c', 0.8)], near, same(null)).kind, 'found'));
 test('a weak match for a real question is refused, and the nearest topics are kept', () => {
   const weak = (id: string, score: number) => ({ ...v(id, score), missing: 2 });
-  const a = decide('How do I get a new passport before my trip in June', [weak('a', 0.846), weak('b', 0.843), weak('c', 0.836)], { other: () => 0.85, page: null });
+  const a = decide('How do I get a new passport before my trip in June', [weak('a', 0.846), weak('b', 0.843), weak('c', 0.836)], { ...near, other: () => 0.85 });
   assert.equal(a.kind, 'none'); assert.deepEqual(a.results.map((r) => r.id), ['a', 'b']);
 });
 test('a ticket opens once sealed, and not when expired or changed', () => {
@@ -89,7 +89,7 @@ test('letters and forms are read by number, amounts and dates are not', () => {
   for (const [q, want] of same) assert.deepEqual(codes(q), want, q);
 });
 test('a letter no video names gets its own IRS page, never a video about another letter', async () => {
-  for (const [q, page] of [['I got a CP14 notice', 'cp14-notice'], ['I got a CP05 letter', 'cp05-notice'], ['What is a 1099-K?', 'form-1099-k'], ['I got letter 5071C', '']] as const) { const a = await match(q); assert.equal(a.kind, 'none', q); assert.ok((a.written?.page ?? '').includes(page), q); }
+  for (const [q, page] of [['I got a CP14 notice', 'cp14-notice'], ['I got a CP05 letter', 'cp05-notice'], ['What is a 1099-K?', 'form-1099-k'], ['I got letter 5071C', 'cp5071']] as const) { const a = await match(q); assert.equal(a.kind, 'none', q); assert.ok((a.written?.page ?? '').includes(page), q); }
   assert.match((await match('I got a CP2000 letter')).results[0]!.title, /CP2000/);
 });
 test('a question about something the IRS only wrote about gets that page, even when a video plays', async () => {
@@ -97,3 +97,19 @@ test('a question about something the IRS only wrote about gets that page, even w
   assert.equal((await match('how do I deduct my hearing aids')).kind, 'none');
 });
 test('questions that have nothing to do with tax are refused', async () => { for (const q of ['How do I renew my passport?', 'How do I register to vote?', 'Someone hacked my Facebook', 'What is the best pizza place near me?']) assert.equal((await match(q)).kind, 'none', q); });
+test('a recording says it is as long as its last frame, however long the recorder ran', () => {
+  const id = (...x: number[]) => x, unknown = [0x01, 255, 255, 255, 255, 255, 255, 255], frame = (at: number) => [...id(0xa3), 0x85, 0x81, at >> 8, at & 255, 0x80, 0x00];
+  const scale = [...id(0x2a, 0xd7, 0xb1), 0x83, 0x0f, 0x42, 0x40], info = [...id(0x15, 0x49, 0xa9, 0x66), 0x80 | scale.length, ...scale];
+  const cluster = (at: number, ...frames: number[]) => [...id(0x1f, 0x43, 0xb6, 0x75), ...unknown, ...id(0xe7), 0x82, at >> 8, at & 255, ...frames.flatMap(frame)];
+  const file = new Uint8Array([0x1a, 0x45, 0xdf, 0xa3, 0x80, 0x18, 0x53, 0x80, 0x67, ...unknown, ...info, ...cluster(0, 0, 500, 990), ...cluster(1000, 0, 700)]);
+  const out = withDuration(file, 9_999), d = out.findIndex((x, i) => x === 0x44 && out[i + 1] === 0x89);
+  assert.equal(new DataView(out.buffer).getFloat64(d + 3), 1733); // 1000 + 700, and one frame
+});
+test('a letter with no number gets the question which letter, never a guess', async () => {
+  for (const q of ['I got a letter from the IRS. What do I do?', 'LETTER IRS SEND ME WHY', 'Iris letter came']) { const a = await match(q); assert.equal(a.which, 'letter', q); assert.equal(a.kind, 'none', q); assert.ok(a.results.length && a.written, q); }
+  for (const q of ['I got a CP2000 letter', 'I got a letter that says I owe money', 'I got a letter from the IRS. Is it real?']) assert.equal((await match(q)).which, undefined, q);
+});
+test('fixing a return that was sent plays the video about that, not tips to avoid errors', async () => { for (const q of ['I made a mistake on my taxes. How do I fix it?', 'WRONG TAX FIX HOW', 'How do I change my tax return after I sent it?']) assert.equal((await match(q)).results[0]!.title, 'Amending a return', q); });
+test('asking for an interpreter does not play training for interpreters', async () => assert.equal((await match('Can the IRS give me an ASL interpreter?')).results[0]!.title, 'IRS tax help for people with disabilities'));
+test('an ordinary word is not offered as a misspelling, and a long number does not hide the question', async () => { assert.equal((await match('Do I pay tax on money my mother gave me?')).maybe, undefined); const a = await match('My SSN is 123-45-6789 where is my refund'); assert.equal(a.kind, 'found'); assert.match(a.results[0]!.title, /refund/i); });
+test('a note about what changed always says where the IRS says so', () => { for (const x of JSON.parse(readFileSync('data/videos.json', 'utf8')) as { title: string; caution?: string; now?: string }[]) if (x.now) { assert.ok(x.caution, x.title); assert.match(x.now, /^https:\/\/www\.irs\.gov\//, x.title); } });

@@ -1,7 +1,7 @@
 {
  "source": "https://www.irs.gov/taxtopics",
  "read": "2026-12-22",
- "how": "Two labelers read the 71 scripts and each topic separately. videos: named by both. An empty list means neither found one, null means they disagreed.",
+ "how": "Two labelers read the 71 scripts and each topic separately. videos: named by both. An empty list means neither found one, null means they disagreed. ways: everyday questions for the topic, written by an AI that saw only the titles and first lines, plus the abbreviation in the title.",
  "topics": [
   {
    "title": "IRS services – Volunteer tax assistance, outreach programs and identity theft",
@@ -19,6 +19,10 @@
     "Low Income Taxpayer Clinics Low Income Taxpayer Clinics (LITCs) are independent from the IRS and the Taxpayer Advocate Service . LITCs represent individuals whose income is below a certain level and who need to resolve tax problems with the IRS. LITCs can represent taxpayers in audits, appeals, and tax collection disputes before the IRS and in court. In addition, LITCs can provide information about taxpayer rights and responsibilities in different",
     "When the preparation of a return or returns is necessary to resolve a dispute with the IRS, an LITC can prepare the return. A taxpayer's decision to obtain representation from an LITC won't result in the IRS giving preferential treatment in handling the taxpayer's dispute.",
     "For more information or to find an LITC near you, see Low Income Taxpayer Clinics (LITC) or IRS Publication 4134, Low Income Taxpayer Clinic List PDF . Identity theft See Identity theft central for additional information."
+   ],
+   "ways": [
+    "Where can I get my taxes done for free?",
+    "TAX HELP FREE, WHERE?"
    ]
   },
   {
@@ -32,6 +36,10 @@
     "Telephone assistance for the deaf and hard of hearing is available for individuals with TTY/TDD equipment. TTY/TDD users may call 800-829-4059 (see telephone assistance for hours of operation) to ask tax questions or to order IRS forms and publications. The IRS welcomes calls via your choice of relay. Deaf or hard of hearing taxpayers using a relay service may call any of our toll-free numbers.",
     "Visit our Accessibility page for a current list of accessible tax products available by download. If you prefer printed tax products instead, such as hardcopy Braille or large print, you may call us at 800-TAX-FORM ( 800-829-3676 ). For information on electing to receive correspondence in the alternative format of your choice, refer to Form 9000, Alternative Media Preference and Information about the Alternative Media Center .",
     "We also offer YouTube videos in American Sign Language (ASL) . For additional information on these subjects and other areas that may affect persons with disabilities, refer to Publication 907, Tax Highlights for Persons with Disabilities and Publication 3966, Living and Working with Disabilities PDF (in Spanish PDF )."
+   ],
+   "ways": [
+    "I'm disabled and can't do my taxes, who helps?",
+    "ME DISABLED, TAX HELP WHERE?"
    ]
   },
   {
@@ -42,6 +50,10 @@
    ],
    "passages": [
     "Please visit the Small business and self-employed tax center page. Our website provides extensive tax information, online tools, and resources especially for persons operating a small business. We offer an array of educational products that you can view or order online at your convenience, night or day. Additionally, our site features an online classroom with video streaming of several of our multimedia educational products; see Small business online learning ."
+   ],
+   "ways": [
+    "Where does a new shop owner learn about taxes?",
+    "SMALL BUSINESS MINE, TAX LEARN WHERE?"
    ]
   },
   {
@@ -55,6 +67,10 @@
     "In June 2014, the IRS adopted a Taxpayer Bill of Rights that lists rights that already existed in the tax code, putting them in simple language and grouping them into ten fundamental rights that you and every taxpayer have when dealing with the IRS. In December 2015, Congress specified that IRS employees are responsible for being familiar with and acting in accord with taxpayer rights. Refer to IRC § 7803(a)(3).",
     "TAS has at least one office in every state, the District of Columbia, and Puerto Rico. If you need TAS's help and qualify, download Form 911 PDF , call your Local Taxpayer Advocate , or call us toll-free at 877-777-4778 .",
     "TAS also handles large-scale or systemic problems that affect many taxpayers. If you know of one of these broad issues, please report it to TAS through Systemic Advocacy: Report a systemic issue . Be sure to not include any personal taxpayer information such as a taxpayer identification number."
+   ],
+   "ways": [
+    "The IRS isn't fixing my problem, who can stand up for me?",
+    "IRS NOT HELP, WHO MY SIDE?"
    ]
   },
   {
@@ -65,6 +81,10 @@
     "The tax code provides some special benefits for active members of the U.S. Armed Forces and certain benefits for individuals serving in combat zones. For more information on the various tax benefits available to members of the U.S. Armed Forces, please refer to Publication 3, Armed Forces' Tax Guide . For federal tax purposes, the U.S. Armed Forces includes commissioned officers, warrant officers, and enlisted personnel in all regular and",
     "If you served in a combat zone or a qualified hazardous duty area as a member of the U.S. Armed Forces or as a civilian serving in support of such forces, you may be eligible for postponed deadlines for filing tax returns, paying taxes, filing claims for refund, and doing certain other tax-related acts. For details, see Publication 3 .",
     "For more information, see Tax information for members of the military ."
+   ],
+   "ways": [
+    "I'm serving in the army, do I get tax breaks?",
+    "ME SOLDIER, TAX SPECIAL HAVE?"
    ]
   },
   {
@@ -79,6 +99,10 @@
     "Detailed information can be found in Revenue Procedure 2018-58 PDF and Treasury Regulation 301.7508A-1 . Disaster-related casualty losses Taxpayers can claim disaster losses on their federal tax return. Taxpayers can claim personal property losses not covered by insurance or another type of reimbursement. See Publication 547, Casualties, Disasters and Thefts .",
     "Taxpayers claiming a loss attributable to a federally declared disaster on Form 4684 Casualty and Thefts must check the box on SECTION A and include the Federal Emergency Management Agency (FEMA ) DR or EM four-digit declaration number (for example, DR-4832 for the Tennessee Tropical Storm Helene).",
     "Publication 584, Casualty, Disaster, and Theft Loss Workbook (Personal-Use Property) Publication 584-B, Business Casualty, Disaster, and Theft Loss Workbook Publication 3067, IRS Disaster Assistance PDF Disaster assistance and emergency relief for individuals and businesses Current Disasters Reconstructing Records after a Natural Disaster or Casualty Loss"
+   ],
+   "ways": [
+    "A hurricane hit my county, can I get more time from the IRS?",
+    "FLOOD MY TOWN, IRS HELP?"
    ]
   },
   {
@@ -91,6 +115,10 @@
     "Appeals conferences are informal meetings. You may represent yourself, or have an attorney, certified public accountant, or other individual authorized to practice before Appeals represent you. For more information, see Circular No. 230, Regulations Governing Practice Before the Internal Revenue Service PDF . If you don't reach an agreement with the Appeals or Settlement Officer or you don't wish to appeal within the IRS, you may appeal certain actions through",
     "For further information on Appeals and information on how to stop interest from accruing on any anticipated liability, refer to Publication 5, Your Appeal Rights and How to Prepare a Protest If You Don't Agree PDF and Publication 556, Examination of Returns, Appeal Rights and Claims for Refund . You can also refer to Publication 1660, Collection Appeal Rights PDF and Publication 1, Your Rights as a Taxpayer . Visit",
     "Get the latest Appeals news, information, and settlement guidelines by following the IRS and IRS Tax Professionals accounts as well."
+   ],
+   "ways": [
+    "I disagree with the IRS, can someone else review it?",
+    "IRS DECIDE WRONG, FIGHT HOW?"
    ]
   },
   {
@@ -104,6 +132,10 @@
     "Your name, address (including ZIP Code), birthdate and taxpayer identification number Your employer/payer's name, address (including ZIP Code) and, if available, an employer identification number (EIN) The IRS will contact the employer/payer for you and request they send you or make available to you the missing or corrected form. The IRS will also send you a Form 4852, Substitute for Form W-2, Wage and Tax Statement, or Form 1099-R, Distributions",
     "If you don't receive the missing or corrected form in sufficient time to file your tax return, you may use Form 4852 to complete your return. Estimate your wages or the payments made to you and any taxes withheld and report them on Form 4852. For situations involving qualified overtime compensation and qualified tips, Form 4852 cannot be used to determine the deductible amount of qualified overtime compensation (see Q22",
     "If you receive the missing or corrected Form W-2 or Form 1099-R after you file your return and the information differs from your estimates, you must file Form 1040-X, Amended U.S. Individual Income Tax Return . For additional information on filing an amended return, see Topic no. 308 and Should I file an amended return?"
+   ],
+   "ways": [
+    "My job never sent my year-end pay paper, what now?",
+    "W2 NOT COME, DO WHAT?"
    ]
   },
   {
@@ -115,6 +147,10 @@
     "By phone – You can also order forms and publications by calling 800-TAX-FORM ( 800-829-3676 ). To expedite your call, make a list of what you need before you call. If a product isn't available when you place your order, we'll send it as soon as it becomes available. There is no need to place another order.",
     "If you call or write to order forms, please request items by their form or publication number, not by their titles. You should receive your order within 10-15 business days. In person – Libraries may carry some forms during filing season and can also assist in printing tax forms from our website year-round. Local IRS offices carry limited numbers of commonly requested forms, such as Form 1040, U.S. Individual Income",
     "Accessible IRS tax products – Check Accessible forms and publications for accessible versions for people with disabilities."
+   ],
+   "ways": [
+    "How do I get blank IRS papers mailed to me?",
+    "BLANK TAX PAPER, GET WHERE?"
    ]
   },
   {
@@ -127,6 +163,10 @@
     "The tax return and account transcripts are also available by calling 800-908-9946 and following the prompts. Copy of your tax return To get a complete copy of a previously filed tax return, along with all attachments (including Form W-2), submit Form 4506, Request for Copy of Tax Return . Refer to the form for instructions and for the processing fee.",
     "If you're a taxpayer impacted by a federally declared disaster, the IRS waives the usual fees and expedites requests for copies of tax returns for people who need them to apply for disaster-related benefits or to file amended returns claiming disaster-related losses; see Publication 3067, IRS Disaster Assistance – Federally Declared Disaster Area PDF . For additional information about tax relief in disaster situations , refer to Topic no. 107",
     "To request a copy of a fraudulent tax return, when someone else used your name and Social Security number as a primary or secondary filer to file the return without your permission, use Form 4506-F, Identity Theft Victim's Request for Copy of Fraudulent Tax Return PDF . For more information, see the instructions in Form 4506-F and Instructions for requesting copy of fraudulent returns ."
+   ],
+   "ways": [
+    "How can I get a copy of last year's taxes?",
+    "OLD TAX PAPER MINE, COPY HOW?"
    ]
   },
   {
@@ -142,6 +182,10 @@
     "Include your SSN (and the name and SSN of your spouse if you filed a joint return) in any correspondence with the IRS. By phone You may also call us to inform us that your address is changing. Tell us you're changing your address by providing us your:",
     "Old and new addresses Social Security number, individual taxpayer identification number, or employer identification number We may request additional information to verify your identity. Employment tax returns If the change of address relates to an employment tax return, the IRS issues confirmation notices (Notices 148A and 148B ) for the change to both the new and former address.",
     "Generally, it takes 45-days for a change of address request to be fully processed."
+   ],
+   "ways": [
+    "I moved, how do I tell the IRS?",
+    "ME MOVE, IRS TELL HOW?"
    ]
   },
   {
@@ -157,6 +201,10 @@
     "If you're filing your tax return electronically, you have the option of paying by electronic debit of your bank account using the electronic funds withdrawal option. You'll need to know your account number and your financial institution's routing number. You can check with your financial institution to make sure they allow electronic withdrawals and to get the correct routing and account numbers.",
     "For detailed information on paying your taxes through Your online account , by credit or debit card or digital wallet , Direct Pay , cash , or other electronic payment methods, see Make a payment . If you’re unable to pay electronically , please refer to Pay by check or money order .",
     "Don't wait in line, pay online . However, if you decide to pay in person at an IRS office , keep the date-stamped receipt as part of your records. For additional information, refer to Publication 17, Your Federal Income Tax ."
+   ],
+   "ways": [
+    "What are the ways to send the IRS my money?",
+    "TAX PAY ONLINE, HOW?"
    ]
   },
   {
@@ -167,6 +215,10 @@
     "You can use your online account for individuals to request your wage and income transcript. It shows the data reported to us on information returns such as Forms W-2, Form 1099 series, Form 1098 series, and Form 5498 series; however, state or local information isn't included with the Form W-2 information. These transcripts are available for the past ten tax years, but information for the currently-processing tax year may not",
     "We only retain actual copies of Form W-2, Wage and Tax Statement when attached to your paper tax return. The only way to get an actual copy of your Form W-2 from us is to order a copy of the entire return by using Form 4506, Request for Copy of Tax Return and paying a $30 fee for each return requested. Copies of Forms 1040, 1040-A, and 1040-EZ are generally",
     "The Social Security Administration (SSA) can provide a microprint copy of Form W-2 to the Number Holder (NH) or legal representative(s). This copy is free of charge so long as it is used to help resolve an SSA program-related matter, such as an earnings discrepancy in connection with the processing of a Title II and/or Title XVI claim or an SSA or NH initiated earnings investigation. But there is a"
+   ],
+   "ways": [
+    "How can I see what my employers reported from years ago?",
+    "OLD W2 LOST, GET HOW?"
    ]
   },
   {
@@ -181,6 +233,10 @@
     "Write on the check/money order: “Payment of Erroneous Refund,” the tax period for which the refund was issued, the account type ((IMF) individual or (BMF) Business) and your taxpayer identification number (Social Security number, employer identification number, or individual taxpayer identification number).",
     "Include a brief explanation of the reason for returning the refund. Cashing an erroneous refund check may result in interest due to the IRS. If your refund was a direct deposit: Contact the Automated Clearing House (ACH) department of the bank/financial institution where the direct deposit was received and have them return the refund to the IRS.",
     "Call the IRS toll-free at 800-829-1040 (individual) or 800-829-4933 (business) (see telephone assistance for hours of operation) to explain why the direct deposit is being returned. Interest may accrue on the erroneous refund. When the amount of the refund (paper check or direct deposit) is different than what was expected, indicating the IRS changed the amount, a notice explaining the adjustment is mailed to your address of record. Please review"
+   ],
+   "ways": [
+    "The IRS sent me too much money, how do I give it back?",
+    "REFUND TOO MUCH, RETURN HOW?"
    ]
   },
   {
@@ -196,6 +252,10 @@
     "If you can't full pay under an installment agreement, you may apply for an offer in compromise (OIC). An OIC is an agreement between a taxpayer and the IRS that resolves a taxpayer's tax liability by payment of an agreed upon reduced amount. Before an offer can be considered, you must have filed all tax returns, have received a bill for at least one tax debt included on the offer,",
     "If you need more time to pay, you may ask that we delay collection and report your account as currently not collectible. If the IRS determines that you can't pay any of your tax debt due to a financial hardship, the IRS may temporarily delay collection by reporting your account as currently not collectible until your financial condition improves. Being currently not collectible does not mean the debt goes away.",
     "If you're a member of the Armed Forces, you may be able to defer payment. See Publication 3, Armed Forces' Tax Guide . It's important to contact us and make arrangements to pay the tax due voluntarily. If you don't contact us, we may take action to collect the taxes."
+   ],
+   "ways": [
+    "What happens if I never pay my tax bill?",
+    "TAX NOT PAY, HAPPEN WHAT?"
    ]
   },
   {
@@ -215,6 +275,10 @@
     "If you’re unable to pay electronically , please refer to Pay by check or money order . If you can't pay in full, you should pay as much as possible to reduce the accrual of interest and penalties on your account. Please refer to Topic no. 158 for information needed to ensure proper credit of your payment. You should consider financing the full payment of your tax liability through loans,",
     "Short-term payment plans (up to 180 days) If you can't pay in full immediately, you may qualify for additional time --up to 180 days-- to pay in full. There's no fee for this short-term payment plan. However, interest and any applicable penalties continue to accrue until your liability is paid in full. Individuals may be able to set up a short-term payment plan by using the Online Payment Agreement application",
     "Long-term payment plans (installment agreements) If you're not able to pay your balance in full immediately or within 180 days, you may qualify for a monthly payment plan (installment agreement) that lets you make a series of monthly payments over time. Different types of long-term payment plans are available depending on your situation."
+   ],
+   "ways": [
+    "I can't afford my tax bill, can I pay monthly?",
+    "TAX BIG, CAN PAY SLOW?"
    ]
   },
   {
@@ -230,6 +294,10 @@
     "When submitting an OIC based on doubt as to collectibility or effective tax administration, a taxpayer must use the most current version of Form 656, Offer in Compromise , and also submit Form 433-A (OIC), Collection Information Statement for Wage Earners and Self-Employed Individuals, and/or Form 433-B (OIC), Collection Information Statement for Businesses. If you are an individual taxpayer, you may also file your offer via Individual Online Account .",
     "In general, a taxpayer must submit an application fee for the amount stated on Form 656. However, there are two exceptions to this requirement: First, no application fee is required if the OIC is based on doubt as to liability.",
     "Second, no fee is required if the taxpayer is an individual (not a corporation, partnership, or other entity) who qualifies for the low-income taxpayer exception. There are two ways to qualify for this exception. The first is that the individual's adjusted gross income, as determined for the most recent taxable year for which such information is available, falls at or below 250 percent of the poverty guidelines published by the"
+   ],
+   "ways": [
+    "Can the IRS accept less than what I owe?",
+    "TAX OWE, PAY LESS CAN?"
    ]
   },
   {
@@ -243,6 +311,10 @@
     "How is the penalty calculated? When a check or other commercial payment instrument the IRS receives for payment of taxes doesn't clear the bank, a penalty of 2 percent of the amount of the check or other commercial payment instrument generally applies. However, if the amount of the check or other commercial payment instrument is less than $1,250, the penalty is $25 or the amount of the check or other",
     "The IRS can abate (remove) this penalty in certain circumstances. You may request penalty abatement by providing an explanation or evidence that it was reasonable to expect that the payment would be honored. You must make this request in writing, and should only do it after you've received the Letter 608C notifying you of a penalty assessment.",
     "A dishonored check penalty isn't assessed on checks or other payment instruments for which you placed a stop payment order. If you're assessed a penalty, please send a copy of the stop payment request along with your penalty relief request to the service center address listed on your Letter 608C."
+   ],
+   "ways": [
+    "My check to the IRS bounced, what now?",
+    "CHECK BOUNCE IRS, DO WHAT?"
    ]
   },
   {
@@ -251,6 +323,10 @@
    "videos": [],
    "passages": [
     "The IRS provides guidance for the approval and acceptance of computer-prepared and computer-generated tax forms that individual taxpayers and tax practitioners file. If you want to produce your own version of a tax form, you should first obtain a copy of Publication 1167, General Rules and Specifications for Substitute Forms and Schedules . This document describes the general requirements for designing and submitting all such forms for approval and is"
+   ],
+   "ways": [
+    "Can I design and print my own version of IRS forms?",
+    "TAX FORM MYSELF MAKE, ALLOWED?"
    ]
   },
   {
@@ -268,6 +344,10 @@
     "Avoid tax return preparers who base their fees on a percentage of the refund or who offer to deposit all or part of your refund into their financial accounts. Ensure you use a preparer with a PTIN. Paid tax return preparers must have a PTIN to prepare all or substantially all of a tax return.",
     "Use a reputable tax professional who enters his or her PTIN on the tax return, signs the tax return, and provides you a copy of the return (as required). Consider whether the individual or firm will be around for months or years after filing the return to answer questions about the preparation of the tax return.",
     "Never sign a blank tax form. Good preparers will ask to see your records and receipts. They'll also ask questions to figure things like the total income, tax deductions and credits. Check the preparer’s history. Taxpayers can ask the local Better Business Bureau about the preparer."
+   ],
+   "ways": [
+    "How do I pick a good person to do my taxes?",
+    "TAX PERSON HIRE, CHOOSE HOW?"
    ]
   },
   {
@@ -281,6 +361,10 @@
     "Generally, you may e-file your tax return even if you're required to submit certain paper forms or supporting documents. Use Form 8453, U.S. Individual Income Tax Transmittal for an IRS e-file Return to transmit required paper forms or supporting paper documents.",
     "The IRS advises keeping a copy of your tax return and Form 8879 for your records. It may assist with electronically signing your next year's e-file return. If you need a copy or a transcript of your return, refer to Topic no. 156 for assistance.",
     "Refer to Self-select PIN method for Forms 1040 and 4868 Modernized e-File (MeF) for additional considerations."
+   ],
+   "ways": [
+    "What number do I use to sign my online taxes?",
+    "ONLINE TAX SIGN, PIN HOW?"
    ]
   },
   {
@@ -296,6 +380,10 @@
     "Extensions to file - If you cannot file by the due date of your return, you should request an extension. To request an automatic 6-month extension of time to file your return, you must file Form 4868 by the original due date of your return. An extension of time to file is not an extension of time to pay, so you'll owe interest if the tax you owe isn't paid",
     "You may want to file your return electronically instead of mailing it, to receive your refund faster. Most professional tax return preparers offer electronic filing of tax returns with their return preparation services and may charge a fee to file your return electronically. Also, when you prepare your return yourself using tax-preparation software, you may have to pay a fee to file your return electronically. However, you may qualify for",
     "If you mail a paper Form 1040 or Form 1040-SR , it can take six weeks to process. Be sure to attach: A copy of all Forms W-2 to the front of your return. Copies of Form W-2G , Form 1099-R and any other income document if there was federal income tax withheld, to the front of your return."
+   ],
+   "ways": [
+    "What is the last day to send in my taxes?",
+    "TAX SEND DEADLINE WHEN?"
    ]
   },
   {
@@ -313,6 +401,10 @@
     "Did you put parentheses around negative amounts? If you're taking the standard deduction and checked any box indicating either you or your spouse are age 65 or older or are blind, did you find the correct standard deduction? See How much is my standard deduction?",
     "Did you figure the tax correctly? If you used the tax tables PDF , did you use the correct column for your filing status? Did you sign and date the return? If it's a joint return, did your spouse also sign and date the return?",
     "If you received an IP PIN (identity protection PIN) from the IRS, see \"identity protection PIN\" in the instructions for your form and Get an identity protection PIN (IP PIN) . Do you have a Form W-2 from each of your employers and did you attach Copy B of each Form W-2 to your return? If you have more than one job, combine the wage and withholding amounts from all"
+   ],
+   "ways": [
+    "What mistakes should I check before sending my taxes?",
+    "BEFORE SEND TAX, CHECK WHAT?"
    ]
   },
   {
@@ -330,6 +422,10 @@
     "Living outside of the United States and Puerto Rico, and your main place of business or post of duty is outside of the United States and Puerto Rico, or In military or naval service on duty outside of the United States and Puerto Rico.",
     "For additional information, refer to Publication 54, Tax Guide for U.S. Citizens and Resident Aliens Abroad . If you use this automatic 2-month extension, you must attach a statement to your return explaining which of the two situations qualify you for the extension. You'll still have to pay interest on any tax not paid by the unextended due date of your return. You can also receive an additional 4-month extension",
     "Extension of time to file your tax return What is the due date of my federal tax return or am I eligible to request an extension?"
+   ],
+   "ways": [
+    "I need more time to do my taxes, what can I do?",
+    "TAX LATE, MORE TIME CAN?"
    ]
   },
   {
@@ -345,6 +441,10 @@
     "Keep records relating to property until the period of limitations expires for the year in which you dispose of the property in a taxable disposition. You must keep these records to figure your basis for computing gain or loss when you sell or otherwise dispose of the property.",
     "You should keep records of your own and your family members' health care insurance coverage. If you're claiming the premium tax credit , you'll need information about any advance credit payments you received through the Health Insurance Marketplace and the premiums you paid.",
     "Business income and expenses If you're in business, there's not a required method of bookkeeping you must use. However, you must use a method that clearly and accurately reflects your gross income and expenses. The records should substantiate both your income and expenses. If you have employees , you must keep all your employment tax records for at least 4 years after the tax becomes due or is paid, whichever"
+   ],
+   "ways": [
+    "Which receipts should I keep, and for how long?",
+    "RECEIPT KEEP HOW LONG?"
    ]
   },
   {
@@ -358,6 +458,10 @@
     "Generally, taxpayers should make estimated tax payments in four equal amounts to avoid a penalty. However, if you receive income unevenly during the year, you may be able to vary the amounts of the payments to avoid or lower the penalty by using the annualized installment method. Use Form 2210, Underpayment of Estimated Tax by Individuals, Estates, and Trusts to see if you owe a penalty for underpaying your estimated",
     "The law allows the IRS to waive the penalty if: You didn't make a required payment because of a casualty event, disaster, or other unusual circumstance and it would be inequitable to impose the penalty, or You retired (after reaching age 62) or became disabled during the tax year or in the preceding tax year for which you should have made estimated payments, and the underpayment was due to reasonable",
     "For more information, refer to Penalties and the Instructions for Form 2210 PDF ."
+   ],
+   "ways": [
+    "Why am I fined for not paying enough during the year?",
+    "YEAR PAY NOT ENOUGH, FINE?"
    ]
   },
   {
@@ -373,6 +477,10 @@
     "When you open a new account, make an investment, or begin to receive payments reportable on Form 1099, you must provide your TIN. For certain types of payments, you must provide the TIN in writing and certify under penalties of perjury that it's correct. In those cases, the bank or business will give you Form W-9, Request for Taxpayer Identification Number and Certification or a similar form. If your account",
     "You may be subject to backup withholding and the payer must withhold at a flat 24% rate when: you don't give the payer your TIN in the required manner; the IRS notifies the payer that the TIN you gave is incorrect;",
     "the IRS notifies the payer to start withholding on interest or dividends because you have underreported interest or dividends on your income tax return. The IRS will do this only after it has mailed you four notices over at least a 120-day period; OR"
+   ],
+   "ways": [
+    "Why is my bank suddenly taking tax out of my payments?",
+    "BANK TAKE TAX SUDDEN, WHY?"
    ]
   },
   {
@@ -389,6 +497,10 @@
     "If you owe additional tax, and the due date for filing that tax return hasn't passed, you can avoid penalties and interest if you file Form 1040-X or a corrected return (Form 1040) and pay the tax by the filing due date for that year (without regard to any extension of time to file). This return will replace or supersede the original return. If the filing due date falls on",
     "Check the Where's My Amended Return? online tool or call the toll-free telephone number 866-464-2050 three weeks after you file your amended return. Both tools are available in English and Spanish and track the status of amended returns for the current tax year and up to three prior tax years. You should generally allow 8 to 12 weeks for your Form 1040-X to be processed. However, in some cases, processing",
     "A change made on your federal return may affect your state tax liability. For information on how to correct your state tax return, contact your state tax agency . Additional information For more information, refer to Should I file an amended return? , the Instructions for Form 1040-X and \"What If I Made a Mistake?\" in Chapter 1 of Publication 17, Your Federal Income Tax for Individuals ."
+   ],
+   "ways": [
+    "I already sent my taxes but made a mistake, how to fix?",
+    "TAX SENT WRONG, FIX HOW?"
    ]
   },
   {
@@ -398,6 +510,10 @@
    "passages": [
     "A Roth individual retirement arrangement (Roth IRA) is a tax-favored account or annuity set up in the United States solely for the benefit of you and your beneficiaries. You can contribute to a Roth IRA if you have taxable compensation and your modified adjusted gross income is within certain limitations. Regardless of the amount of your adjusted gross income, you may be able to convert amounts from a traditional IRA",
     "For information on contributions and the limitations, please refer to Chapter 2 of Publication 590-A, Contributions to Individual Retirement Arrangements (IRAs) ."
+   ],
+   "ways": [
+    "Who can put money in a tax-free-later retirement account?",
+    "ROTH PUT MONEY, CAN WHO?"
    ]
   },
   {
@@ -411,6 +527,10 @@
     "In general, the designated beneficiary of a Coverdell ESA can receive tax-free distributions to pay qualified education expenses. The distributions are tax-free to the extent the amount of the distributions doesn't exceed the beneficiary's qualified education expenses. If a distribution exceeds the beneficiary's qualified education expenses, a portion of the earnings is taxable to the beneficiary. Amounts remaining in the account must be distributed within 30 days after the designated",
     "You should receive a Form 1099-Q, Payments from Qualified Education Programs (Under Sections 529 and 530) from each of the Coverdell ESAs from which you received a distribution. Form 1099-Q should be made available to you by Feb. 2, 2026.",
     "For information on contributions and how to determine the part of any distribution that is taxable earnings, refer to Chapter 6 of Publication 970, Tax Benefits for Education ."
+   ],
+   "ways": [
+    "Is there a savings account for my kid's grade school costs?",
+    "KID SCHOOL SAVE ACCOUNT, TAX?"
    ]
   },
   {
@@ -424,6 +544,10 @@
     "Joint filers must execute their own separate power of attorney on Form 2848. If you want to allow a person to receive your tax information, but don't want this person to represent you before the IRS, you can use Form 8821, Tax Information Authorization ; refer to Topic no. 312 for more information.",
     "For additional information, see the Instructions for Form 2848 , Publication 947, Practice Before the IRS and Power of Attorney and Publication 1, Your Rights as a Taxpayer . Related content Submit power of attorney and tax information authorizations Form 2848, Power of Attorney and Declaration of Representative",
     "Form 8821, Tax Information Authorization Centralized Authorization File (CAF) rules"
+   ],
+   "ways": [
+    "Can someone else speak to the IRS and act for me?",
+    "PERSON REPRESENT ME IRS, HOW?"
    ]
   },
   {
@@ -437,6 +561,10 @@
     "In certain circumstances, the IRS can accept oral authorization from taxpayers to discuss their confidential tax return information with third parties. For example, if you bring another person with you, such as your return preparer, to an interview with the IRS or involve another person in a telephone conversation with the IRS, the IRS can disclose your confidential tax return information to that third party after confirming your identity and",
     "An oral authorization is limited to the conversation in which the taxpayer provides the authorization. Unless it is stated otherwise, the oral authorization is automatically revoked once the conversation has ended. The IRS cannot subsequently discuss your confidential tax return information with any third party until it receives a new authorization from you. Form 8821 can be used for your authorization to disclose your confidential tax return information in situations",
     "Submit power of attorney and tax information authorizations Form 2848, Power of Attorney and Declaration of Representative Form 8821, Tax Information Authorization Centralized Authorization File (CAF) rules"
+   ],
+   "ways": [
+    "Can I let my daughter ask the IRS about my refund?",
+    "FAMILY ASK IRS, ALLOW HOW?"
    ]
   },
   {
@@ -450,6 +578,11 @@
     "Amounts can be withdrawn to pay principal or interest on a designated beneficiary's or their sibling's student loan. The amount of distributions for loan repayments of any individual is limited to $10,000 lifetime. Interest paid with these funds doesn't qualify for the student loan interest deduction.",
     "Qualified tuition program rollover to a Roth IRA - Effective with respect to distributions made after Dec. 31, 2023, the beneficiary of a QTP is permitted a special rollover distribution from their QTP to their Roth IRA. For this special rollover to be tax-free, the rollover amount must be paid through a direct trustee-to-trustee transfer, is subject to the Roth IRA annual contribution limit and a $35,000 lifetime limit, must",
     "You should receive a Form 1099-Q, Payments from Qualified Education Programs (Under Sections 529 and 530) from each of the programs from which you received a QTP distribution. The amount of your gross distribution (box 1) shown on each form will be divided between your earnings (box 2) and your basis or return of investment (box 3). Form 1099-Q should be made available to you by Feb. 2, 2026."
+   ],
+   "ways": [
+    "How does a 529 college savings plan work with taxes?",
+    "529 COLLEGE SAVE, TAX?",
+    "What is the QTP?"
    ]
   },
   {
@@ -465,6 +598,10 @@
     "If there's no appointed personal representative and there's no surviving spouse , the person in charge of the decedent's property must file and sign the return as \"personal representative.\" Note: If it’s a joint return, the surviving spouse should be listed as the primary taxpayer on the return.",
     "For more information, see How do I file a deceased person's tax return? Estate Returns Refer to the Instructions for Form 1041 PDF to determine if the law requires filing of Form 1041, U.S. Income Tax Return for Estates and Trusts .",
     "Refer to the Instructions for Form 706 PDF to determine if the decedent's estate must file Form 706, United States Estate (and Generation Skipping Transfer) Tax Return ."
+   ],
+   "ways": [
+    "My father died, who files his taxes?",
+    "MOM DIE, HER TAX WHO DO?"
    ]
   },
   {
@@ -476,6 +613,10 @@
     "Your employer should provide you a Form W-2, Wage and Tax Statement showing your total income and withholding. You must include all income and withholding from all Forms W-2 you receive on your tax return. If filing jointly, you must also include all income and withholding from your spouse's Forms W-2. Attach a copy of each Form W-2 to the front of your tax return as indicated in the instructions.",
     "For information on tips, refer to Publication 531, Reporting Tip Income , Topic no. 761, Tips - Withholding and reporting , and Is my tip income taxable? For information on excess Social Security or railroad tax withholding, refer to Topic no. 608, Excess Social Security and RRTA tax withheld . Please note that self-employment income is generally reported on Form 1099-NEC, Nonemployee Compensation . For more information on business income,",
     "If you receive a Form W-2 after you've filed your return, file an amended tax return, Form 1040-X, Amended U.S. Individual Income Tax Return . For more information on amended returns, refer to Topic no. 308, Amended returns and Should I file an amended return? Your Form W-2 should be made available to you by February 2, 2026. For information about incorrect Forms W-2 or non-receipt, refer to Topic no."
+   ],
+   "ways": [
+    "Do I have to count my whole paycheck as income?",
+    "JOB PAY, TAX COUNT ALL?"
    ]
   },
   {
@@ -491,6 +632,10 @@
     "Interest on some bonds used to finance government operations and issued by a state, the District of Columbia, or a U.S. territory is reportable but not taxable at the federal level. Reporting tax-exempt interest received during the tax year is an information-reporting requirement only and doesn't convert tax-exempt interest into taxable interest.",
     "Interest on insurance dividends left on deposit with the U.S. Department of Veterans Affairs is nontaxable interest and not reportable. Original issue discount instruments If a taxable bond, note or other debt instrument was originally issued at a discount, part of the original issue discount may have to be included in income each year as interest, even if no payment is received during the year. Refer to Publication 550 or",
     "There are times when you may receive a Form 1099-INT or Form 1099-OID for amounts of interest (or OID) that actually belong to another person. In this case, the IRS considers you a nominee recipient. If you received a Form 1099-INT or Form 1099-OID that includes an amount of interest (or OID) that you received as a nominee for the actual owner:"
+   ],
+   "ways": [
+    "Is money my savings account earns taxed?",
+    "BANK SAVINGS EXTRA MONEY, TAX?"
    ]
   },
   {
@@ -506,6 +651,10 @@
     "Return of capital (nondividend and liquidating distributions) Distributions that qualify as a return of capital aren't dividends. A return of capital is a return of some or all of your investment in the stock of the company, which reduces the adjusted cost basis of your stock. For information on basis of assets, refer to Topic no. 703 . A distribution generally qualifies as a return of capital if the corporation",
     "You should receive a Form 1099-DIV from each payer for distributions of at least $10. Form 1099-DIV should break down the distribution into the various categories. If it doesn't, contact the payer. Keep this form with your records. Only attach it to your tax return if federal income tax was withheld.",
     "Note: Even if you do not receive a Form 1099-DIV, you must still report all taxable dividend income. For instance, there may be distributive shares of dividends from partnerships, estates, or S corporations. Your share of the entity's dividends is generally reported to you on a Schedule K-1. Keep this form with your records and do not attach to your tax return."
+   ],
+   "ways": [
+    "A company I own shares in paid me, is it taxed?",
+    "COMPANY SHARE PAY ME, TAX?"
    ]
   },
   {
@@ -518,6 +667,10 @@
     "A partnership is an unincorporated business organization where two or more persons join to carry on a trade or business, a financial operation or venture. Each person contributes money, property or services in return for a right to share in the profits and losses of the partnership. An LLC with more than one owner is generally treated as a partnership for federal tax purposes, (spouses in a community property state",
     "The term corporation , for federal income tax purposes, generally includes a legal entity formed under a state law that refers to the entity as a corporation. It also includes certain businesses that are not state-law corporations (such as LLCs) that elect to be taxed as a corporation by filing Form 8832, Entity Classification Election . A corporation is treated as separate from the persons who formed it under federal",
     "LLCs for federal tax purposes A limited liability company (LLC) is a business structure created under state statute. Depending on elections made by the LLC and the number of members, for federal tax purposes, the IRS will treat an LLC as either a corporation, partnership, or as part of the LLC owner's Form 1040 series tax return (a disregarded entity). For more information, see Publication 3402, Taxation of Limited Liability"
+   ],
+   "ways": [
+    "What money from my shop must I report?",
+    "MY BUSINESS MONEY, REPORT WHAT?"
    ]
   },
   {
@@ -533,6 +686,10 @@
     "more than $48,350 but less than or equal to $533,400 for single; more than $48,350 but less than or equal to $300,000 for married filing separately; more than $96,700 but less than or equal to $600,050 for married filing jointly and qualifying surviving spouse; and",
     "more than $64,750 but less than or equal to $566,700 for head of household. However, a capital gains rate of 20% applies to the extent that your taxable income exceeds the thresholds set for the 15% capital gain rate. There are a few other exceptions where capital gains may be taxed at rates greater than 20% :",
     "The taxable part of a gain from selling section 1202 qualified small business stock is taxed at a maximum 28% rate. Net capital gains from selling collectibles (such as coins or art) are taxed at a maximum 28% rate. The portion of any unrecaptured section 1250 gain from selling section 1250 real property is taxed at a maximum 25% rate."
+   ],
+   "ways": [
+    "I sold some stocks for a profit, how is that taxed?",
+    "STOCK SELL PROFIT, TAX?"
    ]
   },
   {
@@ -548,6 +705,10 @@
     "Distributions made as a part of a series of substantially equal periodic payments that begins after your separation from service. Distributions made because you're totally and permanently disabled. Distributions made to you after the date you have received a certification by a physician that you are terminally ill.",
     "Distributions made on or after the death of the plan participant or contract holder. For other exceptions to the additional 10% tax, refer to Publication 575, Pension and Annuity Income and Instructions for Form 5329, Additional Taxes on Qualified Plans (Including IRAs) and Other Tax-Favored Accounts .",
     "If you're a survivor or beneficiary of a pension plan participant or annuitant, refer to Publication 575 for rules relating to income inclusion. Tax withholding The taxable part of your pension or annuity payments is generally subject to federal income tax withholding."
+   ],
+   "ways": [
+    "Is my monthly retirement check from my old job taxed?",
+    "RETIRE MONTHLY MONEY, TAX?"
    ]
   },
   {
@@ -558,6 +719,10 @@
     "If some contributions to your pension or annuity plan were previously included in gross income, you can exclude part of the distributions from income. You must figure the tax-free part when the payments first begin. The tax-free part generally remains the same each year, even if the amount of the payment changes. However, the total amount of your pension or annuity that you can exclude from income is generally limited",
     "If you receive annuity payments from a nonqualified retirement plan, you must use the general rule. Under the general rule, you figure the taxable and tax-free parts of your annuity payments using life expectancy tables that the IRS issues. For a fee, the IRS will figure the tax-free part of your annuity payments for you. For more information, refer to Publication 939, General Rule for Pensions and Annuities .",
     "Generally, if you begin receiving annuity payments from a qualified retirement plan, you use the simplified method to figure the tax-free part of the payments. A qualified retirement plan is a qualified employee plan, a qualified employee annuity, or a tax-sheltered annuity plan or contract (refer to Publication 575 for definitions). Under the simplified method, you figure the taxable and tax-free parts of your annuity payments by completing the Simplified"
+   ],
+   "ways": [
+    "I already paid tax on money in my pension, is some tax-free?",
+    "PENSION PART TAX FREE, FIGURE HOW?"
    ]
   },
   {
@@ -573,6 +738,10 @@
     "Report the entire taxable part as ordinary income. Net unrealized appreciation If the lump-sum distribution includes employer securities and the payer reported an amount in box 6 of your Form 1099-R, Distributions From Pensions, Annuities, Retirement or Profit-Sharing Plans, IRAs, Insurance Contracts, etc. for net unrealized appreciation (NUA) in employer securities, the NUA is generally not subject to tax until you sell the securities. However, you may elect to include",
     "You should receive a Form 1099-R PDF from the payer of the lump-sum distribution showing your taxable distribution and the amount eligible for capital gain treatment. If your Form 1099-R isn't made available to you by January 31 of the year following the year of the distribution, you should contact the payer of your lump-sum distribution. Or, if by the end of February you haven't received your Form 1099-R, you",
     "Transfer or rollover options You may be able to defer tax on all or part of a lump-sum distribution by requesting the payer to directly roll over the taxable portion into an individual retirement arrangement (IRA) or to an eligible retirement plan. You may also be able to defer tax on a distribution paid to you by rolling over the taxable amount to an IRA within 60 days after receipt"
+   ],
+   "ways": [
+    "I'm very old and got my whole pension at once, special rules?",
+    "OLD PENSION ALL ONCE, TAX?"
    ]
   },
   {
@@ -590,6 +759,10 @@
     "If you miss the 60-day deadline and you are not eligible for an automatic waiver of the 60-day requirement under Revenue Procedure 2003-16, you may still be able to complete a rollover by self-certifying that you otherwise qualify for a waiver of the 60-day requirement under Revenue Procedures 2020-46 and 2016-47 . If you do not meet the requirements for automatic waiver or self-certification, you may apply to the IRS",
     "The 60-day period may be postponed if you were affected by a federally declared disaster (a disaster that is subsequently determined by the President of the United States to warrant assistance by the federal government under the Robert T. Stafford Disaster Relief and Emergency Assistance Act). Also, if you took a qualified disaster recovery distribution from a retirement plan and want to repay it, generally, you have 3 years to",
     "Any taxable eligible rollover distribution paid to you from an employer-sponsored retirement plan is subject to mandatory income tax withholding (generally at a rate of 20%), even if you intend to roll it over later. If you do roll it over and want to defer tax on the entire taxable portion, you'll have to add funds from other sources equal to the amount withheld. Note that the default rate of"
+   ],
+   "ways": [
+    "Can I move my old work retirement money without paying tax?",
+    "RETIRE MONEY MOVE NEW ACCOUNT, TAX?"
    ]
   },
   {
@@ -605,6 +778,10 @@
     "Security deposits – Don't include a security deposit in your income if you may be required to return it to the tenant at the end of the lease. If you keep part or all of the security deposit because the tenant breaks the lease by vacating the property early, include the amount you keep in your income in that year. If you keep part or all of the security deposit",
     "Examples of expenses that you may deduct from your total rental income include: Depreciation – Allowances for exhaustion, wear and tear (including obsolescence) of property. You begin to depreciate your rental property when you place it in service. You can recover some or all of your original acquisition cost and the cost of improvements by using Form 4562, Depreciation and Amortization (Including Information on Listed Property) (to report depreciation) beginning",
     "Repair costs – Expenses to keep your property in good working condition but that don't add to the value of the property. Operating expenses – Other expenses necessary for the operation of the rental property, such as the salaries of employees or fees charged by independent contractors (groundkeepers, bookkeepers, accountants, attorneys, etc.) for services provided."
+   ],
+   "ways": [
+    "Someone pays me to use my property, what can I subtract?",
+    "PEOPLE RENT MY THING, TAX?"
    ]
   },
   {
@@ -622,6 +799,10 @@
     "Anyone at less than fair rental price Minimal rental use There's a special rule if you use a dwelling unit as a residence and rent it for fewer than 15 days. In this case, don't report any of the rental income and don't deduct any expenses as rental expenses.",
     "Dividing expenses between rental and personal use If you use the dwelling unit for both rental and personal purposes, you generally must divide your total expenses between the rental use and the personal use based on the number of days used for each purpose. You won't be able to deduct your rental expense in excess of the gross rental income limitation (your gross rental income less the rental portion of",
     "Net investment income tax If you have a rental income, you may be subject to the net investment income tax (NIIT). For more information, refer to Topic no. 559 . Additional information For more information on offering residential property for rent, refer to Publication 527, Residential Rental Property (Including Rental of Vacation Homes) ."
+   ],
+   "ways": [
+    "I rent out my beach cabin part of the year, tax rules?",
+    "VACATION HOUSE RENT, TAX HOW?"
    ]
   },
   {
@@ -633,6 +814,10 @@
     "If you choose not to file by March 1, you can make a single estimated tax payment by Jan. 15 or the next business day if Jan. 15 falls on a weekend or legal holiday, to avoid an estimated tax penalty. If these special rules don't apply, you may have to make quarterly estimated tax payments . For more information on estimated tax (including rules for fiscal year taxpayers with",
     "Farming - Report income and expenses from farming on Schedule F (Form 1040), Profit or Loss From Farming . Additionally, use Schedule SE (Form 1040), Self-Employment Tax to figure self-employment tax if your net earnings from farming are $400 or more. For more information, refer to Topic no. 554 , Publication 225, Farmer's Tax Guide and Agriculture tax center .",
     "Fishing - Report income and expenses from fishing on Schedule C (Form 1040), Profit or Loss From Business (Sole Proprietorship) . Use Schedule SE (Form 1040) to figure self-employment tax if your net earnings from fishing are $400 or more. For general information about the rules that apply when filing Schedule C, refer to Publication 334, Tax Guide for Small Business . If your trade or business is a partnership"
+   ],
+   "ways": [
+    "I make my living catching fish, when must I pay tax?",
+    "ME FARMER, TAX PAY WHEN?"
    ]
   },
   {
@@ -648,6 +833,10 @@
     "If you own your home, you may still claim deductions for mortgage interest and real property taxes. If your housing allowance exceeds the lesser of your reasonable compensation, the fair rental value of the home, or your actual expenses directly relating to providing the home, you must include the amount of the excess in income.",
     "In order to be able to exclude the housing allowance from income, the minister's employing organization must officially designate the housing allowance as such before paying it to the minister. For more information on the designation requirement, see Publication 517, Social Security and Other Information for Members of the Clergy and Religious Workers .",
     "The fair rental value of a parsonage or the housing allowance is excludable only for income tax purposes. The minister must include the amount of the fair rental value of a parsonage or the housing allowance for Social Security coverage purposes."
+   ],
+   "ways": [
+    "I'm a pastor, how is my church pay taxed?",
+    "CHURCH MINISTER PAY, TAX?"
    ]
   },
   {
@@ -661,6 +850,10 @@
     "How to pay taxes for unemployment compensation If you received unemployment compensation, you: Can choose to have federal income tax withheld from your unemployment compensation. Refer to Form W-4V, Voluntary Withholding Request and Tax withholding ; or May be required to make quarterly estimated tax payments",
     "You should receive a Form 1099-G, Certain Government Payments, showing the amount of unemployment compensation paid to you during the year in Box 1, and any federal income tax withheld in Box 4. Report the amount shown in Box 1 on line 7 of Schedule 1 (Form 1040), Additional Income and Adjustments to Income PDF and attach this to the Form 1040 or Form 1040-SR . Include the withholding shown",
     "Criminals use stolen identities to file claims for unemployment compensation in other people's names. State unemployment agencies submit Forms 1099-G to individuals in whose names and Social Security numbers the unemployment compensation was paid and to the IRS. Victims of fraud who receive Forms 1099-G with inaccurate amounts of unemployment compensation in Box 1 should notify the state agencies of the inaccuracies and request corrected Forms 1099-G. The Department of"
+   ],
+   "ways": [
+    "I lost my job and got weekly benefits, are they taxed?",
+    "NO JOB MONEY, TAX MUST?"
    ]
   },
   {
@@ -677,6 +870,10 @@
     "See As a nonresident alien, are my gambling winnings exempt from federal income tax? to find out if your gambling winnings are exempt from federal income tax. For additional information on withholding on gambling winnings, refer to Publication 515, Withholding of Tax on Nonresident Aliens and Foreign Entities .",
     "To deduct your losses, you must keep an accurate diary or similar record of your gambling winnings and losses and be able to provide receipts, tickets, statements, or other records that show the amount of both your winnings and losses. Refer to Publication 529, Miscellaneous Deductions for more information.",
     "For additional information, refer to Publication 525, Taxable and Nontaxable Income or review How do I claim my gambling winnings and/or losses?"
+   ],
+   "ways": [
+    "I won money betting on sports, must I report it?",
+    "CASINO WIN, TAX PAY?"
    ]
   },
   {
@@ -690,6 +887,10 @@
     "Information returns for bartering transactions The Internet has provided a medium for new growth in the bartering industry. This growth prompts the following reminder: Barter exchanges are required to file Form 1099-B, Proceeds From Broker and Barter Exchange Transactions for all transactions unless an exception applies. Refer to Bartering in Publication 525, Taxable and Nontaxable Income and the Instructions for Form 1099-B for additional information on this subject. Persons who",
     "You must include in gross income in the year of receipt the fair market value of goods or services received from bartering. If you receive income from bartering in connection with your business, you will generally report this income on Schedule C (Form 1040), Profit or Loss from Business (Sole Proprietorship) . Otherwise, you will generally report this income directly on Schedule 1 (Form 1040), Additional Income and Adjustments to",
     "If you receive income from bartering, you may be required to make estimated tax payments . Refer to Form 1040-ES, Estimated Tax for Individuals for more information. Additional information Refer to Publication 334, Tax Guide for Small Business for more information."
+   ],
+   "ways": [
+    "I traded my work for someone's services, is that taxed?",
+    "TRADE WORK NO MONEY, TAX?"
    ]
   },
   {
@@ -705,6 +906,10 @@
     "If filing Form 1040-NR , and the amount reported to you in box 1 of Form W-2 is exempt from U.S. tax under an income tax treaty, include that amount on Line 1k of the Form 1040-NR and complete item L of Schedule OI (Form 1040-NR) PDF .",
     "If any part of your scholarship or fellowship grant is taxable, you may have to make estimated tax payments on the additional income. For additional information on estimated tax, refer to Publication 505, Tax Withholding and Estimated Tax and Am I required to make estimated tax payments?",
     "For more information, refer to Publication 970, Tax Benefits for Education and Do I include my scholarship, fellowship, or education grant as income on my tax return?"
+   ],
+   "ways": [
+    "Is the free money for college taxed?",
+    "SCHOOL SCHOLARSHIP, TAX MUST?"
    ]
   },
   {
@@ -722,6 +927,10 @@
     "Married filing jointly - If you're married and file a joint return, you and your spouse must combine your incomes, Social Security benefits and equivalent railroad retirement benefits when figuring the taxable portion of your benefits. On a joint return, you must add your spouse's income to yours when figuring if any of your benefits are taxable, even if your spouse didn't receive any benefits.",
     "How benefits are reported to you You should receive your Form SSA-1099, Social Security Benefit Statement or Form RRB-1099, Payments by the Railroad Retirement Board by early February for the benefits paid in the prior calendar year. The form will show benefits paid to the person who has the legal right to receive them, and the amount of any benefits repaid. It will also show amounts by which the benefits",
     "Report your taxable benefits on Form 1040, U.S. Individual Income Tax Return or Form 1040-SR, U.S. Tax Return for Seniors . Tax withholding and estimated tax If any part of your Social Security or equivalent railroad retirement benefits will be taxable in the current tax year, you may request to have additional withholding from other income or pay estimated tax during the year. See Publication 505, Tax Withholding and Estimated"
+   ],
+   "ways": [
+    "Do I pay tax on my Social Security checks?",
+    "SOCIAL SECURITY MONEY, TAX?"
    ]
   },
   {
@@ -734,6 +943,10 @@
     "The plan will specify the form of distribution. Some distributions from a 401(k) plan may qualify for lump-sum distribution treatment or rollover treatment as long as they meet the respective requirements. For more information, refer to Topic no. 412, Lump-sum distributions , Do I need to report the transfer or rollover of an IRA or retirement plan on my tax return? and Topic no. 413, Rollovers from retirement plans .",
     "Hardship withdrawals - A 401(k) plan will specify when you may access the funds in your account. Many 401(k) plans allow employees to make a hardship withdrawal because of immediate and heavy financial needs. Historically, hardship distributions from a 401(k) plan were generally limited to the amount of the employees' elective deferrals only, and didn't include any income earned on the deferred amounts. Since 2019, plans have been able to",
     "Additional 10% tax - If your 401(k) plan permits you to receive a distribution, the distribution may be subject to an additional 10% tax. Distributions (including hardship distributions) received before age 59½ are subject to the additional 10% tax unless an exception applies. For more information, refer to Topic no. 558, Additional tax on early distributions from retirement plans other than IRAs or Do I meet an exception to the"
+   ],
+   "ways": [
+    "Is money I put in my 401k taxed now?",
+    "401K PUT MONEY, TAX?"
    ]
   },
   {
@@ -745,6 +958,10 @@
     "Passive activities include trade or business activities in which you don't materially participate. You materially participate in an activity if you're involved in the operation of the activity on a regular, continuous, and substantial basis. In general, rental activities, including rental real estate activities, are passive activities even if you materially participate. However, rental real estate activities in which you materially participate aren't passive activities if you qualify as a",
     "Disposition of entire interest Generally, you may fully deduct any previously disallowed passive activity loss in the year you dispose of your entire interest in the activity. In contrast, you may not claim unused passive activity credits merely because you disposed of your entire interest in the activity. However, you may elect to increase the basis of the credit property in an amount equal to the portion of the unused",
     "Forms 8582 and 8582-CR Use Form 8582, Passive Activity Loss Limitations to summarize income and losses from passive activities and to compute the deductible losses. Use Form 8582-CR, Passive Activity Credit Limitations to summarize the credits from passive activities and to compute the allowed passive activity credit. You may also use Form 8582-CR to make an election to increase the basis of credit property when you dispose of the property."
+   ],
+   "ways": [
+    "I lost money in a business I don't work in, can I deduct it?",
+    "BUSINESS INVEST NOT WORK, LOSS COUNT?"
    ]
   },
   {
@@ -759,6 +976,10 @@
     "Employee stock purchase plan - After your first transfer or sale of stock acquired by exercising an option granted under an employee stock purchase plan, you should receive from your employer a Form 3922, Transfer of Stock Acquired Through an Employee Stock Purchase Plan under Section 423(c) . This form will report important dates and values needed to determine the correct amount of capital and ordinary income to be reported",
     "If your employer grants you a nonstatutory stock option, the amount of income to include and the time to include it depends on whether the fair market value of the option can be readily determined . Readily determined fair market value - If an option is actively traded on an established market, you can readily determine the fair market value of the option. Refer to Publication 525 for other circumstances",
     "Not readily determined fair market value - Most nonstatutory options don't have a readily determinable fair market value. For nonstatutory options without a readily determinable fair market value, there's no taxable event when the option is granted but you must include in income the fair market value of the stock received on exercise, less the amount paid, when you exercise the option. You have taxable income or deductible loss when"
+   ],
+   "ways": [
+    "My boss lets me buy company shares cheap, when is it taxed?",
+    "JOB GIVE BUY STOCK CHOICE, TAX?"
    ]
   },
   {
@@ -774,6 +995,10 @@
     "Typical holding periods for securities bought and sold; The frequency and dollar amount of your trades during the year; The extent to which you pursue the activity to produce income for a livelihood; and The amount of time you devote to the activity.",
     "If the nature of your trading activities doesn't qualify as a trade or business, you're generally considered an investor and not a trader. It doesn't matter whether you call yourself a trader or a day trader, you're an investor for Federal income tax purposes. A taxpayer may be a trader in some securities and may hold other securities for investment. The special rules for traders don't apply to those securities",
     "Traders report their business expenses on Schedule C (Form 1040), Profit or Loss From Business (Sole Proprietorship) . Commissions and other costs of acquiring or disposing of securities aren't deductible but must be used to figure gain or loss upon disposition of the securities. See Topic no. 703, Basis of assets . Gains and losses from selling securities from being a trader aren't subject to self-employment tax."
+   ],
+   "ways": [
+    "I buy and sell stocks all day for a living, tax rules?",
+    "DAY TRADE MY JOB, TAX?"
    ]
   },
   {
@@ -784,6 +1009,10 @@
     "A mutual insurance company is owned by its policyholders whose ownership interests don't exist in the form of stock. The insurance policy sets the terms of the policyholder's ownership. When a mutual insurance company demutualizes and becomes a stock company, an eligible policyholder generally elects to receive newly issued stock in the new stock company or cash. At the same time, the insurance policy is modified only by changing the",
     "Generally, a demutualization is a tax-free reorganization under Internal Revenue Code section 368. For more information, refer to Publication 550, Investment Income and Expenses . If the demutualization qualifies as a tax-free reorganization and you elected to receive stock, for tax purposes you'll be treated as having exchanged your voting and liquidation rights for stock of the demutualized company. Your holding period for the new stock includes the period you",
     "If you elected to receive cash instead of stock in the tax-free reorganization, you're deemed to have received the shares of stock and then to have sold them back to the corporation (i.e., redeemed your shares). This may result in capital gain reportable on Schedule D (Form 1040), Capital Gains and Losses and on Form 8949, Sales and Other Dispositions of Capital Assets . If you owned the policy for"
+   ],
+   "ways": [
+    "My insurance company became a stock company and gave me shares, taxed?",
+    "INSURANCE COMPANY GIVE STOCK, TAX?"
    ]
   },
   {
@@ -799,6 +1028,10 @@
     "Caution: If your debt is secured by property, and the creditor takes that property in full or partial satisfaction of your debt, you are treated as having sold that property to the creditor. The tax treatment of the deemed sale depends on whether you were personally liable for the debt (recourse debt) or not personally liable for the debt (nonrecourse debt).",
     "For recourse debt, your amount realized on the sale is the fair market value (FMV) of the property. The difference between FMV and your adjusted basis (usually your cost) will be a gain or loss on the disposition of the property. Your ordinary income from the cancellation of the debt is the amount by which the discharged debt exceeds the FMV of the property. Include this cancellation of debt in",
     "For nonrecourse debt, your amount realized is the entire amount of the nonrecourse debt, plus the amount of cash and the FMV of any non-cash property you received. You will not have ordinary income resulting from debt cancellation. The examples below show the difference between how recourse and nonrecourse debt is treated."
+   ],
+   "ways": [
+    "My credit card company forgave what I owed, do I pay tax?",
+    "DEBT FORGIVE, TAX MUST?"
    ]
   },
   {
@@ -811,6 +1044,10 @@
     "When you borrow money, you don't include the loan proceeds in gross income because you have an obligation to repay the lender later. If the lender subsequently cancels that obligation, you may be required to include the amount of the canceled debt in gross income. A commercial lender canceling a debt will issue a Form 1099-C, Cancellation of Debt to report the cancellation. On Form 1099-C, the lender reports the",
     "If the lender's acquisition of the secured property (or the debtor's abandonment of the property) and the cancellation of the debt occur in the same calendar year, the lender may issue a Form 1099-C only. See Topic no. 431 for additional information on Form 1099-C.",
     "If you receive a Form 1099-A or Form 1099-C containing incorrect information, contact the lender to make corrections. Excluding canceled debt from income In certain situations, you may exclude cancellation of debt income in whole or in part. For additional information, refer to Publication 4681 PDF , Topic no. 431, Canceled debt – Is it taxable or not? and Form 982, Reduction of Tax Attributes Due to Discharge of Indebtedness"
+   ],
+   "ways": [
+    "The bank took back my house and sent a 1099, what now?",
+    "BANK TAKE HOUSE, PAPER 1099 MEAN?"
    ]
   },
   {
@@ -826,6 +1063,11 @@
     "Distributions from a traditional IRA are fully or partially taxable in the year of distribution. To determine if your IRA is taxable, see Is the distribution from my traditional, SEP or SIMPLE IRA taxable? If you made only deductible contributions, distributions are fully taxable. Use Form 8606 to figure the taxable portion of withdrawals when the traditional IRA contains nondeductible contributions.",
     "You can only make one rollover from an IRA to another (or the same) IRA in any one-year period, regardless of the number of IRAs you own. A trustee-to-trustee transfer isn't a rollover and isn't affected by this rule. This rule also doesn't apply with respect to a conversion of a traditional IRA to a Roth IRA.",
     "You may also owe an additional tax if you don't withdraw minimum distributions from a traditional IRA annually, beginning by April 1 of the year after the year you reach age 73. These additional taxes are figured and reported on Form 5329, Additional Taxes on Qualified Plans (Including IRAs) and Other Tax-Favored Accounts . Refer to the Instructions for Form 5329 PDF , Topic no. 557 and Do I meet"
+   ],
+   "ways": [
+    "How do I start my own retirement savings account?",
+    "RETIRE SAVE MYSELF, OPEN HOW?",
+    "What is the IRA?"
    ]
   },
   {
@@ -841,6 +1083,10 @@
     "Payments to keep up the payer's property, Use of the payer's property, or Voluntary payments (that is, payments not required by a divorce or separation instrument). Child support is never deductible and isn't considered income. Additionally, if a divorce or separation instrument provides for alimony and child support, and the payer spouse pays less than the total required, the payments apply to child support first. Only the remaining amount is",
     "Tax treatment of alimony and separate maintenance Generally, alimony or separate maintenance payments are deductible by the payer spouse and includible in the recipient spouse's income if paid under a divorce or separation agreement executed before 2019. The payer spouse can't deduct alimony or separate maintenance payments made under a divorce or separation agreement (1) executed after 2018, or (2) executed before 2019 but later modified if the modification expressly",
     "Reporting taxable alimony or separate maintenance If you paid amounts that are considered taxable alimony or separate maintenance, you may deduct from income the amount of alimony or separate maintenance you paid, whether or not you itemize your deductions. Deduct alimony or separate maintenance payments on Form 1040, U.S. Individual Income Tax Return or Form 1040-SR, U.S. Tax Return for Seniors (attach Schedule 1 (Form 1040), Additional Income and Adjustments"
+   ],
+   "ways": [
+    "I pay my ex-wife every month, does it affect taxes?",
+    "DIVORCE PAY EX, TAX?"
    ]
   },
   {
@@ -853,6 +1099,10 @@
     "There are two kinds of bad debts – business and nonbusiness Business bad debts - Generally, a business bad debt is a loss from the worthlessness of a debt that was either created or acquired in a trade or business or closely related to your trade or business when it became partly to totally worthless. A debt is closely related to your trade or business if your primary motive for",
     "The following are examples of business bad debts: Loans to clients, suppliers, distributors, and employees Credit sales to customers, or Business loan guarantees You may deduct business bad debts, in full or in part, only if the amount you were owed is included in your gross income in the current or prior year. For more information on business bad debts, refer to Publication 334 .",
     "Nonbusiness bad debts - All other bad debts are nonbusiness bad debts. Nonbusiness bad debts must be totally worthless to be deductible. You can't deduct a partially worthless nonbusiness bad debt. Report a totally worthless nonbusiness bad debt as a short-term capital loss on Form 8949, Sales and Other Dispositions of Capital Assets , Part 1, line 1. Enter the name of the debtor and \"bad debt statement attached\" in"
+   ],
+   "ways": [
+    "A friend never paid back my loan, can I write it off?",
+    "FRIEND BORROW NOT PAY, TAX SUBTRACT?"
    ]
   },
   {
@@ -865,6 +1115,10 @@
     "Qualified moving expenses - You can deduct unreimbursed amounts and exclude reimbursed expenses from gross income if the amounts are reasonable for the circumstances of your move. Your eligible moving expenses include household goods, personal effects, storage and traveling expenses (including lodging) to your new home. You can’t deduct any expenses for meals.",
     "Figure moving expenses on Form 3903, Moving Expenses and deduct as an adjustment to income on Form 1040, U.S. Individual Income Tax Return, Form 1040-SR, U.S. Tax Return for Seniors , or Form 1040-NR, U.S. Tax Return for Nonresident Alien Income Tax Return (attach Schedule 1 (Form 1040), Additional Income and Adjustments to Income PDF PDF ). However, Form 3903 is not required if you moved to a location outside",
     "You can't deduct any moving expenses covered by reimbursements from the government (or paid for directly by the government) that are excluded from your income. Additional information For more information, refer to Publication 3 and Can I deduct my moving expenses?"
+   ],
+   "ways": [
+    "The military ordered me to move, are moving costs deductible?",
+    "ARMY MOVE ME, COST SUBTRACT?"
    ]
   },
   {
@@ -879,6 +1133,10 @@
     "Paid or incurred within a reasonable period of time before or after you took out the loan. See Publication 970, Tax Benefits for Education , the Instructions for Form 1040 (and Form 1040-SR) or the Instructions for Form 1040-NR to determine if your expenses qualify.",
     "If you file a Form 2555, Foreign Earned Income , Form 4563, Exclusion of Income for Bona Fide Residents of American Samoa , or if you exclude income from sources inside Puerto Rico, refer to \"Worksheet 4-1, Student Loan Interest Deduction Worksheet\" in Publication 970 instead of the worksheet in the Instructions for Form 1040 (and Form 1040-SR).",
     "If you paid $600 or more of interest on a qualified student loan during the year, you should receive a Form 1098-E, Student Loan Interest Statement from the entity to which you paid the student loan interest. For more information about the student loan interest deduction and how your MAGI affects the deduction amount, refer to Publication 970 PDF and Can I claim a deduction for student loan interest?"
+   ],
+   "ways": [
+    "Can I subtract the interest on my college loan?",
+    "SCHOOL LOAN INTEREST, TAX SAVE?"
    ]
   },
   {
@@ -891,6 +1149,10 @@
     "Qualified expenses are deductible only to the extent the amount of such expenses exceed the following amounts for the tax year: The interest on series EE and I U.S. savings bonds that you exclude from income because you paid qualified higher education expenses,",
     "Any distribution from a qualified state tuition program that you exclude from income, Any tax-free withdrawals from your Coverdell education savings accounts, Any reimbursements you receive for expenses that aren't reported to you in box 1 of your Form W-2 .",
     "For additional information regarding the deduction for certain expenses of an eligible educator, see the Instructions for Form 1040 (and Form 1040-SR) PDF or the Instructions for Form 1040-NR PDF ."
+   ],
+   "ways": [
+    "I'm a teacher buying class supplies, can I deduct them?",
+    "TEACHER BUY SUPPLIES, TAX BACK?"
    ]
   },
   {
@@ -903,6 +1165,10 @@
     "You were a nonresident alien or a dual-status alien during the year. However, nonresident aliens who are married to a U.S. citizen or resident alien at the end of the year, and who choose to be treated as U.S. residents for tax purposes can take the standard deduction. For additional information, refer to Publication 519, U.S. Tax Guide for Aliens .",
     "You are filing as an estate or trust, common trust fund, or partnership. You should itemize deductions on Schedule A (Form 1040), Itemized Deductions if the total amount of your allowable itemized deductions is greater than your standard deduction or if you must itemize deductions because you can't use the standard deduction. You may also want to itemize deductions if your standard deduction is limited because another taxpayer claims you",
     "See the Instructions for Schedule A (Form 1040) to determine what limitations apply. For more information on the difference between itemized deductions and the standard deduction, refer to Publication 17, Your Federal Income Tax for Individuals or the Instructions for Form 1040 (and Form 1040-SR) . You may also refer to Publication 501, Dependents, Standard Deduction, and Filing Information ."
+   ],
+   "ways": [
+    "Should I list my expenses or take the flat amount?",
+    "LIST COSTS OR FLAT, WHICH BETTER?"
    ]
   },
   {
@@ -918,6 +1184,10 @@
     "Amounts paid for false teeth, reading or prescription eyeglasses, contact lenses, hearing aids, a guide dog or other service animal to assist a visually impaired or hearing disabled person, or a person with other physical disabilities, crutches, and wheelchairs. Amounts paid for transportation primarily for and essential to medical care that qualify for the medical expense deduction. Amounts paid for transportation include your out-of-pocket expenses for your personal car such",
     "Amounts paid for insurance premiums to cover medical care or qualified long-term care. Certain costs related to nutrition, wellness, and general health are considered medical expenses. More information about qualifications can be found in the Frequently asked questions about medical expenses related to nutrition, wellness, and general health .",
     "Expenses that are not deductible medical expenses include: The portion of your insurance premiums treated as paid by your employer. For example, employer-sponsored premiums paid under a premium conversion plan, cafeteria plan, or any other medical and dental expenses paid by the plan aren't deductible unless the premiums are included in box 1 of your Form W-2, Wage and Tax Statement ."
+   ],
+   "ways": [
+    "Can doctor and dentist bills lower my taxes?",
+    "HOSPITAL BILL BIG, TAX SUBTRACT?"
    ]
   },
   {
@@ -933,6 +1203,10 @@
     "State and local real property taxes Deductible real property taxes are generally any state or local taxes on real property levied for the general public welfare. The charge must be uniform against all real property in the jurisdiction at a like rate.",
     "State and local personal property taxes Deductible personal property taxes are those based only on the value of personal property such as a boat or car. The tax must be charged to you on a yearly basis, even if it's collected more than once a year or less than once a year.",
     "As an individual, your deduction for state and local taxes (SALT) (lines 5a, 5b and 5c on Schedule A of Form 1040) is limited to a combined total deduction of $40,000 ($20,000 if married filing separately) subject to a modified adjusted gross income limitation but not reduced below $10,000. You may be subject to a limit on some of your other itemized deductions also. Please refer to the Instructions for"
+   ],
+   "ways": [
+    "Can I subtract the property tax I paid on my house?",
+    "STATE TAX PAID, SUBTRACT CAN?"
    ]
   },
   {
@@ -947,6 +1221,10 @@
     "The points were computed as a percentage of the principal amount of the mortgage, and The amount shows clearly as points on your settlement statement. The following amounts are not deductible as interest: Costs to prepare a mortgage note. Appraisal fees.",
     "Additional points the lender charges in lieu of other costs such as appraisal fees, inspection fees, title fees, attorney fees, and property taxes. In addition, a seller cannot deduct the points the seller paid for your loan. However, these points are a selling expense which reduce the seller's gain on the sale.",
     "For more information on points, refer to Publication 936, Home Mortgage Interest Deduction and Publication 530, Tax Information for New Homeowners ."
+   ],
+   "ways": [
+    "I paid extra upfront for a lower home loan rate, deductible?",
+    "HOUSE LOAN POINTS, TAX SUBTRACT?"
    ]
   },
   {
@@ -964,6 +1242,10 @@
     "Types of interest not deductible include personal interest, such as: Interest paid on a debt incurred on or prior to December 31, 2024, to purchase a car for personal use. Credit card and installment interest incurred for personal expenses. Points (if you're a seller), service charges, credit investigation fees, and interest relating to tax-exempt income, such as interest to purchase or carry tax-exempt securities.",
     "Car loan interest deduction For tax years 2025-2028, you can take an annual deduction of up to $10,000 of qualified passenger vehicle loan interest. This deduction is available for both itemizing and non-itemizing taxpayers and is subject to limitations based on your modified adjusted gross income. The interest must be paid or accrued on indebtedness you incurred after December 31, 2024, for the purchase of, and that is secured by",
     "Qualified mortgage interest includes interest and points you pay on a loan secured by your main home or a second home. Your main home is where you live most of the time, such as a house, cooperative apartment, condominium, mobile home, house trailer, or houseboat. It must have sleeping, cooking, and toilet facilities."
+   ],
+   "ways": [
+    "Which kinds of interest I pay can lower my taxes?",
+    "INTEREST I PAY, SUBTRACT WHICH?"
    ]
   },
   {
@@ -978,6 +1260,10 @@
     "In addition to deducting your cash contributions, you generally can deduct the fair market value of any other property you donate to qualified organizations. See Publication 561, Determining the Value of Donated Property . For any contribution of $250 or more (including contributions of cash or property), you must obtain and keep in your records a contemporaneous written acknowledgment from the qualified organization indicating the amount of the cash and",
     "You must fill out one or more Forms 8283, Noncash Charitable Contributions and attach them to your return, if your deduction for any noncash contribution is more than $500. If you claim a deduction of more than $500, but not more than $5,000 per item (or a group of similar items), you must fill out Form 8283, Section A. If you claim a deduction of more than $5,000 per item",
     "Special rules apply to donations of certain types of property such as automobiles, inventory and certain other readily valued property. For more information, refer to Publication 526 . For information on determining the value of your noncash contributions, refer to Publication 561 ."
+   ],
+   "ways": [
+    "I gave money to my church, can I deduct it?",
+    "DONATE MONEY, TAX SAVE?"
    ]
   },
   {
@@ -993,6 +1279,10 @@
     "Deductible expenses for business use of your home include the business portion of real estate taxes, mortgage interest, rent, casualty losses, utilities, insurance, depreciation, maintenance, and repairs. In general, you may not deduct expenses for the parts of your home not used for business, for example, lawn care or painting a room not used for business.",
     "Regular method - You compute the business use of home deduction by dividing expenses of operating the home between personal and business use. You may deduct direct business expenses in full, and may allocate the indirect total expenses of the home to the percentage of the home floor space used for business. A qualified daycare provider who doesn't use his or her home exclusively for business purposes, however, must figure",
     "Simplified option - While taxpayers can still figure the deduction using the regular method, many taxpayers may find the optional safe harbor method less burdensome. Revenue Procedure 2013-13 PDF allows qualifying taxpayers to use a prescribed rate of $5 per square foot of the portion of the home used for business (up to a maximum of 300 square feet) to compute the business use of home deduction. Under this safe"
+   ],
+   "ways": [
+    "I work for myself from a spare room, can I deduct it?",
+    "HOME OFFICE MINE, SUBTRACT CAN?"
    ]
   },
   {
@@ -1008,6 +1298,10 @@
     "For a car you lease, you must use the standard mileage rate method for the entire lease period (including renewals) if you choose the standard mileage rate. Actual expenses - To use the actual expense method, you must determine what it actually costs to operate the car by dividing your expenses between business and personal use in order to calculate the portion of your overall use of the car that's",
     "Note: Other car expenses for parking fees and tolls attributable to business use are separately deductible, whether you use the standard mileage rate or actual expenses. Depreciation Generally, the Modified Accelerated Cost Recovery System (MACRS) is the only depreciation method that can be used by car owners to depreciate any car placed in service after 1986. However, if you used the standard mileage rate in the year you place the",
     "The law requires that you substantiate your expenses by adequate records or by sufficient evidence to support your own statement. For further information on recordkeeping, refer to Topic no. 305 . Where to deduct Deduct your self-employed car expenses on:"
+   ],
+   "ways": [
+    "I drive my own vehicle for my job, what can I deduct?",
+    "CAR USE WORK, COST SUBTRACT?"
    ]
   },
   {
@@ -1023,6 +1317,10 @@
     "Travel expenses for conventions are deductible if you can show that your attendance benefits your trade or business. Special rules apply to conventions held outside the North American area. Deductible travel expenses while away from home include, but aren't limited to, the costs of:",
     "Travel by airplane, train, bus or car between your tax home and your business destination. (If you're provided with a ticket or you're riding free as a result of a frequent traveler or similar program, your cost is zero.) Fares for taxis or other types of transportation between: The airport or train station and your hotel,",
     "The hotel and the work location of your customers or clients, your business meeting place, or your temporary work location. Shipping of baggage, and sample or display material between your regular and temporary work locations. Using your car while at your business destination. You can deduct actual expenses or the standard mileage rate, as well as business-related tolls and parking fees. If you rent a car, you can deduct only"
+   ],
+   "ways": [
+    "Can I deduct hotels and flights on work trips?",
+    "WORK TRIP HOTEL, TAX BACK?"
    ]
   },
   {
@@ -1038,6 +1336,10 @@
     "Armed Forces reservists, qualified performing artists and fee-basis state or local government officials figure the cost of qualifying work-related education expenses on Schedule 1 (Form 1040), Additional Income and Adjustments to Income PDF and attach Form 2106, Employee Business Expenses to their return.",
     "Disabled individuals figure the expenses on Schedule A (Form 1040), Itemized Deductions or Schedule A (Form 1040-NR), Itemized Deductions PDF , and attach Form 2106 to their return. Additional information For more information on work-related education expenses, education tax credits, or information for specific types of employees, such as performing artists, refer to Publication 970, Tax Benefits for Education and Publication 463, Travel, Gift, and Car Expenses .",
     "For additional information about education benefits, review Tax benefits for education: Information center and Am I eligible to claim an education credit?"
+   ],
+   "ways": [
+    "I took a class to get better at my job, deductible?",
+    "CLASS FOR JOB, COST SUBTRACT?"
    ]
   },
   {
@@ -1053,6 +1355,10 @@
     "A theft is the taking and removal of money or property with the intent to deprive the owner of it. The taking must be illegal under the law of the state where it occurred and must have been done with criminal intent. The amount of your theft loss is generally the adjusted basis of your property because the fair market value of your property immediately after the theft is considered",
     "Losses from Ponzi-type investment schemes - Special rules may apply to theft losses from Ponzi-type investment schemes. For more information, see the Instructions for Form 4684 PDF . Additionally, review Help for Victims of Ponzi Investment Schemes and Publication 547 .",
     "Insurance or other reimbursements You must reduce the loss, whether it's a casualty or theft loss, by any salvage value and by any insurance or other reimbursement you receive or expect to receive. The adjusted basis of your property is usually your cost, increased or decreased by certain events such as improvements or depreciation. For more information about the basis of property, refer to Topic no. 703 , Publication 547"
+   ],
+   "ways": [
+    "My car was stolen and insurance didn't pay, any tax break?",
+    "HOUSE FIRE LOSS, TAX SUBTRACT?"
    ]
   },
   {
@@ -1068,6 +1374,10 @@
     "For tax years 2025 through 2028, seniors age 65 and older may be eligible for an enhanced deduction for seniors of $6,000 (and if their spouse is also 65 or older and eligible, they can claim up to $12,000 and must file jointly). The enhanced deduction is subject to an adjusted gross income limitation. Eligible taxpayers can claim the deduction whether they itemize deductions or claim the standard deduction. You",
     "Not eligible for the standard deduction Certain taxpayers aren't entitled to the standard deduction: You are a married individual filing as married filing separately whose spouse itemizes deductions You are an individual who was a nonresident alien or dual status alien during the year (see below for certain exceptions)",
     "You are an individual who files a return for a period of less than 12 months due to a change in your annual accounting period You are filing as an estate or trust, common trust fund, or partnership However, certain individuals who were nonresident aliens or dual status aliens during the year may take the standard deduction in the following cases:"
+   ],
+   "ways": [
+    "How much is the flat amount everyone can subtract?",
+    "STANDARD AMOUNT MINE, HOW MUCH?"
    ]
   },
   {
@@ -1077,6 +1387,10 @@
    "passages": [
     "If you qualify, you may opt to have the IRS figure your tax and certain credits on Form 1040 or Form 1040-SR . This option is available even if you're not required to file a tax return but would like to request a refund of taxes paid or would like to claim certain tax credits, such as the earned income credit or the tax credit for the elderly or the",
     "After the IRS figures your tax, you'll either receive a refund if you overpaid your tax or a bill if you underpaid your tax. If you receive a bill, you can avoid interest and late-payment penalties if you pay the amount due by the later of 1) 30 days after the date of the bill, or 2) the due date of the return. Note that you may be charged a"
+   ],
+   "ways": [
+    "Can the IRS do the math and work out my tax for me?",
+    "IRS CALCULATE MY TAX, CAN?"
    ]
   },
   {
@@ -1092,6 +1406,10 @@
     "The child is required to file a tax return for the tax year. The child does not file a joint return for the tax year. If your child is required to file Form 8615, the child may be subject to the net investment income tax (NIIT). NIIT is a 3.8% tax on the lesser of net investment income or the excess of modified adjusted gross income (MAGI) over a threshold",
     "Parents' election to report child's interest and dividends You may be able to elect to report your child's interest, ordinary dividends, and capital gains distributions on your return. If you make this election, your child won't have to file a tax return. To make this election, attach Form 8814 PDF to your Form 1040, Form 1040-SR or Form 1040-NR if your child meets all of the following conditions.",
     "At the end of the tax year your child was under age 19 (or under age 24 if a full-time student). Your child's gross income was less than $13,500 for the tax year. Your child had income only from interest and dividends (including capital gain distributions and Alaska Permanent Fund dividends)."
+   ],
+   "ways": [
+    "My child has investments earning money, how is it taxed?",
+    "KID INVEST MONEY, TAX HOW?"
    ]
   },
   {
@@ -1105,6 +1423,10 @@
     "The law sets the self-employment tax rate as a percentage of your net earnings from self-employment. This rate consists of 12.4% for Social Security and 2.9% for Medicare taxes. Additional Medicare tax Additional Medicare tax applies to self-employment income above a threshold. The threshold amounts are $250,000 for a married individual filing a joint return, $125,000 for a married individual filing a separate return, and $200,000 for all others. For",
     "Compute self-employment tax on Schedule SE (Form 1040) (attach Schedule 2 PDF ). When figuring your adjusted gross income on Form 1040, Form 1040-SR, or Form 1040-NR, you can deduct one-half of the self-employment tax. You calculate this deduction on Schedule SE (attach Schedule 1 (Form 1040), Additional Income and Adjustments to Income PDF ). The Social Security Administration uses the information from Schedule SE to compute your benefits under",
     "Do I have income subject to self-employment tax? Publication 334, Tax Guide for Small Business Self-employed individuals tax center"
+   ],
+   "ways": [
+    "I freelance, do I pay my own Social Security tax?",
+    "ME FREELANCE, TAX EXTRA PAY?"
    ]
   },
   {
@@ -1118,6 +1440,10 @@
     "Subtracting the AMT foreign tax credit. The law sets the AMT exemption amounts and AMT tax rates. For AMT capital gains and qualified dividends, taxpayers can use the special capital gain rates in effect for the regular tax if they're lower than the AMT tax rates that would otherwise apply. In addition, some tax credits that reduce regular tax liability don't reduce AMT tax liability.",
     "Am I subject to the AMT? To find out if you may be subject to the AMT, refer to the Alternative Minimum Tax (AMT) line instructions in the Instructions for Form 1040 (and Form 1040-SR) . If subject to the AMT, you may be required to complete and attach Form 6251, Alternative Minimum Tax – Individuals . See the Instructions for Form 6251 PDF .",
     "Am I eligible for a tax credit? If you're not liable for AMT this year, but you paid AMT in one or more previous years, you may be eligible to take a special minimum tax credit against your regular tax this year. If eligible, you should complete and attach Form 8801, Credit for Prior Year Minimum Tax - Individuals, Estates, and Trusts to claim the minimum tax credit."
+   ],
+   "ways": [
+    "What is the extra minimum tax for high earners?",
+    "RICH MINIMUM TAX, WHAT?"
    ]
   },
   {
@@ -1133,6 +1459,10 @@
     "A qualified reservist distribution Not in excess of $5,000 and the distribution is a qualified birth or adoption distribution Made to a victim of domestic abuse by a spouse or domestic partner (See Notice 2024-55 ) Made to a qualified individual who sustains a qualified disaster",
     "Made for personal or family emergency expenses (See Notice 2024-55 ) Excepted from the additional income tax by federal legislation relating to certain emergencies and disasters Made to you as a corrective distribution, including a returned IRA contribution(s) that is withdrawn by the filing due date (including extensions), not including earnings on these returned contributions",
     "A permissible withdrawal from SIMPLE IRAs and SARSEPs with automatic enrollment features Refer to Publication 590-B, Distributions from Individual Retirement Arrangements (IRAs) for more information on these exceptions and on IRA distributions generally. Other exceptions apply to distributions from other qualified employee retirement plans. For information on these exceptions, refer to Topic no. 558 or Publication 575, Pension and Annuity Income ."
+   ],
+   "ways": [
+    "I took money from my IRA early, is there a penalty?",
+    "IRA TAKE EARLY, FINE?"
    ]
   },
   {
@@ -1148,6 +1478,10 @@
     "Distributions made because you're totally and permanently disabled. Distributions made to you because you are terminally ill. Distributions made to your beneficiary or estate on or after your death. Distributions made to you after you separated from service with your employer after attainment of age 55.",
     "Distributions made to a qualified public safety employee from a governmental plan (within in the meaning of section 414(d)) provided that the qualified public safety employee has separated from service during or after the year in which they attained age 50 or 25 years of service under the plan, whichever is earlier.",
     "Distributions made from a plan described in clause (iii), (iv), or (vi) of section 402(c)(8)(B) to an employee who provides firefighting services and who separated from service in or after the year in which they attained age 50 or 25 years of service, whichever is earlier."
+   ],
+   "ways": [
+    "I cashed out my 401k before retiring, extra tax?",
+    "401K TAKE EARLY, PENALTY?"
    ]
   },
   {
@@ -1163,6 +1497,10 @@
     "generally net gains from the sale of an active partnership or S corporation ownership interests. The NIIT applies to income from a trade or business that is (1) a passive activity, as determined under § 469, of the taxpayer; or (2) trading in financial instruments or commodities, as determined under § 475(e)(2).",
     "The NIIT doesn’t apply to wages, unemployment compensation, or income from an active business. The NIIT also doesn't apply to certain types of income that taxpayers can exclude for regular income tax purposes such as tax-exempt state or municipal bond interest, Veterans Administration benefits, or gain from the sale of a principal residence on that portion that's excluded for income tax purposes.",
     "MAGI, for purposes of the NIIT, is generally defined as AGI for regular income tax purposes increased by the foreign earned income exclusion (but also adjusted for certain deductions related to the foreign earned income). For individual taxpayers who haven't excluded any foreign earned income, their MAGI is generally the same as their regular AGI."
+   ],
+   "ways": [
+    "Is there an extra 3.8 percent on investment earnings?",
+    "INVEST PROFIT BIG, EXTRA TAX?"
    ]
   },
   {
@@ -1178,6 +1516,10 @@
     "An employer is responsible for withholding the Additional Medicare tax from wages or railroad retirement (RRTA) compensation it pays to an employee in excess of $200,000 in a calendar year, without regard to filing status. An employer must begin withholding Additional Medicare tax in the pay period in which the wages or railroad retirement (RRTA) compensation paid to an employee for the year exceeds $200,000. The employer then continues to",
     "Use Form 8959, Additional Medicare Tax to compute this tax and report this tax and any Additional Medicare tax withheld on: Form 1040, U.S. Individual Income Tax Return or Form 1040-SR, U.S. Tax Return for Seniors , Form 1040-NR, U.S. Nonresident Alien Income Tax Return , or",
     "Form 1040-SS, U.S. Self-Employment Tax Return (Including the Additional Child Tax Credit for Bona Fide Residents of Puerto Rico) . Tax withholding and estimated tax Some taxpayers may need to request that their employer withhold an additional amount of income tax withholding on Form W-4, Employee’s Withholding Certificate , or make estimated tax payments to account for their Additional Medicare tax liability. See Publication 505, Tax Withholding and Estimated Tax"
+   ],
+   "ways": [
+    "Why is extra Medicare tax taken from high salaries?",
+    "SALARY HIGH, MEDICARE EXTRA WHY?"
    ]
   },
   {
@@ -1195,6 +1537,10 @@
     "Have earned income from employment or from self-employment Not be a qualifying child of another person (if you're filing a joint return, your spouse also can't be a qualifying child of another person) Have a qualifying child who meets the age, relationship, residency, and joint return tests, and isn't treated as the qualifying child of another person. Or , if you don't have a qualifying child, to be eligible for",
     "be at least age 25 but under 65 at the end of the year, not be the dependent or qualifying child of another person, and live in the United States for more than half of the year If you qualify for the credit, the amount of your EITC will depend on your filing status, whether you have a qualifying child, and if so, how many, and the amount of your",
     "For more information, see Publication 596, Earned Income Credit and visit Earned Income Tax Credit (EITC) or to see if you qualify, use the EITC Assistant ."
+   ],
+   "ways": [
+    "I don't earn much, can I get money back for working?",
+    "LOW PAY WORKER, MONEY BACK?"
    ]
   },
   {
@@ -1212,6 +1558,10 @@
     "Children of divorced or separated parents or parents living apart - A noncustodial parent who is claiming a child as a dependent should review the rules under the topic Child of divorced or separated parents or parents living apart in Publication 503 , because a child may be treated as the qualifying individual of the custodial parent for the child and dependent care credit, even if the noncustodial parent is",
     "Individual qualifying for part of year - If an individual is a qualifying individual for only a part of the tax year, only those expenses paid for care of the individual during that part of the year are included in calculating the credit.",
     "Taxpayer identification number (TIN) - You must provide the TIN (usually the Social Security number) of each qualifying individual. If your qualifying person is a nonresident or resident alien who doesn’t have and can’t get an SSN, use that person’s ITIN."
+   ],
+   "ways": [
+    "Can daycare costs while I work lower my tax?",
+    "DAYCARE PAY, TAX BACK?"
    ]
   },
   {
@@ -1226,6 +1576,10 @@
     "You may be entitled to a refund if you paid excess tier 1 RRTA tax over the tier 1 RRTA compensation base or if you paid excess Social Security tax over the Social Security wage base. You may be entitled to a refund if you paid both tier 1 RRTA tax and Social Security tax which, combined, exceed the Social Security wage base.",
     "If you had more than one employer and too much tier 2 RRTA tax withheld, you may request a refund of the excess tier 2 RRTA tax using Form 843 PDF . Attach copies of your Forms W-2 for the year to Form 843.",
     "Joint returns - If you're filing a joint return, you and your spouse must figure any excess Social Security tax or tier 1 RRTA tax separately."
+   ],
+   "ways": [
+    "Two jobs took too much Social Security, can I get it back?",
+    "TWO JOBS, SOCIAL SECURITY EXTRA, BACK?"
    ]
   },
   {
@@ -1237,6 +1591,10 @@
     "The amount of the Retirement Savings Contributions Credit you can get can be as low as 10% or as high as 50% (the credit rate) and is generally based on the contributions you make and your adjusted gross income. The lower your income (or joint income, if applicable), the higher the credit rate; your credit rate also depends on your filing status. These two factors will determine the maximum credit",
     "Note that for 2027 and future years, the Retirement Savings Contributions Credit is available only for contributions to ABLE accounts (and the Saver’s Match replaces the Retirement Savings Contributions Credit for contributions to employer retirement plans and IRAs). Use Form 8880 PDF to determine the rate and amount of the credit. Claim the credit on Form 1040, U.S. Individual Income Tax Return, Form 1040-SR, U.S. Tax Return for Seniors or",
     "For more information, refer to Publication 590-A, Contributions to Individual Retirement Arrangements (IRAs) , Publication 907, Tax Highlights for Persons with Disabilities , the instructions for Form 8880, Credit for Qualified Retirement Savings Contributions and Do I qualify for the retirement savings contributions credit?"
+   ],
+   "ways": [
+    "Do I get a reward for saving for retirement on low pay?",
+    "SAVE RETIRE, TAX CREDIT HAVE?"
    ]
   },
   {
@@ -1252,6 +1610,10 @@
     "Each year the Marketplaces offer an open enrollment period to purchase health insurance for coverage in the following year. If you do not want to participate in the Marketplace’s automatic plan re-enrollment for the following year, you will need to notify the Marketplace. Under certain circumstances, eligible individuals may qualify for a Special Enrollment Period to enroll in a health plan through the Marketplace. The Department of Health and Human",
     "The Premium Tax Credit Am I eligible to claim the premium tax credit? Publication 974, Premium Tax Credit (PTC) Publication 5120 - Flyer – Premium Tax Credit PDF ( Spanish PDF ) Publication 5152, Flyer - Report changes to the Marketplace as they happen PDF ( Spanish PDF )",
     "Affordable Care Act (ACA) Tax Provisions"
+   ],
+   "ways": [
+    "Is there help paying for Marketplace health insurance?",
+    "HEALTH INSURANCE MARKETPLACE, HELP PAY?"
    ]
   },
   {
@@ -1263,6 +1625,10 @@
     "If you made a payment for which you haven't been given credit, and you paid electronically , provide us a copy of the transaction that includes the confirmation number and the method you used to make the payment. If you paid by check, send us a copy of the front and back of the canceled check as proof of the payment. If you paid by money order, you must obtain",
     "If you contact us about a lost or stolen refund check, the notice we send you will tell you what action to take. If you receive a Notice CP2000 , refer to Topic no. 652 . If you make quarterly estimated tax payments , please review your computation. You may need to make changes to the amount of your payments based on the changes we made.",
     "All notices should tell you where to send your response. Keep a copy of all IRS correspondence for your tax records. Most correspondence can be handled without calling or visiting an IRS office if you follow the instructions in your letter or notice."
+   ],
+   "ways": [
+    "I got a letter from the IRS, what should I do?",
+    "IRS LETTER COME, DO WHAT?"
    ]
   },
   {
@@ -1280,6 +1646,10 @@
     "If you don't agree with some or all of the proposed changes, mark the appropriate box on the Response form and reply to us along with a signed statement explaining why you disagree. Include any supporting documentation you would like us to consider. Return the Response form and supporting documentation using our IRS Document Upload Tool, or by faxing or mailing it to the location or address listed on the",
     "If your CP2000 notice is correct and you have other income, credit or other expenses to report, complete an amended return ( Form 1040-X ) for the tax year shown on page one of your notice. Write “CP2000” on the top of the Form 1040-X. Return the Response form and supporting documentation using our IRS Document Upload Tool, or by faxing or mailing it to the location or address listed",
     "Visit Understanding your CP2000 notice for more information about the notice and frequently asked questions. You may also use Publication 5181, Tax Return Reviews by Mail, CP2000, Letter 2030, CP2501, Letter 2531 PDF . Respond within 30 days of the date of the notice or 60 days if you live outside the United States for a quick resolution. Return your Response form and any other necessary documents by IRS Document"
+   ],
+   "ways": [
+    "IRS says my reported income doesn't match, what is this?",
+    "CP2000 LETTER, MEAN WHAT?"
    ]
   },
   {
@@ -1295,6 +1665,10 @@
     "If you owe a failure to file or failure to pay penalty, you may be eligible for penalty relief under First Time Abate . If you’re not eligible for First Time Abate penalty relief, the IRS may abate your penalties for filing and paying late if you can show reasonable cause and that the failure wasn't due to willful neglect. Making a good faith payment as soon as you can",
     "There are some exceptions to the general deadlines for filing a return and paying tax, such as: If you're a member of the Armed Forces and are serving in a combat zone or contingency operation. Refer to Publication 3, Armed Forces' Tax Guide for additional information and qualifications.",
     "If you're a citizen or resident alien working abroad. Refer to Publication 54, Tax Guide for U.S. Citizens and Resident Aliens Abroad for details. If you were a victim in certain disaster situations. In those situations, the IRS has the authority to postpone filing and payment deadlines. Refer to Disaster assistance and emergency relief for individuals and businesses for more information."
+   ],
+   "ways": [
+    "Why did the IRS bill me extra fines and interest?",
+    "IRS BILL FINE INTEREST, WHY?"
    ]
   },
   {
@@ -1313,6 +1687,10 @@
     "First, you must prove you lived with your child in the U.S. for more than half the tax year: If your child lived with you at the address shown on your notice, you need to send a document showing your child lived at that same address for more than half the tax year. For example: you could send copies of school records for your child that have your name and",
     "If you moved and you and your child lived at another address, you must send documents showing the same address for both of you for more than half the tax year. If your child didn't go to school, you can send in copies of medical records or a statement from a daycare provider.",
     "If you need to get a statement from your child's school, or daycare or medical care provider, you can find templates here . Your school or provider can copy and paste the template to their letterhead to make sure all the required information is provided."
+   ],
+   "ways": [
+    "The IRS wants proof of my children for my claim, what now?",
+    "CP75 LETTER, PROOF SEND WHAT?"
    ]
   },
   {
@@ -1326,6 +1704,10 @@
     "If you receive an informational income-reporting document such as Form 1099-S, Proceeds From Real Estate Transactions , you must report the sale of the home even if the gain from the sale is excludable. Additionally, you must report the sale of the home if you can't exclude all of your capital gain from income. Use Schedule D (Form 1040), Capital Gains and Losses and Form 8949, Sales and Other Dispositions",
     "Suspension of the five-year test period If you or your spouse are on qualified official extended duty in the Uniformed Services, the Foreign Service or the intelligence community, you may elect to suspend the five-year test period for up to 10 years. You are on qualified official extended duty if for more than 90 days or for an indefinite period, you are:",
     "At a duty station that's at least 50 miles from your main home, or Residing in government housing under government orders. Refer to Publication 523 for more information about special rules to suspend the 5-year test. Installment sales If you sold your home under a contract that provides for all or part of the selling price to be paid in a later year, you made an installment sale. If you"
+   ],
+   "ways": [
+    "I sold the house I live in, do I owe tax?",
+    "HOUSE SELL, TAX PAY MUST?"
    ]
   },
   {
@@ -1337,6 +1719,10 @@
     "If you buy stocks or bonds, your basis is the purchase price plus any additional costs such as commissions and recording or transfer fees. If you have stocks or bonds that you didn't purchase, your basis is usually determined by the fair market value of the stocks and bonds on the date of transfer or the previous owner’s adjusted basis of the stock. Refer to Publication 550, Investment Income and",
     "Before figuring gain or loss on a sale, exchange, or other disposition of property, or before figuring allowable depreciation, you must determine your adjusted basis in that property. Certain events that occur during the period of your ownership may increase or decrease your basis, resulting in an \"adjusted basis.\" Increase your basis by items such as the cost of improvements that add to the value of the property, and decrease",
     "For more information on basis and adjusted basis, refer to the Instructions for Schedule D (Form 1040), Capital Gains and Losses ."
+   ],
+   "ways": [
+    "How do I figure what something cost me for tax purposes?",
+    "THING ORIGINAL COST, COUNT HOW?"
    ]
   },
   {
@@ -1352,6 +1738,10 @@
     "You may depreciate property that meets all the following requirements: It must be property you own. It must be used in a business or income-producing activity. It must have a determinable useful life. It must be expected to last more than one year.",
     "It must not be excepted property. Excepted property (as described in Publication 946 ) includes certain intangible property, certain term interests, equipment used to build capital improvements, and property placed in service and disposed of in the same year. ACRS or MACRS",
     "Generally, if you're depreciating property you placed in service before 1987, you must use the Accelerated Cost Recovery System (ACRS) or the same method you used in the past. For property placed in service after 1986, you generally must use the Modified Accelerated Cost Recovery System (MACRS)."
+   ],
+   "ways": [
+    "I bought a machine for work, can I deduct it over years?",
+    "BUSINESS EQUIPMENT, SUBTRACT EACH YEAR HOW?"
    ]
   },
   {
@@ -1365,6 +1755,10 @@
     "Reporting the sale on your tax return Under the installment method, you include in income each year only the part of the gain you receive or are considered to have received. You don't include in income the part of the payment that's a return of your basis in the property. Use Form 6252, Installment Sale Income to report an installment sale in the year the sale occurs and for each",
     "You generally report interest on an installment sale as ordinary income in the same manner as any other interest income. If the installment sales contract doesn't provide for adequate stated interest, part of the stated principal may be recharacterized as unstated interest or original issue discount for tax purposes, even if you have a loss. You must use the applicable federal rate (AFR) to figure the amount of stated principal",
     "For additional information, refer to Publication 537, Installment Sales ."
+   ],
+   "ways": [
+    "The buyer pays me over several years, when do I report?",
+    "SELL, BUYER PAY SLOW, TAX WHEN?"
    ]
   },
   {
@@ -1377,6 +1771,10 @@
     "Additional Medicare tax withholding rate Additional Medicare tax applies to an individual's Medicare wages that exceed a threshold amount based on the taxpayer's filing status. Employers are responsible for withholding the 0.9% Additional Medicare tax on an individual's wages paid in excess of $200,000 in a calendar year, without regard to filing status. An employer is required to begin withholding Additional Medicare tax in the pay period in which an",
     "Only the Social Security tax has a wage base limit. The wage base limit is the maximum wage that's subject to the tax for that year. For earnings in 2027, this base limit is $192,300. Refer to \"What's New\" in Publication 15 for the current wage limit for Social Security wages.",
     "There's no wage base limit for Medicare tax. All covered wages are subject to Medicare tax."
+   ],
+   "ways": [
+    "What percent comes out of pay for Social Security and Medicare?",
+    "PAYCHECK SOCIAL SECURITY TAKE PERCENT?"
    ]
   },
   {
@@ -1392,6 +1790,10 @@
     "The official Form W-2 is available as a multi-copy form packet. The form packet provides all six copies that the user may need for each Form W-2 (Copy A, Copy 1, Copy B, Copy C, Copy 2, and Copy D). The address for mailing Copy A of the Form(s) W-2 and Form W-3 is also listed in the General Instructions for Forms W-2 and W-3 PDF . The Form W-3",
     "Make a copy of Form W-3 and a copy of each Form W-2 (Copy A or Copy D) to keep for your records for at least 4 years. Send Copy 1, if applicable, to your state, city, or local tax department. Contact that state, city, or local tax department for requirements and transmittal information.",
     "Type all entries using black ink and, if possible, in a 12-point Courier font. Entries are read by machine. Handwritten, script, or italicized fonts are discouraged. Entries made in other than black ink can't be read. Make all dollar entries without the dollar sign and comma but with the decimal point (00000.00). Show the cents portion of the money amounts; use zeros for no cents."
+   ],
+   "ways": [
+    "As a boss, how do I send workers' yearly pay statements?",
+    "ME BOSS, W2 SEND HOW?"
    ]
   },
   {
@@ -1407,6 +1809,10 @@
     "You should inform your employees of the importance of submitting an accurate Form W-4. An employee may be subject to a $500 penalty if the employee submits, with no reasonable basis, a Form W-4 that results in less tax being withheld than is required. Refer to Chapter 4 of Publication 17, Your Federal Income Tax For Individuals .",
     "For additional information, refer to Publication 15 (Circular E), Employer's Tax Guide , Publication 15-T, Federal Income Tax Withholding Methods and Publication 505, Tax Withholding and Estimated Tax . For the procedures for withholding income taxes on the wages of nonresident alien employees, refer to Publication 15-T .",
     "An employee can also use Form W-4 to tell you not to withhold any federal income tax. To qualify for this exempt status, the employee must have had no tax liability for the previous year and must expect to have no tax liability for the current year. A Form W-4 claiming exemption from withholding is valid for only the calendar year in which it's furnished to the employer. To continue"
+   ],
+   "ways": [
+    "What paper does a new hire fill out for tax taken out?",
+    "NEW WORKER W4 FORM, WHAT?"
    ]
   },
   {
@@ -1422,6 +1828,10 @@
     "Federal income tax withholding You're not required to withhold federal income tax from wages you pay to a household employee. See Publication 926 . However, if your employee asks you to withhold federal income tax and you agree, you'll need a completed Form W-4, Employee's Withholding Certificate from your employee. See Publication 15-T, Federal Income Tax Withholding Methods for tax withholding tables that are updated each year.",
     "Form W-2, Wage and Tax Statement If you must withhold and pay Social Security and Medicare taxes, or if you withhold federal income tax, you'll need to complete Form W-2, Wage and Tax Statement for each employee. You'll also need a Form W-3, Transmittal of Wage and Tax Statement . See \"What Forms Must You File?\" in Publication 926 for information on when and where to furnish and file these",
     "Federal Unemployment Tax Act (FUTA) If you paid cash wages to household employees totaling more than $1,000 in any calendar quarter during the calendar year or the prior year, you generally must pay federal unemployment tax (FUTA) tax on the first $7,000 of cash wages you pay to each household employee. However, don't count wages paid to your spouse, your child who is under the age of 21, or your"
+   ],
+   "ways": [
+    "I pay a nanny at home, do I owe taxes for her?",
+    "BABYSITTER MY HOUSE, TAX MUST?"
    ]
   },
   {
@@ -1437,6 +1847,10 @@
     "Monthly schedule depositor - If you reported taxes of $50,000 or less during the lookback period, you're a monthly schedule depositor, and you generally must deposit your employment taxes on payments made during a given month on or before the 15th day of the following month. For example, you must deposit taxes on payments made in January by February 15. If the 15th of any calendar month falls on a",
     "Semiweekly schedule depositor - If you reported taxes of more than $50,000 for the lookback period, you're a semiweekly schedule depositor, and you generally must deposit your employment taxes based on the following schedule: If your payday is on Wednesday, Thursday, and/or Friday, you must deposit these taxes by the following Wednesday.",
     "If your payday is on Saturday, Sunday, Monday, and/or Tuesday, you must deposit these taxes by the following Friday. If you're required to make a deposit on a day that's not a business day, the deposit is considered timely if you make it by the close of the next business day. For example, if you're required to make a deposit on a Friday and that Friday is a legal holiday"
+   ],
+   "ways": [
+    "How often must my company send in withheld payroll tax?",
+    "BOSS PAYROLL TAX DEPOSIT WHEN?"
    ]
   },
   {
@@ -1452,6 +1866,10 @@
     "Employers notified to file Form 944, whose businesses grow during the year and whose employment tax liability exceeds the $1,000 threshold, must still file Form 944 for the year. Employers who exceed the eligibility threshold must not file Form 941 until the IRS notifies them that their filing requirement has been changed to Form 941. For information on requesting to file Forms 941 quarterly or Form 944 annually to report",
     "Depositing and reporting taxes Generally, employers are required to deposit their employment taxes rather than pay the taxes when the Form 941 or Form 944 is filed. For the rules for making deposits, refer to Publication 15 (Section 11, Depositing Taxes) and Topic no. 757 .",
     "Adjustments and corrections - In certain cases, you must adjust amounts reported as Social Security and Medicare taxes to arrive at your correct tax liability. Forms 941 and 944 contain lines which allow you to enter adjustments to tax due to:"
+   ],
+   "ways": [
+    "What report does a business file every three months for payroll?",
+    "941 FORM, FILE WHEN WHO?"
    ]
   },
   {
@@ -1467,6 +1885,11 @@
     "FUTA tax rate: The FUTA tax rate is 6.0%. The tax applies to the first $7,000 you paid to each employee as wages during the year. The $7,000 is often referred to as the federal or FUTA wage base. Your state wage base may be different based on the applicable state's rules.",
     "Generally, if you paid into state unemployment funds, you may receive a credit of up to 5.4% of FUTA taxable wages when you file your Form 940. If you're entitled to the maximum 5.4% credit, the FUTA tax rate after credit is 0.6%. You're entitled to the maximum credit if you paid your state unemployment taxes in full, by the due date of your Form 940, and on all the",
     "Credit reduction state: This is a state that hasn't repaid money it borrowed from the federal government to pay unemployment benefits. The Department of Labor runs the loan program and determines the credit reduction states each year; see FUTA credit reduction for more information. If an employer pays wages that are subject to the unemployment tax laws of a credit reduction state, the credit an employer may receive for state"
+   ],
+   "ways": [
+    "Do I pay unemployment tax for my employees?",
+    "BOSS UNEMPLOYMENT TAX, PAY MUST?",
+    "What is the FUTA?"
    ]
   },
   {
@@ -1482,6 +1905,10 @@
     "Generally, you must use electronic funds transfer (EFT) to make all federal tax deposits. You can pay through your IRS business tax account , IRS Direct Pay for businesses , or EFTPS: The Electronic Federal Tax Payment System . Refer to Publication 15 (Section 11, Depositing Taxes) for more information. See also Topic no. 752, Filing Forms W-2 and W-3 and Topic no. 759, Form 940 – Employer's Annual Federal",
     "Information for employers of H-2A visa workers Foreign agricultural workers temporarily admitted to the United States on H-2A visas are exempt from U.S. Social Security and Medicare taxes on payments for agricultural labor performed under the H-2A visa. Their compensation isn't subject to mandatory income tax withholding unless backup withholding applies.",
     "You may voluntarily withhold U.S. federal income tax from the H-2A worker's wages if both you and the worker agree. In that case, the worker must give the employer a completed Form W-4 . The amount of federal income tax withheld is entered on Form W-2, Wage and Tax Statement ."
+   ],
+   "ways": [
+    "I hire farmworkers, what payroll return do I file?",
+    "FARM WORKERS HIRE, FORM WHAT?"
    ]
   },
   {
@@ -1497,6 +1924,10 @@
     "Additional Medicare tax applies to an individual's Medicare wages that exceed a threshold amount based on the taxpayer's filing status. Employers are responsible for withholding the 0.9% Additional Medicare tax on an individual's wages paid in excess of $200,000 in a calendar year, without regard to filing status. An employer is required to begin withholding Additional Medicare tax in the pay period in which an employee’s Medicare wages exceed $200,000",
     "You collect the employee's portion of these taxes from the wages you pay your employee, or from funds the employee gives you. If you don't have enough money from the employee's wages and funds your employee gives you, withhold taxes in the following order:",
     "All taxes on the employee's wages (exclusive of tips), Social Security, Medicare, Additional Medicare on the employee's reported tips, and Federal, state, and local income taxes on the employee's reported tips. Withhold any remaining unpaid federal income taxes from the employee's next paycheck, up to the close of the calendar year. However, if you can't collect all of the employee's Social Security and Medicare taxes on tips by the 10th"
+   ],
+   "ways": [
+    "My waiters get cash tips, what must they tell me?",
+    "TIPS CASH, REPORT MUST?"
    ]
   },
   {
@@ -1510,6 +1941,10 @@
     "The extent to which the worker can realize a profit or incur a loss Relationship of the parties covers facts that show the type of relationship the parties had. This includes: Written contracts or oral agreements describing the relationship the parties intended to create",
     "Whether the business provides the worker with employee-type benefits, such as insurance, a pension plan, vacation pay, or sick pay The permanency of the relationship, and The extent to which services performed by the worker are a key aspect of the regular business of the company",
     "For more information, refer to Publication 15-A, Employer's Supplemental Tax Guide , Publication 1779, Independent Contractor or Employee PDF and Independent contractor (self-employed) or employee? If you want the IRS to determine if a specific individual is an independent contractor or an employee, file Form SS-8, Determination of Worker Status for Purposes of Federal Employment Taxes and Income Tax Withholding . For information on eligibility for a voluntary program to"
+   ],
+   "ways": [
+    "Is my helper a real employee or a freelancer?",
+    "WORKER EMPLOYEE OR CONTRACT, KNOW HOW?"
    ]
   },
   {
@@ -1527,6 +1962,10 @@
     "Reporting of employer provided health coverage on Form W-2 The Affordable Care Act requires employers to report the cost of coverage under an employer-sponsored group health plan on an employee's Form W-2, Wage and Tax Statement in Box 12 using Code DD. Reporting the cost of health care coverage on the Form W-2 is for informational purposes only. The purpose for this reporting requirement is to provide employees useful and",
     "A 0.9 percent Additional Medicare tax applies to an individual's Medicare wages, Railroad Retirement Tax Act compensation, and self-employment income that exceed a threshold amount based on the individual's filing status. The threshold amounts are $250,000 for married taxpayers who file jointly, $125,000 for married taxpayers who file separately, and $200,000 for all other taxpayers. An employer is responsible for withholding the Additional Medicare tax from Medicare wages or compensation",
     "For more information on the Additional Medicare tax, see Topic no. 560 and Questions and answers for the Additional Medicare tax . Additional information For more information about these and other tax provisions included in the Affordable Care Act, see our Affordable Care Act (ACA) Tax Provisions page. Visit the Department of Health and Human Services website and HealthCare.gov for more information about your coverage options, financial assistance, and the"
+   ],
+   "ways": [
+    "How did the health care law change taxes?",
+    "OBAMACARE TAX, WHAT CHANGE?"
    ]
   },
   {
@@ -1540,6 +1979,10 @@
     "Forms 8966, FATCA Report PDF are electronically filed through the International Data Exchange Service (IDES) System. An entity that is a financial institution is required to electronically file Form 8966 irrespective of the number of Forms 8966 filed. All other filers are strongly encouraged to electronically file Form 8966. For more information, see International Data Exchange Service .",
     "Affordable Care Act (ACA) information returns and transmittals are electronically filed through the ACA Information Returns System (AIR). The ACA information returns include: Form 1094-B, Transmittal of Health Coverage Information Returns , Form 1095-B, Health Coverage , Form 1094-C, Transmittal of Employer-Provided Health Insurance Offer and Coverage Information Returns , and",
     "Form 1095-C, Employer-Provided Health Insurance Offer and Coverage . For more information, see Affordable Care Act information returns (AIR) ."
+   ],
+   "ways": [
+    "Does my business have to send 1099s online or can I mail?",
+    "1099 MANY, ONLINE MUST?"
    ]
   },
   {
@@ -1553,6 +1996,10 @@
     "If you don't use your TCC for three consecutive years, your TCC will be deleted. Once your TCC is deleted it cannot be reactivated. You'll need to submit a new IRIS Application for TCC. See E-file information returns with IRIS for more information.",
     "Employers must file W-2 series forms with the Social Security Administration (SSA). Please refer to Business Services Online (BSO) or call 800-772-6270 (TTY 800-325-0778 ). AIR Affordable Care Act Information Returns (AIR) is the e-file platform used for ACA returns. To electronically file ACA information returns, users will need to register and sign in with Login.gov, created and maintained by the U.S. government or IDMe, an IRS technology provider, to",
     "The International Data Exchange Service (IDES) is an electronic delivery point where Financial Institutions (FI) and Host Country Tax Authorities (HCTA) can transmit and exchange Foreign Account Tax Compliance Act (FATCA) data with the United States, including Forms 8966, FATCA Report . Users can create an online account and enroll through IDES . For more information, refer to Publication 5190, Foreign Account Tax Compliance Act (FATCA) International Data Exchange Services"
+   ],
+   "ways": [
+    "How do I sign up to send 1099s online?",
+    "IRIS ACCOUNT APPLY HOW?"
    ]
   },
   {
@@ -1568,6 +2015,10 @@
     "Complete a separate Form 8508 for each taxpayer identification number (TIN). Submit Form 8508 at least 45 days before the paper filing due date of the applicable returns. Follow one of the submission methods outlined in the form’s How to File instructions.",
     "Waiver requests are processed beginning Jan. 1 of the calendar year in which the returns are due. You will receive an approval or denial letter once your request has been evaluated. Waiver for Form 8966, FATCA Report You may request a waiver from the electronic filing requirement for Form 8966, FATCA Report , by submitting Form 8508-I, Request for Waiver From Filing Information Returns Electronically PDF (for Form 8966).",
     "To request a waiver: Submit Form 8508-I at least 45 days before the due date of the Forms 8966. Follow the submission instructions provided on Form 8508-I. Waiver requests are processed beginning Jan. 1 of the calendar year in which the returns are due. The IRS will evaluate your request and notify you of its approval or denial."
+   ],
+   "ways": [
+    "Can my company be excused from filing forms online?",
+    "BUSINESS ONLINE FILE CAN'T, EXCUSE?"
    ]
   },
   {
@@ -1579,6 +2030,11 @@
     "Combined Federal/State Filing (CF/SF) Program The CF/SF Program forwards original and corrected information returns filed electronically through the IRIS system to participating states free of charge for approved filers, eliminating separate reporting to the participating states. The information returns that may be filed with the CF/SF Program are:",
     "Form 1099-B, Proceeds from Broker and Barter Exchange Transactions Form 1099-DIV, Dividends and Distributions Form 1099-G, Certain Government Payments Form 1099-INT, Interest Income Form 1099-K, Payment Card and Third Party Network Transactions Form 1099-MISC, Miscellaneous Information Form 1099-NEC, Nonemployee Compensation",
     "Form 1099-OID, Original Issue Discount Form 1099-PATR, Taxable Distributions Received From Cooperatives Form 1099-R, Distributions From Pensions, Annuities, Retirement or Profit-Sharing Plans, IRAs, Insurance Contracts, etc., and Form 5498, IRA Contribution Information See Publication 5718, Information Returns Intake System (IRIS) Electronic Filing Application to Application (A2A) Specifications PDF for a list of participating states."
+   ],
+   "ways": [
+    "How do I test my software before sending information forms?",
+    "IRIS SOFTWARE TEST HOW?",
+    "What is the ATS?"
    ]
   },
   {
@@ -1594,6 +2050,10 @@
     "All 50 states and the District of Columbia, The territorial waters of the United States, and The seabed and subsoil of those submarine areas that are adjacent to U.S. territorial waters and over which the United States has exclusive rights under international law to explore and exploit natural resources.",
     "Days of presence in the United States - Don't count the following days of presence in the United States for the substantial presence test: Days you commute to work in the United States from a residence in Canada or Mexico if you regularly commute from Canada or Mexico. You commute regularly if you commute to work in the United States on more than 75% of the workdays during your working",
     "Days you're in the United States for less than 24 hours when you're in transit between two places outside the United States, unless you attend a business meeting while in the United States. Days you're in the United States as a crew member of a foreign vessel engaged in transportation between the United States and a foreign country or a U.S. territory. However, this exception doesn't apply if you otherwise"
+   ],
+   "ways": [
+    "I'm not a citizen, how am I counted for taxes?",
+    "NOT CITIZEN, TAX RESIDENT ME?"
    ]
   },
   {
@@ -1609,6 +2069,10 @@
     "Taxes imposed by a foreign country only because you could claim a foreign tax credit against the U.S. tax liability for such foreign income taxes paid or accrued. Taxes imposed by and paid to certain foreign countries. These countries are those designated by the Secretary of State as countries that repeatedly provide support for acts of international terrorism, countries with which the United States doesn't have or doesn't conduct diplomatic",
     "Foreign taxes withheld on a dividend from a corporation, if you haven't held the stock for at least 16 days within the 31-day period that begins 15 days before the ex-dividend date. This required holding period is greater for preferred-stock dividends attributable to periods totaling more than 366 days. See section 901(k)(3) or Publication 514 PDF .",
     "Foreign taxes withheld on a dividend to the extent that you have to make related payments on positions in substantially similar or related property. Foreign taxes withheld on income or gain (other than dividends) from property if you haven't held the property for at least 16 days within the 31-day period that begins 15 days before the date on which the right to receive the payment arises. See section 901(l)"
+   ],
+   "ways": [
+    "I paid tax in another country, do I pay twice?",
+    "OTHER COUNTRY TAX PAID, US AGAIN?"
    ]
   },
   {
@@ -1624,6 +2088,11 @@
     "For federal tax purposes only An ITIN is issued for federal tax purposes only and doesn't entitle you to Social Security benefits nor does it make you eligible for the earned income credit. The ITIN creates no inference concerning your immigration status or your right to work in the United States. An ITIN does not get issued solely for opening bank/investment accounts, e-commerce or starting a business.",
     "Applying for an ITIN You must file Form W-7, Application for IRS Individual Taxpayer Identification Number to apply for an ITIN and to show that you have a federal tax purpose for seeking the ITIN. Along with the completed Form W-7, you will be required to submit identity documents and either a federal tax return or other documentation to show the federal tax purpose for which you need the ITIN.",
     "The identity documents must verify both your identity and your foreign status. Applicants must include original identity documents or copies certified by the issuing agency. A certified copy of a document is one that the original issuing agency provides and certifies as an exact copy of the original document and contains an official stamped seal from the agency. Notarized copies are not acceptable. Applicants being claimed as dependents must also"
+   ],
+   "ways": [
+    "I can't get a Social Security number, what tax number?",
+    "SSN NONE, TAX NUMBER GET HOW?",
+    "How do I get an ITIN?"
    ]
   },
   {
@@ -1639,6 +2108,10 @@
     "Category 4 - Alien students, and their spouses and children who enter on an M-1 or M-2 visa, who receive no gross income from U.S. sources while in the United States under those visas other than the exceptions described in Publication 519 .",
     "Category 5 - Certain other aliens temporarily in the United States who receive no taxable income unless the IRS believes they had taxable income during the year and their leaving the United States would hinder the collection of income tax. Aliens in this category include: (1) Alien military trainees in the United States sponsored under DOD orders who leave the United States on official military travel orders; (2) Alien visitors",
     "Category 6 - Canadian/Mexican alien residents who frequently commute to and from the United States for work and whose wages are subject to U.S. withholding tax. For additional information about these excluded categories, refer to Publication 519 and Departing alien clearance ."
+   ],
+   "ways": [
+    "I'm a foreigner leaving America, must I clear taxes first?",
+    "LEAVE US, TAX PERMIT NEED?"
    ]
   },
   {
@@ -1650,6 +2123,10 @@
     "If you're a bona fide resident of Puerto Rico and a U.S. government employee, including a member of the U.S. Armed Forces, you must file a U.S. income tax return reporting all income received for performing services for the U.S. government, including services performed in Puerto Rico as a U.S. government employee. If you're a member of the U.S. Armed Forces or a civilian spouse of an active duty member",
     "If you're a U.S. citizen or resident alien but not a bona fide resident of Puerto Rico, you're required to report all income from worldwide sources on your U.S. income tax return. However, if you are a U.S. citizen who changes your bona fide residence from or to Puerto Rico, you may be able to exclude certain income from your U.S. return for the year of move and you may",
     "Separately from whether you have a U.S. income tax filing requirement, you may have an obligation to file a return with the United States reporting self-employment income. Residents of Puerto Rico who aren't required to file a U.S. income tax return must file Form 1040-SS or Form 1040-SS (SP) (in Spanish) with the United States to report self-employment income and, if necessary, pay self-employment tax. For more information on self-employment"
+   ],
+   "ways": [
+    "I live in Puerto Rico, do I have to file?",
+    "PUERTO RICO LIVE, FILE MUST?"
    ]
   },
   {
@@ -1664,6 +2141,10 @@
     "Form 1040-SS, U.S. Self-Employment Tax Return (Including the Additional Child Tax Credit for Bona Fide Residents of Puerto Rico) , Form 1040, U.S. Individual Income Tax Return or Form 1040-SR, U.S. Tax Return for Seniors . Form 1040-SS (SP) is a Spanish-language form. Form 1040 and Form 1040-SR have Spanish-language versions.",
     "If you must report income from Puerto Rican sources on your U.S. income tax return, then you can claim a foreign tax credit for income taxes paid to Puerto Rico on that income. To calculate your foreign tax credit, you must reduce the income taxes paid to Puerto Rico by the amount of income taxes allocable to excluded Puerto Rican source income. When claiming a foreign tax credit, you must",
     "For more information about how to allocate deductions and credits with respect to excluded income as well as how to determine if you're a bona fide resident, refer to Topic no. 901 , Publication 570 , and Publication 1321 PDF ."
+   ],
+   "ways": [
+    "My Puerto Rico income isn't taxed, what can I still deduct?",
+    "PUERTO RICO INCOME, DEDUCT CREDIT WHICH?"
    ]
   },
   {
@@ -1679,6 +2160,10 @@
     "Form 941 – If you're not an agricultural employer or an employer with only household employees, and all your employees are bona fide residents of Puerto Rico, file Form 941 to report all wages paid, tips your employees reported to you, other compensation, and FICA taxes. You must file Form 941 to report your employment taxes unless the IRS has notified you that you're required to file Form 944. Form",
     "Form 943 – If you're an agricultural employer in Puerto Rico, you must file Form 943 to report the employer's and the employee's share of the FICA taxes for agricultural employees. To see if you're required to withhold and pay FICA taxes on your agricultural employees, refer to Publication 15 . Form 943 is filed annually and is due by January 31 after the end of the calendar year. If",
     "Form 944 – If you're not an agricultural employer or an employer with only household employees, you may have been notified to file Form 944 . Form 944 is filed annually by certain small businesses and is due by January 31 after the end of the calendar year. If the due date for filing a return falls on a Saturday, Sunday or legal holiday, you may file the return on"
+   ],
+   "ways": [
+    "My company in Puerto Rico has workers, what payroll taxes?",
+    "BOSS PUERTO RICO, WORKER TAX PAY?"
    ]
   }
  ]

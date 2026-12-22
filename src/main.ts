@@ -3,14 +3,14 @@ import '@fontsource/andika/latin-700.css';
 import library from '../data/videos.json';
 import samples from '../data/samples.json';
 import gap from '../data/gap.json';
-import { canRecord, clipTrack, LiveError, readSigning, RECORD_MS, recordSigning, type LiveCall, type LiveFailure, type Reading, type Segment } from './live.ts';
+import { canRecord, clipTrack, LiveError, readFile, readSigning, RECORD_MS, recordSigning, type LiveCall, type LiveFailure, type Reading, type Segment } from './live.ts';
 import { loose, monthYear } from './wording.ts';
 
-interface Found { id: string; title: string; signer: string | null; seconds: number; start: number | null; page: string; published: string; caution?: string; openCaptions?: boolean }
+interface Found { id: string; title: string; signer: string | null; seconds: number; start: number | null; page: string; published: string; caution?: string; now?: string; openCaptions?: boolean }
 interface Written { text: string; page: string; from: string; how: 'same' | 'named' | 'nearest' }
-interface Answer { kind: 'found' | 'none'; results: Found[]; written: Written | null; maybe?: string }
+interface Answer { kind: 'found' | 'none'; results: Found[]; written: Written | null; maybe?: string; which?: 'letter' }
 interface Sample { name: string; label: string; english: string; saved: string; savedOn: string }
-interface Asked { text: string; how: 'camera' | 'recording' | 'live clip' | 'saved clip' | 'typed'; savedOn?: string; why?: LiveFailure; confidence?: number | null; segments: Segment[] }
+interface Asked { text: string; how: 'camera' | 'recording' | 'live clip' | 'sent clip' | 'saved clip' | 'typed'; savedOn?: string; why?: LiveFailure; confidence?: number | null; segments: Segment[] }
 type State = 'idle' | 'connecting' | 'ready' | 'signing' | 'reading' | 'answer';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -101,7 +101,7 @@ function facts(v: Found, start: number | null): HTMLElement {
   return el('div', { class: 'facts' },
     el('p', { class: 'title', tabindex: '-1' }, v.title),
     el('p', { class: 'note' }, `${signerLine(v)}, ${monthYear(v.published)}. ${v.caution ? '' : 'Rules may have changed since. '}${start ? `Starts at ${clock(start)} of ${clock(v.seconds)}` : `Starts at the beginning, ${clock(v.seconds)} long`}. `, el('a', { href: v.page, target: '_blank', rel: 'noopener' }, 'Read it on IRS.gov')),
-    v.caution ? el('p', { class: 'caution' }, v.caution) : null,
+    v.caution ? el('p', { class: 'caution' }, v.caution, v.now ? ' ' : null, v.now ? el('a', { href: v.now, target: '_blank', rel: 'noopener' }, 'What the IRS says now') : null) : null,
     start ? button('Play from the beginning', 'quiet', () => { play(v, 0); }) : null);
 }
 
@@ -133,6 +133,7 @@ function show(a: Answer, asked: Asked, at = 0) {
 /** Questions can only be added where there is storage for them. */
 let listOpen = false;
 function none(asked: Asked, a: Answer) {
+  if (a.which === 'letter') return whichLetter(asked, a);
   floor('them', 'answer'); showClip('none', 'Computer signer'); announce('No signed video answers this.');
   const status = el('p', { class: 'note', role: 'status', tabindex: '-1' }), listed = a.written && gap.questions.some((q) => q.text === a.written!.text);
   const add = button('Add my question', 'go', () => {
@@ -141,7 +142,7 @@ function none(asked: Asked, a: Answer) {
       .then((r) => { if (!r.ok) throw new Error(); offer.replaceChildren(status); status.textContent = 'Thank you. It will be in the list below after a person has read it.'; status.focus(); })
       .catch(() => { add.disabled = false; status.textContent = 'That did not save. Please try again.'; });
   });
-  const offer = el('div', { class: 'offer' }, el('p', {}, 'Want this one signed? Add your question to a public list that shows agencies what to sign next. Only these English words are saved, and a person reads them first.'), add, status);
+  const offer = el('div', { class: 'offer' }, el('p', {}, 'Want this one signed? Add your question to a public list of questions that still need a signed answer. Only these English words are saved, and a person reads them first.'), add, status);
   if (a.maybe) { // "No video answers this" would be untrue for a misspelled word
     const other = a.maybe; themUnder.replaceChildren(); announce(`Did you mean: ${other}?`);
     themFrame.replaceChildren(el('div', { class: 'gap' }, el('h2', { tabindex: '-1' }, 'Did you mean this?'), button(other, 'go', () => { fresh(); void answer({ text: other, how: 'typed', segments: [] }); }), el('p', { class: 'note' }, `Handask found nothing for “${asked.text}”.`)));
@@ -153,12 +154,23 @@ function none(asked: Asked, a: Answer) {
   themUnder.replaceChildren(a.results.length ? el('div', { class: 'others' }, el('h3', {}, 'The nearest topics'), el('ul', { class: 'cards' }, ...a.results.map((o) => card(o, () => show({ ...a, kind: 'found' }, asked, a.results.indexOf(o)))))) : ''); land();
 }
 
+/** "I got a letter" does not say which one. The number on it does, and Handask knows 432 letters and forms by number. */
+function whichLetter(asked: Asked, a: Answer) {
+  floor('them', 'answer'); hush(); announce('Which letter did you get? Type the number printed in its right corner.');
+  const number = el('input', { id: 'letter', type: 'text', maxlength: 20, autocomplete: 'off', required: true, placeholder: 'CP2000' });
+  themFrame.replaceChildren(el('div', { class: 'gap' }, el('h2', { tabindex: '-1' }, 'Which letter did you get?'),
+    el('form', { class: 'fix', onsubmit: (e: Event) => { e.preventDefault(); const n = number.value.trim(); if (!n) { number.value = ''; number.reportValidity(); return; } fresh(); void answer({ text: `I got letter ${n}`, how: 'typed', segments: [] }); } },
+      el('label', { for: 'letter' }, 'Its number, from the right corner of the letter'), number, el('div', { class: 'row' }, el('button', { class: 'go' }, 'Find this letter')))));
+  themUnder.replaceChildren(a.written ? el('div', { class: 'others' }, el('h3', {}, 'No number on it? The IRS explains, in English'), wrote(a.written)) : '',
+    a.results.length ? el('div', { class: 'others' }, el('h3', {}, 'Signed videos about letters'), el('ul', { class: 'cards' }, ...a.results.map((o) => card(o, () => show({ ...a, which: undefined, kind: 'found' }, asked, a.results.indexOf(o)))))) : ''); land();
+}
+
 /* ---------- what was understood ---------- */
 const WHY: Record<LiveFailure, string> = { busy: 'Both live places were taken just now.', live_closed: 'Live reading has reached its limit for today.', too_many: 'Too many live readings from this network just now.', no_connection: 'The live reading did not open.', nothing_seen: 'The live reading did not come through.', not_read: 'The recording could not be read.' };
 /** Right readings came back at 0.8 or more in my runs, and the two that made something up at 0.63 and 0.30. A high number is no proof, so nothing is said then. */
 const UNSURE = 0.7;
 function understood(asked: Asked) {
-  const how = { camera: 'Read live from your camera.', recording: 'Read from your recording.', 'live clip': 'Read live from this clip, just now.', 'saved clip': `${WHY[asked.why ?? 'no_connection']} This is the reading saved on ${asked.savedOn}.`, typed: '' }[asked.how];
+  const how = { camera: 'Read live from your camera.', recording: 'Read from your recording.', 'live clip': 'Read live from this clip, just now.', 'sent clip': 'Read by Sign-Speak from this clip, just now.', 'saved clip': `${WHY[asked.why ?? 'no_connection']} This is the reading saved on ${asked.savedOn}.`, typed: '' }[asked.how];
   youUnder.replaceChildren(
     el('p', { class: 'heard-h' }, asked.how === 'typed' ? 'You asked' : 'Handask understood'), el('p', { class: 'heard' }, asked.text), how ? el('p', { class: 'note' }, how) : '',
     (asked.confidence ?? 1) < UNSURE ? el('p', { class: 'caution' }, 'Sign-Speak was not sure about this one. Check it, or sign it again.') : '',
@@ -167,9 +179,9 @@ function understood(asked: Asked) {
 
 function fix(asked: Asked) {
   // Sign-Speak takes a correction for one sentence at a time. With more than one, there is no telling which part of the new text belongs to which.
-  const one = asked.segments.length === 1 ? asked.segments[0] : undefined, input = el('textarea', { id: 'fix', rows: 2, maxlength: 300 }); input.value = asked.text;
+  const one = asked.segments.length === 1 ? asked.segments[0] : undefined, input = el('textarea', { id: 'fix', rows: 2, maxlength: 300, required: true }); input.value = asked.text;
   const form = el('form', { class: 'fix', onsubmit: (e: Event) => {
-    e.preventDefault(); const text = input.value.trim(); if (!text) return;
+    e.preventDefault(); const text = input.value.trim(); if (!text) { input.value = ''; input.reportValidity(); return; }
     if (one && text !== asked.text) void fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ segment_id: one.id, correction: text }) }).catch(() => undefined);
     fresh(); void answer({ text, how: 'typed', segments: [] });
   } }, el('label', { for: 'fix' }, 'What did you sign?'), input, one ? el('p', { class: 'note' }, 'Your correction also goes to Sign-Speak, so their reading can improve.') : null, el('div', { class: 'row' }, el('button', { class: 'go' }, 'Ask this'), button('Go back', 'quiet', () => { understood(asked); keep(); })));
@@ -177,13 +189,13 @@ function fix(asked: Asked) {
 }
 
 function typing(had = '') {
-  const input = el('input', { id: 'typed', type: 'text', maxlength: 300, autocomplete: 'off' }); input.value = had;
-  youUnder.replaceChildren(el('form', { class: 'fix', onsubmit: (e: Event) => { e.preventDefault(); const t = input.value.trim(); if (t) { fresh(); void answer({ text: t, how: 'typed', segments: [] }); } } }, el('label', { for: 'typed' }, 'Your question'), input, el('div', { class: 'row' }, el('button', { class: 'go' }, 'Find the video'), button('Go back', 'quiet', idle))));
+  const input = el('input', { id: 'typed', type: 'text', maxlength: 300, autocomplete: 'off', required: true }); input.value = had;
+  youUnder.replaceChildren(el('form', { class: 'fix', onsubmit: (e: Event) => { e.preventDefault(); const t = input.value.trim(); if (!t) { input.value = ''; input.reportValidity(); return; } fresh(); void answer({ text: t, how: 'typed', segments: [] }); } }, el('label', { for: 'typed' }, 'Your question'), input, el('div', { class: 'row' }, el('button', { class: 'go' }, 'Find the video'), button('Go back', 'quiet', idle))));
   input.focus();
 }
 
 async function answer(asked: Asked) {
-  const me = ++run; room.dataset.state = 'reading'; understood(asked);
+  const me = ++run; clearInterval(ticking); room.dataset.state = 'reading'; understood(asked);
   try {
     const r = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: asked.text }) });
     if (!r.ok) throw new Error(); const a = (await r.json()) as Answer & { text: string }; if (me !== run) return;
@@ -192,9 +204,9 @@ async function answer(asked: Asked) {
   } catch { if (me === run) trouble('Handask could not search just now. Your question is still here.', () => void answer(asked), asked.text); }
 }
 
-function trouble(text: string, retry: () => void, had = '') {
+function trouble(text: string, retry: () => void, had = '', label = 'Try again', other: Node | null = null) {
   announce(text); room.dataset.state = 'idle';
-  youUnder.replaceChildren(el('p', { class: 'heard' }, text), el('div', { class: 'row' }, button('Try again', 'go', retry), button('Type it instead', 'quiet', () => typing(had)), button('Go back', 'quiet', idle)));
+  youUnder.replaceChildren(el('p', { class: 'heard' }, text), el('div', { class: 'row' }, button(label, 'go', retry), ...(other ? [other] : []), button('Type it instead', 'quiet', () => typing(had)), button('Go back', 'quiet', idle)));
 }
 
 /* ---------- signing ---------- */
@@ -232,10 +244,23 @@ function record(stream: MediaStream, why: LiveFailure): Promise<Reading> {
   return live.result.finally(() => { if (me === run) clearInterval(ticking); });
 }
 /** An upload has no words to show while it is read, so the page counts instead of standing still. */
-function reading() {
-  const began = Date.now(), so = el('p', { class: 'note' }), tick = () => { const s = Math.floor((Date.now() - began) / 1000); so.textContent = `This usually takes about half a minute.${s > 1 ? ` ${s} seconds so far.` : ''}`; };
-  youUnder.replaceChildren(el('p', { class: 'heard' }, 'Reading your recording'), so, el('div', { class: 'row' }, button('Cancel', 'quiet', idle)));
-  tick(); clearInterval(ticking); ticking = setInterval(tick, 1000); keep(); announce('Reading your recording. This usually takes about half a minute.');
+function reading(title = 'Reading your recording', about = 'This usually takes about half a minute.', skip: Node = button('Cancel', 'quiet', idle)) {
+  const began = Date.now(), so = el('p', { class: 'note' }), tick = () => { const s = Math.floor((Date.now() - began) / 1000); so.textContent = `${about}${s > 1 ? ` ${s} seconds so far.` : ''}`; };
+  youUnder.replaceChildren(el('p', { class: 'heard' }, title), so, el('div', { class: 'row' }, skip));
+  tick(); clearInterval(ticking); ticking = setInterval(tick, 1000); keep(); announce(`${title}. ${about}`);
+}
+/** The same recording once more. Nobody should have to sign a question twice because a file was not read. */
+async function resend(file: Blob) {
+  const me = ++run; floor('you', 'reading'); reading(); const call = (live = readFile(file));
+  try { const r = await call.result; if (me === run) await answer({ text: r.text, how: 'recording', confidence: r.confidence, segments: r.segments }); }
+  catch (e) { if (me === run) notRead(e); }
+}
+function notRead(e: unknown) {
+  clearInterval(ticking); const why = e instanceof LiveError ? e.reason : 'no_connection', file = e instanceof LiveError ? e.file : undefined, again = () => void openCamera();
+  freeze(); self.hidden = true; prompt.hidden = false; badge.textContent = 'Computer signer';
+  if (why === 'nothing_seen') { showClip('again', 'Computer signer'); return trouble('Handask did not see any signing. Move back so your hands and face are in the picture.', again); }
+  if (file) return trouble('Sign-Speak could not read your recording, and Handask sent it twice. You do not have to sign it again.', () => void resend(file), '', 'Send it again', button('Sign it again', 'quiet', again));
+  trouble(why === 'live_closed' ? 'Live reading has reached its limit for today. You can type your question, or play one below.' : why === 'busy' ? 'Two people are signing right now. Please try again in a minute.' : why === 'too_many' ? 'Too many tries from this network. Wait a few minutes, or type your question.' : why === 'not_read' ? 'Your recording could not be read just now. Try again, or type your question.' : 'The live connection did not open. Some networks block it.', () => (why === 'live_closed' ? typing() : again()));
 }
 
 const consent = $<HTMLDialogElement>('consent');
@@ -261,11 +286,7 @@ async function openCamera() {
       how = 'recording'; return record(camera, e.reason);
     }); if (me !== run) return;
     freeze(); await answer({ text: r.text, how, confidence: r.confidence, segments: r.segments });
-  } catch (e) {
-    if (me !== run) return; const why = e instanceof LiveError ? e.reason : 'no_connection'; freeze(); self.hidden = true; prompt.hidden = false; badge.textContent = 'Computer signer';
-    if (why === 'nothing_seen') { showClip('again', 'Computer signer'); return trouble('Handask did not see any signing. Move back so your hands and face are in the picture.', () => void openCamera()); }
-    trouble(why === 'live_closed' ? 'Live reading has reached its limit for today. You can type your question, or play one below.' : why === 'busy' ? 'Two people are signing right now. Please try again in a minute.' : why === 'too_many' ? 'Too many tries from this network. Wait a few minutes, or type your question.' : why === 'not_read' ? 'Your recording could not be read just now. Try again, or type your question.' : 'The live connection did not open. Some networks block it.', () => (why === 'live_closed' ? typing() : void openCamera()));
-  }
+  } catch (e) { if (me === run) notRead(e); }
 }
 /** The camera goes off as soon as it is not needed. The last picture stays, so the frame does not go black. */
 function freeze() {
@@ -289,10 +310,20 @@ async function playSample(s: Sample) {
     const r = await listen(c.track, roll); if (me !== run) return; c.stop();
     await answer({ text: r.text, how: 'live clip', confidence: r.confidence, segments: r.segments });
   } catch (e) {
-    if (me !== run) return; c.stop(); signingPanel('Playing the question'); prompt.currentTime = 0;
-    await prompt.play().then(() => new Promise<void>((r) => { prompt.onended = () => r(); setTimeout(r, 9000); })).catch(() => undefined); if (me !== run) return;
-    await answer({ text: s.saved, how: 'saved clip', savedOn: s.savedOn, why: e instanceof LiveError ? e.reason : 'no_connection', segments: [] });
+    if (me === run) { c.stop(); await sendClip(s, e instanceof LiveError ? e.reason : 'no_connection'); }
   }
+}
+/** No live place is free, so Sign-Speak reads the clip the way it reads a visitor's recording. An earlier reading of the same clip is one press away, and is used if this one fails. */
+async function sendClip(s: Sample, why: LiveFailure) {
+  const me = run, saved = () => { live?.cancel(); live?.result.catch(() => undefined); return answer({ text: s.saved, how: 'saved clip', savedOn: s.savedOn, why, segments: [] }); };
+  replay.textContent = 'Sign that again'; prompt.onended = () => { replay.hidden = false; }; prompt.currentTime = 0; void prompt.play().catch(() => undefined);
+  if (why === 'live_closed' || why === 'too_many') { signingPanel('Playing the question'); await new Promise((r) => setTimeout(r, 1000 * Math.min(prompt.duration || 5, 9))); if (me === run) await saved(); return; }
+  room.dataset.state = 'reading'; reading('Sign-Speak is reading this clip', `${WHY[why]} This way usually takes about 20 seconds.`, button('Use an earlier reading', 'quiet', () => void saved()));
+  try {
+    const file = await (await fetch(`/signs/${s.name}.mp4`)).blob(); if (me !== run) return;
+    live = readFile(file); const r = await live.result; if (me !== run) return;
+    await answer({ text: r.text, how: 'sent clip', confidence: r.confidence, segments: r.segments });
+  } catch { if (me === run) await saved(); }
 }
 $('samples').append(...(samples as Sample[]).map((s) => el('li', {}, el('button', { type: 'button', class: 'try', onclick: () => void playSample(s) }, el('video', { src: `/signs/${s.name}.mp4#t=1.2`, muted: true, playsinline: true, preload: 'metadata', 'aria-hidden': 'true' }), el('span', {}, s.label)))));
 

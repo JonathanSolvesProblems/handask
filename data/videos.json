@@ -7,7 +7,9 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/amending-a-return-asl-youtube-video-text-script",
   "reviewed": "18-Nov-2026",
-  "published": "2023-01-09"
+  "published": "2023-01-09",
+  "caution": "Only the current tax year and the two before it can be amended online now. Older years go by mail.",
+  "now": "https://www.irs.gov/filing/amended-return-frequently-asked-questions"
  },
  {
   "id": "ls1TvywJgps",
@@ -61,7 +63,9 @@
   "page": "https://www.irs.gov/newsroom/direct-deposit-for-your-tax-refund-asl-youtube-video-text-script",
   "reviewed": "14-Sep-2026",
   "published": "2020-01-22",
-  "openCaptions": true
+  "openCaptions": true,
+  "caution": "A refund can no longer buy savings bonds, and the limit of three refunds to one account has ended.",
+  "now": "https://www.irs.gov/instructions/i8888"
  },
  {
   "id": "3m00utYuncs",
@@ -103,7 +107,9 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/dont-fall-for-employee-retention-credit-scams-asl-youtube-video-text-script",
   "reviewed": "01-Apr-2026",
-  "published": "2023-06-21"
+  "published": "2023-06-21",
+  "caution": "It is for employers. The last deadline to claim this credit was April 15, 2025.",
+  "now": "https://www.irs.gov/coronavirus/frequently-asked-questions-about-the-employee-retention-credit"
  },
  {
   "id": "gbd0gNTpExk",
@@ -148,7 +154,8 @@
   "page": "https://www.irs.gov/newsroom/employee-achievement-awards-asl-youtube-video-text-script",
   "reviewed": "18-Nov-2026",
   "published": "2019-08-21",
-  "openCaptions": true
+  "openCaptions": true,
+  "caution": "It is for employers."
  },
  {
   "id": "lcCWObnwMJI",
@@ -158,7 +165,9 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/estimated-tax-payments-asl-youtube-video-text-script",
   "reviewed": "25-Sep-2026",
-  "published": "2021-10-27"
+  "published": "2021-10-27",
+  "caution": "People can no longer pay with EFTPS. It closed to them on November 12, 2026.",
+  "now": "https://www.irs.gov/payments/eftps-the-electronic-federal-tax-payment-system"
  },
  {
   "id": "ndhqb8KbY3k",
@@ -211,7 +220,9 @@
   "page": "https://www.irs.gov/newsroom/for-deaf-users-of-relay-services-asl-youtube-video-text-script",
   "reviewed": "18-Nov-2026",
   "published": "2011-12-23",
-  "openCaptions": true
+  "openCaptions": true,
+  "caution": "It is from 2011. The Federal Relay Service and AIM have closed. Any other relay service works, and both phone numbers are still right.",
+  "now": "https://www.irs.gov/taxtopics/tc102"
  },
  {
   "id": "_6pU04V9n0M",
@@ -321,7 +332,9 @@
   "page": "https://www.irs.gov/newsroom/health-care-law-information-reporting-for-self-insured-employers-asl-youtube-video-text-script",
   "reviewed": "16-Apr-2026",
   "published": "2016-03-31",
-  "openCaptions": true
+  "openCaptions": true,
+  "caution": "Since tax year 2023, 10 or more of these returns must be sent electronically, not 250.",
+  "now": "https://www.irs.gov/filing/e-file-information-returns"
  },
  {
   "id": "m0jA-EfaA60",
@@ -447,7 +460,9 @@
   "page": "https://www.irs.gov/newsroom/irs-tax-calendar-asl-youtube-video-text-script",
   "reviewed": "14-Sep-2026",
   "published": "2016-01-12",
-  "openCaptions": true
+  "openCaptions": true,
+  "caution": "The calendar page has changed since 2016. I found no email reminders on it in December 2026.",
+  "now": "https://www.irs.gov/taxcalendar"
  },
  {
   "id": "RYQmG46ZBtM",
@@ -513,8 +528,9 @@
   "page": "https://www.irs.gov/newsroom/need-a-payment-plan-consider-using-the-online-payment-agreement-application-asl-youtube-video-text-script",
   "reviewed": "18-Nov-2026",
   "published": "2017-12-15",
-  "caution": "The amounts are from 2017 and may have changed.",
-  "openCaptions": true
+  "caution": "The amounts are from 2017 and may have changed. Businesses can no longer apply online. They have to call.",
+  "openCaptions": true,
+  "now": "https://www.irs.gov/payments/online-payment-agreement-application"
  },
  {
   "id": "i6JWKxnoWR8",
@@ -566,7 +582,9 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/pay-with-cash-at-a-retail-partner-asl-youtube-video-text-script",
   "reviewed": "06-Nov-2026",
-  "published": "2021-04-27"
+  "published": "2021-04-27",
+  "caution": "The steps have changed since 2021. The bar code now comes from the payment company and lasts 20 days, and a payment takes about two weeks.",
+  "now": "https://www.irs.gov/payments/pay-with-cash-at-a-retail-partner"
  },
  {
   "id": "hVb-nlii6ho",
@@ -608,7 +626,8 @@
   "page": "https://www.irs.gov/newsroom/received-a-letter-from-the-irs-regarding-form-944-asl-youtube-video-text-script",
   "reviewed": "18-Nov-2026",
   "published": "2018-08-10",
-  "openCaptions": true
+  "openCaptions": true,
+  "caution": "It is for employers, about payroll tax."
  },
  {
   "id": "UuOMnw4w3aU",
@@ -743,7 +762,9 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/wheres-my-tax-refund-asl-youtube-video-transcript",
   "reviewed": "15-Dec-2026",
-  "published": "2023-04-17"
+  "published": "2023-04-17",
+  "caution": "The IRS mostly stopped sending paper refund checks after September 30, 2025.",
+  "now": "https://www.irs.gov/newsroom/questions-and-answers-about-executive-order-14247-modernizing-payments-to-and-from-americas-bank-account"
  },
  {
   "id": "3eGvT-BvvFA",

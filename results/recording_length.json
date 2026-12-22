@@ -1,0 +1,105 @@
+{
+ "date": "2026-12-22",
+ "what": "WebM recordings from Edge (MediaRecorder, VP8, 640x480) sent to POST /sign/translations. Only the length written in the file differs between a copy and its original.",
+ "refusal": "unsupported_media: The video needs transcoding before it can be processed. Re-encode it as H.264 MP4 and retry.",
+ "files": [
+  {
+   "file": "a-0",
+   "last_frame": 7.989,
+   "written_length": 9.062,
+   "too_long_by": 1.073,
+   "sign_speak": "refused"
+  },
+  {
+   "file": "a-3",
+   "last_frame": 7.717,
+   "written_length": 8.21,
+   "too_long_by": 0.493,
+   "sign_speak": "read"
+  },
+  {
+   "file": "a-4",
+   "last_frame": 8.318,
+   "written_length": 9.304,
+   "too_long_by": 0.986,
+   "sign_speak": "refused"
+  },
+  {
+   "file": "b-0",
+   "last_frame": 7.831,
+   "written_length": 9.063,
+   "too_long_by": 1.232,
+   "sign_speak": "refused"
+  },
+  {
+   "file": "b-3",
+   "last_frame": 7.767,
+   "written_length": 8.209,
+   "too_long_by": 0.442,
+   "sign_speak": "read"
+  },
+  {
+   "file": "b-4",
+   "last_frame": 8.326,
+   "written_length": 9.308,
+   "too_long_by": 0.982,
+   "sign_speak": "refused"
+  },
+  {
+   "file": "a-0, length changed",
+   "last_frame": 7.989,
+   "written_length": 8.023,
+   "too_long_by": 0.034,
+   "sign_speak": "read"
+  },
+  {
+   "file": "a-4, length changed",
+   "last_frame": 8.318,
+   "written_length": 8.352,
+   "too_long_by": 0.034,
+   "sign_speak": "read"
+  },
+  {
+   "file": "b-0, length changed",
+   "last_frame": 7.831,
+   "written_length": 7.865,
+   "too_long_by": 0.034,
+   "sign_speak": "read"
+  },
+  {
+   "file": "b-4, length changed",
+   "last_frame": 8.326,
+   "written_length": 8.36,
+   "too_long_by": 0.034,
+   "sign_speak": "read"
+  },
+  {
+   "file": "a-3, length changed",
+   "last_frame": 7.717,
+   "written_length": 8.417,
+   "too_long_by": 0.7,
+   "sign_speak": "read"
+  },
+  {
+   "file": "a-3, length changed",
+   "last_frame": 7.717,
+   "written_length": 8.617,
+   "too_long_by": 0.9,
+   "sign_speak": "refused"
+  },
+  {
+   "file": "a-3, length changed",
+   "last_frame": 7.717,
+   "written_length": 8.717,
+   "too_long_by": 1.0,
+   "sign_speak": "refused"
+  },
+  {
+   "file": "a-3, length changed",
+   "last_frame": 7.717,
+   "written_length": 9.217,
+   "too_long_by": 1.5,
+   "sign_speak": "refused"
+  }
+ ]
+}

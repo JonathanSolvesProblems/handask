@@ -13,7 +13,7 @@
    "top3": 14,
    "refused_wrongly": 0,
    "unanswerable": 101,
-   "refused": 74,
+   "refused": 67,
    "not_read": 0,
    "rows": [
     {
@@ -23,15 +23,15 @@
      "results": [
       [
        "wOwlx__5HsM",
-       0.912
+       0.915
       ],
       [
        "nAQi-k1pPYA",
-       0.889
+       0.888
       ],
       [
-       "ls1TvywJgps",
-       0.872
+       "zAUWcZqY8sg",
+       0.88
       ]
      ]
     },
@@ -42,34 +42,34 @@
      "results": [
       [
        "p2bQ1zNGo0A",
-       0.873
+       0.875
       ],
       [
-       "Fjmp3Fs9UJA",
-       0.863
+       "iSjW_68up0w",
+       0.867
       ],
       [
-       "byptBf2ve78",
-       0.862
+       "yLjisqkknHA",
+       0.865
       ]
      ]
     },
     {
      "id": "faq003",
      "text": "What if I entered the correct account and routing numbers, but there was an issue in depositing my refund?",
-     "outcome": "no video answers it, refused",
+     "outcome": "no video answers it, shown",
      "results": [
       [
        "hvq-NobNHOI",
-       0.882
+       0.888
       ],
       [
        "13D9CrREenc",
-       0.874
+       0.878
       ],
       [
        "c7wESjXziUw",
-       0.87
+       0.869
       ]
      ]
     },
@@ -80,11 +80,11 @@
      "results": [
       [
        "LstwbSg2eaY",
-       0.901
+       0.9
       ],
       [
        "tMZ5T5ILq1o",
-       0.883
+       0.888
       ],
       [
        "UuOMnw4w3aU",
@@ -102,31 +102,31 @@
        0.905
       ],
       [
-       "c7wESjXziUw",
-       0.872
+       "yLjisqkknHA",
+       0.874
       ],
       [
-       "yLjisqkknHA",
-       0.871
+       "c7wESjXziUw",
+       0.872
       ]
      ]
     },
     {
      "id": "faq006",
      "text": "What should I do if I entered an incorrect routing or account number for direct deposit of my refund?",
-     "outcome": "no video answers it, refused",
+     "outcome": "no video answers it, shown",
      "results": [
       [
-       "13D9CrREenc",
-       0.886
+       "hvq-NobNHOI",
+       0.896
       ],
       [
-       "hvq-NobNHOI",
-       0.883
+       "13D9CrREenc",
+       0.888
       ],
       [
        "7nQNjO3NSXg",
-       0.868
+       0.869
       ]
      ]
     },
@@ -137,7 +137,7 @@
      "results": [
       [
        "7nQNjO3NSXg",
-       0.908
+       0.912
       ],
       [
        "p2bQ1zNGo0A",
@@ -145,7 +145,7 @@
       ],
       [
        "tMZ5T5ILq1o",
-       0.878
+       0.88
       ]
      ]
     },
@@ -155,16 +155,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
+       "7nQNjO3NSXg",
+       0.865
+      ],
+      [
        "2N8uqag9kcI",
        0.865
       ],
       [
-       "7nQNjO3NSXg",
-       0.863
-      ],
-      [
-       "wOwlx__5HsM",
-       0.86
+       "iSjW_68up0w",
+       0.861
       ]
      ]
     },
@@ -175,14 +175,14 @@
      "results": [
       [
        "i6JWKxnoWR8",
-       0.879
-      ],
-      [
-       "cMYuiPjkaT0",
-       0.875
+       0.88
       ],
       [
        "f1Uh4vgHTno",
+       0.874
+      ],
+      [
+       "cMYuiPjkaT0",
        0.874
       ]
      ]
@@ -201,8 +201,8 @@
        0.873
       ],
       [
-       "lcCWObnwMJI",
-       0.869
+       "iSjW_68up0w",
+       0.87
       ]
      ]
     },
@@ -212,16 +212,16 @@
      "outcome": "no video answers it, shown",
      "results": [
       [
-       "f1Uh4vgHTno",
-       0.905
-      ],
-      [
        "bVfRAUYKusg",
        0.904
       ],
       [
-       "ndhqb8KbY3k",
-       0.895
+       "f1Uh4vgHTno",
+       0.904
+      ],
+      [
+       "cMYuiPjkaT0",
+       0.898
       ]
      ]
     },
@@ -232,15 +232,15 @@
      "results": [
       [
        "hLImhh11q8E",
-       0.89
-      ],
-      [
-       "GdC19D_Jzb0",
-       0.885
+       0.892
       ],
       [
        "hvq-NobNHOI",
-       0.881
+       0.883
+      ],
+      [
+       "GdC19D_Jzb0",
+       0.882
       ]
      ]
     },
@@ -254,12 +254,12 @@
        0.878
       ],
       [
-       "7nQNjO3NSXg",
-       0.876
+       "2N8uqag9kcI",
+       0.877
       ],
       [
-       "2N8uqag9kcI",
-       0.874
+       "7nQNjO3NSXg",
+       0.876
       ]
      ]
     },
@@ -270,49 +270,49 @@
      "results": [
       [
        "hvq-NobNHOI",
-       0.874
+       0.875
       ],
       [
-       "P3uqyCO0P_8",
-       0.872
+       "7nQNjO3NSXg",
+       0.873
       ],
       [
-       "SipLW4fO0Ro",
-       0.864
+       "tMZ5T5ILq1o",
+       0.871
       ]
      ]
     },
     {
      "id": "faq015",
      "text": "What software is endorsed or approved by the IRS for IRS e-file?",
-     "outcome": "no video answers it, refused",
+     "outcome": "no video answers it, shown",
      "results": [
       [
-       "hJagjLycxoI",
-       0.881
+       "P3uqyCO0P_8",
+       0.902
       ],
       [
        "m0jA-EfaA60",
-       0.877
+       0.884
       ],
       [
-       "bVfRAUYKusg",
-       0.872
+       "hJagjLycxoI",
+       0.884
       ]
      ]
     },
     {
      "id": "faq016",
      "text": "If I file my Form 1040 or 1040-SR electronically, what do I do with my Forms W-2?",
-     "outcome": "no video answers it, refused",
+     "outcome": "no video answers it, shown",
      "results": [
       [
        "byptBf2ve78",
-       0.889
+       0.887
       ],
       [
        "p2bQ1zNGo0A",
-       0.883
+       0.881
       ],
       [
        "iSjW_68up0w",
@@ -327,11 +327,11 @@
      "results": [
       [
        "tMZ5T5ILq1o",
-       0.917
+       0.914
       ],
       [
        "byptBf2ve78",
-       0.897
+       0.898
       ],
       [
        "SipLW4fO0Ro",
@@ -346,15 +346,15 @@
      "results": [
       [
        "13D9CrREenc",
-       0.882
+       0.88
       ],
       [
        "LstwbSg2eaY",
-       0.868
+       0.869
       ],
       [
        "UuOMnw4w3aU",
-       0.857
+       0.856
       ]
      ]
     },
@@ -365,15 +365,15 @@
      "results": [
       [
        "hvq-NobNHOI",
-       0.896
+       0.894
       ],
       [
        "wOwlx__5HsM",
-       0.886
+       0.885
       ],
       [
        "2N8uqag9kcI",
-       0.883
+       0.882
       ]
      ]
     },
@@ -384,15 +384,15 @@
      "results": [
       [
        "hVb-nlii6ho",
-       0.872
-      ],
-      [
-       "UuOMnw4w3aU",
-       0.868
+       0.871
       ],
       [
        "LstwbSg2eaY",
-       0.868
+       0.867
+      ],
+      [
+       "UuOMnw4w3aU",
+       0.866
       ]
      ]
     },
@@ -403,7 +403,7 @@
      "results": [
       [
        "13D9CrREenc",
-       0.895
+       0.9
       ],
       [
        "LstwbSg2eaY",
@@ -411,7 +411,7 @@
       ],
       [
        "byptBf2ve78",
-       0.882
+       0.881
       ]
      ]
     },
@@ -422,15 +422,15 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.842
+       0.845
       ],
       [
        "2N8uqag9kcI",
-       0.835
+       0.833
       ],
       [
        "TxgNzyfxCzI",
-       0.826
+       0.828
       ]
      ]
     },
@@ -441,15 +441,15 @@
      "results": [
       [
        "GdC19D_Jzb0",
-       0.874
+       0.873
+      ],
+      [
+       "13D9CrREenc",
+       0.87
       ],
       [
        "nAQi-k1pPYA",
-       0.865
-      ],
-      [
-       "ls1TvywJgps",
-       0.862
+       0.863
       ]
      ]
     },
@@ -459,16 +459,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "pjhkIb6FuBE",
-       0.856
-      ],
-      [
        "PB7CPE6UkPE",
-       0.852
+       0.853
       ],
       [
        "GdC19D_Jzb0",
-       0.85
+       0.848
+      ],
+      [
+       "hJagjLycxoI",
+       0.842
       ]
      ]
     },
@@ -478,16 +478,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "pjhkIb6FuBE",
-       0.859
-      ],
-      [
        "2N8uqag9kcI",
        0.848
       ],
       [
        "01AoqUoiDgI",
        0.845
+      ],
+      [
+       "TxgNzyfxCzI",
+       0.843
       ]
      ]
     },
@@ -498,15 +498,15 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.858
-      ],
-      [
-       "pjhkIb6FuBE",
-       0.854
+       0.857
       ],
       [
        "hJagjLycxoI",
-       0.838
+       0.852
+      ],
+      [
+       "pjhkIb6FuBE",
+       0.835
       ]
      ]
     },
@@ -516,16 +516,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "pjhkIb6FuBE",
+       "2N8uqag9kcI",
        0.859
       ],
       [
-       "2N8uqag9kcI",
-       0.855
+       "TxgNzyfxCzI",
+       0.854
       ],
       [
        "lIY_WrGoLYc",
-       0.854
+       0.852
       ]
      ]
     },
@@ -536,34 +536,34 @@
      "results": [
       [
        "2N8uqag9kcI",
-       0.888
+       0.886
       ],
       [
        "wOwlx__5HsM",
-       0.887
+       0.886
       ],
       [
        "hvq-NobNHOI",
-       0.857
+       0.855
       ]
      ]
     },
     {
      "id": "faq030",
      "text": "Are child support payments deductible by the payer and may the payer claim the child as a dependent?",
-     "outcome": "no video answers it, refused",
+     "outcome": "no video answers it, shown",
      "results": [
       [
        "TxgNzyfxCzI",
-       0.863
+       0.865
       ],
       [
        "lIY_WrGoLYc",
-       0.855
+       0.854
       ],
       [
        "pjhkIb6FuBE",
-       0.845
+       0.826
       ]
      ]
     },
@@ -574,11 +574,11 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.863
+       0.861
       ],
       [
-       "pjhkIb6FuBE",
-       0.849
+       "hJagjLycxoI",
+       0.852
       ],
       [
        "01AoqUoiDgI",
@@ -593,15 +593,15 @@
      "results": [
       [
        "LstwbSg2eaY",
+       0.878
+      ],
+      [
+       "hJagjLycxoI",
        0.877
       ],
       [
        "TxgNzyfxCzI",
        0.872
-      ],
-      [
-       "hJagjLycxoI",
-       0.863
       ]
      ]
     },
@@ -612,14 +612,14 @@
      "results": [
       [
        "GdC19D_Jzb0",
-       0.878
+       0.875
       ],
       [
        "hLImhh11q8E",
-       0.862
+       0.861
       ],
       [
-       "hvq-NobNHOI",
+       "YM8T7p2Cwe0",
        0.857
       ]
      ]
@@ -630,16 +630,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "01AoqUoiDgI",
-       0.855
+       "2N8uqag9kcI",
+       0.867
       ],
       [
-       "pjhkIb6FuBE",
-       0.854
+       "01AoqUoiDgI",
+       0.857
       ],
       [
        "TxgNzyfxCzI",
-       0.852
+       0.855
       ]
      ]
     },
@@ -650,11 +650,11 @@
      "results": [
       [
        "2N8uqag9kcI",
-       0.906
+       0.903
       ],
       [
        "lIY_WrGoLYc",
-       0.857
+       0.853
       ],
       [
        "01AoqUoiDgI",
@@ -673,11 +673,11 @@
       ],
       [
        "byptBf2ve78",
-       0.853
+       0.854
       ],
       [
-       "pjhkIb6FuBE",
-       0.843
+       "YM8T7p2Cwe0",
+       0.848
       ]
      ]
     },
@@ -688,15 +688,15 @@
      "results": [
       [
        "p2bQ1zNGo0A",
-       0.893
+       0.894
       ],
       [
        "iSjW_68up0w",
-       0.865
+       0.887
       ],
       [
        "yLjisqkknHA",
-       0.863
+       0.875
       ]
      ]
     },
@@ -707,15 +707,15 @@
      "results": [
       [
        "byptBf2ve78",
-       0.872
+       0.874
       ],
       [
        "iSjW_68up0w",
-       0.863
+       0.861
       ],
       [
-       "RKujnzb39Rs",
-       0.846
+       "p2bQ1zNGo0A",
+       0.853
       ]
      ]
     },
@@ -730,11 +730,11 @@
       ],
       [
        "xC_8qnRrUxg",
-       0.851
+       0.855
       ],
       [
-       "oN5G-J_DVnM",
-       0.851
+       "RKujnzb39Rs",
+       0.853
       ]
      ]
     },
@@ -745,15 +745,15 @@
      "results": [
       [
        "yLjisqkknHA",
-       0.875
+       0.877
       ],
       [
        "oN5G-J_DVnM",
-       0.862
+       0.87
       ],
       [
-       "d24jXiOmsss",
-       0.858
+       "c7wESjXziUw",
+       0.87
       ]
      ]
     },
@@ -764,15 +764,15 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.918
+       0.917
       ],
       [
        "d24jXiOmsss",
-       0.881
+       0.88
       ],
       [
-       "LnWdvyujiUs",
-       0.862
+       "JRTW5gXnyg8",
+       0.869
       ]
      ]
     },
@@ -783,11 +783,11 @@
      "results": [
       [
        "7oGic9zIlhY",
-       0.862
+       0.87
       ],
       [
        "01AoqUoiDgI",
-       0.86
+       0.862
       ],
       [
        "3eGvT-BvvFA",
@@ -802,7 +802,7 @@
      "results": [
       [
        "3eGvT-BvvFA",
-       0.885
+       0.883
       ],
       [
        "QF4TY7JVfbM",
@@ -810,7 +810,7 @@
       ],
       [
        "cgzB_KdqWgc",
-       0.868
+       0.872
       ]
      ]
     },
@@ -821,15 +821,15 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.854
+       0.865
       ],
       [
        "TxgNzyfxCzI",
-       0.843
+       0.859
       ],
       [
-       "LnWdvyujiUs",
-       0.842
+       "hLImhh11q8E",
+       0.849
       ]
      ]
     },
@@ -847,8 +847,8 @@
        0.827
       ],
       [
-       "1goXXX6GIqg",
-       0.809
+       "3eGvT-BvvFA",
+       0.814
       ]
      ]
     },
@@ -859,15 +859,15 @@
      "results": [
       [
        "2N8uqag9kcI",
-       0.838
+       0.84
       ],
       [
        "d24jXiOmsss",
-       0.829
+       0.831
       ],
       [
-       "wOwlx__5HsM",
-       0.828
+       "FoXltBZhZQo",
+       0.829
       ]
      ]
     },
@@ -878,14 +878,14 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.883
+       0.884
       ],
       [
        "1goXXX6GIqg",
-       0.856
+       0.858
       ],
       [
-       "yU501EkNmTo",
+       "01AoqUoiDgI",
        0.853
       ]
      ]
@@ -897,7 +897,7 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.899
+       0.901
       ],
       [
        "byptBf2ve78",
@@ -905,7 +905,7 @@
       ],
       [
        "p2bQ1zNGo0A",
-       0.869
+       0.875
       ]
      ]
     },
@@ -916,15 +916,15 @@
      "results": [
       [
        "cgzB_KdqWgc",
-       0.852
+       0.851
       ],
       [
        "lcCWObnwMJI",
        0.849
       ],
       [
-       "lIY_WrGoLYc",
-       0.846
+       "1goXXX6GIqg",
+       0.847
       ]
      ]
     },
@@ -939,11 +939,11 @@
       ],
       [
        "YM8T7p2Cwe0",
-       0.863
+       0.864
       ],
       [
-       "lcCWObnwMJI",
-       0.856
+       "1goXXX6GIqg",
+       0.857
       ]
      ]
     },
@@ -954,15 +954,15 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.874
+       0.876
       ],
       [
        "iSjW_68up0w",
-       0.862
+       0.863
       ],
       [
-       "oN5G-J_DVnM",
-       0.853
+       "RKujnzb39Rs",
+       0.859
       ]
      ]
     },
@@ -977,7 +977,7 @@
       ],
       [
        "iSjW_68up0w",
-       0.86
+       0.868
       ],
       [
        "oN5G-J_DVnM",
@@ -991,15 +991,15 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
+       "1goXXX6GIqg",
+       0.85
+      ],
+      [
        "hVb-nlii6ho",
        0.849
       ],
       [
        "lIY_WrGoLYc",
-       0.847
-      ],
-      [
-       "1goXXX6GIqg",
        0.847
       ]
      ]
@@ -1011,15 +1011,15 @@
      "results": [
       [
        "p2bQ1zNGo0A",
-       0.872
-      ],
-      [
-       "Fjmp3Fs9UJA",
-       0.854
+       0.874
       ],
       [
        "oN5G-J_DVnM",
-       0.854
+       0.863
+      ],
+      [
+       "iSjW_68up0w",
+       0.859
       ]
      ]
     },
@@ -1029,16 +1029,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
+       "yU501EkNmTo",
+       0.839
+      ],
+      [
        "hJagjLycxoI",
        0.839
       ],
       [
        "lcCWObnwMJI",
        0.837
-      ],
-      [
-       "1goXXX6GIqg",
-       0.827
       ]
      ]
     },
@@ -1057,7 +1057,7 @@
       ],
       [
        "01AoqUoiDgI",
-       0.857
+       0.855
       ]
      ]
     },
@@ -1067,16 +1067,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "YM8T7p2Cwe0",
-       0.837
-      ],
-      [
        "RKujnzb39Rs",
-       0.836
+       0.845
       ],
       [
-       "M1ifBCyBUCg",
-       0.834
+       "YM8T7p2Cwe0",
+       0.839
+      ],
+      [
+       "lcCWObnwMJI",
+       0.838
       ]
      ]
     },
@@ -1087,15 +1087,15 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.882
+       0.881
       ],
       [
        "cgzB_KdqWgc",
-       0.864
+       0.866
       ],
       [
        "7nQNjO3NSXg",
-       0.847
+       0.848
       ]
      ]
     },
@@ -1114,7 +1114,7 @@
       ],
       [
        "byptBf2ve78",
-       0.846
+       0.845
       ]
      ]
     },
@@ -1124,16 +1124,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
+       "2N8uqag9kcI",
+       0.878
+      ],
+      [
        "wOwlx__5HsM",
        0.872
       ],
       [
-       "2N8uqag9kcI",
-       0.87
-      ],
-      [
-       "hvq-NobNHOI",
-       0.86
+       "13D9CrREenc",
+       0.859
       ]
      ]
     },
@@ -1143,16 +1143,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "wlSmZ-cTIFI",
-       0.857
-      ],
-      [
        "PB7CPE6UkPE",
-       0.855
+       0.869
       ],
       [
        "byptBf2ve78",
-       0.855
+       0.857
+      ],
+      [
+       "wlSmZ-cTIFI",
+       0.856
       ]
      ]
     },
@@ -1163,15 +1163,15 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.925
+       0.927
       ],
       [
        "cgzB_KdqWgc",
-       0.842
+       0.845
       ],
       [
        "TxgNzyfxCzI",
-       0.821
+       0.823
       ]
      ]
     },
@@ -1186,11 +1186,11 @@
       ],
       [
        "cgzB_KdqWgc",
-       0.889
+       0.891
       ],
       [
-       "ioB0JcapkYA",
-       0.826
+       "2N8uqag9kcI",
+       0.825
       ]
      ]
     },
@@ -1201,15 +1201,15 @@
      "results": [
       [
        "UuOMnw4w3aU",
-       0.846
-      ],
-      [
-       "ioB0JcapkYA",
-       0.845
+       0.847
       ],
       [
        "QF4TY7JVfbM",
        0.845
+      ],
+      [
+       "YRI30K2uwgc",
+       0.844
       ]
      ]
     },
@@ -1220,15 +1220,15 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.885
+       0.887
       ],
       [
        "m0jA-EfaA60",
-       0.854
+       0.852
       ],
       [
        "aKNX2yigVvo",
-       0.848
+       0.85
       ]
      ]
     },
@@ -1239,15 +1239,15 @@
      "results": [
       [
        "YUgzqbRqbwA",
-       0.86
+       0.858
+      ],
+      [
+       "FoXltBZhZQo",
+       0.858
       ],
       [
        "YM8T7p2Cwe0",
-       0.855
-      ],
-      [
-       "LstwbSg2eaY",
-       0.853
+       0.857
       ]
      ]
     },
@@ -1262,11 +1262,11 @@
       ],
       [
        "lIY_WrGoLYc",
-       0.863
+       0.866
       ],
       [
        "lcCWObnwMJI",
-       0.858
+       0.856
       ]
      ]
     },
@@ -1277,7 +1277,7 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.9
+       0.901
       ],
       [
        "lIY_WrGoLYc",
@@ -1285,7 +1285,7 @@
       ],
       [
        "01AoqUoiDgI",
-       0.833
+       0.837
       ]
      ]
     },
@@ -1296,34 +1296,34 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.875
+       0.879
       ],
       [
        "7nQNjO3NSXg",
        0.873
       ],
       [
-       "nAQi-k1pPYA",
-       0.859
+       "UuOMnw4w3aU",
+       0.868
       ]
      ]
     },
     {
      "id": "faq071",
      "text": "May a noncustodial parent claim the child tax credit for his or her child?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "TxgNzyfxCzI",
+       0.867
+      ],
+      [
+       "hJagjLycxoI",
        0.866
       ],
       [
        "lIY_WrGoLYc",
-       0.86
-      ],
-      [
-       "hJagjLycxoI",
-       0.854
+       0.858
       ]
      ]
     },
@@ -1334,15 +1334,15 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.894
+       0.895
       ],
       [
        "wlSmZ-cTIFI",
-       0.867
+       0.868
       ],
       [
-       "aKNX2yigVvo",
-       0.854
+       "hJagjLycxoI",
+       0.865
       ]
      ]
     },
@@ -1353,15 +1353,15 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.879
+       0.882
       ],
       [
        "wlSmZ-cTIFI",
        0.867
       ],
       [
-       "M1ifBCyBUCg",
-       0.841
+       "hJagjLycxoI",
+       0.849
       ]
      ]
     },
@@ -1372,15 +1372,15 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.879
+       0.88
       ],
       [
        "TxgNzyfxCzI",
-       0.839
+       0.837
       ],
       [
        "01AoqUoiDgI",
-       0.836
+       0.835
       ]
      ]
     },
@@ -1390,16 +1390,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "aKNX2yigVvo",
-       0.865
+       "hJagjLycxoI",
+       0.87
       ],
       [
-       "hJagjLycxoI",
-       0.862
+       "aKNX2yigVvo",
+       0.864
       ],
       [
        "ve4zhoij3S8",
-       0.856
+       0.855
       ]
      ]
     },
@@ -1410,15 +1410,15 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.872
+       0.885
       ],
       [
        "hLImhh11q8E",
        0.847
       ],
       [
-       "UuOMnw4w3aU",
-       0.837
+       "YM8T7p2Cwe0",
+       0.843
       ]
      ]
     },
@@ -1429,15 +1429,15 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.896
+       0.897
       ],
       [
        "TxgNzyfxCzI",
-       0.858
+       0.857
       ],
       [
        "hJagjLycxoI",
-       0.837
+       0.843
       ]
      ]
     },
@@ -1448,34 +1448,34 @@
      "results": [
       [
        "p2bQ1zNGo0A",
-       0.871
+       0.87
       ],
       [
        "Fjmp3Fs9UJA",
-       0.86
+       0.862
       ],
       [
-       "RKujnzb39Rs",
-       0.849
+       "oN5G-J_DVnM",
+       0.858
       ]
      ]
     },
     {
      "id": "faq080",
      "text": "To claim my child as my qualifying child for the earned income credit, must I be entitled to also claim that child as a dependent?",
-     "outcome": "no video answers it, refused",
+     "outcome": "no video answers it, shown",
      "results": [
       [
-       "TxgNzyfxCzI",
-       0.875
-      ],
-      [
        "hJagjLycxoI",
-       0.871
+       0.901
       ],
       [
-       "pjhkIb6FuBE",
-       0.865
+       "TxgNzyfxCzI",
+       0.882
+      ],
+      [
+       "wlSmZ-cTIFI",
+       0.86
       ]
      ]
     },
@@ -1486,26 +1486,26 @@
      "results": [
       [
        "hJagjLycxoI",
-       0.888
+       0.889
       ],
       [
        "TxgNzyfxCzI",
-       0.869
+       0.874
       ],
       [
        "lIY_WrGoLYc",
-       0.856
+       0.855
       ]
      ]
     },
     {
      "id": "faq082",
      "text": "If both parents who were never married want to claim the earned income credit, which parent is entitled to claim the credit as an eligible individual with a qualifying child?",
-     "outcome": "no video answers it, refused",
+     "outcome": "no video answers it, shown",
      "results": [
       [
        "hJagjLycxoI",
-       0.881
+       0.902
       ],
       [
        "TxgNzyfxCzI",
@@ -1520,19 +1520,19 @@
     {
      "id": "faq083",
      "text": "My child was born and only lived 40 minutes. Can this child be my qualifying child for the earned income credit and the child tax credit?",
-     "outcome": "no video answers it, refused",
+     "outcome": "no video answers it, shown",
      "results": [
       [
        "hJagjLycxoI",
-       0.866
+       0.887
       ],
       [
        "TxgNzyfxCzI",
-       0.864
+       0.863
       ],
       [
        "LstwbSg2eaY",
-       0.859
+       0.861
       ]
      ]
     },
@@ -1543,15 +1543,15 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.918
-      ],
-      [
-       "i6JWKxnoWR8",
-       0.867
+       0.92
       ],
       [
        "JRTW5gXnyg8",
-       0.866
+       0.868
+      ],
+      [
+       "i6JWKxnoWR8",
+       0.865
       ]
      ]
     },
@@ -1562,14 +1562,14 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.899
+       0.901
       ],
       [
        "i6JWKxnoWR8",
        0.841
       ],
       [
-       "YM8T7p2Cwe0",
+       "c7wESjXziUw",
        0.837
       ]
      ]
@@ -1581,14 +1581,14 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.944
+       0.945
       ],
       [
        "i6JWKxnoWR8",
-       0.873
+       0.872
       ],
       [
-       "LnWdvyujiUs",
+       "yLjisqkknHA",
        0.864
       ]
      ]
@@ -1600,14 +1600,14 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.904
+       0.902
       ],
       [
        "YM8T7p2Cwe0",
        0.873
       ],
       [
-       "LnWdvyujiUs",
+       "tMZ5T5ILq1o",
        0.87
       ]
      ]
@@ -1619,7 +1619,7 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.89
+       0.888
       ],
       [
        "lIY_WrGoLYc",
@@ -1627,7 +1627,7 @@
       ],
       [
        "1goXXX6GIqg",
-       0.854
+       0.853
       ]
      ]
     },
@@ -1641,12 +1641,12 @@
        0.921
       ],
       [
-       "RKujnzb39Rs",
-       0.855
+       "JRTW5gXnyg8",
+       0.872
       ],
       [
-       "JRTW5gXnyg8",
-       0.855
+       "FoXltBZhZQo",
+       0.859
       ]
      ]
     },
@@ -1660,12 +1660,12 @@
        0.912
       ],
       [
-       "i6JWKxnoWR8",
-       0.854
+       "LnWdvyujiUs",
+       0.859
       ],
       [
-       "LnWdvyujiUs",
-       0.85
+       "B75k7KeHN2Q",
+       0.857
       ]
      ]
     },
@@ -1676,15 +1676,15 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.896
+       0.898
       ],
       [
        "YM8T7p2Cwe0",
-       0.835
+       0.842
       ],
       [
-       "i6JWKxnoWR8",
-       0.832
+       "c7wESjXziUw",
+       0.84
       ]
      ]
     },
@@ -1695,15 +1695,15 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.857
+       0.874
       ],
       [
        "cMYuiPjkaT0",
        0.857
       ],
       [
-       "lIY_WrGoLYc",
-       0.84
+       "hvq-NobNHOI",
+       0.842
       ]
      ]
     },
@@ -1714,15 +1714,15 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.88
+       0.881
       ],
       [
        "yU501EkNmTo",
-       0.873
+       0.872
       ],
       [
        "cgzB_KdqWgc",
-       0.863
+       0.864
       ]
      ]
     },
@@ -1733,15 +1733,15 @@
      "results": [
       [
        "yU501EkNmTo",
-       0.823
-      ],
-      [
-       "cMYuiPjkaT0",
-       0.821
+       0.824
       ],
       [
        "UuOMnw4w3aU",
-       0.818
+       0.821
+      ],
+      [
+       "hVb-nlii6ho",
+       0.821
       ]
      ]
     },
@@ -1752,15 +1752,15 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.837
+       0.838
+      ],
+      [
+       "1goXXX6GIqg",
+       0.83
       ],
       [
        "yU501EkNmTo",
        0.829
-      ],
-      [
-       "wlSmZ-cTIFI",
-       0.827
       ]
      ]
     },
@@ -1770,16 +1770,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "Fjmp3Fs9UJA",
+       "c7wESjXziUw",
        0.857
+      ],
+      [
+       "Fjmp3Fs9UJA",
+       0.856
       ],
       [
        "zAUWcZqY8sg",
        0.852
-      ],
-      [
-       "iSjW_68up0w",
-       0.849
       ]
      ]
     },
@@ -1789,16 +1789,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "yLjisqkknHA",
+       "1goXXX6GIqg",
+       0.808
+      ],
+      [
+       "JRTW5gXnyg8",
        0.806
       ],
       [
-       "xC_8qnRrUxg",
-       0.804
-      ],
-      [
-       "cgzB_KdqWgc",
-       0.804
+       "yLjisqkknHA",
+       0.806
       ]
      ]
     },
@@ -1808,16 +1808,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "QF4TY7JVfbM",
-       0.854
+       "cgzB_KdqWgc",
+       0.871
       ],
       [
-       "cgzB_KdqWgc",
-       0.845
+       "QF4TY7JVfbM",
+       0.856
       ],
       [
        "yU501EkNmTo",
-       0.824
+       0.827
       ]
      ]
     },
@@ -1828,15 +1828,15 @@
      "results": [
       [
        "01AoqUoiDgI",
-       0.871
+       0.872
       ],
       [
        "lIY_WrGoLYc",
-       0.853
+       0.851
       ],
       [
        "7oGic9zIlhY",
-       0.841
+       0.839
       ]
      ]
     },
@@ -1847,15 +1847,15 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.861
+       0.862
       ],
       [
        "7nQNjO3NSXg",
-       0.841
+       0.842
       ],
       [
        "cgzB_KdqWgc",
-       0.832
+       0.836
       ]
      ]
     },
@@ -1865,16 +1865,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "iSjW_68up0w",
-       0.843
-      ],
-      [
-       "tMZ5T5ILq1o",
+       "YM8T7p2Cwe0",
        0.842
       ],
       [
-       "YM8T7p2Cwe0",
-       0.84
+       "iSjW_68up0w",
+       0.842
+      ],
+      [
+       "7nQNjO3NSXg",
+       0.841
       ]
      ]
     },
@@ -1885,15 +1885,15 @@
      "results": [
       [
        "iSjW_68up0w",
-       0.815
+       0.813
       ],
       [
-       "7nQNjO3NSXg",
-       0.806
+       "UuOMnw4w3aU",
+       0.809
       ],
       [
-       "nAQi-k1pPYA",
-       0.806
+       "3Am0dTvWsTc",
+       0.807
       ]
      ]
     },
@@ -1904,15 +1904,15 @@
      "results": [
       [
        "cgzB_KdqWgc",
-       0.867
+       0.871
       ],
       [
        "TxgNzyfxCzI",
-       0.852
+       0.851
       ],
       [
        "2N8uqag9kcI",
-       0.834
+       0.841
       ]
      ]
     },
@@ -1923,15 +1923,15 @@
      "results": [
       [
        "cgzB_KdqWgc",
-       0.875
+       0.876
       ],
       [
        "c7wESjXziUw",
        0.831
       ],
       [
-       "oN5G-J_DVnM",
-       0.828
+       "ls1TvywJgps",
+       0.831
       ]
      ]
     },
@@ -1942,15 +1942,15 @@
      "results": [
       [
        "cgzB_KdqWgc",
-       0.873
+       0.872
       ],
       [
        "QF4TY7JVfbM",
-       0.83
+       0.831
       ],
       [
-       "1goXXX6GIqg",
-       0.817
+       "2N8uqag9kcI",
+       0.82
       ]
      ]
     },
@@ -1968,7 +1968,7 @@
        0.831
       ],
       [
-       "UuOMnw4w3aU",
+       "ls1TvywJgps",
        0.828
       ]
      ]
@@ -1980,15 +1980,15 @@
      "results": [
       [
        "cgzB_KdqWgc",
-       0.876
+       0.877
       ],
       [
        "QF4TY7JVfbM",
-       0.868
+       0.87
       ],
       [
        "d24jXiOmsss",
-       0.836
+       0.832
       ]
      ]
     },
@@ -1999,15 +1999,15 @@
      "results": [
       [
        "3eGvT-BvvFA",
-       0.839
+       0.84
+      ],
+      [
+       "QF4TY7JVfbM",
+       0.836
       ],
       [
        "FoXltBZhZQo",
-       0.827
-      ],
-      [
-       "aKNX2yigVvo",
-       0.825
+       0.828
       ]
      ]
     },
@@ -2022,11 +2022,11 @@
       ],
       [
        "cgzB_KdqWgc",
-       0.858
+       0.861
       ],
       [
        "3eGvT-BvvFA",
-       0.857
+       0.854
       ]
      ]
     },
@@ -2040,12 +2040,12 @@
        0.849
       ],
       [
-       "RYQmG46ZBtM",
-       0.848
+       "wOwlx__5HsM",
+       0.849
       ],
       [
-       "wOwlx__5HsM",
-       0.845
+       "aBReSfGiJq8",
+       0.849
       ]
      ]
     },
@@ -2055,16 +2055,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
+       "iSjW_68up0w",
+       0.884
+      ],
+      [
        "p2bQ1zNGo0A",
-       0.882
+       0.883
       ],
       [
-       "aKNX2yigVvo",
-       0.878
-      ],
-      [
-       "d24jXiOmsss",
-       0.875
+       "FoXltBZhZQo",
+       0.879
       ]
      ]
     },
@@ -2075,15 +2075,15 @@
      "results": [
       [
        "iSjW_68up0w",
-       0.887
+       0.886
+      ],
+      [
+       "tMZ5T5ILq1o",
+       0.86
       ],
       [
        "7nQNjO3NSXg",
-       0.857
-      ],
-      [
-       "P3uqyCO0P_8",
-       0.855
+       0.859
       ]
      ]
     },
@@ -2094,15 +2094,15 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.864
+       0.876
       ],
       [
        "3Am0dTvWsTc",
-       0.846
+       0.852
       ],
       [
-       "yLjisqkknHA",
-       0.842
+       "13D9CrREenc",
+       0.845
       ]
      ]
     },
@@ -2113,11 +2113,11 @@
      "results": [
       [
        "01AoqUoiDgI",
-       0.834
+       0.835
       ],
       [
        "UuOMnw4w3aU",
-       0.828
+       0.829
       ],
       [
        "2N8uqag9kcI",
@@ -2136,11 +2136,11 @@
       ],
       [
        "YM8T7p2Cwe0",
-       0.833
+       0.837
       ],
       [
-       "hVb-nlii6ho",
-       0.83
+       "yU501EkNmTo",
+       0.833
       ]
      ]
     },
@@ -2151,15 +2151,15 @@
      "results": [
       [
        "yU501EkNmTo",
-       0.859
+       0.858
       ],
       [
        "1goXXX6GIqg",
        0.851
       ],
       [
-       "QF4TY7JVfbM",
-       0.849
+       "01AoqUoiDgI",
+       0.85
       ]
      ]
     },
@@ -2173,12 +2173,12 @@
        0.886
       ],
       [
-       "cMYuiPjkaT0",
-       0.856
+       "hvq-NobNHOI",
+       0.874
       ],
       [
-       "hvq-NobNHOI",
-       0.854
+       "aBReSfGiJq8",
+       0.862
       ]
      ]
     },
@@ -2188,16 +2188,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "-s7VtdIV3L4",
+       "FoXltBZhZQo",
+       0.859
+      ],
+      [
+       "3Am0dTvWsTc",
        0.856
       ],
       [
-       "YUgzqbRqbwA",
+       "-s7VtdIV3L4",
        0.855
-      ],
-      [
-       "RYQmG46ZBtM",
-       0.851
       ]
      ]
     }
@@ -2211,7 +2211,7 @@
    "top3": 14,
    "refused_wrongly": 2,
    "unanswerable": 39,
-   "refused": 30,
+   "refused": 32,
    "not_read": 0,
    "rows": [
     {
@@ -2221,15 +2221,15 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.88
-      ],
-      [
-       "ioB0JcapkYA",
-       0.841
+       0.882
       ],
       [
        "yLjisqkknHA",
-       0.839
+       0.841
+      ],
+      [
+       "m0jA-EfaA60",
+       0.835
       ]
      ]
     },
@@ -2240,11 +2240,11 @@
      "results": [
       [
        "7nQNjO3NSXg",
-       0.929
+       0.944
       ],
       [
        "nAQi-k1pPYA",
-       0.921
+       0.922
       ],
       [
        "p2bQ1zNGo0A",
@@ -2255,19 +2255,19 @@
     {
      "id": "ita03",
      "text": "How do I file a deceased person's tax return?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "2N8uqag9kcI",
-       0.885
+       0.883
       ],
       [
        "UuOMnw4w3aU",
-       0.882
+       0.88
       ],
       [
        "01AoqUoiDgI",
-       0.86
+       0.861
       ]
      ]
     },
@@ -2278,11 +2278,11 @@
      "results": [
       [
        "cMYuiPjkaT0",
-       0.9
+       0.901
       ],
       [
        "ndhqb8KbY3k",
-       0.895
+       0.897
       ],
       [
        "f1Uh4vgHTno",
@@ -2301,11 +2301,11 @@
       ],
       [
        "byptBf2ve78",
-       0.883
+       0.886
       ],
       [
        "iSjW_68up0w",
-       0.879
+       0.881
       ]
      ]
     },
@@ -2316,14 +2316,14 @@
      "results": [
       [
        "pjhkIb6FuBE",
-       0.89
+       0.873
       ],
       [
        "TxgNzyfxCzI",
-       0.851
+       0.857
       ],
       [
-       "M1ifBCyBUCg",
+       "hJagjLycxoI",
        0.845
       ]
      ]
@@ -2335,15 +2335,15 @@
      "results": [
       [
        "2N8uqag9kcI",
-       0.956
+       0.958
       ],
       [
        "tMZ5T5ILq1o",
-       0.886
+       0.884
       ],
       [
        "wOwlx__5HsM",
-       0.872
+       0.874
       ]
      ]
     },
@@ -2357,8 +2357,8 @@
        0.867
       ],
       [
-       "YM8T7p2Cwe0",
-       0.853
+       "3Am0dTvWsTc",
+       0.857
       ],
       [
        "hvq-NobNHOI",
@@ -2373,15 +2373,15 @@
      "results": [
       [
        "hvq-NobNHOI",
-       0.84
-      ],
-      [
-       "3Am0dTvWsTc",
-       0.828
+       0.838
       ],
       [
        "p2bQ1zNGo0A",
-       0.828
+       0.835
+      ],
+      [
+       "3Am0dTvWsTc",
+       0.832
       ]
      ]
     },
@@ -2392,15 +2392,15 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.881
+       0.885
       ],
       [
        "hvq-NobNHOI",
-       0.876
+       0.875
       ],
       [
        "lIY_WrGoLYc",
-       0.857
+       0.856
       ]
      ]
     },
@@ -2411,14 +2411,14 @@
      "results": [
       [
        "3Am0dTvWsTc",
-       0.881
-      ],
-      [
-       "UuOMnw4w3aU",
-       0.854
+       0.88
       ],
       [
        "13D9CrREenc",
+       0.855
+      ],
+      [
+       "UuOMnw4w3aU",
        0.854
       ]
      ]
@@ -2430,15 +2430,15 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.91
+       0.912
       ],
       [
        "YM8T7p2Cwe0",
        0.842
       ],
       [
-       "lcCWObnwMJI",
-       0.838
+       "13D9CrREenc",
+       0.841
       ]
      ]
     },
@@ -2449,11 +2449,11 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.874
+       0.889
       ],
       [
        "13D9CrREenc",
-       0.844
+       0.845
       ],
       [
        "YM8T7p2Cwe0",
@@ -2468,15 +2468,15 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.908
+       0.932
       ],
       [
        "lIY_WrGoLYc",
-       0.857
+       0.859
       ],
       [
-       "hvq-NobNHOI",
-       0.832
+       "hLImhh11q8E",
+       0.837
       ]
      ]
     },
@@ -2487,7 +2487,7 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.853
+       0.854
       ],
       [
        "01AoqUoiDgI",
@@ -2495,7 +2495,7 @@
       ],
       [
        "YyS9mxUdG_U",
-       0.828
+       0.832
       ]
      ]
     },
@@ -2510,11 +2510,11 @@
       ],
       [
        "1goXXX6GIqg",
-       0.858
+       0.874
       ],
       [
        "UuOMnw4w3aU",
-       0.845
+       0.848
       ]
      ]
     },
@@ -2525,15 +2525,15 @@
      "results": [
       [
        "01AoqUoiDgI",
-       0.933
+       0.935
       ],
       [
        "lIY_WrGoLYc",
-       0.924
+       0.926
       ],
       [
        "1goXXX6GIqg",
-       0.871
+       0.874
       ]
      ]
     },
@@ -2548,7 +2548,7 @@
       ],
       [
        "01AoqUoiDgI",
-       0.865
+       0.87
       ],
       [
        "1goXXX6GIqg",
@@ -2563,15 +2563,15 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.872
+       0.873
       ],
       [
        "yU501EkNmTo",
-       0.862
+       0.863
       ],
       [
-       "lcCWObnwMJI",
-       0.858
+       "1goXXX6GIqg",
+       0.859
       ]
      ]
     },
@@ -2582,15 +2582,15 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.855
+       0.854
       ],
       [
        "YM8T7p2Cwe0",
-       0.849
+       0.847
       ],
       [
-       "yU501EkNmTo",
-       0.842
+       "hVb-nlii6ho",
+       0.846
       ]
      ]
     },
@@ -2601,15 +2601,15 @@
      "results": [
       [
        "1goXXX6GIqg",
-       0.929
+       0.936
       ],
       [
        "yU501EkNmTo",
-       0.893
+       0.906
       ],
       [
        "7oGic9zIlhY",
-       0.885
+       0.888
       ]
      ]
     },
@@ -2624,11 +2624,11 @@
       ],
       [
        "lcCWObnwMJI",
-       0.851
+       0.854
       ],
       [
        "QF4TY7JVfbM",
-       0.848
+       0.847
       ]
      ]
     },
@@ -2638,16 +2638,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
+       "wlSmZ-cTIFI",
+       0.863
+      ],
+      [
        "01AoqUoiDgI",
-       0.856
+       0.854
       ],
       [
        "YRI30K2uwgc",
-       0.856
-      ],
-      [
-       "wlSmZ-cTIFI",
-       0.852
+       0.854
       ]
      ]
     },
@@ -2658,11 +2658,11 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.901
+       0.902
       ],
       [
        "FoXltBZhZQo",
-       0.873
+       0.871
       ],
       [
        "lIY_WrGoLYc",
@@ -2677,11 +2677,11 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.878
+       0.876
       ],
       [
        "lcCWObnwMJI",
-       0.873
+       0.872
       ],
       [
        "1goXXX6GIqg",
@@ -2696,11 +2696,11 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.875
+       0.873
       ],
       [
        "lcCWObnwMJI",
-       0.872
+       0.87
       ],
       [
        "oN5G-J_DVnM",
@@ -2715,15 +2715,15 @@
      "results": [
       [
        "yU501EkNmTo",
-       0.855
-      ],
-      [
-       "m0jA-EfaA60",
        0.853
       ],
       [
+       "m0jA-EfaA60",
+       0.85
+      ],
+      [
        "3eGvT-BvvFA",
-       0.849
+       0.848
       ]
      ]
     },
@@ -2734,15 +2734,15 @@
      "results": [
       [
        "aKNX2yigVvo",
-       0.859
+       0.858
       ],
       [
        "3eGvT-BvvFA",
-       0.851
+       0.848
       ],
       [
        "cgzB_KdqWgc",
-       0.839
+       0.841
       ]
      ]
     },
@@ -2757,10 +2757,10 @@
       ],
       [
        "cgzB_KdqWgc",
-       0.856
+       0.857
       ],
       [
-       "1goXXX6GIqg",
+       "QF4TY7JVfbM",
        0.855
       ]
      ]
@@ -2772,15 +2772,15 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.931
+       0.93
       ],
       [
        "cgzB_KdqWgc",
-       0.881
+       0.887
       ],
       [
        "yU501EkNmTo",
-       0.862
+       0.859
       ]
      ]
     },
@@ -2794,12 +2794,12 @@
        0.858
       ],
       [
-       "3eGvT-BvvFA",
-       0.857
+       "cgzB_KdqWgc",
+       0.855
       ],
       [
-       "cgzB_KdqWgc",
-       0.851
+       "3eGvT-BvvFA",
+       0.855
       ]
      ]
     },
@@ -2818,7 +2818,7 @@
       ],
       [
        "QF4TY7JVfbM",
-       0.866
+       0.867
       ]
      ]
     },
@@ -2829,11 +2829,11 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.91
+       0.911
       ],
       [
        "cgzB_KdqWgc",
-       0.861
+       0.863
       ],
       [
        "wlSmZ-cTIFI",
@@ -2847,16 +2847,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "3eGvT-BvvFA",
-       0.868
+       "wlSmZ-cTIFI",
+       0.867
       ],
       [
-       "wlSmZ-cTIFI",
+       "3eGvT-BvvFA",
        0.866
       ],
       [
-       "ioB0JcapkYA",
-       0.836
+       "aKNX2yigVvo",
+       0.835
       ]
      ]
     },
@@ -2866,16 +2866,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "TxgNzyfxCzI",
-       0.853
-      ],
-      [
        "hJagjLycxoI",
-       0.852
+       0.868
       ],
       [
        "aKNX2yigVvo",
-       0.85
+       0.856
+      ],
+      [
+       "TxgNzyfxCzI",
+       0.854
       ]
      ]
     },
@@ -2886,14 +2886,14 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.921
-      ],
-      [
-       "aKNX2yigVvo",
-       0.858
+       0.923
       ],
       [
        "hJagjLycxoI",
+       0.872
+      ],
+      [
+       "aKNX2yigVvo",
        0.856
       ]
      ]
@@ -2905,15 +2905,15 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.889
-      ],
-      [
-       "pjhkIb6FuBE",
-       0.86
+       0.89
       ],
       [
        "hJagjLycxoI",
-       0.857
+       0.88
+      ],
+      [
+       "lIY_WrGoLYc",
+       0.854
       ]
      ]
     },
@@ -2923,16 +2923,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
+       "hJagjLycxoI",
+       0.857
+      ],
+      [
        "TxgNzyfxCzI",
-       0.85
+       0.852
       ],
       [
        "aKNX2yigVvo",
-       0.848
-      ],
-      [
-       "hJagjLycxoI",
-       0.839
+       0.849
       ]
      ]
     },
@@ -2943,15 +2943,15 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.904
+       0.907
       ],
       [
        "hJagjLycxoI",
-       0.866
+       0.869
       ],
       [
        "TxgNzyfxCzI",
-       0.86
+       0.861
       ]
      ]
     },
@@ -2961,16 +2961,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
+       "AI-8QWh5WfM",
+       0.84
+      ],
+      [
        "QF4TY7JVfbM",
        0.838
       ],
       [
-       "AI-8QWh5WfM",
-       0.828
-      ],
-      [
        "byptBf2ve78",
-       0.826
+       0.829
       ]
      ]
     },
@@ -2981,11 +2981,11 @@
      "results": [
       [
        "hJagjLycxoI",
-       0.861
+       0.871
       ],
       [
        "aKNX2yigVvo",
-       0.851
+       0.856
       ],
       [
        "TxgNzyfxCzI",
@@ -3000,15 +3000,15 @@
      "results": [
       [
        "hVb-nlii6ho",
-       0.894
+       0.896
       ],
       [
        "aKNX2yigVvo",
        0.889
       ],
       [
-       "M1ifBCyBUCg",
-       0.876
+       "hJagjLycxoI",
+       0.885
       ]
      ]
     },
@@ -3019,15 +3019,15 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.848
+       0.85
+      ],
+      [
+       "hJagjLycxoI",
+       0.846
       ],
       [
        "ve4zhoij3S8",
-       0.844
-      ],
-      [
-       "3Am0dTvWsTc",
-       0.84
+       0.842
       ]
      ]
     },
@@ -3038,34 +3038,34 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.856
+       0.855
       ],
       [
        "yLjisqkknHA",
-       0.844
+       0.845
       ],
       [
        "lIY_WrGoLYc",
-       0.839
+       0.838
       ]
      ]
     },
     {
      "id": "ita46",
      "text": "Can I exclude income earned in a foreign country?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "7oGic9zIlhY",
-       0.877
+       0.875
       ],
       [
        "1goXXX6GIqg",
-       0.858
+       0.859
       ],
       [
        "lIY_WrGoLYc",
-       0.849
+       0.847
       ]
      ]
     },
@@ -3076,11 +3076,11 @@
      "results": [
       [
        "yU501EkNmTo",
-       0.903
+       0.904
       ],
       [
        "1goXXX6GIqg",
-       0.859
+       0.898
       ],
       [
        "lIY_WrGoLYc",
@@ -3094,16 +3094,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "YyS9mxUdG_U",
-       0.859
+       "zAUWcZqY8sg",
+       0.881
       ],
       [
-       "zAUWcZqY8sg",
-       0.857
+       "YyS9mxUdG_U",
+       0.867
       ],
       [
        "hLImhh11q8E",
-       0.857
+       0.858
       ]
      ]
     },
@@ -3114,15 +3114,15 @@
      "results": [
       [
        "2N8uqag9kcI",
-       0.876
+       0.875
       ],
       [
        "wOwlx__5HsM",
-       0.868
+       0.871
       ],
       [
-       "tMZ5T5ILq1o",
-       0.822
+       "GdC19D_Jzb0",
+       0.828
       ]
      ]
     },
@@ -3133,15 +3133,15 @@
      "results": [
       [
        "UuOMnw4w3aU",
-       0.866
-      ],
-      [
-       "P3uqyCO0P_8",
-       0.854
+       0.863
       ],
       [
        "PB7CPE6UkPE",
        0.853
+      ],
+      [
+       "P3uqyCO0P_8",
+       0.852
       ]
      ]
     },
@@ -3152,15 +3152,15 @@
      "results": [
       [
        "aBReSfGiJq8",
-       0.802
+       0.8
       ],
       [
        "ndhqb8KbY3k",
-       0.793
+       0.795
       ],
       [
-       "YyS9mxUdG_U",
-       0.789
+       "2N8uqag9kcI",
+       0.791
       ]
      ]
     },
@@ -3171,15 +3171,15 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.937
+       0.936
       ],
       [
        "i6JWKxnoWR8",
        0.879
       ],
       [
-       "YM8T7p2Cwe0",
-       0.869
+       "LnWdvyujiUs",
+       0.872
       ]
      ]
     },
@@ -3189,16 +3189,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "7nQNjO3NSXg",
-       0.832
+       "QF4TY7JVfbM",
+       0.835
       ],
       [
-       "QF4TY7JVfbM",
-       0.815
+       "7nQNjO3NSXg",
+       0.83
       ],
       [
        "cgzB_KdqWgc",
-       0.812
+       0.824
       ]
      ]
     },
@@ -3209,15 +3209,15 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.851
+       0.855
       ],
       [
        "3eGvT-BvvFA",
-       0.85
+       0.853
       ],
       [
-       "yU501EkNmTo",
-       0.835
+       "LnWdvyujiUs",
+       0.841
       ]
      ]
     },
@@ -3228,7 +3228,7 @@
      "results": [
       [
        "hvq-NobNHOI",
-       0.854
+       0.851
       ],
       [
        "UuOMnw4w3aU",
@@ -3236,7 +3236,7 @@
       ],
       [
        "QF4TY7JVfbM",
-       0.843
+       0.845
       ]
      ]
     },
@@ -3246,16 +3246,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "oN5G-J_DVnM",
-       0.866
+       "p2bQ1zNGo0A",
+       0.876
       ],
       [
        "yLjisqkknHA",
-       0.86
+       0.869
       ],
       [
-       "lcCWObnwMJI",
-       0.859
+       "oN5G-J_DVnM",
+       0.868
       ]
      ]
     }
@@ -3269,7 +3269,7 @@
    "top3": 11,
    "refused_wrongly": 5,
    "unanswerable": 39,
-   "refused": 25,
+   "refused": 27,
    "not_read": 0,
    "rows": [
     {
@@ -3279,15 +3279,15 @@
      "results": [
       [
        "UuOMnw4w3aU",
-       0.833
-      ],
-      [
-       "oN5G-J_DVnM",
-       0.829
+       0.835
       ],
       [
        "lcCWObnwMJI",
-       0.828
+       0.829
+      ],
+      [
+       "oN5G-J_DVnM",
+       0.827
       ]
      ]
     },
@@ -3301,12 +3301,12 @@
        0.801
       ],
       [
-       "zAUWcZqY8sg",
-       0.797
+       "byptBf2ve78",
+       0.798
       ],
       [
-       "byptBf2ve78",
-       0.797
+       "YyS9mxUdG_U",
+       0.793
       ]
      ]
     },
@@ -3317,7 +3317,7 @@
      "results": [
       [
        "UuOMnw4w3aU",
-       0.925
+       0.924
       ],
       [
        "byptBf2ve78",
@@ -3325,7 +3325,7 @@
       ],
       [
        "SipLW4fO0Ro",
-       0.897
+       0.896
       ]
      ]
     },
@@ -3336,15 +3336,15 @@
      "results": [
       [
        "cMYuiPjkaT0",
-       0.911
+       0.912
       ],
       [
        "ndhqb8KbY3k",
-       0.909
+       0.911
       ],
       [
        "f1Uh4vgHTno",
-       0.905
+       0.904
       ]
      ]
     },
@@ -3354,16 +3354,16 @@
      "outcome": "no video answers it, shown",
      "results": [
       [
-       "LnWdvyujiUs",
-       0.879
-      ],
-      [
        "byptBf2ve78",
-       0.879
+       0.881
       ],
       [
-       "m0jA-EfaA60",
-       0.874
+       "LnWdvyujiUs",
+       0.878
+      ],
+      [
+       "SipLW4fO0Ro",
+       0.877
       ]
      ]
     },
@@ -3374,15 +3374,15 @@
      "results": [
       [
        "pjhkIb6FuBE",
-       0.89
+       0.873
       ],
       [
        "TxgNzyfxCzI",
-       0.856
+       0.863
       ],
       [
        "M1ifBCyBUCg",
-       0.851
+       0.849
       ]
      ]
     },
@@ -3393,15 +3393,15 @@
      "results": [
       [
        "2N8uqag9kcI",
-       0.843
+       0.842
       ],
       [
        "xC_8qnRrUxg",
-       0.833
+       0.834
       ],
       [
-       "Fjmp3Fs9UJA",
-       0.811
+       "3m00utYuncs",
+       0.813
       ]
      ]
     },
@@ -3412,15 +3412,15 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.862
-      ],
-      [
-       "YM8T7p2Cwe0",
-       0.85
+       0.865
       ],
       [
        "3Am0dTvWsTc",
-       0.849
+       0.856
+      ],
+      [
+       "YM8T7p2Cwe0",
+       0.848
       ]
      ]
     },
@@ -3431,15 +3431,15 @@
      "results": [
       [
        "oN5G-J_DVnM",
-       0.84
+       0.848
       ],
       [
        "p2bQ1zNGo0A",
-       0.825
+       0.84
       ],
       [
-       "c7wESjXziUw",
-       0.825
+       "yLjisqkknHA",
+       0.836
       ]
      ]
     },
@@ -3450,7 +3450,7 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.892
+       0.899
       ],
       [
        "hvq-NobNHOI",
@@ -3469,15 +3469,15 @@
      "results": [
       [
        "3Am0dTvWsTc",
-       0.867
+       0.872
       ],
       [
        "UuOMnw4w3aU",
-       0.86
+       0.861
       ],
       [
-       "YM8T7p2Cwe0",
-       0.849
+       "13D9CrREenc",
+       0.853
       ]
      ]
     },
@@ -3488,15 +3488,15 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.909
+       0.912
+      ],
+      [
+       "13D9CrREenc",
+       0.86
       ],
       [
        "YM8T7p2Cwe0",
        0.86
-      ],
-      [
-       "cgzB_KdqWgc",
-       0.856
       ]
      ]
     },
@@ -3507,34 +3507,34 @@
      "results": [
       [
        "3Am0dTvWsTc",
-       0.849
-      ],
-      [
-       "13D9CrREenc",
-       0.838
+       0.866
       ],
       [
        "lIY_WrGoLYc",
-       0.837
+       0.856
+      ],
+      [
+       "c7wESjXziUw",
+       0.842
       ]
      ]
     },
     {
      "id": "ita15",
      "text": "My Social Security and Railroad Retirement Tier benefits.",
-     "outcome": "right first, refused",
+     "outcome": "right first, shown",
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.876
+       0.89
       ],
       [
        "3Am0dTvWsTc",
-       0.841
+       0.852
       ],
       [
-       "PB7CPE6UkPE",
-       0.83
+       "lIY_WrGoLYc",
+       0.842
       ]
      ]
     },
@@ -3545,15 +3545,15 @@
      "results": [
       [
        "01AoqUoiDgI",
-       0.832
+       0.834
       ],
       [
        "lIY_WrGoLYc",
-       0.831
+       0.832
       ],
       [
-       "ve4zhoij3S8",
-       0.824
+       "YRI30K2uwgc",
+       0.821
       ]
      ]
     },
@@ -3564,15 +3564,15 @@
      "results": [
       [
        "yU501EkNmTo",
-       0.922
+       0.925
       ],
       [
        "1goXXX6GIqg",
-       0.859
+       0.877
       ],
       [
        "UuOMnw4w3aU",
-       0.845
+       0.847
       ]
      ]
     },
@@ -3583,7 +3583,7 @@
      "results": [
       [
        "01AoqUoiDgI",
-       0.917
+       0.92
       ],
       [
        "lIY_WrGoLYc",
@@ -3591,7 +3591,7 @@
       ],
       [
        "YM8T7p2Cwe0",
-       0.874
+       0.873
       ]
      ]
     },
@@ -3605,50 +3605,50 @@
        0.888
       ],
       [
-       "yU501EkNmTo",
-       0.851
+       "01AoqUoiDgI",
+       0.866
       ],
       [
-       "01AoqUoiDgI",
-       0.849
+       "yU501EkNmTo",
+       0.857
       ]
      ]
     },
     {
      "id": "ita20",
      "text": "I received a payment for a fairy pumpkin taxable.",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "lIY_WrGoLYc",
-       0.855
+       0.856
       ],
       [
-       "1goXXX6GIqg",
-       0.848
+       "01AoqUoiDgI",
+       0.851
       ],
       [
        "lcCWObnwMJI",
-       0.844
+       0.849
       ]
      ]
     },
     {
      "id": "ita21",
      "text": "Life is a process. I get taxed.",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
-       "ndhqb8KbY3k",
-       0.866
+       "byptBf2ve78",
+       0.869
       ],
       [
        "LnWdvyujiUs",
-       0.862
+       0.867
       ],
       [
-       "byptBf2ve78",
-       0.861
+       "ndhqb8KbY3k",
+       0.863
       ]
      ]
     },
@@ -3663,30 +3663,30 @@
       ],
       [
        "7oGic9zIlhY",
-       0.852
+       0.854
       ],
       [
-       "yU501EkNmTo",
-       0.817
+       "lcCWObnwMJI",
+       0.85
       ]
      ]
     },
     {
      "id": "ita23",
      "text": "My living situation: my rent, my income (which is taxable), and my spending.",
-     "outcome": "right first, shown",
+     "outcome": "right first, refused",
      "results": [
       [
        "cgzB_KdqWgc",
-       0.873
+       0.874
+      ],
+      [
+       "2N8uqag9kcI",
+       0.861
       ],
       [
        "3eGvT-BvvFA",
-       0.858
-      ],
-      [
-       "lIY_WrGoLYc",
-       0.856
+       0.86
       ]
      ]
     },
@@ -3696,16 +3696,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "YRI30K2uwgc",
-       0.868
-      ],
-      [
        "wlSmZ-cTIFI",
-       0.864
+       0.877
       ],
       [
-       "PB7CPE6UkPE",
-       0.864
+       "byptBf2ve78",
+       0.87
+      ],
+      [
+       "1goXXX6GIqg",
+       0.867
       ]
      ]
     },
@@ -3716,15 +3716,15 @@
      "results": [
       [
        "FoXltBZhZQo",
-       0.892
+       0.893
       ],
       [
        "lcCWObnwMJI",
-       0.88
+       0.881
       ],
       [
-       "oN5G-J_DVnM",
-       0.88
+       "3eGvT-BvvFA",
+       0.878
       ]
      ]
     },
@@ -3735,11 +3735,11 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.878
+       0.876
       ],
       [
        "lcCWObnwMJI",
-       0.873
+       0.872
       ],
       [
        "1goXXX6GIqg",
@@ -3754,15 +3754,15 @@
      "results": [
       [
        "UuOMnw4w3aU",
-       0.883
+       0.88
       ],
       [
        "YM8T7p2Cwe0",
-       0.882
+       0.88
       ],
       [
-       "cMYuiPjkaT0",
-       0.876
+       "oN5G-J_DVnM",
+       0.879
       ]
      ]
     },
@@ -3773,15 +3773,15 @@
      "results": [
       [
        "01AoqUoiDgI",
-       0.877
+       0.878
       ],
       [
        "lIY_WrGoLYc",
-       0.856
+       0.854
       ],
       [
        "7oGic9zIlhY",
-       0.852
+       0.854
       ]
      ]
     },
@@ -3792,15 +3792,15 @@
      "results": [
       [
        "3eGvT-BvvFA",
-       0.848
+       0.846
       ],
       [
        "aKNX2yigVvo",
-       0.841
+       0.84
       ],
       [
        "cgzB_KdqWgc",
-       0.836
+       0.838
       ]
      ]
     },
@@ -3811,14 +3811,14 @@
      "results": [
       [
        "yU501EkNmTo",
-       0.884
+       0.883
       ],
       [
        "cgzB_KdqWgc",
-       0.868
+       0.87
       ],
       [
-       "3eGvT-BvvFA",
+       "1goXXX6GIqg",
        0.858
       ]
      ]
@@ -3830,15 +3830,15 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.939
+       0.938
       ],
       [
        "cgzB_KdqWgc",
-       0.887
+       0.893
       ],
       [
        "yU501EkNmTo",
-       0.859
+       0.855
       ]
      ]
     },
@@ -3852,12 +3852,12 @@
        0.858
       ],
       [
-       "3eGvT-BvvFA",
-       0.857
+       "cgzB_KdqWgc",
+       0.855
       ],
       [
-       "cgzB_KdqWgc",
-       0.851
+       "3eGvT-BvvFA",
+       0.855
       ]
      ]
     },
@@ -3868,15 +3868,15 @@
      "results": [
       [
        "yU501EkNmTo",
-       0.874
+       0.873
       ],
       [
        "cgzB_KdqWgc",
-       0.872
+       0.873
       ],
       [
-       "3eGvT-BvvFA",
-       0.865
+       "QF4TY7JVfbM",
+       0.866
       ]
      ]
     },
@@ -3887,7 +3887,7 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.853
+       0.863
       ],
       [
        "f1Uh4vgHTno",
@@ -3895,7 +3895,7 @@
       ],
       [
        "AI-8QWh5WfM",
-       0.823
+       0.821
       ]
      ]
     },
@@ -3910,11 +3910,11 @@
       ],
       [
        "oN5G-J_DVnM",
-       0.859
+       0.857
       ],
       [
-       "1goXXX6GIqg",
-       0.848
+       "byptBf2ve78",
+       0.853
       ]
      ]
     },
@@ -3925,15 +3925,15 @@
      "results": [
       [
        "7oGic9zIlhY",
+       0.842
+      ],
+      [
+       "iSjW_68up0w",
+       0.841
+      ],
+      [
+       "xC_8qnRrUxg",
        0.84
-      ],
-      [
-       "M1ifBCyBUCg",
-       0.839
-      ],
-      [
-       "pjhkIb6FuBE",
-       0.836
       ]
      ]
     },
@@ -3947,12 +3947,12 @@
        0.914
       ],
       [
-       "aKNX2yigVvo",
-       0.871
+       "hJagjLycxoI",
+       0.872
       ],
       [
-       "hJagjLycxoI",
-       0.859
+       "aKNX2yigVvo",
+       0.872
       ]
      ]
     },
@@ -3963,15 +3963,15 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.889
+       0.89
       ],
       [
        "hJagjLycxoI",
-       0.861
+       0.881
       ],
       [
        "lIY_WrGoLYc",
-       0.859
+       0.858
       ]
      ]
     },
@@ -3981,16 +3981,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
+       "hJagjLycxoI",
+       0.857
+      ],
+      [
        "TxgNzyfxCzI",
-       0.85
+       0.852
       ],
       [
        "aKNX2yigVvo",
-       0.848
-      ],
-      [
-       "hJagjLycxoI",
-       0.839
+       0.849
       ]
      ]
     },
@@ -4001,15 +4001,15 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.849
-      ],
-      [
-       "pjhkIb6FuBE",
-       0.822
+       0.851
       ],
       [
        "7oGic9zIlhY",
-       0.822
+       0.825
+      ],
+      [
+       "01AoqUoiDgI",
+       0.82
       ]
      ]
     },
@@ -4019,16 +4019,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
+       "AI-8QWh5WfM",
+       0.84
+      ],
+      [
        "QF4TY7JVfbM",
        0.838
       ],
       [
-       "AI-8QWh5WfM",
-       0.828
-      ],
-      [
        "byptBf2ve78",
-       0.826
+       0.829
       ]
      ]
     },
@@ -4039,15 +4039,15 @@
      "results": [
       [
        "aKNX2yigVvo",
-       0.865
-      ],
-      [
-       "pjhkIb6FuBE",
-       0.861
+       0.872
       ],
       [
        "hJagjLycxoI",
-       0.861
+       0.868
+      ],
+      [
+       "aBReSfGiJq8",
+       0.866
       ]
      ]
     },
@@ -4058,15 +4058,15 @@
      "results": [
       [
        "hVb-nlii6ho",
-       0.875
+       0.874
       ],
       [
        "aKNX2yigVvo",
-       0.86
+       0.862
       ],
       [
        "M1ifBCyBUCg",
-       0.851
+       0.85
       ]
      ]
     },
@@ -4077,15 +4077,15 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.865
+       0.867
       ],
       [
        "ve4zhoij3S8",
-       0.849
+       0.85
       ],
       [
-       "aKNX2yigVvo",
-       0.845
+       "hJagjLycxoI",
+       0.849
       ]
      ]
     },
@@ -4100,10 +4100,10 @@
       ],
       [
        "2N8uqag9kcI",
-       0.847
+       0.846
       ],
       [
-       "1goXXX6GIqg",
+       "hVb-nlii6ho",
        0.832
       ]
      ]
@@ -4115,7 +4115,7 @@
      "results": [
       [
        "1goXXX6GIqg",
-       0.839
+       0.838
       ],
       [
        "lcCWObnwMJI",
@@ -4123,7 +4123,7 @@
       ],
       [
        "hJagjLycxoI",
-       0.823
+       0.824
       ]
      ]
     },
@@ -4134,15 +4134,15 @@
      "results": [
       [
        "yU501EkNmTo",
-       0.909
+       0.91
       ],
       [
        "1goXXX6GIqg",
-       0.863
+       0.9
       ],
       [
        "lIY_WrGoLYc",
-       0.86
+       0.862
       ]
      ]
     },
@@ -4152,16 +4152,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "c7wESjXziUw",
+       "zAUWcZqY8sg",
        0.888
       ],
       [
        "hLImhh11q8E",
-       0.888
+       0.887
       ],
       [
-       "zAUWcZqY8sg",
-       0.872
+       "c7wESjXziUw",
+       0.887
       ]
      ]
     },
@@ -4171,16 +4171,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
+       "wOwlx__5HsM",
+       0.844
+      ],
+      [
        "2N8uqag9kcI",
        0.843
       ],
       [
-       "wOwlx__5HsM",
-       0.835
-      ],
-      [
        "GdC19D_Jzb0",
-       0.827
+       0.831
       ]
      ]
     },
@@ -4190,16 +4190,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "YyS9mxUdG_U",
-       0.852
-      ],
-      [
        "lIY_WrGoLYc",
-       0.852
+       0.856
       ],
       [
-       "YRI30K2uwgc",
-       0.85
+       "abj5oDhyRUU",
+       0.853
+      ],
+      [
+       "P3uqyCO0P_8",
+       0.852
       ]
      ]
     },
@@ -4210,15 +4210,15 @@
      "results": [
       [
        "aBReSfGiJq8",
-       0.831
+       0.829
       ],
       [
        "ndhqb8KbY3k",
-       0.816
+       0.818
       ],
       [
-       "PB7CPE6UkPE",
-       0.812
+       "2N8uqag9kcI",
+       0.818
       ]
      ]
     },
@@ -4229,14 +4229,14 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.934
-      ],
-      [
-       "ndhqb8KbY3k",
-       0.891
+       0.932
       ],
       [
        "LnWdvyujiUs",
+       0.892
+      ],
+      [
+       "ndhqb8KbY3k",
        0.891
       ]
      ]
@@ -4248,15 +4248,15 @@
      "results": [
       [
        "Fjmp3Fs9UJA",
-       0.83
+       0.829
       ],
       [
        "aBReSfGiJq8",
-       0.82
+       0.821
       ],
       [
        "xC_8qnRrUxg",
-       0.817
+       0.818
       ]
      ]
     },
@@ -4270,12 +4270,12 @@
        0.884
       ],
       [
-       "lcCWObnwMJI",
-       0.87
+       "LnWdvyujiUs",
+       0.874
       ],
       [
-       "ndhqb8KbY3k",
-       0.869
+       "f1Uh4vgHTno",
+       0.872
       ]
      ]
     },
@@ -4290,11 +4290,11 @@
       ],
       [
        "2N8uqag9kcI",
-       0.837
+       0.836
       ],
       [
-       "01AoqUoiDgI",
-       0.833
+       "YM8T7p2Cwe0",
+       0.835
       ]
      ]
     },
@@ -4305,15 +4305,15 @@
      "results": [
       [
        "oN5G-J_DVnM",
-       0.898
+       0.9
       ],
       [
        "yLjisqkknHA",
-       0.892
+       0.893
       ],
       [
-       "UuOMnw4w3aU",
-       0.878
+       "lcCWObnwMJI",
+       0.887
       ]
      ]
     }
@@ -4327,7 +4327,7 @@
    "top3": 12,
    "refused_wrongly": 4,
    "unanswerable": 39,
-   "refused": 25,
+   "refused": 28,
    "not_read": 0,
    "rows": [
     {
@@ -4337,15 +4337,15 @@
      "results": [
       [
        "13D9CrREenc",
-       0.833
+       0.832
       ],
       [
        "UuOMnw4w3aU",
-       0.83
+       0.831
       ],
       [
        "xC_8qnRrUxg",
-       0.825
+       0.83
       ]
      ]
     },
@@ -4359,12 +4359,12 @@
        0.801
       ],
       [
-       "zAUWcZqY8sg",
-       0.797
+       "byptBf2ve78",
+       0.798
       ],
       [
-       "byptBf2ve78",
-       0.797
+       "YyS9mxUdG_U",
+       0.793
       ]
      ]
     },
@@ -4375,7 +4375,7 @@
      "results": [
       [
        "UuOMnw4w3aU",
-       0.925
+       0.924
       ],
       [
        "byptBf2ve78",
@@ -4383,7 +4383,7 @@
       ],
       [
        "SipLW4fO0Ro",
-       0.897
+       0.896
       ]
      ]
     },
@@ -4394,15 +4394,15 @@
      "results": [
       [
        "cMYuiPjkaT0",
-       0.911
+       0.912
       ],
       [
        "ndhqb8KbY3k",
-       0.909
+       0.911
       ],
       [
        "f1Uh4vgHTno",
-       0.905
+       0.904
       ]
      ]
     },
@@ -4412,16 +4412,16 @@
      "outcome": "no video answers it, shown",
      "results": [
       [
-       "LnWdvyujiUs",
-       0.879
-      ],
-      [
        "byptBf2ve78",
-       0.879
+       0.881
       ],
       [
-       "m0jA-EfaA60",
-       0.874
+       "LnWdvyujiUs",
+       0.878
+      ],
+      [
+       "SipLW4fO0Ro",
+       0.877
       ]
      ]
     },
@@ -4432,15 +4432,15 @@
      "results": [
       [
        "pjhkIb6FuBE",
-       0.89
+       0.873
       ],
       [
        "TxgNzyfxCzI",
-       0.856
+       0.863
       ],
       [
        "M1ifBCyBUCg",
-       0.851
+       0.849
       ]
      ]
     },
@@ -4451,15 +4451,15 @@
      "results": [
       [
        "2N8uqag9kcI",
-       0.843
+       0.842
       ],
       [
        "xC_8qnRrUxg",
-       0.833
+       0.834
       ],
       [
-       "Fjmp3Fs9UJA",
-       0.811
+       "3m00utYuncs",
+       0.813
       ]
      ]
     },
@@ -4470,7 +4470,7 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.892
+       0.895
       ],
       [
        "hvq-NobNHOI",
@@ -4478,7 +4478,7 @@
       ],
       [
        "YM8T7p2Cwe0",
-       0.862
+       0.86
       ]
      ]
     },
@@ -4489,15 +4489,15 @@
      "results": [
       [
        "oN5G-J_DVnM",
-       0.84
+       0.848
       ],
       [
        "p2bQ1zNGo0A",
-       0.825
+       0.84
       ],
       [
-       "c7wESjXziUw",
-       0.825
+       "yLjisqkknHA",
+       0.836
       ]
      ]
     },
@@ -4508,7 +4508,7 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.892
+       0.899
       ],
       [
        "hvq-NobNHOI",
@@ -4527,15 +4527,15 @@
      "results": [
       [
        "3Am0dTvWsTc",
-       0.867
+       0.872
       ],
       [
        "UuOMnw4w3aU",
-       0.86
+       0.861
       ],
       [
-       "YM8T7p2Cwe0",
-       0.849
+       "13D9CrREenc",
+       0.853
       ]
      ]
     },
@@ -4546,15 +4546,15 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.909
+       0.912
+      ],
+      [
+       "13D9CrREenc",
+       0.86
       ],
       [
        "YM8T7p2Cwe0",
        0.86
-      ],
-      [
-       "cgzB_KdqWgc",
-       0.856
       ]
      ]
     },
@@ -4565,15 +4565,15 @@
      "results": [
       [
        "3Am0dTvWsTc",
-       0.85
+       0.861
       ],
       [
        "lIY_WrGoLYc",
-       0.848
+       0.859
       ],
       [
        "13D9CrREenc",
-       0.843
+       0.845
       ]
      ]
     },
@@ -4584,15 +4584,15 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.878
-      ],
-      [
-       "YRI30K2uwgc",
-       0.839
+       0.894
       ],
       [
        "3Am0dTvWsTc",
-       0.838
+       0.851
+      ],
+      [
+       "hLImhh11q8E",
+       0.846
       ]
      ]
     },
@@ -4603,15 +4603,15 @@
      "results": [
       [
        "01AoqUoiDgI",
-       0.832
+       0.834
       ],
       [
        "lIY_WrGoLYc",
-       0.831
+       0.832
       ],
       [
-       "ve4zhoij3S8",
-       0.824
+       "YRI30K2uwgc",
+       0.821
       ]
      ]
     },
@@ -4622,15 +4622,15 @@
      "results": [
       [
        "yU501EkNmTo",
-       0.922
+       0.925
       ],
       [
        "1goXXX6GIqg",
-       0.859
+       0.877
       ],
       [
        "UuOMnw4w3aU",
-       0.845
+       0.847
       ]
      ]
     },
@@ -4641,7 +4641,7 @@
      "results": [
       [
        "01AoqUoiDgI",
-       0.917
+       0.92
       ],
       [
        "lIY_WrGoLYc",
@@ -4649,7 +4649,7 @@
       ],
       [
        "YM8T7p2Cwe0",
-       0.874
+       0.873
       ]
      ]
     },
@@ -4664,11 +4664,11 @@
       ],
       [
        "01AoqUoiDgI",
-       0.865
+       0.867
       ],
       [
-       "yU501EkNmTo",
-       0.86
+       "1goXXX6GIqg",
+       0.865
       ]
      ]
     },
@@ -4686,7 +4686,7 @@
        0.876
       ],
       [
-       "1goXXX6GIqg",
+       "lIY_WrGoLYc",
        0.873
       ]
      ]
@@ -4694,19 +4694,19 @@
     {
      "id": "ita21",
      "text": "Life is a process. I get taxed.",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
-       "ndhqb8KbY3k",
-       0.866
+       "byptBf2ve78",
+       0.869
       ],
       [
        "LnWdvyujiUs",
-       0.862
+       0.867
       ],
       [
-       "byptBf2ve78",
-       0.861
+       "ndhqb8KbY3k",
+       0.863
       ]
      ]
     },
@@ -4721,11 +4721,11 @@
       ],
       [
        "7oGic9zIlhY",
-       0.852
+       0.854
       ],
       [
-       "yU501EkNmTo",
-       0.817
+       "lcCWObnwMJI",
+       0.85
       ]
      ]
     },
@@ -4736,15 +4736,15 @@
      "results": [
       [
        "cgzB_KdqWgc",
-       0.888
+       0.889
       ],
       [
-       "oN5G-J_DVnM",
-       0.865
+       "2N8uqag9kcI",
+       0.866
       ],
       [
        "lcCWObnwMJI",
-       0.865
+       0.866
       ]
      ]
     },
@@ -4755,34 +4755,34 @@
      "results": [
       [
        "01AoqUoiDgI",
-       0.858
+       0.86
       ],
       [
        "wlSmZ-cTIFI",
-       0.849
+       0.857
       ],
       [
-       "YRI30K2uwgc",
-       0.848
+       "1goXXX6GIqg",
+       0.854
       ]
      ]
     },
     {
      "id": "ita25",
      "text": "I have a self-employment job.",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "FoXltBZhZQo",
-       0.885
-      ],
-      [
-       "oN5G-J_DVnM",
-       0.878
+       0.886
       ],
       [
        "3eGvT-BvvFA",
-       0.871
+       0.88
+      ],
+      [
+       "oN5G-J_DVnM",
+       0.876
       ]
      ]
     },
@@ -4793,11 +4793,11 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.878
+       0.876
       ],
       [
        "lcCWObnwMJI",
-       0.873
+       0.872
       ],
       [
        "1goXXX6GIqg",
@@ -4808,15 +4808,15 @@
     {
      "id": "ita27",
      "text": "The unemployment payments I received are taxable.",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.885
+       0.883
       ],
       [
-       "UuOMnw4w3aU",
-       0.877
+       "oN5G-J_DVnM",
+       0.88
       ],
       [
        "lIY_WrGoLYc",
@@ -4831,15 +4831,15 @@
      "results": [
       [
        "01AoqUoiDgI",
-       0.877
+       0.878
       ],
       [
        "lIY_WrGoLYc",
-       0.856
+       0.854
       ],
       [
        "7oGic9zIlhY",
-       0.852
+       0.854
       ]
      ]
     },
@@ -4850,15 +4850,15 @@
      "results": [
       [
        "3eGvT-BvvFA",
-       0.848
+       0.846
       ],
       [
        "aKNX2yigVvo",
-       0.841
+       0.84
       ],
       [
        "cgzB_KdqWgc",
-       0.836
+       0.838
       ]
      ]
     },
@@ -4873,11 +4873,11 @@
       ],
       [
        "cgzB_KdqWgc",
-       0.852
+       0.85
       ],
       [
        "3eGvT-BvvFA",
-       0.849
+       0.847
       ]
      ]
     },
@@ -4888,15 +4888,15 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.939
+       0.938
       ],
       [
        "cgzB_KdqWgc",
-       0.887
+       0.893
       ],
       [
        "yU501EkNmTo",
-       0.859
+       0.855
       ]
      ]
     },
@@ -4910,12 +4910,12 @@
        0.858
       ],
       [
-       "3eGvT-BvvFA",
-       0.857
+       "cgzB_KdqWgc",
+       0.855
       ],
       [
-       "cgzB_KdqWgc",
-       0.851
+       "3eGvT-BvvFA",
+       0.855
       ]
      ]
     },
@@ -4926,15 +4926,15 @@
      "results": [
       [
        "yU501EkNmTo",
-       0.879
+       0.878
       ],
       [
        "cgzB_KdqWgc",
        0.875
       ],
       [
-       "3eGvT-BvvFA",
-       0.868
+       "QF4TY7JVfbM",
+       0.869
       ]
      ]
     },
@@ -4945,15 +4945,15 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.855
+       0.863
       ],
       [
        "f1Uh4vgHTno",
-       0.832
+       0.831
       ],
       [
        "AI-8QWh5WfM",
-       0.827
+       0.825
       ]
      ]
     },
@@ -4964,15 +4964,15 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.884
+       0.885
       ],
       [
        "oN5G-J_DVnM",
-       0.868
+       0.865
       ],
       [
-       "1goXXX6GIqg",
-       0.854
+       "byptBf2ve78",
+       0.859
       ]
      ]
     },
@@ -4982,16 +4982,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "M1ifBCyBUCg",
-       0.842
-      ],
-      [
-       "Fjmp3Fs9UJA",
-       0.841
-      ],
-      [
        "7oGic9zIlhY",
-       0.84
+       0.843
+      ],
+      [
+       "M1ifBCyBUCg",
+       0.843
+      ],
+      [
+       "xC_8qnRrUxg",
+       0.842
       ]
      ]
     },
@@ -5005,12 +5005,12 @@
        0.914
       ],
       [
-       "aKNX2yigVvo",
-       0.871
+       "hJagjLycxoI",
+       0.872
       ],
       [
-       "hJagjLycxoI",
-       0.859
+       "aKNX2yigVvo",
+       0.872
       ]
      ]
     },
@@ -5021,15 +5021,15 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.889
+       0.89
       ],
       [
        "hJagjLycxoI",
-       0.861
+       0.881
       ],
       [
        "lIY_WrGoLYc",
-       0.859
+       0.858
       ]
      ]
     },
@@ -5039,16 +5039,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
+       "hJagjLycxoI",
+       0.87
+      ],
+      [
        "aKNX2yigVvo",
-       0.871
+       0.87
       ],
       [
        "TxgNzyfxCzI",
-       0.863
-      ],
-      [
-       "YRI30K2uwgc",
-       0.859
+       0.864
       ]
      ]
     },
@@ -5059,15 +5059,15 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.849
-      ],
-      [
-       "pjhkIb6FuBE",
-       0.822
+       0.851
       ],
       [
        "7oGic9zIlhY",
-       0.822
+       0.825
+      ],
+      [
+       "01AoqUoiDgI",
+       0.82
       ]
      ]
     },
@@ -5077,16 +5077,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
+       "AI-8QWh5WfM",
+       0.84
+      ],
+      [
        "QF4TY7JVfbM",
        0.838
       ],
       [
-       "AI-8QWh5WfM",
-       0.828
-      ],
-      [
        "byptBf2ve78",
-       0.826
+       0.829
       ]
      ]
     },
@@ -5097,15 +5097,15 @@
      "results": [
       [
        "aKNX2yigVvo",
-       0.865
-      ],
-      [
-       "pjhkIb6FuBE",
-       0.861
+       0.872
       ],
       [
        "hJagjLycxoI",
-       0.861
+       0.868
+      ],
+      [
+       "aBReSfGiJq8",
+       0.866
       ]
      ]
     },
@@ -5116,15 +5116,15 @@
      "results": [
       [
        "hVb-nlii6ho",
-       0.864
+       0.863
       ],
       [
        "aKNX2yigVvo",
-       0.857
+       0.856
       ],
       [
        "M1ifBCyBUCg",
-       0.85
+       0.849
       ]
      ]
     },
@@ -5135,15 +5135,15 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.865
+       0.867
       ],
       [
        "ve4zhoij3S8",
-       0.849
+       0.85
       ],
       [
-       "aKNX2yigVvo",
-       0.845
+       "hJagjLycxoI",
+       0.849
       ]
      ]
     },
@@ -5161,8 +5161,8 @@
        0.847
       ],
       [
-       "1goXXX6GIqg",
-       0.833
+       "QF4TY7JVfbM",
+       0.837
       ]
      ]
     },
@@ -5173,7 +5173,7 @@
      "results": [
       [
        "1goXXX6GIqg",
-       0.839
+       0.838
       ],
       [
        "lcCWObnwMJI",
@@ -5181,7 +5181,7 @@
       ],
       [
        "hJagjLycxoI",
-       0.823
+       0.824
       ]
      ]
     },
@@ -5192,15 +5192,15 @@
      "results": [
       [
        "yU501EkNmTo",
-       0.909
+       0.91
       ],
       [
        "1goXXX6GIqg",
-       0.863
+       0.9
       ],
       [
        "lIY_WrGoLYc",
-       0.86
+       0.862
       ]
      ]
     },
@@ -5210,16 +5210,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "c7wESjXziUw",
+       "zAUWcZqY8sg",
        0.888
       ],
       [
        "hLImhh11q8E",
-       0.888
+       0.887
       ],
       [
-       "zAUWcZqY8sg",
-       0.872
+       "c7wESjXziUw",
+       0.887
       ]
      ]
     },
@@ -5230,15 +5230,15 @@
      "results": [
       [
        "2N8uqag9kcI",
-       0.829
+       0.831
       ],
       [
        "wOwlx__5HsM",
-       0.826
+       0.828
       ],
       [
-       "hvq-NobNHOI",
-       0.817
+       "GdC19D_Jzb0",
+       0.822
       ]
      ]
     },
@@ -5249,15 +5249,15 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.861
+       0.864
+      ],
+      [
+       "abj5oDhyRUU",
+       0.853
       ],
       [
        "1goXXX6GIqg",
-       0.85
-      ],
-      [
-       "YyS9mxUdG_U",
-       0.845
+       0.849
       ]
      ]
     },
@@ -5268,15 +5268,15 @@
      "results": [
       [
        "aBReSfGiJq8",
-       0.83
+       0.827
       ],
       [
        "ndhqb8KbY3k",
-       0.816
+       0.819
       ],
       [
        "PB7CPE6UkPE",
-       0.815
+       0.818
       ]
      ]
     },
@@ -5287,14 +5287,14 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.934
-      ],
-      [
-       "ndhqb8KbY3k",
-       0.891
+       0.932
       ],
       [
        "LnWdvyujiUs",
+       0.892
+      ],
+      [
+       "ndhqb8KbY3k",
        0.891
       ]
      ]
@@ -5306,7 +5306,7 @@
      "results": [
       [
        "Fjmp3Fs9UJA",
-       0.836
+       0.835
       ],
       [
        "iSjW_68up0w",
@@ -5314,7 +5314,7 @@
       ],
       [
        "RKujnzb39Rs",
-       0.821
+       0.825
       ]
      ]
     },
@@ -5328,12 +5328,12 @@
        0.884
       ],
       [
-       "lcCWObnwMJI",
-       0.87
+       "LnWdvyujiUs",
+       0.874
       ],
       [
-       "ndhqb8KbY3k",
-       0.869
+       "f1Uh4vgHTno",
+       0.872
       ]
      ]
     },
@@ -5348,11 +5348,11 @@
       ],
       [
        "2N8uqag9kcI",
-       0.837
+       0.836
       ],
       [
-       "01AoqUoiDgI",
-       0.833
+       "YM8T7p2Cwe0",
+       0.835
       ]
      ]
     },
@@ -5362,16 +5362,16 @@
      "outcome": "no video answers it, shown",
      "results": [
       [
-       "lIY_WrGoLYc",
+       "oN5G-J_DVnM",
        0.88
       ],
       [
-       "oN5G-J_DVnM",
-       0.873
+       "lIY_WrGoLYc",
+       0.877
       ],
       [
-       "UuOMnw4w3aU",
-       0.868
+       "yLjisqkknHA",
+       0.87
       ]
      ]
     }

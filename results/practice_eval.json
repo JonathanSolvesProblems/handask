@@ -1,10 +1,10 @@
 {
  "questions": 120,
  "answerable": 70,
- "ranked_first": 60,
- "first": 60,
- "top3": 68,
+ "ranked_first": 66,
+ "first": 66,
+ "top3": 70,
  "refused_wrongly": 0,
  "unanswerable": 50,
- "refused": 43
+ "refused": 44
 }

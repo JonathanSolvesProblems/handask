@@ -1,8 +1,8 @@
-"""Where to refuse. Fits a four-number formula on all labeled questions, and reports it by 5-fold cross-validation (10 repeats),
+"""Where to refuse. Fits a three-number formula on all labeled questions, and reports it by 5-fold cross-validation (10 repeats),
 so every question is judged by a formula that never saw it. Input: results/features.json. Output: results/refusal_cv.json and data/rules.json"""
 import json, numpy as np
 D = json.load(open('results/features.json', encoding='utf-8')); y = np.array([bool(d['answers']) for d in D]); src = np.array([d['set'] for d in D])
-N = ['score', 'other_topic', 'missing_words', 'question_words']; X = np.array([[d[n] for n in N] for d in D], float)
+N = ['score', 'other_topic', 'missing_words']; X = np.array([[d[n] for n in N] for d in D], float)
 def fit(X, y, l2=1.0):
     mu, sd = X.mean(0), X.std(0); A = np.c_[np.ones(len(X)), (X - mu) / sd]; w = np.zeros(A.shape[1])
     for _ in range(60):

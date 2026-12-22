@@ -36,6 +36,10 @@ export function codes(text: string): string[] {
   return [...out];
 }
 
+/** "I got a letter from the IRS, what do I do?" says nothing about which letter. Every video about letters is about as close, and playing one about an audit would be a guess that scares people. */
+const LETTER_TALK = new Set('letter notice irs tax understand mean explain scared scary afraid worried nervous confused come keep send arrive read reply answer respond help'.split(' ').map(stem));
+export const vagueLetter = (text: string): boolean => /\b(letter|notice)s?\b/i.test(text) && !codes(text).length && !/\b(real|fake|scam|true|legit)\b/i.test(text) && tokens(text).every((w) => COMMON.has(w.toLowerCase()) || LETTER_TALK.has(stem(w)));
+
 /** One letter added, dropped, changed or swapped. */
 function oneOff(a: string, b: string): boolean {
   if (Math.abs(a.length - b.length) > 1 || a === b) return false;
@@ -47,7 +51,7 @@ export function respell(question: string, voc: Vocabulary): string | null {
   let changed = false;
   const out = question.replace(/[A-Za-z]{4,}/g, (w) => {
     const l = w.toLowerCase(); if (COMMON.has(l) || voc.spelled.has(l) || voc.known.has(stem(l))) return w;
-    const [best] = [...voc.spelled].filter(([k, n]) => n >= 3 && k.length > 4 && oneOff(l, k)).sort((a, b) => b[1] - a[1]); if (!best) return w;
+    const [best] = [...voc.spelled].filter(([k, n]) => n >= 3 && k.length > 4 && !COMMON.has(k) && oneOff(l, k)).sort((a, b) => b[1] - a[1]); if (!best) return w;
     changed = true; return w[0] === w[0]!.toUpperCase() ? best[0][0]!.toUpperCase() + best[0].slice(1) : best[0];
   });
   return changed ? out : null;

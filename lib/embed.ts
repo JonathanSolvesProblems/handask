@@ -8,3 +8,9 @@ export async function embed(texts: string[]): Promise<Float32Array[]> {
   const out = await (await model())(texts, { pooling: 'mean', normalize: true }), d = out.dims[1]!, data = out.data as Float32Array;
   return texts.map((_, i) => data.slice(i * d, (i + 1) * d));
 }
+/** One question is compared with the videos, the written topics and the written questions, so its vector is made once. Only the last one is held, until the next question. */
+let last: { text: string; vector: Promise<Float32Array> } | null = null;
+export function embedQuestion(text: string): Promise<Float32Array> {
+  if (last?.text !== text) { const vector = embed([text]).then((v) => v[0]!); last = { text, vector }; vector.catch(() => { last = null; }); }
+  return last!.vector;
+}
