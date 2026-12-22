@@ -1,68 +1,80 @@
 {
- "base": "https://handask-sd6pcimf4-jonathansolvesproblems-projects.vercel.app",
- "date": "2026-12-22T10:35:07.295Z",
- "passed": 10,
- "of": 10,
+ "base": "https://handask-rddk6c2gn-jonathansolvesproblems-projects.vercel.app",
+ "date": "2026-12-22T11:31:56.588Z",
+ "passed": 12,
+ "of": 12,
  "checks": [
   {
    "name": "the page opens",
    "ok": true,
    "note": "",
-   "ms": 428
+   "ms": 714
   },
   {
    "name": "a relay scam question brings up the relay scam video",
    "ok": true,
-   "note": "play: Tax scams via video relay service",
-   "ms": 970
+   "note": "found: Tax scams via video relay service",
+   "ms": 960
   },
   {
    "name": "a missing W-2 question brings up the W-2 video",
    "ok": true,
-   "note": "choose",
-   "ms": 110
+   "note": "found",
+   "ms": 128
+  },
+  {
+   "name": "a question the IRS answers only in English is refused, with the IRS link",
+   "ok": true,
+   "note": "https://www.irs.gov/help/ita/can-i-deduct-my-moving-expenses",
+   "ms": 99
+  },
+  {
+   "name": "the expired 2021 video is never an answer",
+   "ok": true,
+   "note": "found",
+   "ms": 112
   },
   {
    "name": "a passport question is refused",
    "ok": true,
    "note": "none",
-   "ms": 126
+   "ms": 122
   },
   {
    "name": "pizza is refused",
    "ok": true,
    "note": "none",
-   "ms": 139
+   "ms": 159
   },
   {
    "name": "every video it offers is a real, playable YouTube video",
    "ok": true,
    "note": "IRSvideosASL, IRSvideosASL, IRSvideosASL",
-   "ms": 287
+   "ms": 580
   },
   {
    "name": "an empty question is turned away",
    "ok": true,
    "note": "",
-   "ms": 69
+   "ms": 88
   },
   {
    "name": "a made-up ticket cannot open a call",
    "ok": true,
    "note": "",
-   "ms": 439
+   "ms": 669
   },
   {
    "name": "the page never contains the secret key",
    "ok": true,
    "note": "",
-   "ms": 206
+   "ms": 459
   },
   {
    "name": "live reading says whether it is open",
    "ok": true,
    "note": "open true, 1460 s left today",
-   "ms": 193
+   "ms": 414
   }
  ]
 }

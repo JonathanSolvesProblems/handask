@@ -69,7 +69,7 @@ const signerLine = (v: Found) => (v.signer ? `${v.signer}, at the IRS` : 'Signed
 
 function poster(v: Found) {
   themFrame.replaceChildren(el('button', { type: 'button', class: 'still', onclick: () => { stopAll(); floor('them', 'answer'); play(v, 0); themUnder.replaceChildren(facts(v, null)); hush(); announce(`${v.title}. Signed video playing.`); land(); }, 'aria-label': `Play ${v.title}` }, el('img', { src: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, alt: '', width: 480, height: 360 }), el('span', { class: 'play', 'aria-hidden': 'true' })));
-  themUnder.replaceChildren(el('p', { class: 'title' }, v.title), el('p', { class: 'note' }, `${signerLine(v)}. One of ${videos.length} videos Handask can answer with.`));
+  themUnder.replaceChildren(el('p', { class: 'title' }, v.title), el('p', { class: 'note' }, `${signerLine(v)}. One of ${videos.length} signed videos in the library.`));
 }
 
 function play(v: Found, start: number) {
@@ -161,12 +161,12 @@ async function answer(asked: Asked) {
 
 function trouble(text: string, retry: () => void) {
   announce(text); room.dataset.state = 'idle';
-  youUnder.replaceChildren(el('p', { class: 'heard' }, text), el('div', { class: 'row' }, button('Try again', 'go', retry), button('Go back', 'quiet', idle)));
+  youUnder.replaceChildren(el('p', { class: 'heard' }, text), el('div', { class: 'row' }, button('Try again', 'go', retry), button('Type it instead', 'quiet', typing), button('Go back', 'quiet', idle)));
 }
 
 /* ---------- signing ---------- */
 function signingPanel(status: string, words = '') {
-  youUnder.replaceChildren(el('p', { class: 'heard-h' }, status), el('p', { class: 'heard live' }, words));
+  youUnder.replaceChildren(el('p', { class: 'heard-h' }, status), el('p', { class: 'heard live' }, words), camera ? el('div', { class: 'row' }, button('Cancel', 'quiet', idle)) : '');
 }
 function listen(track: MediaStreamTrack, onReady?: () => void): Promise<Reading> {
   const clip = !camera;
@@ -205,7 +205,7 @@ async function openCamera() {
     const r = await listen(camera.getVideoTracks()[0]!); if (me !== run) return;
     freeze(); await answer({ text: r.text, how: 'camera', segments: r.segments });
   } catch (e) {
-    if (me !== run) return; const why = e instanceof LiveError ? e.reason : 'no_connection'; freeze();
+    if (me !== run) return; const why = e instanceof LiveError ? e.reason : 'no_connection'; freeze(); self.hidden = true; prompt.hidden = false; badge.textContent = 'Computer signer';
     if (why === 'nothing_seen') { showClip('again', 'Computer signer'); return trouble('Handask did not see any signing. Move back so your hands and face are in the picture.', () => void openCamera()); }
     trouble(why === 'live_closed' ? 'Live reading has reached its limit for today. You can type your question, or play one below.' : why === 'busy' ? 'Two people are signing right now. Please try again in a minute.' : why === 'too_many' ? 'Too many tries from this network. Wait a few minutes, or type your question.' : 'The live connection did not open. Some networks block it.', () => (why === 'live_closed' ? typing() : void openCamera()));
   }
