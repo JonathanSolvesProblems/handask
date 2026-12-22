@@ -467,7 +467,7 @@
   "reviewed": "14-Sep-2026",
   "published": "2016-01-12",
   "openCaptions": true,
-  "caution": "The calendar page has changed since 2016. I found no email reminders on it in December 2026.",
+  "caution": "The IRS calendar page has changed since 2016. The email reminders in this video were not on it in December 2026.",
   "now": "https://www.irs.gov/taxcalendar"
  },
  {
@@ -489,7 +489,9 @@
   "page": "https://www.irs.gov/newsroom/is-social-security-taxable-asl-youtube-video-text-script",
   "reviewed": "16-Apr-2026",
   "published": "2019-09-11",
-  "openCaptions": true
+  "openCaptions": true,
+  "caution": "This is about Social Security benefits. SSI payments are different: the IRS does not tax them.",
+  "now": "https://www.irs.gov/publications/p907"
  },
  {
   "id": "1goXXX6GIqg",

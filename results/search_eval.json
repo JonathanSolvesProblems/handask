@@ -13,7 +13,7 @@
    "top3": 14,
    "refused_wrongly": 0,
    "unanswerable": 101,
-   "refused": 74,
+   "refused": 73,
    "not_read": 0,
    "rows": [
     {
@@ -380,7 +380,7 @@
     {
      "id": "faq021",
      "text": "Are there conditions that could change the amount of my refund?",
-     "outcome": "no video answers it, refused",
+     "outcome": "no video answers it, shown",
      "results": [
       [
        "hVb-nlii6ho",
@@ -505,8 +505,8 @@
        0.852
       ],
       [
-       "pjhkIb6FuBE",
-       0.835
+       "2N8uqag9kcI",
+       0.834
       ]
      ]
     },
@@ -562,8 +562,8 @@
        0.854
       ],
       [
-       "pjhkIb6FuBE",
-       0.826
+       "2N8uqag9kcI",
+       0.818
       ]
      ]
     },
@@ -2315,16 +2315,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "pjhkIb6FuBE",
-       0.873
-      ],
-      [
        "TxgNzyfxCzI",
        0.857
       ],
       [
        "hJagjLycxoI",
        0.845
+      ],
+      [
+       "M1ifBCyBUCg",
+       0.843
       ]
      ]
     },
@@ -3373,16 +3373,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "pjhkIb6FuBE",
-       0.873
-      ],
-      [
        "TxgNzyfxCzI",
        0.863
       ],
       [
        "M1ifBCyBUCg",
        0.849
+      ],
+      [
+       "wlSmZ-cTIFI",
+       0.848
       ]
      ]
     },
@@ -4431,16 +4431,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "pjhkIb6FuBE",
-       0.873
-      ],
-      [
        "TxgNzyfxCzI",
        0.863
       ],
       [
        "M1ifBCyBUCg",
        0.849
+      ],
+      [
+       "wlSmZ-cTIFI",
+       0.848
       ]
      ]
     },

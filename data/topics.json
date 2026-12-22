@@ -1,7 +1,7 @@
 {
  "source": "https://www.irs.gov/taxtopics and, from the 121st on, the IRS pages given in page",
  "read": "2026-12-22",
- "how": "Two labelers read the 71 scripts and each topic separately. videos: named by both. An empty list means neither found one, null means they disagreed. ways: everyday questions for the topic, written by an AI that saw only the titles and first lines, plus the abbreviation in the title. The last 37 are IRS pages about common subjects the Tax Topics do not cover. I chose them, wrote their everyday questions and labeled their videos myself, from the scripts.",
+ "how": "Two labelers read the 71 scripts and each topic separately. videos: named by both. An empty list means neither found one, null means they disagreed. ways: everyday questions for the topic, written by an AI that saw only the titles and first lines, plus the abbreviation in the title. The last 38 are IRS pages about common subjects the Tax Topics do not cover. I chose them, wrote their everyday questions and labeled their videos myself, from the scripts. I also added one question each to the pages about capital gains and levies.",
  "topics": [
   {
    "title": "IRS services – Volunteer tax assistance, outreach programs and identity theft",
@@ -689,7 +689,8 @@
    ],
    "ways": [
     "I sold some stocks for a profit, how is that taxed?",
-    "STOCK SELL PROFIT, TAX?"
+    "STOCK SELL PROFIT, TAX?",
+    "I sold my car. Do I pay tax on the money?"
    ]
   },
   {
@@ -2507,21 +2508,6 @@
    ]
   },
   {
-   "title": "More information for people with disabilities",
-   "page": "https://www.irs.gov/individuals/more-information-for-people-with-disabilities",
-   "videos": [],
-   "passages": [
-    "Special assistance is available for persons with disabilities. If you are unable to complete your tax return because of a disability, you may be able to obtain assistance from an IRS office or the Volunteer Income Tax Assistance or Tax Counseling for the Elderly Programs sponsored by IRS. Disability tax benefits As a person with a disability, you may qualify for certain tax deductions, income exclusions, and credits. More detailed",
-    "information may be found in the IRS publications referred to below. are legally blind, refer to Publication 501, Exemptions, Standard Deduction, and Filing Information PDF to see if you qualify for an increased standard deduction. had gross income, refer to Publication 525, Taxable and Nontaxable Information to see if you qualify for any special credits or deductions. have a physical or mental disability that limits your employment, refer to Publication",
-    "529, Miscellaneous Deductions . are elderly or disabled, refer to Publication 524, Credit for the Elderly or Disabled PDF . had medical expenses, refer to Publication 502, Medical and Dental Expenses PDF . worked and had earned income, refer to Publication 596, Earned Income Credit . For more information about the tax benefits available to persons with disabilities and the parents of children with disabilities, please refer to Publication 3966,"
-   ],
-   "ways": [
-    "Do I get a tax break because I am disabled?",
-    "Are my disability benefits taxed?",
-    "Is SSDI taxable?"
-   ]
-  },
-  {
    "title": "Adoption Credit",
    "page": "https://www.irs.gov/credits-deductions/individuals/adoption-credit",
    "videos": [],
@@ -2662,7 +2648,8 @@
    ],
    "ways": [
     "Can the IRS take money from my paycheck or bank account?",
-    "The IRS is taking my wages"
+    "The IRS is taking my wages",
+    "The IRS took money out of my bank account"
    ]
   },
   {
@@ -2719,6 +2706,38 @@
    "ways": [
     "Do I get a tax credit for buying an electric car?",
     "Is the EV credit gone?"
+   ]
+  },
+  {
+   "title": "Publication 907, Tax Highlights for Persons With Disabilities",
+   "page": "https://www.irs.gov/publications/p907",
+   "videos": [],
+   "passages": [
+    "Supplemental Security Income (SSI) payments. Social security benefits don’t include SSI payments, which aren’t taxable. Don’t include these payments in your income. Disability Pensions If you retired on disability, you must include in income any disability pension you receive under a plan that is paid for by your employer. You must report your taxable disability payments as wages on line 1h of Form 1040 or",
+    "Impairment-related expenses defined. Impairment-related expenses are those ordinary and necessary business expenses that are: Necessary for you to do your work satisfactorily; For goods and services not required or used, other than incidentally, in your personal activities; and Not specifically covered under other income tax laws. See Pub. 502. Tax Credits This discussion highlights four tax credits which may lower your tax due and may be refundable. Child and Dependent",
+    "When figuring your deduction for medical expenses, you can generally include medical and dental expenses you pay for yourself, your spouse, and your dependents. Medical expenses are the cost of diagnosis, cure, mitigation, treatment, or prevention of disease, and the costs for treatments affecting any part or function of the body. They include the costs of equipment, supplies, diagnostic devices, and transportation for needed medical"
+   ],
+   "ways": [
+    "Do I get a tax break because I am disabled?",
+    "Are my disability benefits taxed?",
+    "Is SSI or SSDI taxable?",
+    "Can I deduct the interpreter I pay for so I can work?",
+    "What can a Deaf person deduct on their taxes?"
+   ]
+  },
+  {
+   "title": "Publication 502, Medical and Dental Expenses",
+   "page": "https://www.irs.gov/publications/p502",
+   "videos": [],
+   "passages": [
+    "Hearing Aids You can include in medical expenses the cost of a hearing aid and batteries, repairs, and maintenance needed to operate it. Home Care Telephone You can include in medical expenses the cost of special telephone equipment that lets a person who is deaf, hard of hearing, or has a speech disability communicate over a regular telephone. This includes teletypewriter (TTY) and telecommunications device for the deaf (TDD) equipment. You can also include the cost of repairing the equipment. Therapy You can include in",
+    "Capital Expenses You can include in medical expenses amounts you pay for special equipment installed in a home or for improvements if their main purpose is medical care for you, your spouse, or your dependent. The cost of permanent improvements that increase the value of your property may be partly included as a medical expense. The cost of the improvement is reduced by the increase"
+   ],
+   "ways": [
+    "Can I deduct my hearing aids?",
+    "Can I deduct a videophone or a flashing doorbell?",
+    "Is a cochlear implant tax deductible?",
+    "Which medical costs can I deduct?"
    ]
   }
  ]

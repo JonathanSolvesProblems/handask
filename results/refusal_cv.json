@@ -1,7 +1,7 @@
 {
  "keep_answerable": 0.98,
  "score_alone": {
-  "refused_with_no_answer": 111,
+  "refused_with_no_answer": 112,
   "no_answer": 190,
   "refused_with_answer": 2,
   "has_answer": 100,
@@ -15,13 +15,13 @@
     101
    ],
    "ita": [
-    21,
+    22,
     39
    ]
   }
  },
  "formula_cross_validated": {
-  "refused_with_no_answer": 142,
+  "refused_with_no_answer": 140,
   "no_answer": 190,
   "refused_with_answer": 2,
   "has_answer": 100,
@@ -31,7 +31,7 @@
     50
    ],
    "faq": [
-    67,
+    65,
     101
    ],
    "ita": [
@@ -41,7 +41,7 @@
   }
  },
  "and_the_only_written_rule": {
-  "refused_with_no_answer": 147,
+  "refused_with_no_answer": 145,
   "no_answer": 190,
   "refused_with_answer": 2,
   "has_answer": 100,
@@ -51,7 +51,7 @@
     50
    ],
    "faq": [
-    68,
+    66,
     101
    ],
    "ita": [
@@ -61,10 +61,10 @@
   }
  },
  "formula": {
-  "start": -29.813,
-  "score": 74.5775,
-  "other_topic": -38.7461,
-  "missing_words": -0.6803
+  "start": -29.76,
+  "score": 73.9822,
+  "other_topic": -38.1925,
+  "missing_words": -0.6839
  },
  "rule": "refuse when the formula is below 0"
 }

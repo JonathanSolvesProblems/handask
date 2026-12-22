@@ -41,10 +41,10 @@ So the question should be signed too.
 1. **The browser opens a live call to Sign-Speak** over WebRTC. The video goes straight from your browser to them. The Handask server passes on the connection details, encrypted, and never gives the browser its key. If both live places are taken, or the network blocks live video, the browser records the question instead. The server passes the recording to Sign-Speak and does not keep it. If Sign-Speak cannot read it, Handask sends it again, so nobody has to sign twice because a file failed.
 2. **IRIS 5 reads the signing.** `iris.5.glimpse` shows words while you sign, and `iris.5.glance` writes the final text when you stop. With a camera, sign activity detection notices when you start and stop.
 3. **Handask searches 71 videos.** A small language-matching model (gte-small, on the server) compares the question with 687 passages from the IRS's own scripts and with ways people might ask for each video. There is no chatbot and no generated answer.
-4. **It plays the closest one, or refuses.** It starts two seconds before the passage that matched. I tried a rule for "this is surely the answer". Of the 50 questions it was surest about, the first video was wrong for 2. Those were typed, and signed ones are harder. So Handask never claims to be sure. It asks, and the next video is one press away. If a word is misspelled, it offers the other spelling.
-5. **It knows what the IRS only wrote about.** Handask also compares the question with 157 IRS pages: the 120 Tax Topics, and 37 pages I added on common subjects they leave out, such as refunds and the child tax credit. A fitted rule refuses when a page the closest video is not about comes too close, so "how do I get an ITIN" gets the IRS page on ITINs and not a video about something else. When a video does play, a page is linked next to it only if the question is at least as close to the page as to the video. It knows 432 letters and forms by number too. "I got a CP14 notice" gets the page about CP14, never a video about another letter. "I got a letter" does not say which one, so Handask asks for the number on it.
-6. **It knows 174 questions the IRS answers in writing.** When yours is close to one of them, you also get the link to that IRS page, unless one of the 157 pages is closer. If that question has no signed answer and the closest video never uses a word that matters in yours, Handask refuses. So "student loan interest" does not play the video about mortgage interest.
-7. **It tells you how old a video is.** One video from 2021 is about payments that have ended, so it is never offered as an answer. 24 others carry a note about what has changed or who the video is for, with a link to what the IRS says now where I found one.
+4. **It plays the closest one, or refuses.** It starts two seconds before the passage that matched. I tried a rule for "this is surely the answer". Of the 50 questions it was surest about, the first video was wrong for 2. Those were typed, and signed ones are harder. So Handask never claims to be sure. It asks, and the next video is one press away. If a word is misspelled, it offers the other spelling, and still shows the IRS page it found.
+5. **It knows what the IRS only wrote about.** Handask also compares the question with 158 IRS pages: the 120 Tax Topics, and 38 pages I added on common subjects they leave out, such as refunds, the child tax credit, and hearing aids and other costs of a disability. A fitted rule refuses when a page the closest video is not about comes too close, so "how do I get an ITIN" gets the IRS page on ITINs and not a video about something else. When a video does play, a page is linked next to it only if the question is at least as close to the page as to the video. It knows 432 letters and forms by number too. "I got a CP14 notice" gets the page about CP14, never a video about another letter. "I got a letter" does not say which one, so Handask asks for the number on it. Two cases have a rule of their own. "I got an email that my refund is ready" plays the scam warning, not a video about refunds, because the IRS does not start with an email or a text. State taxes get the IRS list of state tax offices.
+6. **It knows 174 questions the IRS answers in writing.** When yours is close to one of them, you also get the link to that IRS page, unless one of the 158 pages is closer. If that question has no signed answer and the closest video never uses a word that matters in yours, Handask refuses. So "student loan interest" does not play the video about mortgage interest.
+7. **It tells you how old a video is.** One video from 2021 is about payments that have ended, so it is never offered as an answer. 25 others carry a note about what has changed or who the video is for, with a link to what the IRS says now where I found one.
 8. **One set of captions.** Many of the older videos have captions in the picture, and YouTube puts its own on top of them. Handask turns the second set off.
 9. **You can correct it.** "That is wrong" lets you fix the reading. When you signed one sentence, the correction also goes to Sign-Speak as feedback.
 
@@ -72,7 +72,7 @@ So the question should be signed too.
 | Keyword search returns a video for those | 76 of 77 |
 | Written IRS pages it linked that both agents call right | 32 of 48 |
 
-That run is kept in `results/new_questions_frozen.json`. It showed me which common pages were missing, so I added 13 more. Handask now refuses 56 of the 77, with the same 58 right, but those questions are no longer unseen.
+That run is kept in `results/new_questions_frozen.json`. It showed me which common pages were missing, so I added more. Handask now refuses 57 of the 77, with the same 58 right, but those questions are no longer unseen.
 
 **The earlier tests.** These 174 questions are the ones the IRS publishes in its FAQ and its online tax assistant. Another 120 practice questions, 50 of them with no signed answer, were written by AI from the scripts, and 20 of those 50 are not about tax at all. They were used to build the search and are reported apart. Two labelers, who were AI agents and not people, marked which signed video answers each IRS question, without seeing any results. The full list of sources is in [devpost/sources.md](devpost/sources.md).
 
@@ -88,12 +88,12 @@ That run is kept in `results/new_questions_frozen.json`. It showed me which comm
 | Signed questions, right video in the first three | 11 of 16 |
 | Signed questions wrongly refused | 5 of 16 |
 | Same questions typed, right video first | 13 of 16 |
-| IRS questions with no signed answer that Handask refuses | 100 of 140 |
+| IRS questions with no signed answer that Handask refuses | 98 of 140 |
 | Practice questions with no signed answer that Handask refuses | 42 of 50 |
 | Questions with a signed answer that it refuses by mistake | 2 of 100 |
 | Keyword search returns a video when none answers | 101 of 101 |
-| Questions about a written IRS topic that get the right page | 98 of 120 |
-| The same questions, sent to another page | 7 of 120 |
+| Questions about a written IRS topic that get the right page | 97 of 120 |
+| The same questions, sent to another page | 8 of 120 |
 
 A question that gets refused counts as a miss, even when the right video was found. The ranking was first frozen before the FAQ questions were scored (tag `eval-freeze-2`), and it got 14 of 14. The search changed after that, so today's 14 of 14 only shows that nothing broke. The largest change: an AI that saw only the scripts, and none of these questions, wrote 12 more everyday ways to ask for each video. I also removed website menu text from three scripts, added one video I had missed, added a few phrasings of my own, and ranked the two training videos for interpreters lower. The refusal rule was fitted later too, with these questions included, so its numbers come from cross-validation, where each question is judged by a rule that never saw it. The signed and typed scores use the final rule. Its stricter line costs one signed question its right video and stops many wrong ones.
 
@@ -103,7 +103,7 @@ All these scores leave out the list of 174 IRS questions that the site also uses
 
 - **No Deaf person has tried it yet.** The signed tests and the sample questions use Sign-Speak's computer signer, not a person. Real signing will be harder to read.
 - **It can misread signs and still be confident.** One clear test question came back with a different meaning at 0.99 confidence. That is why it always shows what it understood.
-- **It refuses too little.** For 40 of 140 IRS questions with no signed answer, the fitted rule still plays the closest video and asks if that is it. A second rule refuses when a page no video covers is much closer than the best video. I chose it on the same questions, where it stops 5 more wrong videos, so the table leaves it out.
+- **It refuses too little.** For 42 of 140 IRS questions with no signed answer, the fitted rule still plays the closest video and asks if that is it. A second rule refuses when a page no video covers is much closer than the best video. I chose it on the same questions, where it stops 5 more wrong videos, so the table leaves it out.
 - **The videos are old.** 25 of the 71 were published in 2018 or earlier, and the newest is from June 2023. Tax law changed in 2025. Each video shows its date and says that rules may have changed.
 - **13 videos start at the beginning,** because they have no captions to take times from.
 - **Two people can sign live at once.** That is Sign-Speak's default limit for one account. A third person gets the recorded way, which usually takes about half a minute.

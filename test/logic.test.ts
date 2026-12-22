@@ -6,7 +6,7 @@ process.env.SIGNSPEAK_API_KEY = 'test-key';
 const { tidy, decide, match } = await import('../lib/match.ts');
 const { seal, open } = await import('../lib/ticket.ts');
 const { dailySeconds, tooMany } = await import('../lib/limits.ts');
-const { codes, hideNumbers, respell, unsaid, vocabulary } = await import('../lib/words.ts');
+const { codes, fakeMessage, hideNumbers, respell, stateTax, unsaid, vocabulary } = await import('../lib/words.ts');
 const v = (id: string, score: number, unsaid: string[] = []) => ({ id, title: id, signer: null, seconds: 60, page: '', reviewed: '', published: '', start: null, score, unsaid, missing: unsaid.length, unnamed: false });
 const near = { other: () => 0.8, page: null, beside: () => null, signed: [], unsigned: () => false, top: 0 };
 
@@ -122,3 +122,18 @@ test('when only a written page is about the question, that page is linked and no
   const top = v('a', 0.9); assert.equal(decide('q', [top, v('b', 0.85), v('c', 0.8)], { ...near, unsigned: () => true }).kind, 'none');
 });
 test('a missing apostrophe changes nothing', async () => { for (const q of ['i dont get my w2 form', 'i dont have w2 form']) { const a = await match(q); assert.equal(a.kind, 'found', q); assert.equal(a.results[0]!.title, 'Missing W-2'); } });
+test('a message from a stranger about a refund plays the scam warning, not a video about refunds', async () => {
+  for (const q of ['I got a text message saying I have a refund waiting', 'I got an email that my refund is ready', 'IRS email me refund', 'EMAIL IRS REFUND CLICK?']) { const a = await match(q); assert.equal(a.kind, 'found', q); assert.ok(['YUgzqbRqbwA', 'abj5oDhyRUU'].includes(a.results[0]!.id), `${q}: ${a.results[0]!.title}`); }
+  for (const q of ['How do I get my refund status by email?', 'Can I email my tax return to the IRS?', 'My tax software shows an error message', 'I got a letter from the IRS about my refund']) assert.equal(fakeMessage(q), false, q);
+});
+test('state taxes are not for the IRS, but deducting them is', async () => {
+  const a = await match('How do I pay California state taxes?'); assert.equal(a.kind, 'none'); assert.match(a.written?.page ?? '', /state-government-websites/);
+  for (const q of ['Can I deduct state income tax?', 'I live in Texas. Where is my tax refund?', 'I moved to a different state. How do I file?']) assert.equal(stateTax(q), false, q);
+});
+test('a correctly spelled word is never offered as another word', async () => { for (const q of ['Can I deduct my dental bills?', 'I have credit card debt that was forgiven. Is it taxed?', 'Can I deduct my truck?', 'I got fired. Do I still owe taxes?']) { const a = await match(q); assert.equal(a.maybe, undefined, `${q}: ${a.maybe}`); } });
+test('hearing aids, interpreters and SSI get the IRS page about them', async () => {
+  assert.match((await match('Are hearing aids tax deductible?')).written?.page ?? '', /p502/); assert.match((await match('Is my SSI taxable?')).written?.page ?? '', /p907/);
+  const a = await match('Can I deduct an interpreter I paid for?'); assert.ok(a.kind === 'none' || !a.results[0]!.forInterpreters); assert.equal((await match('I interpret for deaf clients. How should I sign dependent?')).results[0]!.forInterpreters, true);
+});
+test('a letter question written down sign by sign still asks which letter', async () => assert.equal((await match('LETTER IRS GIVE-ME, MEAN WHAT?')).which, 'letter'));
+test('a mistyped question that plays a video is still offered the right spelling when that leads to an IRS page', async () => assert.equal((await match('can I deduct my studnet loan intrest')).maybe, 'can I deduct my student loan interest'));

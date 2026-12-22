@@ -3,7 +3,7 @@
 Input: results/features.json. Output: results/sure_rule.json"""
 import json, numpy as np
 D = json.load(open('results/features.json', encoding='utf-8')); y = np.array([bool(d['right']) for d in D])
-N = ['score', 'lead_over_second', 'lead_over_third', 'missing_words', 'question_words', 'unsaid', 'for_interpreters', 'other_topic']; X = np.array([[d[n] for n in N] for d in D], float)
+N = ['score', 'lead_over_second', 'lead_over_third', 'missing_words', 'question_words', 'unsaid', 'other_topic']; X = np.array([[d[n] for n in N] for d in D], float)
 def fit(X, y, l2=1.0):
     mu, sd = X.mean(0), X.std(0); A = np.c_[np.ones(len(X)), (X - mu) / sd]; w = np.zeros(A.shape[1])
     for _ in range(60):

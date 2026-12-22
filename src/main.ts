@@ -65,7 +65,7 @@ function fresh() {
 function keep(sel = 'button') { if (document.activeElement === document.body || !document.activeElement?.isConnected) youUnder.querySelector<HTMLElement>(sel)?.focus(); }
 
 function idle(pressed?: Event) {
-  stopAll(); floor('you', 'idle'); showClip('hello', 'Computer signer');
+  stopAll(); floor('you', 'idle'); announce(''); showClip('hello', 'Computer signer');
   youUnder.replaceChildren(
     el('div', { class: 'row' }, button('Open my camera', 'go', () => openConsent()), button('Type it instead', 'quiet', () => typing())),
   );
@@ -118,11 +118,11 @@ const wrote = (w: Written) => el('a', { class: 'written', href: w.page, target: 
 /** Plays the closest video and asks. Reading three English titles to pick one is the work Handask is here to remove. */
 function show(a: Answer, asked: Asked, at = 0) {
   const v = a.results[at]; if (a.kind === 'none' || !v) return none(asked, a);
-  floor('them', 'answer'); hush(); play(v, v.start ?? 0); announce(`Video ${at + 1} of ${a.results.length}: ${v.title}. Is this it?`);
+  floor('them', 'answer'); hush(); play(v, v.start ?? 0); announce(`Video ${at + 1} of ${a.results.length}: ${v.title.replace(/[.?!]$/, '')}. Is this it?`);
   const others = a.results.filter((o) => o !== v), written = a.written ? el('div', { class: 'others' }, el('h3', {}, { same: 'A question like this, answered in English', named: 'The IRS page about it, in English', nearest: 'The closest IRS page, in English' }[a.written.how]), wrote(a.written)) : '';
   themUnder.replaceChildren(
     a.maybe ? el('p', { class: 'meant' }, 'Did you mean ', button(a.maybe, 'link', () => { const text = a.maybe!; fresh(); void answer({ text, how: 'typed', segments: [] }); }), '?') : '',
-    el('div', { class: 'ask-back' }, el('h2', { tabindex: '-1' }, at ? 'What about this one?' : 'Closest video. Is this it?'), el('div', { class: 'row' }, button('Yes', 'go', () => { themUnder.replaceChildren(facts(v, v.start), written); themUnder.querySelector<HTMLElement>('.title')?.focus({ preventScroll: true }); }), at < a.results.length - 1 ? button('No, next video', 'quiet', () => show(a, asked, at + 1)) : null, button('None of these', 'quiet', () => none(asked, { ...a, results: [] })))),
+    el('div', { class: 'ask-back' }, el('h2', { tabindex: '-1' }, at ? 'What about this one?' : 'Closest video. Is this it?'), el('div', { class: 'row' }, button('Yes', 'go', () => { themUnder.replaceChildren(facts(v, v.start), written); themUnder.querySelector<HTMLElement>('.title')?.focus({ preventScroll: true }); }), at < a.results.length - 1 ? button('No, next video', 'quiet', () => show(a, asked, at + 1)) : null, button('None of these', 'quiet', () => none(asked, { ...a, maybe: undefined, results: [] }, true)))),
     facts(v, v.start),
     a.written && a.written.how !== 'same' ? written : '', // a page about this very thing comes before two more guesses
     others.length ? el('div', { class: 'others' }, el('h3', {}, 'The other two'), el('ul', { class: 'cards' }, ...others.map((o) => card(o, () => show(a, asked, a.results.indexOf(o)))))) : '',
@@ -132,9 +132,9 @@ function show(a: Answer, asked: Asked, at = 0) {
 
 /** Questions can only be added where there is storage for them. */
 let listOpen = false;
-function none(asked: Asked, a: Answer) {
+function none(asked: Asked, a: Answer, tried = false) { // tried: videos were offered, and the person said none of them was it
   if (a.which === 'letter') return whichLetter(asked, a);
-  floor('them', 'answer'); showClip('none', 'Computer signer'); announce('No signed video answers this.');
+  const says = tried ? 'None of these videos answered you' : 'No signed video answers this'; floor('them', 'answer');
   const status = el('p', { class: 'note', role: 'status', tabindex: '-1' }), listed = a.written && gap.questions.some((q) => q.text === a.written!.text);
   const add = button('Add my question', 'go', () => {
     add.disabled = true;
@@ -144,11 +144,12 @@ function none(asked: Asked, a: Answer) {
   });
   const offer = el('div', { class: 'offer' }, el('p', {}, 'Want this one signed? Add your question to a public list of questions that still need a signed answer. Only these English words are saved, and a person reads them first.'), add, status);
   if (a.maybe) { // "No video answers this" would be untrue for a misspelled word
-    const other = a.maybe; themUnder.replaceChildren(); announce(`Did you mean: ${other}?`);
-    themFrame.replaceChildren(el('div', { class: 'gap' }, el('h2', { tabindex: '-1' }, 'Did you mean this?'), button(other, 'go', () => { fresh(); void answer({ text: other, how: 'typed', segments: [] }); }), el('p', { class: 'note' }, `Handask found nothing for “${asked.text}”.`)));
+    const other = a.maybe; themUnder.replaceChildren(); hush(); announce(`Did you mean: ${other}?`); // the signer says "I did not find a video", which is not known yet
+    themFrame.replaceChildren(el('div', { class: 'gap' }, el('h2', { tabindex: '-1' }, 'Did you mean this?'), button(other, 'go', () => { fresh(); void answer({ text: other, how: 'typed', segments: [] }); }), el('p', { class: 'note' }, `Handask found no signed video for “${asked.text}”.`), a.written ? el('p', {}, 'If you did mean that, this is the closest page the IRS has, in English:') : '', a.written ? wrote(a.written) : ''));
     return land();
   }
-  themFrame.replaceChildren(el('div', { class: 'gap' }, el('h2', { tabindex: '-1' }, 'No signed video answers this'), el('p', { class: 'theirs' }, asked.text),
+  showClip('none', 'Computer signer'); announce(`${says}.`);
+  themFrame.replaceChildren(el('div', { class: 'gap' }, el('h2', { tabindex: '-1' }, says), el('p', { class: 'theirs' }, asked.text),
     a.written ? el('p', {}, { same: 'The IRS answers a question like this in English:', named: 'The IRS explains it in English:', nearest: 'This is the closest page the IRS has, in English:' }[a.written.how]) : el('p', {}, 'Handask only plays videos that exist. It does not write an answer of its own.'), a.written ? wrote(a.written) : '',
     listed ? el('p', { class: 'note' }, 'It is on the list below of questions that still need a signed answer.') : listOpen && !asked.how.endsWith('clip') ? offer : '')); // a sample is nobody's own question
   themUnder.replaceChildren(a.results.length ? el('div', { class: 'others' }, el('h3', {}, 'The nearest topics'), el('ul', { class: 'cards' }, ...a.results.map((o) => card(o, () => show({ ...a, kind: 'found' }, asked, a.results.indexOf(o)))))) : ''); land();

@@ -15,7 +15,7 @@ Checked by `python scripts/check_claims.py`, which fails when a number here or i
 | Keyword search on the same questions, right video first | 39 of 68 | `results/baseline.json`, run "new, typed" |
 | Keyword search returns a video for those | 76 of 77 | same run |
 | Written IRS pages it linked that both agents call right | 32 of 48 | `results/new_questions_pages.json`. Of the other 16, both call 13 the right subject but not quite the question, and at least one agent calls 3 wrong |
-| The same 77 questions today | 56 of 77 | `results/new_questions.json`, after I added 13 pages because of that run. No longer unseen |
+| The same 77 questions today | 57 of 77 | `results/new_questions.json`, after I added pages because of that run and of a review. No longer unseen |
 | Of the 174, in the FAQ | 118 | `eval/faq_questions.json`, from irs.gov/faqs |
 | Right video first on the FAQ questions that have one | 14 of 14 | `results/search_eval.json`, run "faq, typed, unseen". Ranking was frozen before this set was scored (tag eval-freeze-2). The search changed later and still gets 14 |
 | Keyword search, right video first on the same questions | 10 of 14 | `results/baseline.json`, BM25 over titles and scripts of the same videos |
@@ -25,17 +25,17 @@ Checked by `python scripts/check_claims.py`, which fails when a number here or i
 | Signed questions wrongly refused | 5 of 16 | same run |
 | Keyword search, right video first on the signed questions | 8 of 16 | `results/baseline.json`, run "ita, signed" |
 | Same questions typed, right video first | 13 of 16 | `results/search_eval.json`, run "ita, typed, seen" |
-| IRS questions with no signed answer that Handask refuses | 100 of 140 | `results/refusal_cv.json`, sets "faq" and "ita", 5-fold cross-validation, so each question is judged by a rule that never saw it |
+| IRS questions with no signed answer that Handask refuses | 98 of 140 | `results/refusal_cv.json`, sets "faq" and "ita", 5-fold cross-validation, so each question is judged by a rule that never saw it |
 | Practice questions with no signed answer that Handask refuses | 42 of 50 | same file, set "dev". AI wrote these from the scripts. 20 of the 50 are not about tax |
 | Questions with a signed answer that it refuses by mistake | 2 of 100 | same file |
 | Wrong first videos among the 50 questions a "surely the answer" rule was surest about | 2 of 50 | `results/sure_rule.json`, 5-fold cross-validation over 290 typed questions. This is why Handask asks instead of deciding |
 | Keyword search returns a video when none answers | 101 of 101 | `results/baseline.json`, run "faq, typed" |
-| IRS pages compared with each question | 157 | `data/topics.json`, 120 from irs.gov/taxtopics and 37 others I chose, all read December 22, 2026 |
-| Of the 120 Tax Topics, with no signed video | 95 | same file, two labelers. 2 more are disputed between them. I labeled the other 37 pages myself |
+| IRS pages compared with each question | 158 | `data/topics.json`, 120 from irs.gov/taxtopics and 38 others I chose, all read December 22, 2026 |
+| Of the 120 Tax Topics, with no signed video | 95 | same file, two labelers. 2 more are disputed between them. I labeled the other 38 pages myself |
 | Questions with no signed answer that the second refusal rule adds | 5 of 190 | `results/refusal_cv.json`. The rule was chosen on these questions, so this is not a test |
 | IRS letters and forms known by number | 432 | `data/notices.json`, from the IRS sitemap. 5071C and CP5071F were added by hand, because the page for CP5071 covers them |
-| Questions about a written IRS topic that get the right page | 98 of 120 | `results/topic_links.json`. One question per topic, written by an AI that saw only the titles and first lines (`eval/topic_questions.json`). The line for showing a link was chosen on these questions |
-| The same questions, sent to another page | 7 of 120 | same file. The other 15 get no link |
+| Questions about a written IRS topic that get the right page | 97 of 120 | `results/topic_links.json`. One question per topic, written by an AI that saw only the titles and first lines (`eval/topic_questions.json`). The line for showing a link was chosen on these questions |
+| The same questions, sent to another page | 8 of 120 | same file. The other 15 get no link |
 | Off-topic questions that get a page they should not | 2 of 40 | same file |
 
 All scores leave out the list of written IRS questions that the site also uses, because those are the test questions.
