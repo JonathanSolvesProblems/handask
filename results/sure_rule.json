@@ -1,6 +1,6 @@
 {
  "questions": 290,
- "first_video_right": 90,
+ "first_video_right": 89,
  "by_how_sure": [
   {
    "most_sure": 15,
@@ -8,19 +8,19 @@
   },
   {
    "most_sure": 20,
-   "wrong": 2
+   "wrong": 1
   },
   {
    "most_sure": 25,
-   "wrong": 3
+   "wrong": 2
   },
   {
    "most_sure": 30,
-   "wrong": 5
+   "wrong": 4
   },
   {
    "most_sure": 40,
-   "wrong": 5
+   "wrong": 6
   },
   {
    "most_sure": 50,

@@ -12,7 +12,7 @@ const post = async (body: object): Promise<Record<string, unknown>> => {
   const r = await fetch('/api/live', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
   if (!r) throw new LiveError('no_connection');
   const j = (await r.json().catch(() => ({}))) as Record<string, unknown>;
-  if (!r.ok) throw new LiveError(j.error === 'live_closed' || j.error === 'too_many' ? j.error : 'no_connection');
+  if (!r.ok) throw new LiveError(j.error === 'live_closed' || j.error === 'too_many' || j.error === 'busy' ? j.error : 'no_connection');
   return j;
 };
 

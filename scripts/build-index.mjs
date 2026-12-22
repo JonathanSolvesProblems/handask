@@ -6,5 +6,7 @@ const vecs = []; for (let i = 0; i < rows.length; i += 16) vecs.push(...(await e
 const flat = new Float32Array(vecs.length * vecs[0].length); vecs.forEach((v, i) => flat.set(v, i * v.length));
 fs.writeFileSync('data/index.f32', Buffer.from(flat.buffer));
 fs.writeFileSync('data/index.json', JSON.stringify({ model: 'Xenova/gte-small q8', dims: vecs[0].length, rows: rows.map((r) => [r.v, r.k, r.t]) }));
-fs.writeFileSync('data/videos.json', JSON.stringify(lib.videos.map((v) => ({ id: v.id, title: v.title, signer: v.signer ?? null, seconds: v.seconds, start: null, page: v.page, reviewed: v.reviewed })), null, 1));
+// Publish dates, cautions and caption notes were added by hand or from YouTube, so they are kept.
+const had = new Map(JSON.parse(fs.readFileSync('data/videos.json', 'utf8')).map((v) => [v.id, v]));
+fs.writeFileSync('data/videos.json', JSON.stringify(lib.videos.map((v) => ({ ...had.get(v.id), id: v.id, title: v.title, signer: v.signer ?? null, seconds: v.seconds, start: null, page: v.page, reviewed: v.reviewed })), null, 1));
 console.log(`${rows.length} vectors for ${lib.videos.length} videos`);

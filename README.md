@@ -40,11 +40,12 @@ So the question should be signed too.
 
 1. **The browser opens a live call to Sign-Speak** over WebRTC. The video goes straight from your browser to them. The Handask server passes on the connection details, encrypted, and never gives the browser its key. If both live places are taken, or the network blocks live video, the browser records the question instead. The server passes the recording to Sign-Speak and does not keep it.
 2. **IRIS 5 reads the signing.** `iris.5.glimpse` shows words while you sign, and `iris.5.glance` writes the final text when you stop. With a camera, sign activity detection notices when you start and stop.
-3. **Handask searches 70 videos.** A small language-matching model (gte-small, on the server) compares the question with 693 passages from the IRS's own scripts and with ways people might ask for each video. There is no chatbot and no generated answer.
-4. **It plays the closest one, or refuses.** It starts two seconds before the passage that matched. I tried a rule for "this is surely the answer". Of the 50 questions it was surest about, the first video was wrong for 7. So Handask never claims to be sure. It asks, and the next video is one press away. A fitted rule refuses questions that no video answers.
-5. **It knows 174 questions the IRS answers in writing.** When yours is close to one of them, you also get the link to that IRS page.
-6. **It tells you how old a video is.** One video from 2021 is about payments that have ended, so it is never offered as an answer.
-7. **You can correct it.** "That is wrong" lets you fix the reading, and the correction goes to Sign-Speak as feedback.
+3. **Handask searches 70 videos.** A small language-matching model (gte-small, on the server) compares the question with 665 passages from the IRS's own scripts and with ways people might ask for each video. There is no chatbot and no generated answer.
+4. **It plays the closest one, or refuses.** It starts two seconds before the passage that matched. I tried a rule for "this is surely the answer". Of the 50 questions it was surest about, the first video was wrong for 7. So Handask never claims to be sure. It asks, and the next video is one press away. A fitted rule refuses questions that no video answers. If a word is misspelled, it offers the other spelling.
+5. **It knows 174 questions the IRS answers in writing.** When yours is close to one of them, you also get the link to that IRS page. If that question has no signed answer and the closest video never uses a word that matters in yours, Handask refuses. So "student loan interest" does not play the video about mortgage interest.
+6. **It tells you how old a video is.** One video from 2021 is about payments that have ended, so it is never offered as an answer. Six others carry a note about what has changed.
+7. **One set of captions.** Many of the older videos have captions in the picture, and YouTube puts its own on top of them. Handask turns the second set off.
+8. **You can correct it.** "That is wrong" lets you fix the reading, and the correction goes to Sign-Speak as feedback.
 
 ## What each part of the Sign-Speak API does here
 
@@ -68,21 +69,21 @@ I wrote no test questions myself. They are the questions the IRS publishes in it
 | Questions in the unseen test | 118 |
 | Right video first on the unseen questions that have one | 14 of 14 |
 | Keyword search, right video first on the same questions | 10 of 14 |
-| Signed questions, right video first | 12 of 16 |
-| Signed questions, right video in the first three | 15 of 16 |
+| Signed questions, right video first | 11 of 16 |
+| Signed questions, right video in the first three | 13 of 16 |
 | Signed questions wrongly refused | 3 of 16 |
 | Same questions typed, right video first | 14 of 16 |
-| Questions with no signed answer that Handask refuses | 112 of 190 |
+| Questions with no signed answer that Handask refuses | 113 of 190 |
 | Keyword search returns a video when none answers | 101 of 101 |
 
-The search was frozen in git before the unseen questions were scored (tag `eval-freeze-2`).
+A question that gets refused counts as a miss, even when the right video was found. The ranking was frozen in git before the unseen questions were scored (tag `eval-freeze-2`). Two things came later: I removed website menu text that had slipped into three scripts and added one phrasing, and the unseen score stayed the same. The refusal rule was fitted later too, with these questions included, so its numbers come from cross-validation.
 
 ## Limits
 
 - **No Deaf person has tried it yet.** The signed tests and the sample questions use Sign-Speak's computer signer, not a person. Real signing will be harder to read.
 - **It can misread signs and still be confident.** One clear test question came back with a different meaning at 0.99 confidence. That is why it always shows what it understood.
-- **It refuses too little.** For 78 of 190 questions with no signed answer, it still plays the closest video and asks if that is it.
-- **Some videos are old.** 24 of the 70 were published in 2018 or earlier. Each one shows its date.
+- **It refuses too little.** For 77 of 190 questions with no signed answer, the fitted rule still plays the closest video and asks if that is it.
+- **The videos are old.** 24 of the 70 were published in 2018 or earlier, and the newest is from June 2023. Tax law changed in 2025. Each video shows its date and says that rules may have changed.
 - **13 videos start at the beginning,** because they have no captions to take times from.
 - **Two people can sign live at once.** That is Sign-Speak's default limit for one account. A third person gets the recorded way, which takes about 15 seconds longer.
 - **Tax only, for now.** The method works for any agency with signed videos and scripts, but only the IRS library is loaded.

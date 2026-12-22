@@ -1,8 +1,9 @@
 {
  "questions": 120,
  "answerable": 70,
- "first": 62,
- "top3": 68,
+ "ranked_first": 61,
+ "first": 61,
+ "top3": 67,
  "refused_wrongly": 2,
  "unanswerable": 50,
  "refused": 41

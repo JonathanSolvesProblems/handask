@@ -4,11 +4,12 @@ const COMMON = new Set(`a about after again all also always am an and another an
 export const stem = (w: string): string => { let s = w.toLowerCase().replace(/[’']s?$/, ''); if (s.length > 4 && s.endsWith('ies')) s = s.slice(0, -3) + 'y'; else if (s.length > 4 && /(ss|sh|ch|x)es$/.test(s)) s = s.slice(0, -2); else if (s.length > 3 && s.endsWith('s') && !/(ss|us|is)$/.test(s)) s = s.slice(0, -1); if (s.length > 5 && s.endsWith('ing')) s = s.slice(0, -3); else if (s.length > 4 && s.endsWith('ed')) s = s.slice(0, -2); return s.length > 4 && s.endsWith('e') ? s.slice(0, -1) : s; };
 /** Amounts such as $10,000 are left out: they are about the person, not the topic. */
 const tokens = (t: string) => t.replace(/’/g, "'").replace(/\$\s?\d[\d,.]*|\b\d{1,3}(?:,\d{3})+\b/g, ' ').match(/[A-Za-z][A-Za-z0-9'-]*|\d{3,}[A-Za-z(]?[A-Za-z)]*/g) ?? [];
-export interface Vocabulary { perVideo: Set<string>[]; general: Set<string>; known: Set<string> }
+export interface Vocabulary { perVideo: Set<string>[]; general: Set<string>; known: Set<string>; spelled: Map<string, number> }
 export function vocabulary(texts: string[]): Vocabulary {
   const perVideo = texts.map((t) => new Set(tokens(t).map(stem))), count = new Map<string, number>();
   for (const s of perVideo) for (const w of s) count.set(w, (count.get(w) ?? 0) + 1);
-  return { perVideo, known: new Set(count.keys()), general: new Set([...count].filter(([, n]) => n >= texts.length * 0.35).map(([w]) => w)) };
+  const spelled = new Map<string, number>(); for (const t of texts) for (const w of tokens(t)) if (/^[A-Za-z]{4,}$/.test(w)) spelled.set(w.toLowerCase(), (spelled.get(w.toLowerCase()) ?? 0) + 1);
+  return { perVideo, spelled, known: new Set(count.keys()), general: new Set([...count].filter(([, n]) => n >= texts.length * 0.35).map(([w]) => w)) };
 }
 /** Words from the question that other videos use and this one never does, as the person put them.
  *  A word no video uses ("my husband's") says little, because people have many everyday words for the same thing. */
@@ -24,3 +25,23 @@ export function missingCount(question: string, v: number, voc: Vocabulary): numb
   for (const w of tokens(question)) { const l = w.toLowerCase(), s = stem(w); if (!COMMON.has(l) && l.length > 2 && !voc.general.has(s) && !voc.perVideo[v]!.has(s)) out.add(s); }
   return out.size;
 }
+
+/** One letter added, dropped, changed or swapped. */
+function oneOff(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1 || a === b) return false;
+  let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+}
+/** "refnd" as "refund": the question with unknown words swapped for the library word one letter away, or null when there is nothing to offer. */
+export function respell(question: string, voc: Vocabulary): string | null {
+  let changed = false;
+  const out = question.replace(/[A-Za-z]{4,}/g, (w) => {
+    const l = w.toLowerCase(); if (COMMON.has(l) || voc.spelled.has(l) || voc.known.has(stem(l))) return w;
+    const [best] = [...voc.spelled].filter(([k, n]) => n >= 3 && k.length > 4 && oneOff(l, k)).sort((a, b) => b[1] - a[1]); if (!best) return w;
+    changed = true; return w[0] === w[0]!.toUpperCase() ? best[0][0]!.toUpperCase() + best[0].slice(1) : best[0];
+  });
+  return changed ? out : null;
+}
+
+/** Seven digits or more, however they are spaced: a Social Security, phone or account number. */
+export const hideNumbers = (t: string) => t.replace(/\d(?:[\s.\-\u2013_/()]*\d){6,}/g, '[number removed]');

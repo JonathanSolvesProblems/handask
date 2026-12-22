@@ -1,12 +1,12 @@
 import { withDuration } from '../src/webm.ts';
-import { loose, monthYear, tells } from '../src/tells.ts';
+import { loose, monthYear } from '../src/wording.ts';
 import { sharpFromTheStart } from '../src/live.ts';
 import { readFileSync } from 'node:fs'; import { test } from 'node:test'; import assert from 'node:assert/strict';
 process.env.SIGNSPEAK_API_KEY = 'test-key';
 const { tidy, decide } = await import('../lib/match.ts');
 const { seal, open } = await import('../lib/ticket.ts');
 const { tooMany } = await import('../lib/limits.ts');
-const { unsaid, vocabulary } = await import('../lib/words.ts');
+const { hideNumbers, respell, unsaid, vocabulary } = await import('../lib/words.ts');
 const v = (id: string, score: number, unsaid: string[] = []) => ({ id, title: id, signer: null, seconds: 60, page: '', reviewed: '', published: '', start: null, score, unsaid, missing: unsaid.length });
 
 test('the fingerspelled IRS read as Iris is put right', () => {
@@ -39,10 +39,16 @@ test('one address cannot open calls back to back', () => {
   assert.deepEqual([1, 2, 3].map(() => tooMany(r, 't', 2, 1000)), [false, false, true]); assert.equal(tooMany(o, 't', 2, 1000), false);
 });
 
-test('a missing word is shown on a video only when another one uses it, spelled as the person wrote it', () => {
-  const t = tells([{ id: 'a', unsaid: ['job'] }, { id: 'b', unsaid: ['w-2', 'job'] }], 'I never got my W-2 from my old job.');
-  assert.deepEqual(t.get('a'), []); assert.deepEqual(t.get('b'), ['W-2']);
+test('a nearby written question with no signed answer wins when the video never uses a word that matters', () => {
+  const top = { ...v('a', 0.9), missing: 1 }, rest = [v('b', 0.85), v('c', 0.8)];
+  assert.equal(decide('q', [top, ...rest], same([], 0.91)).kind, 'none'); assert.equal(decide('q', [v('a', 0.9), ...rest], same([], 0.91)).kind, 'found'); assert.equal(decide('q', [top, ...rest], same([], 0.89)).kind, 'found');
 });
+test('student loan interest is not mortgage interest', async () => { const { match } = await import('../lib/match.ts'); const a = await match('student loan interest deduction'); assert.equal(a.kind, 'none'); assert.match(a.written?.text ?? '', /student loan/i); });
+test('a misspelled word is offered back, never swapped by itself', async () => {
+  const { match } = await import('../lib/match.ts'), a = await match('refnd'); assert.equal(a.kind, 'none'); assert.equal(a.text, 'refnd'); assert.equal(a.maybe, 'refund');
+  const voc = vocabulary(['an audit letter', 'an audit by mail', 'the audit']); assert.equal(respell('audt lettr', voc), 'audit lettr'); assert.equal(respell('Where is the pizza', voc), null);
+});
+test('long numbers never reach the public list', () => { for (const n of ['123456789', '123-45-6789', '123.45.6789', '123 45 6789', '(555) 123-4567']) assert.ok(!/\d/.test(hideNumbers(`My number is ${n}`)), n); assert.equal(hideNumbers('I owe $25,000 for 2024 on Form 1040'), 'I owe $25,000 for 2024 on Form 1040'); });
 test('an amount is about the person, not the topic', () => assert.deepEqual(unsaid('My grandma gave me $10,000', 0, vocabulary(['gift tax', 'a fee of 10,000 or 000'])), []));
 test('an expired video is never an answer', async () => { const { rank } = await import('../lib/match.ts'); assert.ok(!(await rank('Do I qualify for the child tax credit?')).some((r) => r.id === 'gbd0gNTpExk')); });
 test('the topic filter finds W-2 as w2', () => assert.ok(loose('Missing W-2').includes(loose('w2'))));

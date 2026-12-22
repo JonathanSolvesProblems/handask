@@ -17,7 +17,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/audits-by-mail-what-to-do-asl-youtube-video-text-script",
   "reviewed": "30-Nov-2026",
-  "published": "2018-07-05"
+  "published": "2018-07-05",
+  "openCaptions": true
  },
  {
   "id": "GdC19D_Jzb0",
@@ -27,7 +28,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/changed-your-name-after-marriage-or-divorce-asl-youtube-video-text-script",
   "reviewed": "06-Nov-2026",
-  "published": "2021-04-29"
+  "published": "2021-04-29",
+  "openCaptions": true
  },
  {
   "id": "YyS9mxUdG_U",
@@ -37,7 +39,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/choose-a-tax-preparer-wisely-asl-youtube-video-text-script",
   "reviewed": "16-Apr-2026",
-  "published": "2016-02-24"
+  "published": "2016-02-24",
+  "openCaptions": true
  },
  {
   "id": "TxgNzyfxCzI",
@@ -57,7 +60,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/direct-deposit-for-your-tax-refund-asl-youtube-video-text-script",
   "reviewed": "14-Sep-2026",
-  "published": "2020-01-22"
+  "published": "2020-01-22",
+  "openCaptions": true
  },
  {
   "id": "3m00utYuncs",
@@ -67,7 +71,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/dirty-dozen-asl-youtube-video-text-script",
   "reviewed": "18-Nov-2026",
-  "published": "2014-06-10"
+  "published": "2014-06-10",
+  "openCaptions": true
  },
  {
   "id": "yLjisqkknHA",
@@ -87,7 +92,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/do-it-yourself-free-tax-preparation-asl-youtube-video-text-script",
   "reviewed": "16-Oct-2026",
-  "published": "2021-02-25"
+  "published": "2021-02-25",
+  "openCaptions": true
  },
  {
   "id": "ve4zhoij3S8",
@@ -130,7 +136,8 @@
   "page": "https://www.irs.gov/newsroom/education-tax-credits-asl-youtube-video-text-script",
   "reviewed": "18-Nov-2026",
   "published": "2018-10-02",
-  "caution": "The amounts are from 2018 and may have changed."
+  "caution": "The amounts are from 2018 and may have changed.",
+  "openCaptions": true
  },
  {
   "id": "7oGic9zIlhY",
@@ -140,7 +147,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/employee-achievement-awards-asl-youtube-video-text-script",
   "reviewed": "18-Nov-2026",
-  "published": "2019-08-21"
+  "published": "2019-08-21",
+  "openCaptions": true
  },
  {
   "id": "lcCWObnwMJI",
@@ -160,7 +168,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/extension-of-time-to-file-asl-youtube-video-text-script",
   "reviewed": "14-Sep-2026",
-  "published": "2021-12-22"
+  "published": "2021-12-22",
+  "openCaptions": true
  },
  {
   "id": "P3uqyCO0P_8",
@@ -180,7 +189,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/first-time-filing-a-tax-return-asl-youtube-video-text-script",
   "reviewed": "06-Nov-2026",
-  "published": "2021-04-29"
+  "published": "2021-04-29",
+  "openCaptions": true
  },
  {
   "id": "zAUWcZqY8sg",
@@ -200,7 +210,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/for-deaf-users-of-relay-services-asl-youtube-video-text-script",
   "reviewed": "18-Nov-2026",
-  "published": "2011-12-23"
+  "published": "2011-12-23",
+  "openCaptions": true
  },
  {
   "id": "_6pU04V9n0M",
@@ -210,7 +221,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/form-1023-ez-asl-youtube-video-text-script",
   "reviewed": "14-Sep-2026",
-  "published": "2014-07-29"
+  "published": "2014-07-29",
+  "openCaptions": true
  },
  {
   "id": "YRI30K2uwgc",
@@ -220,7 +232,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/free-help-preparing-your-tax-return-asl-youtube-video-text-script",
   "reviewed": "15-Dec-2026",
-  "published": "2016-01-05"
+  "published": "2016-01-05",
+  "openCaptions": true
  },
  {
   "id": "yU501EkNmTo",
@@ -230,7 +243,9 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/gambling-winnings-and-losses-asl-youtube-video-text-script",
   "reviewed": "03-Mar-2026",
-  "published": "2019-09-12"
+  "published": "2019-09-12",
+  "openCaptions": true,
+  "caution": "It explains the rules for 2019. From 2026 there is a new limit on losses."
  },
  {
   "id": "wOwlx__5HsM",
@@ -250,7 +265,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/gift-tax-asl-youtube-video-text-script",
   "reviewed": "18-Nov-2026",
-  "published": "2018-08-10"
+  "published": "2018-08-10",
+  "openCaptions": true
  },
  {
   "id": "xC_8qnRrUxg",
@@ -260,7 +276,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/health-care-law-are-you-an-applicable-large-employer-asl-youtube-video-text-script",
   "reviewed": "14-Sep-2026",
-  "published": "2016-05-26"
+  "published": "2016-05-26",
+  "openCaptions": true
  },
  {
   "id": "M1ifBCyBUCg",
@@ -270,7 +287,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/health-care-law-employer-shared-responsibility-payments-asl-youtube-video-text-script",
   "reviewed": "18-Nov-2026",
-  "published": "2016-09-08"
+  "published": "2016-09-08",
+  "openCaptions": true
  },
  {
   "id": "Fjmp3Fs9UJA",
@@ -280,7 +298,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/health-care-law-highlights-for-applicable-large-employers-asl-youtube-video-text-script",
   "reviewed": "14-Sep-2026",
-  "published": "2016-06-15"
+  "published": "2016-06-15",
+  "openCaptions": true
  },
  {
   "id": "RKujnzb39Rs",
@@ -290,7 +309,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/health-care-law-highlights-for-self-insured-employers-asl-youtube-video-text-script",
   "reviewed": "14-Sep-2026",
-  "published": "2016-06-15"
+  "published": "2016-06-15",
+  "openCaptions": true
  },
  {
   "id": "iSjW_68up0w",
@@ -300,7 +320,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/health-care-law-information-reporting-for-self-insured-employers-asl-youtube-video-text-script",
   "reviewed": "16-Apr-2026",
-  "published": "2016-03-31"
+  "published": "2016-03-31",
+  "openCaptions": true
  },
  {
   "id": "m0jA-EfaA60",
@@ -370,7 +391,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/interactive-tax-assistant-asl-youtube-video-text-script",
   "reviewed": "16-Oct-2026",
-  "published": "2021-12-22"
+  "published": "2021-12-22",
+  "openCaptions": true
  },
  {
   "id": "3Am0dTvWsTc",
@@ -380,7 +402,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/ira-retirement-plan-60-day-rollover-waivers-asl-youtube-video-text-script",
   "reviewed": "03-Mar-2026",
-  "published": "2017-02-09"
+  "published": "2017-02-09",
+  "openCaptions": true
  },
  {
   "id": "nAQi-k1pPYA",
@@ -390,17 +413,19 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/irs-letter-cp2000-proposed-changes-to-your-tax-return-asl-youtube-video-text-script",
   "reviewed": "14-Sep-2026",
-  "published": "2018-02-13"
+  "published": "2018-02-13",
+  "openCaptions": true
  },
  {
   "id": "aBReSfGiJq8",
   "title": "IRS letter CP3219A: Statutory notice of deficiency",
-  "signer": null,
+  "signer": "Patrick",
   "seconds": 233,
   "start": null,
   "page": "https://www.irs.gov/newsroom/irs-letter-cp3219a-statutory-notice-of-deficiency-asl-youtube-video-script",
   "reviewed": "14-Sep-2026",
-  "published": "2018-04-12"
+  "published": "2018-04-12",
+  "openCaptions": true
  },
  {
   "id": "v2DyeW1-5Dg",
@@ -410,7 +435,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/irs-phone-scams-asl-youtube-video-text-script",
   "reviewed": "15-Dec-2026",
-  "published": "2020-08-10"
+  "published": "2020-08-10",
+  "openCaptions": true
  },
  {
   "id": "JRTW5gXnyg8",
@@ -420,7 +446,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/irs-tax-calendar-asl-youtube-video-text-script",
   "reviewed": "14-Sep-2026",
-  "published": "2016-01-12"
+  "published": "2016-01-12",
+  "openCaptions": true
  },
  {
   "id": "RYQmG46ZBtM",
@@ -440,7 +467,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/is-social-security-taxable-asl-youtube-video-text-script",
   "reviewed": "16-Apr-2026",
-  "published": "2019-09-11"
+  "published": "2019-09-11",
+  "openCaptions": true
  },
  {
   "id": "1goXXX6GIqg",
@@ -450,7 +478,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/miscellaneous-income-asl-youtube-video-text-script",
   "reviewed": "15-Dec-2026",
-  "published": "2011-05-10"
+  "published": "2011-05-10",
+  "openCaptions": true
  },
  {
   "id": "p2bQ1zNGo0A",
@@ -460,7 +489,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/missing-w-2-asl-youtube-video-text-script",
   "reviewed": "14-Sep-2026",
-  "published": "2020-01-16"
+  "published": "2020-01-16",
+  "openCaptions": true
  },
  {
   "id": "QF4TY7JVfbM",
@@ -471,7 +501,8 @@
   "page": "https://www.irs.gov/newsroom/mortgage-interest-deduction-asl-youtube-video-text-script",
   "reviewed": "14-Sep-2026",
   "published": "2019-02-28",
-  "caution": "It explains the rules for 2018. Amounts and rules may have changed."
+  "caution": "It explains the rules for 2018. Amounts and rules may have changed.",
+  "openCaptions": true
  },
  {
   "id": "AI-8QWh5WfM",
@@ -482,7 +513,8 @@
   "page": "https://www.irs.gov/newsroom/need-a-payment-plan-consider-using-the-online-payment-agreement-application-asl-youtube-video-text-script",
   "reviewed": "18-Nov-2026",
   "published": "2017-12-15",
-  "caution": "The amounts are from 2017 and may have changed."
+  "caution": "The amounts are from 2017 and may have changed.",
+  "openCaptions": true
  },
  {
   "id": "i6JWKxnoWR8",
@@ -502,7 +534,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/organizing-files-for-correspondence-exams-youtube-video-text-script",
   "reviewed": "14-Sep-2026",
-  "published": "2019-03-08"
+  "published": "2019-03-08",
+  "openCaptions": true
  },
  {
   "id": "cMYuiPjkaT0",
@@ -522,7 +555,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/part-time-and-seasonal-jobs-asl-youtube-video-text-script",
   "reviewed": "18-Nov-2026",
-  "published": "2020-07-13"
+  "published": "2020-07-13",
+  "openCaptions": true
  },
  {
   "id": "B75k7KeHN2Q",
@@ -542,7 +576,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/premium-tax-credit-changes-in-circumstances-introduction-asl-youtube-video-text-script",
   "reviewed": "14-Sep-2026",
-  "published": "2014-07-29"
+  "published": "2014-07-29",
+  "openCaptions": true
  },
  {
   "id": "6ZrIfFp98Hc",
@@ -572,7 +607,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/received-a-letter-from-the-irs-regarding-form-944-asl-youtube-video-text-script",
   "reviewed": "18-Nov-2026",
-  "published": "2018-08-10"
+  "published": "2018-08-10",
+  "openCaptions": true
  },
  {
   "id": "UuOMnw4w3aU",
@@ -592,7 +628,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/renting-your-vacation-home-asl-youtube-video-text-script",
   "reviewed": "14-Sep-2026",
-  "published": "2020-02-21"
+  "published": "2020-02-21",
+  "openCaptions": true
  },
  {
   "id": "bVfRAUYKusg",
@@ -613,7 +650,8 @@
   "page": "https://www.irs.gov/newsroom/2014-small-business-health-care-tax-credit-asl-youtube-video-text-script",
   "reviewed": "03-Mar-2026",
   "published": "2014-03-31",
-  "caution": "It explains the rules for 2014. They may have changed."
+  "caution": "It explains the rules for 2014. They may have changed.",
+  "openCaptions": true
  },
  {
   "id": "2N8uqag9kcI",
@@ -623,7 +661,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/tax-filing-status-asl-youtube-video-text-script",
   "reviewed": "14-Sep-2026",
-  "published": "2020-01-22"
+  "published": "2020-01-22",
+  "openCaptions": true
  },
  {
   "id": "hvq-NobNHOI",
@@ -633,7 +672,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/tax-return-errors-tips-to-avoid-them-asl-youtube-video-text-script",
   "reviewed": "14-Sep-2026",
-  "published": "2021-01-05"
+  "published": "2021-01-05",
+  "openCaptions": true
  },
  {
   "id": "LHYB-g-pTTc",
@@ -643,7 +683,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/tax-scams-via-video-relay-service-asl-youtube-video-text-script",
   "reviewed": "03-Mar-2026",
-  "published": "2017-02-16"
+  "published": "2017-02-16",
+  "openCaptions": true
  },
  {
   "id": "lIY_WrGoLYc",
@@ -653,7 +694,9 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/taxable-and-nontaxable-income-asl-youtube-video-text-script",
   "reviewed": "15-Dec-2026",
-  "published": "2019-09-12"
+  "published": "2019-09-12",
+  "openCaptions": true,
+  "caution": "It is from 2019. From 2025 to 2028 there is a new deduction for some tips."
  },
  {
   "id": "pjhkIb6FuBE",
@@ -664,7 +707,8 @@
   "page": "https://www.irs.gov/newsroom/understanding-tax-terms-for-american-sign-language-interpreters-part-1-asl-youtube-video-text-script",
   "reviewed": "14-Sep-2026",
   "published": "2019-12-20",
-  "forInterpreters": true
+  "forInterpreters": true,
+  "openCaptions": true
  },
  {
   "id": "ioB0JcapkYA",
@@ -675,7 +719,8 @@
   "page": "https://www.irs.gov/newsroom/understanding-tax-terms-for-american-sign-language-interpreters-part-2-asl-youtube-video-text-script",
   "reviewed": "14-Sep-2026",
   "published": "2019-12-20",
-  "forInterpreters": true
+  "forInterpreters": true,
+  "openCaptions": true
  },
  {
   "id": "LstwbSg2eaY",
@@ -685,7 +730,8 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/when-will-i-get-my-refund-asl-youtube-video-text-script",
   "reviewed": "25-Sep-2026",
-  "published": "2021-01-05"
+  "published": "2021-01-05",
+  "openCaptions": true
  },
  {
   "id": "tMZ5T5ILq1o",
@@ -705,6 +751,7 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/your-taxes-in-the-sharing-economy-asl-youtube-video-text-script",
   "reviewed": "16-Apr-2026",
-  "published": "2017-02-22"
+  "published": "2017-02-22",
+  "openCaptions": true
  }
 ]

@@ -47,7 +47,7 @@ h1 span { display: inline-block; }
 .you .frame { background: var(--wall); }
 .clip { display: block; width: 100%; height: 100%; object-fit: cover; }
 .self { transform: scaleX(-1); }
-.stop { scroll-margin: 20px; }
+.stop, #you-frame { scroll-margin: 20px; }
 .you .frame:has(.self:not([hidden])) { background: var(--well); }
 .room[data-state="ready"] .you .frame, .room[data-state="signing"] .you .frame, .room[data-floor="them"] .them .frame { box-shadow: 0 0 0 5px var(--lamp), 0 26px 60px rgb(10 30 22 / 0.35); }
 .badge { position: absolute; left: 14px; bottom: 12px; background: var(--well); color: var(--ink); font-size: 0.8rem; padding: 3px 11px; border-radius: 99px; }
@@ -89,7 +89,6 @@ button:disabled { opacity: 0.6; cursor: progress; }
 .name { font-size: 0.94rem; }
 .len { position: absolute; right: 8px; top: 8px; background: var(--well); font-size: 0.76rem; border-radius: 8px; padding: 1px 8px; }
 
-.lacks { justify-self: start; font-size: 0.86rem; background: var(--well); color: var(--bad); border-radius: 8px; padding: 2px 9px; }
 .others { margin-top: 20px; display: grid; gap: 12px; }
 .gap { height: 100%; padding: clamp(16px, 2.4vw, 30px); display: grid; gap: 12px; align-content: center; overflow: auto; }
 .gap h2, .ask-back h2 { font-size: 1.5rem; }
@@ -99,6 +98,8 @@ button:disabled { opacity: 0.6; cursor: progress; }
 .written small { font-weight: 400; font-size: 0.86rem; }
 .written:hover { background: #fff; }
 .gap { justify-items: start; }
+.offer { display: grid; gap: 10px; justify-items: start; }
+.wait { color: var(--soft); }
 .theirs { font-size: 1.15rem; border-left: 4px solid var(--soft); padding-left: 14px; }
 
 /* ---------- below the room ---------- */
@@ -144,3 +145,9 @@ dialog p { margin-top: 10px; }
 }
 @media (max-width: 480px) { #samples { grid-template-columns: repeat(2, minmax(0, 1fr)); } #asks li { display: grid; gap: 2px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Short screens and 200% zoom: the whole signer has to fit, hands and face. */
+@media (max-height: 520px) {
+  .frame { max-height: calc(100svh - 40px); }
+  .clip { object-fit: contain; }
+}

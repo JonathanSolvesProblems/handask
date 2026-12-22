@@ -42,7 +42,7 @@ for name, value in facts.items():
     if rows.get(name) != value: bad.append(f'sources.md says "{rows.get(name)}" for "{name}", the files say "{value}"')
 for name, value in re.findall(r'^\| ([^|]+) \| ([^|]+) \|', T('README.md').split('## Results')[1].split('## Limits')[0], re.M):
     if name.strip() not in {'Claim', '---'} and facts.get(name.strip()) != value.strip(): bad.append(f'README.md says "{value}" for "{name}", the files say "{facts.get(name.strip())}"')
-for text in (f"compares the question with {len(lib['passages'])} passages", f"has {len(videos)} tax videos in ASL", f"Of the 50 questions it was surest about, the first video was wrong for {sure['wrong']}."):
+for text in (f"compares the question with {len(lib['passages'])} passages", f"has {len(videos)} tax videos in ASL", f"Of the 50 questions it was surest about, the first video was wrong for {sure['wrong']}.", f"For {f['no_answer'] - f['refused_with_no_answer']} of {f['no_answer']} questions with no signed answer", f"{['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'][sum(bool(v.get('caution')) and not v.get('expired') for v in videos)]} others carry a note"):
     if text not in T('README.md'): bad.append(f'README.md should say "{text}"')
 for name in rows.keys() - facts.keys() - {'Claim', '---'}: bad.append(f'sources.md has a row nothing checks: "{name}"')
 

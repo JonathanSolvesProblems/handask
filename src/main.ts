@@ -4,11 +4,11 @@ import library from '../data/videos.json';
 import samples from '../data/samples.json';
 import gap from '../data/gap.json';
 import { canRecord, clipTrack, LiveError, readSigning, recordSigning, type LiveCall, type LiveFailure, type Reading, type Segment } from './live.ts';
-import { loose, monthYear, quoted, tells } from './tells.ts';
+import { loose, monthYear } from './wording.ts';
 
-interface Found { id: string; title: string; signer: string | null; seconds: number; start: number | null; page: string; published: string; caution?: string; unsaid?: string[] }
+interface Found { id: string; title: string; signer: string | null; seconds: number; start: number | null; page: string; published: string; caution?: string; openCaptions?: boolean }
 interface Written { text: string; page: string; from: string }
-interface Answer { kind: 'found' | 'none'; results: Found[]; written: Written | null }
+interface Answer { kind: 'found' | 'none'; results: Found[]; written: Written | null; maybe?: string }
 interface Sample { name: string; label: string; english: string; saved: string; savedOn: string }
 interface Asked { text: string; how: 'camera' | 'recording' | 'live clip' | 'saved clip' | 'typed'; savedOn?: string; why?: LiveFailure; confidence?: number | null; segments: Segment[] }
 type State = 'idle' | 'connecting' | 'ready' | 'signing' | 'reading' | 'answer';
@@ -55,6 +55,11 @@ function stopAll() {
   run++; live?.cancel(); live?.result.catch(() => undefined); live = null; stopClip?.(); stopClip = null;
   camera?.getTracks().forEach((t) => t.stop()); camera = null; self.srcObject = null;
 }
+/** A new question: the old answer stops, so two people never sign at once, and the person asking is in view. */
+function fresh() {
+  stopAll(); floor('you', 'connecting'); themFrame.replaceChildren(el('div', { class: 'gap wait' }, el('p', {}, 'The answer will play here.'))); themUnder.replaceChildren();
+  requestAnimationFrame(() => $('you-frame').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'nearest' })); // on a phone the two sides swap places first
+}
 
 function idle() {
   stopAll(); floor('you', 'idle'); showClip('hello', 'Computer signer');
@@ -72,22 +77,32 @@ function poster(v: Found) {
   themUnder.replaceChildren(el('p', { class: 'title' }, v.title), el('p', { class: 'note' }, `${signerLine(v)}. One of ${videos.length} signed videos in the library.`));
 }
 
+/** Older IRS videos have captions in the picture. YouTube turns its own on for muted videos, right on top of them, and only the player can take them off again. */
+const YT = 'https://www.youtube-nocookie.com';
+addEventListener('message', (e) => {
+  const f = themFrame.querySelector<HTMLIFrameElement>('iframe[data-open-captions]'); if (!f || e.origin !== YT || e.source !== f.contentWindow) return;
+  let m: { event?: string; info?: { playerState?: number } | null }; try { m = JSON.parse(String(e.data)); } catch { return; }
+  if (m.event !== 'onReady' && m.info?.playerState !== 1) return;
+  for (const name of ['captions', 'cc']) f.contentWindow!.postMessage(JSON.stringify({ event: 'command', func: 'unloadModule', args: [name] }), YT);
+  if (m.info?.playerState === 1) setTimeout(() => f.removeAttribute('data-open-captions'), 1500); // after that, the viewer's own caption button is left alone
+});
+
 function play(v: Found, start: number) {
-  const q = new URLSearchParams({ start: String(Math.max(0, Math.floor(start))), autoplay: '1', mute: '1', cc_load_policy: '1', playsinline: '1', rel: '0' });
-  themFrame.replaceChildren(el('iframe', { src: `https://www.youtube-nocookie.com/embed/${v.id}?${q}`, title: `${v.title}, IRS video in ASL`, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' }));
+  const q = new URLSearchParams({ start: String(Math.max(0, Math.floor(start))), autoplay: '1', mute: '1', playsinline: '1', rel: '0', ...(v.openCaptions ? { enablejsapi: '1', origin: location.origin } : { cc_load_policy: '1' }) });
+  const f = el('iframe', { 'data-open-captions': Boolean(v.openCaptions), src: `${YT}/embed/${v.id}?${q}`, title: `${v.title}, IRS video in ASL`, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' });
+  themFrame.replaceChildren(f);
+  if (v.openCaptions) f.onload = () => { const hello = () => { if (f.isConnected && f.hasAttribute('data-open-captions')) { f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1 }), YT); setTimeout(hello, 400); } }; hello(); };
 }
 
-function facts(v: Found, start: number | null, missing: string[] = []): HTMLElement {
+function facts(v: Found, start: number | null): HTMLElement {
   return el('div', { class: 'facts' },
     el('p', { class: 'title', tabindex: '-1' }, v.title),
-    el('p', { class: 'note' }, `${signerLine(v)}, ${monthYear(v.published)}. ${start ? `Starts at ${clock(start)} of ${clock(v.seconds)}` : `Starts at the beginning, ${clock(v.seconds)} long`}. `, el('a', { href: v.page, target: '_blank', rel: 'noopener' }, 'Read it on IRS.gov')),
-    v.caution ? el('p', { class: 'caution' }, v.caution) : null, lacks(missing),
+    el('p', { class: 'note' }, `${signerLine(v)}, ${monthYear(v.published)}. ${v.caution ? '' : 'Rules may have changed since. '}${start ? `Starts at ${clock(start)} of ${clock(v.seconds)}` : `Starts at the beginning, ${clock(v.seconds)} long`}. `, el('a', { href: v.page, target: '_blank', rel: 'noopener' }, 'Read it on IRS.gov')),
+    v.caution ? el('p', { class: 'caution' }, v.caution) : null,
     start ? button('Play from the beginning', 'quiet', () => { play(v, 0); }) : null);
 }
 
-/** Says so when a video never uses a word that mattered in the question, and another one on offer does. */
-const lacks = (missing: string[]) => (missing.length ? el('span', { class: 'lacks' }, `Never says ${quoted(missing)}`) : null);
-const card = (v: Found, onclick: () => void, missing: string[] = []) => el('li', {}, el('button', { type: 'button', class: 'card', onclick }, el('span', { class: 'thumb' }, el('img', { src: still(v.id), alt: '', loading: 'lazy', width: 480, height: 360 })), el('span', { class: 'name' }, v.title), el('span', { class: 'len' }, clock(v.seconds)), lacks(missing)));
+const card = (v: Found, onclick: () => void) => el('li', {}, el('button', { type: 'button', class: 'card', onclick }, el('span', { class: 'thumb' }, el('img', { src: still(v.id), alt: '', loading: 'lazy', width: 480, height: 360 })), el('span', { class: 'name' }, v.title), el('span', { class: 'len' }, clock(v.seconds))));
 /** Takes the keyboard and the view to the answer, unless the person is typing somewhere else by now. */
 function land() {
   if (!(document.activeElement instanceof HTMLInputElement && !room.contains(document.activeElement))) room.querySelector<HTMLElement>('.them [tabindex="-1"]')?.focus({ preventScroll: true });
@@ -99,27 +114,35 @@ const wrote = (w: Written) => el('a', { class: 'written', href: w.page, target: 
 function show(a: Answer, asked: Asked, at = 0) {
   const v = a.results[at]; if (a.kind === 'none' || !v) return none(asked, a);
   floor('them', 'answer'); hush(); play(v, v.start ?? 0); announce(`Video ${at + 1} of ${a.results.length}: ${v.title}. Is this it?`);
-  const missing = tells(a.results, asked.text), others = a.results.filter((o) => o !== v);
+  const others = a.results.filter((o) => o !== v);
   themUnder.replaceChildren(
     el('div', { class: 'ask-back' }, el('h2', { tabindex: '-1' }, at ? 'What about this one?' : 'Closest video. Is this it?'), el('div', { class: 'row' }, at < a.results.length - 1 ? button('No, next video', 'go', () => show(a, asked, at + 1)) : null, button('None of these', 'quiet', () => none(asked, { ...a, results: [] })))),
-    facts(v, v.start, missing.get(v.id)),
-    others.length ? el('div', { class: 'others' }, el('h3', {}, 'The other two'), el('ul', { class: 'cards' }, ...others.map((o) => card(o, () => show(a, asked, a.results.indexOf(o)), missing.get(o.id))))) : '',
+    facts(v, v.start),
+    others.length ? el('div', { class: 'others' }, el('h3', {}, 'The other two'), el('ul', { class: 'cards' }, ...others.map((o) => card(o, () => show(a, asked, a.results.indexOf(o)))))) : '',
     a.written ? el('div', { class: 'others' }, el('h3', {}, 'A question like this, answered in English'), wrote(a.written)) : '');
   land();
 }
 
+/** Questions can only be added where there is storage for them. */
+let listOpen = false;
 function none(asked: Asked, a: Answer) {
   floor('them', 'answer'); showClip('none', 'Computer signer'); announce('No signed video answers this.');
-  const status = el('p', { class: 'note', role: 'status' }), listed = a.written && gap.questions.some((q) => q.text === a.written!.text);
-  const add = button('Ask for it in ASL', 'go', () => {
+  const status = el('p', { class: 'note', role: 'status', tabindex: '-1' }), listed = a.written && gap.questions.some((q) => q.text === a.written!.text);
+  const add = button('Add my question', 'go', () => {
     add.disabled = true;
     void fetch('/api/unanswered', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: asked.text }) })
-      .then((r) => { if (!r.ok) throw new Error(); add.remove(); status.textContent = 'Added to the public list below. A person reads each question first.'; })
+      .then((r) => { if (!r.ok) throw new Error(); offer.replaceChildren(status); status.textContent = 'Thank you. It will be in the list below after a person has read it.'; status.focus(); })
       .catch(() => { add.disabled = false; status.textContent = 'That did not save. Please try again.'; });
   });
+  const offer = el('div', { class: 'offer' }, el('p', {}, 'Want this one signed? Add your question to a public list that shows agencies what to sign next. Only these English words are saved, and a person reads them first.'), add, status);
+  if (a.maybe) { // "No video answers this" would be untrue for a misspelled word
+    const other = a.maybe; themUnder.replaceChildren(); announce(`Did you mean: ${other}?`);
+    themFrame.replaceChildren(el('div', { class: 'gap' }, el('h2', { tabindex: '-1' }, 'Did you mean this?'), button(other, 'go', () => { fresh(); void answer({ text: other, how: 'typed', segments: [] }); }), el('p', { class: 'note' }, `Handask found nothing for “${asked.text}”.`)));
+    return land();
+  }
   themFrame.replaceChildren(el('div', { class: 'gap' }, el('h2', { tabindex: '-1' }, 'No signed video answers this'), el('p', { class: 'theirs' }, asked.text),
     a.written ? el('p', {}, 'The IRS answers a question like this in English:') : el('p', {}, 'Handask only plays videos that exist. It does not write an answer of its own.'), a.written ? wrote(a.written) : '',
-    listed ? el('p', { class: 'note' }, 'It is on the list below of questions that still need a signed answer.') : add, status));
+    listed ? el('p', { class: 'note' }, 'It is on the list below of questions that still need a signed answer.') : listOpen ? offer : ''));
   themUnder.replaceChildren(a.results.length ? el('div', { class: 'others' }, el('h3', {}, 'The nearest topics'), el('ul', { class: 'cards' }, ...a.results.map((o) => card(o, () => show({ ...a, kind: 'found' }, asked, a.results.indexOf(o)))))) : ''); land();
 }
 
@@ -141,14 +164,14 @@ function fix(asked: Asked) {
     e.preventDefault(); const text = input.value.trim(); if (!text) return;
     const seg = asked.segments[0];
     if (seg && text !== asked.text) void fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ segment_id: seg.id, correction: text }) }).catch(() => undefined);
-    void answer({ text, how: 'typed', segments: [] });
+    fresh(); void answer({ text, how: 'typed', segments: [] });
   } }, el('label', { for: 'fix' }, 'What did you sign?'), input, asked.segments.length ? el('p', { class: 'note' }, 'Your correction also goes to Sign-Speak, so their reading can improve.') : null, el('div', { class: 'row' }, el('button', { class: 'go' }, 'Ask this'), button('Go back', 'quiet', () => understood(asked))));
   youUnder.replaceChildren(form); input.focus();
 }
 
-function typing() {
-  const input = el('input', { id: 'typed', type: 'text', maxlength: 300, autocomplete: 'off' });
-  youUnder.replaceChildren(el('form', { class: 'fix', onsubmit: (e: Event) => { e.preventDefault(); const t = input.value.trim(); if (t) { stopAll(); void answer({ text: t, how: 'typed', segments: [] }); } } }, el('label', { for: 'typed' }, 'Your question'), input, el('div', { class: 'row' }, el('button', { class: 'go' }, 'Find the video'), button('Go back', 'quiet', idle))));
+function typing(had = '') {
+  const input = el('input', { id: 'typed', type: 'text', maxlength: 300, autocomplete: 'off' }); input.value = had;
+  youUnder.replaceChildren(el('form', { class: 'fix', onsubmit: (e: Event) => { e.preventDefault(); const t = input.value.trim(); if (t) { fresh(); void answer({ text: t, how: 'typed', segments: [] }); } } }, el('label', { for: 'typed' }, 'Your question'), input, el('div', { class: 'row' }, el('button', { class: 'go' }, 'Find the video'), button('Go back', 'quiet', idle))));
   input.focus();
 }
 
@@ -159,28 +182,30 @@ async function answer(asked: Asked) {
     if (!r.ok) throw new Error(); const a = (await r.json()) as Answer & { text: string }; if (me !== run) return;
     if (a.text !== asked.text) understood({ ...asked, text: a.text });
     show(a, { ...asked, text: a.text });
-  } catch { if (me === run) trouble('Handask could not search just now. Your question is still here.', () => void answer(asked)); }
+  } catch { if (me === run) trouble('Handask could not search just now. Your question is still here.', () => void answer(asked), asked.text); }
 }
 
-function trouble(text: string, retry: () => void) {
+function trouble(text: string, retry: () => void, had = '') {
   announce(text); room.dataset.state = 'idle';
-  youUnder.replaceChildren(el('p', { class: 'heard' }, text), el('div', { class: 'row' }, button('Try again', 'go', retry), button('Type it instead', 'quiet', typing), button('Go back', 'quiet', idle)));
+  youUnder.replaceChildren(el('p', { class: 'heard' }, text), el('div', { class: 'row' }, button('Try again', 'go', retry), button('Type it instead', 'quiet', () => typing(had)), button('Go back', 'quiet', idle)));
 }
 
 /* ---------- signing ---------- */
 function signingPanel(status: string, words = '', cancel = Boolean(camera)) {
   youUnder.replaceChildren(el('p', { class: 'heard-h' }, status), el('p', { class: 'heard live' }, words), cancel ? el('div', { class: 'row' }, button('Cancel', 'quiet', idle)) : '');
 }
+/** Both live places were taken a moment ago, so the next question does not queue for them again. */
+let takenUntil = 0;
 function listen(track: MediaStreamTrack, onReady?: () => void): Promise<Reading> {
-  const clip = !camera;
-  const me = run; let words = '';
+  const clip = !camera, me = run; let words = '';
+  if (Date.now() < takenUntil) return Promise.reject(new LiveError('busy'));
   live = readSigning(track, {
     onReady: () => { if (me !== run) return; floor('you', 'ready'); if (camera) panelCamera('Sign your question', ''); onReady?.(); },
     onWaiting: () => { if (me === run && !clip) signingPanel('Waiting for a free place. Keep your hands down for now'); },
     onSigning: (on) => { if (me !== run) return; room.dataset.state = on ? 'signing' : 'reading'; if (camera) panelCamera(on ? 'Reading your signing' : 'One moment', words); },
     onWords: (t) => { if (me !== run) return; words = t; if (camera) panelCamera('Reading your signing', t); else signingPanel('Reading the signing', t); },
-  }, { clip, waitMs: clip ? 6000 : 3000 });
-  return live.result;
+  }, { clip, waitMs: clip ? 1500 : 3000 });
+  return live.result.catch((e: unknown) => { if (e instanceof LiveError && e.reason === 'busy') takenUntil = Date.now() + 60_000; throw e; });
 }
 function panelCamera(status: string, words: string) {
   const had = youUnder.querySelector<HTMLElement>('.heard.live');
@@ -209,7 +234,7 @@ $('consent-yes').onclick = () => { agreed = true; consent.close(); void openCame
 $('consent-no').onclick = () => consent.close();
 
 async function openCamera() {
-  stopAll(); const me = run; floor('you', 'connecting'); signingPanel('Opening your camera');
+  fresh(); const me = run; signingPanel('Opening your camera');
   try { camera = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 }, facingMode: 'user' }, audio: false }); }
   catch { return trouble('Your camera did not open. Allow it in the browser, or play a question below.', () => void openCamera()); }
   if (me !== run) { camera?.getTracks().forEach((t) => t.stop()); return; }
@@ -236,7 +261,7 @@ function freeze() {
 
 /* ---------- sample questions ---------- */
 async function playSample(s: Sample) {
-  stopAll(); const me = run; floor('you', 'connecting'); room.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'nearest' });
+  fresh(); const me = run;
   self.hidden = true; prompt.hidden = false; replay.hidden = true; badge.textContent = 'Computer signer'; prompt.onended = null; prompt.src = `/signs/${s.name}.mp4`; prompt.pause();
   signingPanel('Opening a live reading'); await new Promise<void>((r) => { if (prompt.readyState >= 2) r(); else prompt.onloadeddata = () => r(); }); if (me !== run) return;
   const c = clipTrack(prompt); stopClip = c.stop;
@@ -264,7 +289,7 @@ list.append(...cards.map((c) => c.li));
 const noTitle = $('videos-none');
 filter.oninput = () => {
   const q = loose(filter.value).split(/\s+/).filter(Boolean); let n = 0; for (const c of cards) { const hit = q.every((w) => loose(c.v.title).includes(w)); c.li.hidden = !hit; if (hit) n++; }
-  noTitle.hidden = n > 0; if (!n) noTitle.replaceChildren('No title has that word. ', button(`Ask Handask about “${filter.value.trim()}”`, 'link', () => { const text = filter.value.trim(); stopAll(); void answer({ text, how: 'typed', segments: [] }); }));
+  noTitle.hidden = n > 0; if (!n) noTitle.replaceChildren('No title has that word. ', button(`Ask Handask about “${filter.value.trim()}”`, 'link', () => { const text = filter.value.trim(); fresh(); void answer({ text, how: 'typed', segments: [] }); }));
 };
 
 const src = (i: number, text: string) => el('a', { href: gap.sources[i], target: '_blank', rel: 'noopener' }, text);
@@ -273,8 +298,8 @@ const asksList = $('asks'), SHOWN = 9;
 const askRow = (text: string, from: string, href?: string) => el('li', {}, href ? el('a', { href, target: '_blank', rel: 'noopener' }, text) : el('span', {}, text), el('small', {}, from));
 const gapRows = gap.questions.map((q) => askRow(q.text, q.from, q.page));
 gapRows.slice(SHOWN).forEach((r) => (r.hidden = true)); asksList.append(...gapRows);
-const more = button(`Show all ${gapRows.length}`, 'quiet', () => { gapRows.forEach((r) => (r.hidden = false)); more.remove(); }); asksList.after(more); more.classList.add('more');
-void fetch('/api/unanswered').then((r) => r.json() as Promise<{ asks: { text: string; day: string }[] }>).then(({ asks }) => asksList.prepend(...asks.map((a) => askRow(a.text, `Asked here, ${a.day}`)))).catch(() => undefined);
+const more = button(`Show all ${gapRows.length}`, 'quiet', () => { gapRows.forEach((r) => (r.hidden = false)); more.remove(); gapRows[SHOWN]?.querySelector('a')?.focus(); }); asksList.after(more); more.classList.add('more');
+void fetch('/api/unanswered').then((r) => r.json() as Promise<{ open?: boolean; asks: { text: string; day: string }[] }>).then(({ open, asks }) => { listOpen = Boolean(open); asksList.prepend(...asks.map((a) => askRow(a.text, `Asked here, ${a.day}`))); }).catch(() => undefined);
 
 document.querySelector<HTMLAnchorElement>('.mark')!.onclick = (e) => { e.preventDefault(); idle(); scrollTo({ top: 0 }); };
 addEventListener('pagehide', stopAll);

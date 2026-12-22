@@ -8,11 +8,12 @@
   {
    "name": "faq, typed, unseen",
    "answerable": 14,
+   "ranked_first": 14,
    "first": 14,
    "top3": 14,
    "refused_wrongly": 0,
    "unanswerable": 101,
-   "refused": 58,
+   "refused": 57,
    "not_read": 0,
    "rows": [
     {
@@ -26,11 +27,11 @@
       ],
       [
        "nAQi-k1pPYA",
-       0.889
+       0.888
       ],
       [
        "ls1TvywJgps",
-       0.873
+       0.871
       ]
      ]
     },
@@ -41,15 +42,15 @@
      "results": [
       [
        "p2bQ1zNGo0A",
-       0.875
+       0.872
       ],
       [
        "Fjmp3Fs9UJA",
        0.862
       ],
       [
-       "yLjisqkknHA",
-       0.862
+       "c7wESjXziUw",
+       0.861
       ]
      ]
     },
@@ -64,11 +65,11 @@
       ],
       [
        "13D9CrREenc",
-       0.874
+       0.875
       ],
       [
        "c7wESjXziUw",
-       0.868
+       0.869
       ]
      ]
     },
@@ -79,15 +80,15 @@
      "results": [
       [
        "LstwbSg2eaY",
-       0.899
-      ],
-      [
-       "UuOMnw4w3aU",
-       0.883
+       0.901
       ],
       [
        "tMZ5T5ILq1o",
        0.882
+      ],
+      [
+       "UuOMnw4w3aU",
+       0.881
       ]
      ]
     },
@@ -106,7 +107,7 @@
       ],
       [
        "yLjisqkknHA",
-       0.871
+       0.872
       ]
      ]
     },
@@ -117,11 +118,11 @@
      "results": [
       [
        "13D9CrREenc",
-       0.886
+       0.887
       ],
       [
        "hvq-NobNHOI",
-       0.883
+       0.884
       ],
       [
        "7nQNjO3NSXg",
@@ -136,15 +137,15 @@
      "results": [
       [
        "7nQNjO3NSXg",
-       0.911
+       0.91
       ],
       [
        "p2bQ1zNGo0A",
-       0.886
+       0.884
       ],
       [
        "tMZ5T5ILq1o",
-       0.878
+       0.879
       ]
      ]
     },
@@ -154,12 +155,12 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "2N8uqag9kcI",
-       0.863
+       "7nQNjO3NSXg",
+       0.864
       ],
       [
-       "7nQNjO3NSXg",
-       0.862
+       "2N8uqag9kcI",
+       0.864
       ],
       [
        "wOwlx__5HsM",
@@ -174,7 +175,7 @@
      "results": [
       [
        "i6JWKxnoWR8",
-       0.879
+       0.88
       ],
       [
        "cMYuiPjkaT0",
@@ -201,7 +202,7 @@
       ],
       [
        "lcCWObnwMJI",
-       0.87
+       0.869
       ]
      ]
     },
@@ -212,15 +213,15 @@
      "results": [
       [
        "bVfRAUYKusg",
-       0.904
+       0.905
       ],
       [
        "f1Uh4vgHTno",
-       0.903
+       0.904
       ],
       [
        "cMYuiPjkaT0",
-       0.897
+       0.896
       ]
      ]
     },
@@ -231,7 +232,7 @@
      "results": [
       [
        "hLImhh11q8E",
-       0.887
+       0.888
       ],
       [
        "GdC19D_Jzb0",
@@ -239,7 +240,7 @@
       ],
       [
        "hvq-NobNHOI",
-       0.879
+       0.881
       ]
      ]
     },
@@ -250,15 +251,15 @@
      "results": [
       [
        "hvq-NobNHOI",
-       0.878
+       0.879
       ],
       [
        "7nQNjO3NSXg",
-       0.875
+       0.877
       ],
       [
        "2N8uqag9kcI",
-       0.874
+       0.873
       ]
      ]
     },
@@ -276,7 +277,7 @@
        0.872
       ],
       [
-       "7nQNjO3NSXg",
+       "SipLW4fO0Ro",
        0.864
       ]
      ]
@@ -288,7 +289,7 @@
      "results": [
       [
        "hJagjLycxoI",
-       0.881
+       0.88
       ],
       [
        "m0jA-EfaA60",
@@ -296,7 +297,7 @@
       ],
       [
        "bVfRAUYKusg",
-       0.873
+       0.872
       ]
      ]
     },
@@ -311,11 +312,11 @@
       ],
       [
        "p2bQ1zNGo0A",
-       0.883
+       0.882
       ],
       [
        "iSjW_68up0w",
-       0.875
+       0.877
       ]
      ]
     },
@@ -326,15 +327,15 @@
      "results": [
       [
        "tMZ5T5ILq1o",
-       0.917
-      ],
-      [
-       "byptBf2ve78",
-       0.898
+       0.916
       ],
       [
        "SipLW4fO0Ro",
        0.897
+      ],
+      [
+       "byptBf2ve78",
+       0.896
       ]
      ]
     },
@@ -349,7 +350,7 @@
       ],
       [
        "LstwbSg2eaY",
-       0.868
+       0.869
       ],
       [
        "ioB0JcapkYA",
@@ -364,15 +365,15 @@
      "results": [
       [
        "hvq-NobNHOI",
-       0.895
+       0.896
       ],
       [
        "wOwlx__5HsM",
-       0.885
+       0.886
       ],
       [
        "2N8uqag9kcI",
-       0.883
+       0.882
       ]
      ]
     },
@@ -383,14 +384,14 @@
      "results": [
       [
        "hVb-nlii6ho",
-       0.868
-      ],
-      [
-       "UuOMnw4w3aU",
-       0.867
+       0.873
       ],
       [
        "LstwbSg2eaY",
+       0.87
+      ],
+      [
+       "tMZ5T5ILq1o",
        0.867
       ]
      ]
@@ -402,15 +403,15 @@
      "results": [
       [
        "13D9CrREenc",
-       0.895
+       0.896
       ],
       [
        "LstwbSg2eaY",
-       0.881
+       0.884
       ],
       [
        "byptBf2ve78",
-       0.881
+       0.882
       ]
      ]
     },
@@ -421,15 +422,15 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.841
+       0.842
       ],
       [
        "2N8uqag9kcI",
-       0.832
+       0.834
       ],
       [
        "TxgNzyfxCzI",
-       0.828
+       0.826
       ]
      ]
     },
@@ -440,15 +441,15 @@
      "results": [
       [
        "GdC19D_Jzb0",
-       0.874
-      ],
-      [
-       "ls1TvywJgps",
-       0.863
+       0.875
       ],
       [
        "nAQi-k1pPYA",
-       0.863
+       0.864
+      ],
+      [
+       "ls1TvywJgps",
+       0.861
       ]
      ]
     },
@@ -459,7 +460,7 @@
      "results": [
       [
        "pjhkIb6FuBE",
-       0.867
+       0.866
       ],
       [
        "PB7CPE6UkPE",
@@ -467,7 +468,7 @@
       ],
       [
        "GdC19D_Jzb0",
-       0.851
+       0.85
       ]
      ]
     },
@@ -478,15 +479,15 @@
      "results": [
       [
        "pjhkIb6FuBE",
-       0.871
-      ],
-      [
-       "2N8uqag9kcI",
-       0.849
+       0.868
       ],
       [
        "01AoqUoiDgI",
-       0.845
+       0.846
+      ],
+      [
+       "2N8uqag9kcI",
+       0.846
       ]
      ]
     },
@@ -497,7 +498,7 @@
      "results": [
       [
        "pjhkIb6FuBE",
-       0.866
+       0.863
       ],
       [
        "TxgNzyfxCzI",
@@ -516,15 +517,15 @@
      "results": [
       [
        "pjhkIb6FuBE",
-       0.87
+       0.869
       ],
       [
-       "2N8uqag9kcI",
-       0.856
+       "lIY_WrGoLYc",
+       0.854
       ],
       [
        "TxgNzyfxCzI",
-       0.855
+       0.853
       ]
      ]
     },
@@ -535,15 +536,15 @@
      "results": [
       [
        "2N8uqag9kcI",
-       0.889
+       0.886
       ],
       [
        "wOwlx__5HsM",
        0.886
       ],
       [
-       "pjhkIb6FuBE",
-       0.857
+       "hvq-NobNHOI",
+       0.856
       ]
      ]
     },
@@ -554,7 +555,7 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.864
+       0.863
       ],
       [
        "pjhkIb6FuBE",
@@ -562,7 +563,7 @@
       ],
       [
        "lIY_WrGoLYc",
-       0.853
+       0.854
       ]
      ]
     },
@@ -572,15 +573,15 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "pjhkIb6FuBE",
-       0.861
-      ],
-      [
        "lIY_WrGoLYc",
-       0.861
+       0.862
       ],
       [
-       "TxgNzyfxCzI",
+       "pjhkIb6FuBE",
+       0.857
+      ],
+      [
+       "01AoqUoiDgI",
        0.846
       ]
      ]
@@ -600,7 +601,7 @@
       ],
       [
        "hJagjLycxoI",
-       0.862
+       0.864
       ]
      ]
     },
@@ -611,15 +612,15 @@
      "results": [
       [
        "GdC19D_Jzb0",
-       0.877
+       0.878
       ],
       [
        "hLImhh11q8E",
-       0.86
+       0.862
       ],
       [
        "hvq-NobNHOI",
-       0.858
+       0.857
       ]
      ]
     },
@@ -630,15 +631,15 @@
      "results": [
       [
        "pjhkIb6FuBE",
-       0.868
+       0.864
       ],
       [
        "01AoqUoiDgI",
-       0.855
+       0.857
       ],
       [
        "TxgNzyfxCzI",
-       0.854
+       0.853
       ]
      ]
     },
@@ -649,15 +650,15 @@
      "results": [
       [
        "2N8uqag9kcI",
-       0.904
+       0.905
       ],
       [
        "lIY_WrGoLYc",
-       0.855
+       0.858
       ],
       [
-       "wOwlx__5HsM",
-       0.849
+       "01AoqUoiDgI",
+       0.851
       ]
      ]
     },
@@ -668,15 +669,15 @@
      "results": [
       [
        "pjhkIb6FuBE",
-       0.856
+       0.853
       ],
       [
        "UuOMnw4w3aU",
-       0.856
+       0.853
       ],
       [
        "byptBf2ve78",
-       0.851
+       0.852
       ]
      ]
     },
@@ -687,15 +688,15 @@
      "results": [
       [
        "p2bQ1zNGo0A",
-       0.892
+       0.891
       ],
       [
        "iSjW_68up0w",
-       0.863
+       0.865
       ],
       [
        "yLjisqkknHA",
-       0.862
+       0.863
       ]
      ]
     },
@@ -710,11 +711,11 @@
       ],
       [
        "iSjW_68up0w",
-       0.863
+       0.862
       ],
       [
        "RKujnzb39Rs",
-       0.848
+       0.847
       ]
      ]
     },
@@ -725,15 +726,15 @@
      "results": [
       [
        "3eGvT-BvvFA",
-       0.874
+       0.875
       ],
       [
        "RKujnzb39Rs",
-       0.851
+       0.852
       ],
       [
-       "xC_8qnRrUxg",
-       0.849
+       "oN5G-J_DVnM",
+       0.85
       ]
      ]
     },
@@ -744,11 +745,11 @@
      "results": [
       [
        "yLjisqkknHA",
-       0.875
+       0.876
       ],
       [
        "oN5G-J_DVnM",
-       0.863
+       0.862
       ],
       [
        "d24jXiOmsss",
@@ -767,11 +768,11 @@
       ],
       [
        "d24jXiOmsss",
-       0.881
+       0.88
       ],
       [
        "LnWdvyujiUs",
-       0.863
+       0.864
       ]
      ]
     },
@@ -781,12 +782,12 @@
      "outcome": "no video answers it, shown",
      "results": [
       [
-       "01AoqUoiDgI",
-       0.863
-      ],
-      [
        "7oGic9zIlhY",
        0.862
+      ],
+      [
+       "01AoqUoiDgI",
+       0.86
       ],
       [
        "3eGvT-BvvFA",
@@ -800,16 +801,16 @@
      "outcome": "no video answers it, shown",
      "results": [
       [
-       "3eGvT-BvvFA",
-       0.884
-      ],
-      [
        "QF4TY7JVfbM",
        0.883
       ],
       [
+       "3eGvT-BvvFA",
+       0.882
+      ],
+      [
        "cgzB_KdqWgc",
-       0.872
+       0.869
       ]
      ]
     },
@@ -823,12 +824,12 @@
        0.854
       ],
       [
-       "LnWdvyujiUs",
-       0.842
+       "TxgNzyfxCzI",
+       0.843
       ],
       [
-       "TxgNzyfxCzI",
-       0.841
+       "LnWdvyujiUs",
+       0.842
       ]
      ]
     },
@@ -839,14 +840,14 @@
      "results": [
       [
        "xC_8qnRrUxg",
-       0.825
-      ],
-      [
-       "1goXXX6GIqg",
-       0.807
+       0.826
       ],
       [
        "3eGvT-BvvFA",
+       0.808
+      ],
+      [
+       "1goXXX6GIqg",
        0.807
       ]
      ]
@@ -862,11 +863,11 @@
       ],
       [
        "d24jXiOmsss",
-       0.831
+       0.83
       ],
       [
        "wOwlx__5HsM",
-       0.825
+       0.827
       ]
      ]
     },
@@ -877,11 +878,11 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.885
+       0.884
       ],
       [
        "1goXXX6GIqg",
-       0.858
+       0.855
       ],
       [
        "yU501EkNmTo",
@@ -896,14 +897,14 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.899
+       0.9
       ],
       [
        "byptBf2ve78",
        0.88
       ],
       [
-       "p2bQ1zNGo0A",
+       "c7wESjXziUw",
        0.868
       ]
      ]
@@ -919,11 +920,11 @@
       ],
       [
        "lcCWObnwMJI",
-       0.848
+       0.849
       ],
       [
        "lIY_WrGoLYc",
-       0.847
+       0.846
       ]
      ]
     },
@@ -934,15 +935,15 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.933
+       0.934
       ],
       [
        "YM8T7p2Cwe0",
-       0.863
+       0.862
       ],
       [
        "lcCWObnwMJI",
-       0.855
+       0.856
       ]
      ]
     },
@@ -961,7 +962,7 @@
       ],
       [
        "oN5G-J_DVnM",
-       0.854
+       0.853
       ]
      ]
     },
@@ -972,15 +973,15 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.887
+       0.888
       ],
       [
        "iSjW_68up0w",
-       0.859
+       0.86
       ],
       [
        "oN5G-J_DVnM",
-       0.856
+       0.855
       ]
      ]
     },
@@ -990,16 +991,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
+       "lIY_WrGoLYc",
+       0.847
+      ],
+      [
        "hVb-nlii6ho",
-       0.849
+       0.847
       ],
       [
        "1goXXX6GIqg",
-       0.848
-      ],
-      [
-       "lIY_WrGoLYc",
-       0.847
+       0.846
       ]
      ]
     },
@@ -1010,14 +1011,14 @@
      "results": [
       [
        "p2bQ1zNGo0A",
-       0.872
+       0.871
       ],
       [
        "Fjmp3Fs9UJA",
-       0.855
+       0.856
       ],
       [
-       "M1ifBCyBUCg",
+       "oN5G-J_DVnM",
        0.855
       ]
      ]
@@ -1029,15 +1030,15 @@
      "results": [
       [
        "hJagjLycxoI",
-       0.84
+       0.839
       ],
       [
        "lcCWObnwMJI",
-       0.835
+       0.837
       ],
       [
-       "1goXXX6GIqg",
-       0.828
+       "hVb-nlii6ho",
+       0.827
       ]
      ]
     },
@@ -1048,7 +1049,7 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.875
+       0.877
       ],
       [
        "UuOMnw4w3aU",
@@ -1056,7 +1057,7 @@
       ],
       [
        "01AoqUoiDgI",
-       0.856
+       0.855
       ]
      ]
     },
@@ -1066,12 +1067,12 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "YM8T7p2Cwe0",
-       0.837
+       "RKujnzb39Rs",
+       0.836
       ],
       [
-       "RKujnzb39Rs",
-       0.834
+       "YM8T7p2Cwe0",
+       0.835
       ],
       [
        "M1ifBCyBUCg",
@@ -1086,15 +1087,15 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.882
+       0.883
       ],
       [
        "cgzB_KdqWgc",
-       0.864
+       0.865
       ],
       [
        "7nQNjO3NSXg",
-       0.848
+       0.849
       ]
      ]
     },
@@ -1105,15 +1106,15 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.877
+       0.876
       ],
       [
        "QF4TY7JVfbM",
        0.858
       ],
       [
-       "byptBf2ve78",
-       0.845
+       "pjhkIb6FuBE",
+       0.844
       ]
      ]
     },
@@ -1124,11 +1125,11 @@
      "results": [
       [
        "2N8uqag9kcI",
-       0.873
+       0.871
       ],
       [
        "wOwlx__5HsM",
-       0.872
+       0.87
       ],
       [
        "hvq-NobNHOI",
@@ -1146,11 +1147,11 @@
        0.856
       ],
       [
-       "PB7CPE6UkPE",
-       0.856
+       "byptBf2ve78",
+       0.855
       ],
       [
-       "byptBf2ve78",
+       "PB7CPE6UkPE",
        0.855
       ]
      ]
@@ -1170,7 +1171,7 @@
       ],
       [
        "TxgNzyfxCzI",
-       0.823
+       0.821
       ]
      ]
     },
@@ -1181,15 +1182,15 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.918
+       0.919
       ],
       [
        "cgzB_KdqWgc",
-       0.888
+       0.889
       ],
       [
        "ioB0JcapkYA",
-       0.836
+       0.838
       ]
      ]
     },
@@ -1208,7 +1209,7 @@
       ],
       [
        "UuOMnw4w3aU",
-       0.844
+       0.845
       ]
      ]
     },
@@ -1219,11 +1220,11 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.885
+       0.886
       ],
       [
        "m0jA-EfaA60",
-       0.854
+       0.855
       ],
       [
        "aKNX2yigVvo",
@@ -1238,7 +1239,7 @@
      "results": [
       [
        "YUgzqbRqbwA",
-       0.859
+       0.858
       ],
       [
        "YM8T7p2Cwe0",
@@ -1261,11 +1262,11 @@
       ],
       [
        "lIY_WrGoLYc",
-       0.865
+       0.864
       ],
       [
        "lcCWObnwMJI",
-       0.858
+       0.857
       ]
      ]
     },
@@ -1276,15 +1277,15 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.899
+       0.897
       ],
       [
        "lIY_WrGoLYc",
-       0.885
+       0.883
       ],
       [
        "pjhkIb6FuBE",
-       0.84
+       0.838
       ]
      ]
     },
@@ -1295,22 +1296,22 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.875
+       0.876
       ],
       [
        "7nQNjO3NSXg",
-       0.873
+       0.871
       ],
       [
        "nAQi-k1pPYA",
-       0.858
+       0.86
       ]
      ]
     },
     {
      "id": "faq071",
      "text": "May a noncustodial parent claim the child tax credit for his or her child?",
-     "outcome": "no video answers it, refused",
+     "outcome": "no video answers it, shown",
      "results": [
       [
        "TxgNzyfxCzI",
@@ -1318,7 +1319,7 @@
       ],
       [
        "lIY_WrGoLYc",
-       0.858
+       0.86
       ],
       [
        "hJagjLycxoI",
@@ -1333,14 +1334,14 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.896
+       0.895
       ],
       [
        "wlSmZ-cTIFI",
        0.867
       ],
       [
-       "hJagjLycxoI",
+       "aKNX2yigVvo",
        0.853
       ]
      ]
@@ -1356,7 +1357,7 @@
       ],
       [
        "wlSmZ-cTIFI",
-       0.867
+       0.866
       ],
       [
        "pjhkIb6FuBE",
@@ -1371,15 +1372,15 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.879
+       0.881
       ],
       [
        "TxgNzyfxCzI",
-       0.838
+       0.839
       ],
       [
        "01AoqUoiDgI",
-       0.836
+       0.834
       ]
      ]
     },
@@ -1390,15 +1391,15 @@
      "results": [
       [
        "aKNX2yigVvo",
-       0.866
+       0.864
       ],
       [
        "hJagjLycxoI",
-       0.862
+       0.863
       ],
       [
        "ve4zhoij3S8",
-       0.853
+       0.855
       ]
      ]
     },
@@ -1409,15 +1410,15 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.874
+       0.873
       ],
       [
        "hLImhh11q8E",
-       0.845
+       0.848
       ],
       [
        "UuOMnw4w3aU",
-       0.841
+       0.838
       ]
      ]
     },
@@ -1428,11 +1429,11 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.896
+       0.898
       ],
       [
        "TxgNzyfxCzI",
-       0.857
+       0.858
       ],
       [
        "hJagjLycxoI",
@@ -1455,7 +1456,7 @@
       ],
       [
        "oN5G-J_DVnM",
-       0.849
+       0.85
       ]
      ]
     },
@@ -1465,16 +1466,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "pjhkIb6FuBE",
-       0.877
-      ],
-      [
        "TxgNzyfxCzI",
        0.876
       ],
       [
+       "pjhkIb6FuBE",
+       0.875
+      ],
+      [
        "hJagjLycxoI",
-       0.872
+       0.873
       ]
      ]
     },
@@ -1485,15 +1486,15 @@
      "results": [
       [
        "hJagjLycxoI",
-       0.889
+       0.888
       ],
       [
        "TxgNzyfxCzI",
-       0.87
+       0.869
       ],
       [
        "lIY_WrGoLYc",
-       0.853
+       0.855
       ]
      ]
     },
@@ -1512,7 +1513,7 @@
       ],
       [
        "2N8uqag9kcI",
-       0.852
+       0.854
       ]
      ]
     },
@@ -1523,11 +1524,11 @@
      "results": [
       [
        "hJagjLycxoI",
-       0.866
+       0.867
       ],
       [
        "TxgNzyfxCzI",
-       0.865
+       0.864
       ],
       [
        "LstwbSg2eaY",
@@ -1542,14 +1543,14 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.92
-      ],
-      [
-       "JRTW5gXnyg8",
-       0.867
+       0.918
       ],
       [
        "i6JWKxnoWR8",
+       0.868
+      ],
+      [
+       "JRTW5gXnyg8",
        0.865
       ]
      ]
@@ -1565,11 +1566,11 @@
       ],
       [
        "i6JWKxnoWR8",
-       0.842
+       0.843
       ],
       [
-       "yU501EkNmTo",
-       0.834
+       "YM8T7p2Cwe0",
+       0.836
       ]
      ]
     },
@@ -1584,10 +1585,10 @@
       ],
       [
        "i6JWKxnoWR8",
-       0.873
+       0.875
       ],
       [
-       "LnWdvyujiUs",
+       "yLjisqkknHA",
        0.865
       ]
      ]
@@ -1603,11 +1604,11 @@
       ],
       [
        "YM8T7p2Cwe0",
-       0.871
+       0.874
       ],
       [
        "LnWdvyujiUs",
-       0.87
+       0.869
       ]
      ]
     },
@@ -1618,11 +1619,11 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.887
+       0.885
       ],
       [
        "lIY_WrGoLYc",
-       0.859
+       0.857
       ],
       [
        "1goXXX6GIqg",
@@ -1637,7 +1638,7 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.922
+       0.923
       ],
       [
        "RKujnzb39Rs",
@@ -1645,7 +1646,7 @@
       ],
       [
        "JRTW5gXnyg8",
-       0.854
+       0.856
       ]
      ]
     },
@@ -1656,15 +1657,15 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.912
+       0.91
       ],
       [
        "i6JWKxnoWR8",
-       0.854
+       0.855
       ],
       [
        "LnWdvyujiUs",
-       0.849
+       0.85
       ]
      ]
     },
@@ -1679,7 +1680,7 @@
       ],
       [
        "YM8T7p2Cwe0",
-       0.833
+       0.835
       ],
       [
        "i6JWKxnoWR8",
@@ -1698,11 +1699,11 @@
       ],
       [
        "cMYuiPjkaT0",
-       0.856
+       0.855
       ],
       [
        "lIY_WrGoLYc",
-       0.84
+       0.839
       ]
      ]
     },
@@ -1713,11 +1714,11 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.88
+       0.881
       ],
       [
        "yU501EkNmTo",
-       0.873
+       0.874
       ],
       [
        "cgzB_KdqWgc",
@@ -1739,8 +1740,8 @@
        0.82
       ],
       [
-       "hVb-nlii6ho",
-       0.818
+       "UuOMnw4w3aU",
+       0.819
       ]
      ]
     },
@@ -1751,14 +1752,14 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.835
-      ],
-      [
-       "yU501EkNmTo",
-       0.829
+       0.838
       ],
       [
        "wlSmZ-cTIFI",
+       0.828
+      ],
+      [
+       "yU501EkNmTo",
        0.827
       ]
      ]
@@ -1770,15 +1771,15 @@
      "results": [
       [
        "Fjmp3Fs9UJA",
-       0.856
+       0.857
       ],
       [
        "zAUWcZqY8sg",
-       0.851
+       0.852
       ],
       [
-       "d24jXiOmsss",
-       0.849
+       "iSjW_68up0w",
+       0.85
       ]
      ]
     },
@@ -1789,7 +1790,7 @@
      "results": [
       [
        "xC_8qnRrUxg",
-       0.807
+       0.806
       ],
       [
        "yLjisqkknHA",
@@ -1797,7 +1798,7 @@
       ],
       [
        "cgzB_KdqWgc",
-       0.805
+       0.804
       ]
      ]
     },
@@ -1808,15 +1809,15 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.854
+       0.853
       ],
       [
        "cgzB_KdqWgc",
-       0.844
+       0.842
       ],
       [
        "yU501EkNmTo",
-       0.823
+       0.824
       ]
      ]
     },
@@ -1827,11 +1828,11 @@
      "results": [
       [
        "01AoqUoiDgI",
-       0.872
+       0.871
       ],
       [
        "lIY_WrGoLYc",
-       0.854
+       0.853
       ],
       [
        "7oGic9zIlhY",
@@ -1846,7 +1847,7 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.862
+       0.861
       ],
       [
        "7nQNjO3NSXg",
@@ -1854,7 +1855,7 @@
       ],
       [
        "cgzB_KdqWgc",
-       0.834
+       0.833
       ]
      ]
     },
@@ -1864,16 +1865,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "tMZ5T5ILq1o",
-       0.841
+       "iSjW_68up0w",
+       0.842
       ],
       [
-       "iSjW_68up0w",
-       0.841
+       "tMZ5T5ILq1o",
+       0.84
       ],
       [
        "YM8T7p2Cwe0",
-       0.841
+       0.839
       ]
      ]
     },
@@ -1884,7 +1885,7 @@
      "results": [
       [
        "iSjW_68up0w",
-       0.814
+       0.813
       ],
       [
        "nAQi-k1pPYA",
@@ -1892,7 +1893,7 @@
       ],
       [
        "7nQNjO3NSXg",
-       0.806
+       0.805
       ]
      ]
     },
@@ -1907,7 +1908,7 @@
       ],
       [
        "TxgNzyfxCzI",
-       0.853
+       0.854
       ],
       [
        "2N8uqag9kcI",
@@ -1926,7 +1927,7 @@
       ],
       [
        "c7wESjXziUw",
-       0.833
+       0.83
       ],
       [
        "oN5G-J_DVnM",
@@ -1941,11 +1942,11 @@
      "results": [
       [
        "cgzB_KdqWgc",
-       0.874
+       0.871
       ],
       [
        "QF4TY7JVfbM",
-       0.832
+       0.831
       ],
       [
        "1goXXX6GIqg",
@@ -1960,15 +1961,15 @@
      "results": [
       [
        "cgzB_KdqWgc",
-       0.861
+       0.863
       ],
       [
        "6ZrIfFp98Hc",
-       0.833
+       0.831
       ],
       [
        "UuOMnw4w3aU",
-       0.828
+       0.83
       ]
      ]
     },
@@ -1979,7 +1980,7 @@
      "results": [
       [
        "cgzB_KdqWgc",
-       0.876
+       0.877
       ],
       [
        "QF4TY7JVfbM",
@@ -1987,7 +1988,7 @@
       ],
       [
        "d24jXiOmsss",
-       0.835
+       0.833
       ]
      ]
     },
@@ -2001,12 +2002,12 @@
        0.841
       ],
       [
-       "ioB0JcapkYA",
-       0.824
+       "aKNX2yigVvo",
+       0.825
       ],
       [
-       "yLjisqkknHA",
-       0.823
+       "ioB0JcapkYA",
+       0.825
       ]
      ]
     },
@@ -2017,15 +2018,15 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.887
+       0.888
       ],
       [
        "cgzB_KdqWgc",
-       0.86
+       0.859
       ],
       [
        "3eGvT-BvvFA",
-       0.857
+       0.854
       ]
      ]
     },
@@ -2040,7 +2041,7 @@
       ],
       [
        "RYQmG46ZBtM",
-       0.848
+       0.849
       ],
       [
        "wOwlx__5HsM",
@@ -2055,7 +2056,7 @@
      "results": [
       [
        "p2bQ1zNGo0A",
-       0.882
+       0.88
       ],
       [
        "d24jXiOmsss",
@@ -2077,11 +2078,11 @@
        0.888
       ],
       [
-       "P3uqyCO0P_8",
-       0.856
+       "7nQNjO3NSXg",
+       0.857
       ],
       [
-       "7nQNjO3NSXg",
+       "bVfRAUYKusg",
        0.856
       ]
      ]
@@ -2093,15 +2094,15 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.864
+       0.862
       ],
       [
        "3Am0dTvWsTc",
        0.845
       ],
       [
-       "13D9CrREenc",
-       0.842
+       "yLjisqkknHA",
+       0.844
       ]
      ]
     },
@@ -2116,11 +2117,11 @@
       ],
       [
        "UuOMnw4w3aU",
-       0.829
+       0.83
       ],
       [
        "2N8uqag9kcI",
-       0.823
+       0.822
       ]
      ]
     },
@@ -2135,11 +2136,11 @@
       ],
       [
        "YM8T7p2Cwe0",
-       0.835
+       0.832
       ],
       [
        "hVb-nlii6ho",
-       0.832
+       0.831
       ]
      ]
     },
@@ -2154,11 +2155,11 @@
       ],
       [
        "1goXXX6GIqg",
-       0.852
+       0.851
       ],
       [
        "QF4TY7JVfbM",
-       0.848
+       0.849
       ]
      ]
     },
@@ -2169,7 +2170,7 @@
      "results": [
       [
        "abj5oDhyRUU",
-       0.886
+       0.884
       ],
       [
        "cMYuiPjkaT0",
@@ -2177,7 +2178,7 @@
       ],
       [
        "hvq-NobNHOI",
-       0.855
+       0.854
       ]
      ]
     },
@@ -2187,16 +2188,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "-s7VtdIV3L4",
-       0.855
+       "YUgzqbRqbwA",
+       0.854
       ],
       [
-       "YUgzqbRqbwA",
-       0.855
+       "-s7VtdIV3L4",
+       0.854
       ],
       [
        "RYQmG46ZBtM",
-       0.851
+       0.85
       ]
      ]
     }
@@ -2205,11 +2206,12 @@
   {
    "name": "ita, typed, seen",
    "answerable": 16,
+   "ranked_first": 14,
    "first": 14,
    "top3": 16,
    "refused_wrongly": 0,
    "unanswerable": 39,
-   "refused": 21,
+   "refused": 17,
    "not_read": 0,
    "rows": [
     {
@@ -2219,7 +2221,7 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.883
+       0.881
       ],
       [
        "ioB0JcapkYA",
@@ -2238,15 +2240,15 @@
      "results": [
       [
        "7nQNjO3NSXg",
-       0.932
+       0.93
       ],
       [
        "nAQi-k1pPYA",
-       0.921
+       0.922
       ],
       [
        "p2bQ1zNGo0A",
-       0.892
+       0.889
       ]
      ]
     },
@@ -2257,15 +2259,15 @@
      "results": [
       [
        "2N8uqag9kcI",
-       0.884
+       0.885
       ],
       [
        "UuOMnw4w3aU",
-       0.882
+       0.883
       ],
       [
        "01AoqUoiDgI",
-       0.861
+       0.862
       ]
      ]
     },
@@ -2276,11 +2278,11 @@
      "results": [
       [
        "cMYuiPjkaT0",
-       0.901
+       0.899
       ],
       [
        "ndhqb8KbY3k",
-       0.896
+       0.895
       ],
       [
        "f1Uh4vgHTno",
@@ -2295,15 +2297,15 @@
      "results": [
       [
        "bVfRAUYKusg",
-       0.894
+       0.895
       ],
       [
        "byptBf2ve78",
-       0.884
+       0.885
       ],
       [
        "iSjW_68up0w",
-       0.879
+       0.881
       ]
      ]
     },
@@ -2314,7 +2316,7 @@
      "results": [
       [
        "pjhkIb6FuBE",
-       0.903
+       0.899
       ],
       [
        "TxgNzyfxCzI",
@@ -2333,11 +2335,11 @@
      "results": [
       [
        "2N8uqag9kcI",
-       0.956
+       0.958
       ],
       [
        "tMZ5T5ILq1o",
-       0.884
+       0.886
       ],
       [
        "wOwlx__5HsM",
@@ -2356,7 +2358,7 @@
       ],
       [
        "hvq-NobNHOI",
-       0.852
+       0.853
       ],
       [
        "YM8T7p2Cwe0",
@@ -2374,11 +2376,11 @@
        0.839
       ],
       [
-       "ioB0JcapkYA",
-       0.83
+       "3Am0dTvWsTc",
+       0.828
       ],
       [
-       "3Am0dTvWsTc",
+       "ioB0JcapkYA",
        0.828
       ]
      ]
@@ -2390,15 +2392,15 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.881
+       0.882
       ],
       [
        "hvq-NobNHOI",
-       0.875
+       0.876
       ],
       [
        "lIY_WrGoLYc",
-       0.858
+       0.857
       ]
      ]
     },
@@ -2409,15 +2411,15 @@
      "results": [
       [
        "3Am0dTvWsTc",
-       0.879
+       0.88
       ],
       [
        "13D9CrREenc",
-       0.855
+       0.854
       ],
       [
        "UuOMnw4w3aU",
-       0.853
+       0.851
       ]
      ]
     },
@@ -2428,15 +2430,15 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.911
+       0.91
       ],
       [
        "YM8T7p2Cwe0",
-       0.844
+       0.843
       ],
       [
        "lcCWObnwMJI",
-       0.837
+       0.838
       ]
      ]
     },
@@ -2447,11 +2449,11 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.875
+       0.873
       ],
       [
        "13D9CrREenc",
-       0.843
+       0.844
       ],
       [
        "YM8T7p2Cwe0",
@@ -2466,15 +2468,15 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.91
+       0.907
       ],
       [
        "lIY_WrGoLYc",
-       0.86
+       0.858
       ],
       [
        "hvq-NobNHOI",
-       0.833
+       0.835
       ]
      ]
     },
@@ -2489,11 +2491,11 @@
       ],
       [
        "01AoqUoiDgI",
-       0.847
+       0.846
       ],
       [
-       "YRI30K2uwgc",
-       0.826
+       "YyS9mxUdG_U",
+       0.827
       ]
      ]
     },
@@ -2504,11 +2506,11 @@
      "results": [
       [
        "yU501EkNmTo",
-       0.922
+       0.921
       ],
       [
        "1goXXX6GIqg",
-       0.858
+       0.86
       ],
       [
        "UuOMnw4w3aU",
@@ -2527,11 +2529,11 @@
       ],
       [
        "lIY_WrGoLYc",
-       0.926
+       0.925
       ],
       [
        "1goXXX6GIqg",
-       0.872
+       0.873
       ]
      ]
     },
@@ -2550,7 +2552,7 @@
       ],
       [
        "1goXXX6GIqg",
-       0.857
+       0.854
       ]
      ]
     },
@@ -2561,7 +2563,7 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.873
+       0.872
       ],
       [
        "yU501EkNmTo",
@@ -2569,7 +2571,7 @@
       ],
       [
        "lcCWObnwMJI",
-       0.855
+       0.858
       ]
      ]
     },
@@ -2584,11 +2586,11 @@
       ],
       [
        "YM8T7p2Cwe0",
-       0.849
+       0.848
       ],
       [
        "yU501EkNmTo",
-       0.842
+       0.843
       ]
      ]
     },
@@ -2599,11 +2601,11 @@
      "results": [
       [
        "1goXXX6GIqg",
-       0.93
+       0.929
       ],
       [
        "yU501EkNmTo",
-       0.894
+       0.893
       ],
       [
        "7oGic9zIlhY",
@@ -2618,7 +2620,7 @@
      "results": [
       [
        "cgzB_KdqWgc",
-       0.889
+       0.89
       ],
       [
        "lcCWObnwMJI",
@@ -2636,16 +2638,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "01AoqUoiDgI",
-       0.856
-      ],
-      [
        "YRI30K2uwgc",
        0.856
       ],
       [
-       "PB7CPE6UkPE",
-       0.851
+       "01AoqUoiDgI",
+       0.855
+      ],
+      [
+       "wlSmZ-cTIFI",
+       0.85
       ]
      ]
     },
@@ -2659,12 +2661,12 @@
        0.901
       ],
       [
-       "lIY_WrGoLYc",
-       0.867
+       "PB7CPE6UkPE",
+       0.866
       ],
       [
-       "PB7CPE6UkPE",
-       0.865
+       "lIY_WrGoLYc",
+       0.866
       ]
      ]
     },
@@ -2675,15 +2677,15 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.879
+       0.877
       ],
       [
        "lcCWObnwMJI",
-       0.87
+       0.872
       ],
       [
        "1goXXX6GIqg",
-       0.866
+       0.865
       ]
      ]
     },
@@ -2693,31 +2695,31 @@
      "outcome": "no video answers it, shown",
      "results": [
       [
-       "lcCWObnwMJI",
-       0.873
+       "YM8T7p2Cwe0",
+       0.874
       ],
       [
-       "YM8T7p2Cwe0",
+       "lcCWObnwMJI",
        0.872
       ],
       [
        "oN5G-J_DVnM",
-       0.867
+       0.868
       ]
      ]
     },
     {
      "id": "ita28",
      "text": "Can I deduct my charitable contributions?",
-     "outcome": "no video answers it, refused",
+     "outcome": "no video answers it, shown",
      "results": [
+      [
+       "ioB0JcapkYA",
+       0.857
+      ],
       [
        "yU501EkNmTo",
        0.855
-      ],
-      [
-       "ioB0JcapkYA",
-       0.854
       ],
       [
        "m0jA-EfaA60",
@@ -2728,7 +2730,7 @@
     {
      "id": "ita29",
      "text": "Can I deduct my medical and dental expenses?",
-     "outcome": "no video answers it, refused",
+     "outcome": "no video answers it, shown",
      "results": [
       [
        "aKNX2yigVvo",
@@ -2751,15 +2753,15 @@
      "results": [
       [
        "yU501EkNmTo",
-       0.88
+       0.881
       ],
       [
        "cgzB_KdqWgc",
-       0.855
+       0.856
       ],
       [
        "QF4TY7JVfbM",
-       0.855
+       0.854
       ]
      ]
     },
@@ -2770,34 +2772,34 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.93
+       0.929
       ],
       [
        "cgzB_KdqWgc",
-       0.886
+       0.883
       ],
       [
        "yU501EkNmTo",
-       0.862
+       0.863
       ]
      ]
     },
     {
      "id": "ita32",
      "text": "Can I deduct my moving expenses?",
-     "outcome": "no video answers it, refused",
+     "outcome": "no video answers it, shown",
      "results": [
       [
        "QF4TY7JVfbM",
-       0.858
+       0.859
       ],
       [
        "3eGvT-BvvFA",
-       0.856
+       0.854
       ],
       [
        "cgzB_KdqWgc",
-       0.854
+       0.853
       ]
      ]
     },
@@ -2812,7 +2814,7 @@
       ],
       [
        "cgzB_KdqWgc",
-       0.871
+       0.874
       ],
       [
        "QF4TY7JVfbM",
@@ -2831,7 +2833,7 @@
       ],
       [
        "cgzB_KdqWgc",
-       0.86
+       0.862
       ],
       [
        "wlSmZ-cTIFI",
@@ -2845,11 +2847,11 @@
      "outcome": "no video answers it, shown",
      "results": [
       [
-       "3eGvT-BvvFA",
-       0.867
+       "wlSmZ-cTIFI",
+       0.868
       ],
       [
-       "wlSmZ-cTIFI",
+       "3eGvT-BvvFA",
        0.866
       ],
       [
@@ -2865,7 +2867,7 @@
      "results": [
       [
        "hJagjLycxoI",
-       0.853
+       0.854
       ],
       [
        "TxgNzyfxCzI",
@@ -2873,7 +2875,7 @@
       ],
       [
        "aKNX2yigVvo",
-       0.85
+       0.849
       ]
      ]
     },
@@ -2887,12 +2889,12 @@
        0.923
       ],
       [
-       "aKNX2yigVvo",
-       0.857
+       "hJagjLycxoI",
+       0.858
       ],
       [
-       "hJagjLycxoI",
-       0.857
+       "aKNX2yigVvo",
+       0.856
       ]
      ]
     },
@@ -2907,7 +2909,7 @@
       ],
       [
        "pjhkIb6FuBE",
-       0.87
+       0.869
       ],
       [
        "hJagjLycxoI",
@@ -2930,7 +2932,7 @@
       ],
       [
        "hJagjLycxoI",
-       0.838
+       0.84
       ]
      ]
     },
@@ -2941,11 +2943,11 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.905
+       0.907
       ],
       [
        "hJagjLycxoI",
-       0.865
+       0.866
       ],
       [
        "TxgNzyfxCzI",
@@ -2960,15 +2962,15 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.838
+       0.836
       ],
       [
        "AI-8QWh5WfM",
-       0.828
+       0.829
       ],
       [
        "byptBf2ve78",
-       0.824
+       0.826
       ]
      ]
     },
@@ -2979,7 +2981,7 @@
      "results": [
       [
        "hJagjLycxoI",
-       0.862
+       0.861
       ],
       [
        "aKNX2yigVvo",
@@ -2998,7 +3000,7 @@
      "results": [
       [
        "hVb-nlii6ho",
-       0.894
+       0.893
       ],
       [
        "aKNX2yigVvo",
@@ -3006,7 +3008,7 @@
       ],
       [
        "M1ifBCyBUCg",
-       0.876
+       0.877
       ]
      ]
     },
@@ -3021,11 +3023,11 @@
       ],
       [
        "ve4zhoij3S8",
-       0.843
+       0.842
       ],
       [
        "3Am0dTvWsTc",
-       0.841
+       0.839
       ]
      ]
     },
@@ -3036,15 +3038,15 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.855
+       0.856
       ],
       [
        "yLjisqkknHA",
-       0.843
+       0.844
       ],
       [
        "lIY_WrGoLYc",
-       0.839
+       0.837
       ]
      ]
     },
@@ -3055,15 +3057,15 @@
      "results": [
       [
        "7oGic9zIlhY",
-       0.879
+       0.878
       ],
       [
        "1goXXX6GIqg",
-       0.856
+       0.857
       ],
       [
        "lIY_WrGoLYc",
-       0.849
+       0.848
       ]
      ]
     },
@@ -3078,11 +3080,11 @@
       ],
       [
        "1goXXX6GIqg",
-       0.86
+       0.859
       ],
       [
        "lIY_WrGoLYc",
-       0.855
+       0.854
       ]
      ]
     },
@@ -3092,35 +3094,35 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "zAUWcZqY8sg",
-       0.859
+       "hLImhh11q8E",
+       0.858
       ],
       [
        "YyS9mxUdG_U",
        0.858
       ],
       [
-       "m0jA-EfaA60",
-       0.853
+       "zAUWcZqY8sg",
+       0.857
       ]
      ]
     },
     {
      "id": "ita49",
      "text": "As a U.S. citizen or resident alien married to a nonresident alien, what's my filing status?",
-     "outcome": "no video answers it, refused",
+     "outcome": "no video answers it, shown",
      "results": [
       [
        "2N8uqag9kcI",
-       0.873
+       0.875
       ],
       [
        "wOwlx__5HsM",
-       0.869
+       0.871
       ],
       [
        "tMZ5T5ILq1o",
-       0.834
+       0.823
       ]
      ]
     },
@@ -3131,15 +3133,15 @@
      "results": [
       [
        "UuOMnw4w3aU",
-       0.867
-      ],
-      [
-       "PB7CPE6UkPE",
-       0.853
+       0.865
       ],
       [
        "P3uqyCO0P_8",
-       0.852
+       0.855
+      ],
+      [
+       "PB7CPE6UkPE",
+       0.854
       ]
      ]
     },
@@ -3150,15 +3152,15 @@
      "results": [
       [
        "aBReSfGiJq8",
-       0.802
+       0.801
       ],
       [
        "pjhkIb6FuBE",
-       0.797
+       0.796
       ],
       [
        "ndhqb8KbY3k",
-       0.79
+       0.791
       ]
      ]
     },
@@ -3173,11 +3175,11 @@
       ],
       [
        "i6JWKxnoWR8",
-       0.88
+       0.881
       ],
       [
        "LnWdvyujiUs",
-       0.87
+       0.871
       ]
      ]
     },
@@ -3188,15 +3190,15 @@
      "results": [
       [
        "7nQNjO3NSXg",
-       0.829
+       0.83
       ],
       [
        "QF4TY7JVfbM",
-       0.815
+       0.816
       ],
       [
        "cgzB_KdqWgc",
-       0.813
+       0.812
       ]
      ]
     },
@@ -3206,16 +3208,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "3eGvT-BvvFA",
+       "lcCWObnwMJI",
        0.853
       ],
       [
-       "lcCWObnwMJI",
+       "3eGvT-BvvFA",
        0.851
       ],
       [
        "yU501EkNmTo",
-       0.835
+       0.834
       ]
      ]
     },
@@ -3245,15 +3247,15 @@
      "results": [
       [
        "oN5G-J_DVnM",
-       0.866
+       0.865
       ],
       [
        "yLjisqkknHA",
-       0.86
+       0.861
       ],
       [
        "lcCWObnwMJI",
-       0.857
+       0.86
       ]
      ]
     }
@@ -3262,11 +3264,12 @@
   {
    "name": "ita, signed, no hint",
    "answerable": 16,
-   "first": 12,
-   "top3": 15,
+   "ranked_first": 12,
+   "first": 11,
+   "top3": 13,
    "refused_wrongly": 3,
    "unanswerable": 39,
-   "refused": 20,
+   "refused": 18,
    "not_read": 0,
    "rows": [
     {
@@ -3275,15 +3278,15 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "UuOMnw4w3aU",
-       0.835
-      ],
-      [
        "ioB0JcapkYA",
-       0.835
+       0.836
       ],
       [
-       "lcCWObnwMJI",
+       "UuOMnw4w3aU",
+       0.832
+      ],
+      [
+       "oN5G-J_DVnM",
        0.828
       ]
      ]
@@ -3298,12 +3301,12 @@
        0.802
       ],
       [
-       "byptBf2ve78",
+       "zAUWcZqY8sg",
        0.797
       ],
       [
-       "zAUWcZqY8sg",
-       0.796
+       "byptBf2ve78",
+       0.795
       ]
      ]
     },
@@ -3314,11 +3317,11 @@
      "results": [
       [
        "UuOMnw4w3aU",
-       0.925
+       0.926
       ],
       [
        "byptBf2ve78",
-       0.903
+       0.905
       ],
       [
        "SipLW4fO0Ro",
@@ -3333,11 +3336,11 @@
      "results": [
       [
        "cMYuiPjkaT0",
-       0.912
+       0.911
       ],
       [
        "ndhqb8KbY3k",
-       0.909
+       0.908
       ],
       [
        "f1Uh4vgHTno",
@@ -3351,16 +3354,16 @@
      "outcome": "no video answers it, shown",
      "results": [
       [
-       "LnWdvyujiUs",
-       0.879
-      ],
-      [
        "byptBf2ve78",
-       0.879
+       0.88
       ],
       [
-       "UuOMnw4w3aU",
-       0.874
+       "LnWdvyujiUs",
+       0.88
+      ],
+      [
+       "m0jA-EfaA60",
+       0.875
       ]
      ]
     },
@@ -3371,7 +3374,7 @@
      "results": [
       [
        "pjhkIb6FuBE",
-       0.903
+       0.9
       ],
       [
        "TxgNzyfxCzI",
@@ -3394,11 +3397,11 @@
       ],
       [
        "xC_8qnRrUxg",
-       0.834
+       0.831
       ],
       [
        "Fjmp3Fs9UJA",
-       0.81
+       0.808
       ]
      ]
     },
@@ -3412,12 +3415,12 @@
        0.861
       ],
       [
-       "YM8T7p2Cwe0",
+       "3Am0dTvWsTc",
        0.85
       ],
       [
-       "3Am0dTvWsTc",
-       0.85
+       "hvq-NobNHOI",
+       0.849
       ]
      ]
     },
@@ -3428,15 +3431,15 @@
      "results": [
       [
        "oN5G-J_DVnM",
-       0.842
+       0.84
       ],
       [
        "c7wESjXziUw",
-       0.825
+       0.826
       ],
       [
-       "yLjisqkknHA",
-       0.824
+       "p2bQ1zNGo0A",
+       0.825
       ]
      ]
     },
@@ -3447,15 +3450,15 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.892
+       0.893
       ],
       [
        "hvq-NobNHOI",
-       0.884
+       0.883
       ],
       [
        "lIY_WrGoLYc",
-       0.877
+       0.876
       ]
      ]
     },
@@ -3466,11 +3469,11 @@
      "results": [
       [
        "3Am0dTvWsTc",
-       0.866
+       0.867
       ],
       [
        "UuOMnw4w3aU",
-       0.859
+       0.858
       ],
       [
        "YM8T7p2Cwe0",
@@ -3492,7 +3495,7 @@
        0.86
       ],
       [
-       "lcCWObnwMJI",
+       "LnWdvyujiUs",
        0.855
       ]
      ]
@@ -3504,7 +3507,7 @@
      "results": [
       [
        "3Am0dTvWsTc",
-       0.846
+       0.847
       ],
       [
        "13D9CrREenc",
@@ -3512,7 +3515,7 @@
       ],
       [
        "lIY_WrGoLYc",
-       0.837
+       0.836
       ]
      ]
     },
@@ -3523,15 +3526,15 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.876
+       0.875
       ],
       [
        "3Am0dTvWsTc",
-       0.841
+       0.84
       ],
       [
-       "lIY_WrGoLYc",
-       0.831
+       "PB7CPE6UkPE",
+       0.829
       ]
      ]
     },
@@ -3542,15 +3545,15 @@
      "results": [
       [
        "01AoqUoiDgI",
-       0.833
-      ],
-      [
-       "lIY_WrGoLYc",
        0.832
       ],
       [
+       "lIY_WrGoLYc",
+       0.831
+      ],
+      [
        "ve4zhoij3S8",
-       0.823
+       0.825
       ]
      ]
     },
@@ -3561,15 +3564,15 @@
      "results": [
       [
        "yU501EkNmTo",
-       0.925
+       0.923
       ],
       [
        "1goXXX6GIqg",
-       0.859
+       0.86
       ],
       [
        "UuOMnw4w3aU",
-       0.846
+       0.847
       ]
      ]
     },
@@ -3584,11 +3587,11 @@
       ],
       [
        "lIY_WrGoLYc",
-       0.91
+       0.909
       ],
       [
        "YM8T7p2Cwe0",
-       0.873
+       0.871
       ]
      ]
     },
@@ -3603,11 +3606,11 @@
       ],
       [
        "yU501EkNmTo",
-       0.851
+       0.85
       ],
       [
        "01AoqUoiDgI",
-       0.849
+       0.85
       ]
      ]
     },
@@ -3622,11 +3625,11 @@
       ],
       [
        "1goXXX6GIqg",
-       0.846
+       0.849
       ],
       [
        "c7wESjXziUw",
-       0.844
+       0.846
       ]
      ]
     },
@@ -3637,14 +3640,14 @@
      "results": [
       [
        "ndhqb8KbY3k",
-       0.864
-      ],
-      [
-       "byptBf2ve78",
-       0.861
+       0.867
       ],
       [
        "LnWdvyujiUs",
+       0.861
+      ],
+      [
+       "byptBf2ve78",
        0.86
       ]
      ]
@@ -3660,11 +3663,11 @@
       ],
       [
        "7oGic9zIlhY",
-       0.855
+       0.854
       ],
       [
        "yU501EkNmTo",
-       0.817
+       0.816
       ]
      ]
     },
@@ -3675,7 +3678,7 @@
      "results": [
       [
        "cgzB_KdqWgc",
-       0.874
+       0.872
       ],
       [
        "3eGvT-BvvFA",
@@ -3683,7 +3686,7 @@
       ],
       [
        "lIY_WrGoLYc",
-       0.857
+       0.855
       ]
      ]
     },
@@ -3694,7 +3697,7 @@
      "results": [
       [
        "YRI30K2uwgc",
-       0.868
+       0.869
       ],
       [
        "PB7CPE6UkPE",
@@ -3721,7 +3724,7 @@
       ],
       [
        "3eGvT-BvvFA",
-       0.872
+       0.873
       ]
      ]
     },
@@ -3732,15 +3735,15 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.879
+       0.877
       ],
       [
        "lcCWObnwMJI",
-       0.87
+       0.872
       ],
       [
        "1goXXX6GIqg",
-       0.866
+       0.865
       ]
      ]
     },
@@ -3755,10 +3758,10 @@
       ],
       [
        "YM8T7p2Cwe0",
-       0.88
+       0.881
       ],
       [
-       "lIY_WrGoLYc",
+       "oN5G-J_DVnM",
        0.876
       ]
      ]
@@ -3774,11 +3777,11 @@
       ],
       [
        "lIY_WrGoLYc",
-       0.858
+       0.856
       ],
       [
-       "yU501EkNmTo",
-       0.852
+       "ioB0JcapkYA",
+       0.854
       ]
      ]
     },
@@ -3812,11 +3815,11 @@
       ],
       [
        "cgzB_KdqWgc",
-       0.869
+       0.867
       ],
       [
        "1goXXX6GIqg",
-       0.857
+       0.856
       ]
      ]
     },
@@ -3827,34 +3830,34 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.939
+       0.938
       ],
       [
        "cgzB_KdqWgc",
-       0.891
+       0.889
       ],
       [
        "yU501EkNmTo",
-       0.859
+       0.86
       ]
      ]
     },
     {
      "id": "ita32",
      "text": "Can I deduct my moving expenses?",
-     "outcome": "no video answers it, refused",
+     "outcome": "no video answers it, shown",
      "results": [
       [
        "QF4TY7JVfbM",
-       0.858
+       0.859
       ],
       [
        "3eGvT-BvvFA",
-       0.856
+       0.854
       ],
       [
        "cgzB_KdqWgc",
-       0.854
+       0.853
       ]
      ]
     },
@@ -3869,7 +3872,7 @@
       ],
       [
        "cgzB_KdqWgc",
-       0.871
+       0.873
       ],
       [
        "QF4TY7JVfbM",
@@ -3880,19 +3883,19 @@
     {
      "id": "ita34",
      "text": "Can I actually check on student loan interest?",
-     "outcome": "no video answers it, refused",
+     "outcome": "no video answers it, shown",
      "results": [
       [
        "QF4TY7JVfbM",
-       0.853
-      ],
-      [
-       "AI-8QWh5WfM",
-       0.825
+       0.855
       ],
       [
        "f1Uh4vgHTno",
-       0.824
+       0.826
+      ],
+      [
+       "AI-8QWh5WfM",
+       0.823
       ]
      ]
     },
@@ -3903,15 +3906,15 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.868
+       0.87
       ],
       [
        "oN5G-J_DVnM",
-       0.861
+       0.858
       ],
       [
-       "3eGvT-BvvFA",
-       0.848
+       "1goXXX6GIqg",
+       0.847
       ]
      ]
     },
@@ -3922,7 +3925,7 @@
      "results": [
       [
        "pjhkIb6FuBE",
-       0.847
+       0.846
       ],
       [
        "M1ifBCyBUCg",
@@ -3941,15 +3944,15 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.916
+       0.915
       ],
       [
        "aKNX2yigVvo",
-       0.868
+       0.87
       ],
       [
        "pjhkIb6FuBE",
-       0.865
+       0.862
       ]
      ]
     },
@@ -3964,11 +3967,11 @@
       ],
       [
        "pjhkIb6FuBE",
-       0.864
+       0.863
       ],
       [
        "hJagjLycxoI",
-       0.863
+       0.861
       ]
      ]
     },
@@ -3987,7 +3990,7 @@
       ],
       [
        "hJagjLycxoI",
-       0.838
+       0.84
       ]
      ]
     },
@@ -3998,15 +4001,15 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.848
+       0.85
       ],
       [
        "pjhkIb6FuBE",
-       0.833
+       0.832
       ],
       [
        "7oGic9zIlhY",
-       0.822
+       0.821
       ]
      ]
     },
@@ -4017,15 +4020,15 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.838
+       0.836
       ],
       [
        "AI-8QWh5WfM",
-       0.828
+       0.829
       ],
       [
        "byptBf2ve78",
-       0.824
+       0.826
       ]
      ]
     },
@@ -4044,7 +4047,7 @@
       ],
       [
        "hJagjLycxoI",
-       0.861
+       0.86
       ]
      ]
     },
@@ -4055,11 +4058,11 @@
      "results": [
       [
        "hVb-nlii6ho",
-       0.871
+       0.873
       ],
       [
        "aKNX2yigVvo",
-       0.859
+       0.861
       ],
       [
        "M1ifBCyBUCg",
@@ -4082,7 +4085,7 @@
       ],
       [
        "aKNX2yigVvo",
-       0.846
+       0.843
       ]
      ]
     },
@@ -4093,7 +4096,7 @@
      "results": [
       [
        "cgzB_KdqWgc",
-       0.85
+       0.853
       ],
       [
        "2N8uqag9kcI",
@@ -4101,7 +4104,7 @@
       ],
       [
        "1goXXX6GIqg",
-       0.83
+       0.832
       ]
      ]
     },
@@ -4112,15 +4115,15 @@
      "results": [
       [
        "1goXXX6GIqg",
-       0.838
+       0.839
       ],
       [
        "lcCWObnwMJI",
-       0.824
+       0.826
       ],
       [
        "hJagjLycxoI",
-       0.823
+       0.824
       ]
      ]
     },
@@ -4131,11 +4134,11 @@
      "results": [
       [
        "yU501EkNmTo",
-       0.91
+       0.909
       ],
       [
        "1goXXX6GIqg",
-       0.864
+       0.863
       ],
       [
        "lIY_WrGoLYc",
@@ -4149,16 +4152,16 @@
      "outcome": "no video answers it, shown",
      "results": [
       [
+       "hLImhh11q8E",
+       0.888
+      ],
+      [
        "c7wESjXziUw",
        0.888
       ],
       [
        "GdC19D_Jzb0",
        0.873
-      ],
-      [
-       "YyS9mxUdG_U",
-       0.871
       ]
      ]
     },
@@ -4173,7 +4176,7 @@
       ],
       [
        "wOwlx__5HsM",
-       0.837
+       0.838
       ],
       [
        "GdC19D_Jzb0",
@@ -4187,15 +4190,15 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "lIY_WrGoLYc",
-       0.853
-      ],
-      [
        "YyS9mxUdG_U",
-       0.851
+       0.852
       ],
       [
-       "hvq-NobNHOI",
+       "lIY_WrGoLYc",
+       0.852
+      ],
+      [
+       "P3uqyCO0P_8",
        0.85
       ]
      ]
@@ -4207,11 +4210,11 @@
      "results": [
       [
        "aBReSfGiJq8",
-       0.831
+       0.83
       ],
       [
        "ndhqb8KbY3k",
-       0.814
+       0.815
       ],
       [
        "PB7CPE6UkPE",
@@ -4226,15 +4229,15 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.934
+       0.933
       ],
       [
        "ndhqb8KbY3k",
-       0.89
+       0.893
       ],
       [
-       "i6JWKxnoWR8",
-       0.89
+       "LnWdvyujiUs",
+       0.892
       ]
      ]
     },
@@ -4249,11 +4252,11 @@
       ],
       [
        "aBReSfGiJq8",
-       0.818
+       0.82
       ],
       [
        "xC_8qnRrUxg",
-       0.816
+       0.817
       ]
      ]
     },
@@ -4264,15 +4267,15 @@
      "results": [
       [
        "3eGvT-BvvFA",
-       0.886
+       0.885
       ],
       [
        "lcCWObnwMJI",
-       0.87
+       0.871
       ],
       [
-       "LnWdvyujiUs",
-       0.869
+       "ndhqb8KbY3k",
+       0.87
       ]
      ]
     },
@@ -4282,11 +4285,11 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "wOwlx__5HsM",
+       "2N8uqag9kcI",
        0.837
       ],
       [
-       "2N8uqag9kcI",
+       "wOwlx__5HsM",
        0.837
       ],
       [
@@ -4302,14 +4305,14 @@
      "results": [
       [
        "oN5G-J_DVnM",
-       0.9
+       0.898
       ],
       [
        "yLjisqkknHA",
-       0.891
+       0.892
       ],
       [
-       "UuOMnw4w3aU",
+       "lcCWObnwMJI",
        0.878
       ]
      ]
@@ -4319,11 +4322,12 @@
   {
    "name": "ita, signed, with hint",
    "answerable": 16,
-   "first": 13,
-   "top3": 15,
+   "ranked_first": 12,
+   "first": 11,
+   "top3": 13,
    "refused_wrongly": 3,
    "unanswerable": 39,
-   "refused": 17,
+   "refused": 16,
    "not_read": 0,
    "rows": [
     {
@@ -4333,15 +4337,15 @@
      "results": [
       [
        "13D9CrREenc",
-       0.833
-      ],
-      [
-       "UuOMnw4w3aU",
-       0.832
+       0.834
       ],
       [
        "ioB0JcapkYA",
-       0.831
+       0.832
+      ],
+      [
+       "UuOMnw4w3aU",
+       0.829
       ]
      ]
     },
@@ -4355,12 +4359,12 @@
        0.802
       ],
       [
-       "byptBf2ve78",
+       "zAUWcZqY8sg",
        0.797
       ],
       [
-       "zAUWcZqY8sg",
-       0.796
+       "byptBf2ve78",
+       0.795
       ]
      ]
     },
@@ -4371,11 +4375,11 @@
      "results": [
       [
        "UuOMnw4w3aU",
-       0.925
+       0.926
       ],
       [
        "byptBf2ve78",
-       0.903
+       0.905
       ],
       [
        "SipLW4fO0Ro",
@@ -4390,11 +4394,11 @@
      "results": [
       [
        "cMYuiPjkaT0",
-       0.912
+       0.911
       ],
       [
        "ndhqb8KbY3k",
-       0.909
+       0.908
       ],
       [
        "f1Uh4vgHTno",
@@ -4408,16 +4412,16 @@
      "outcome": "no video answers it, shown",
      "results": [
       [
-       "LnWdvyujiUs",
-       0.879
-      ],
-      [
        "byptBf2ve78",
-       0.879
+       0.88
       ],
       [
-       "UuOMnw4w3aU",
-       0.874
+       "LnWdvyujiUs",
+       0.88
+      ],
+      [
+       "m0jA-EfaA60",
+       0.875
       ]
      ]
     },
@@ -4428,7 +4432,7 @@
      "results": [
       [
        "pjhkIb6FuBE",
-       0.903
+       0.9
       ],
       [
        "TxgNzyfxCzI",
@@ -4451,11 +4455,11 @@
       ],
       [
        "xC_8qnRrUxg",
-       0.834
+       0.831
       ],
       [
        "Fjmp3Fs9UJA",
-       0.81
+       0.808
       ]
      ]
     },
@@ -4470,11 +4474,11 @@
       ],
       [
        "hvq-NobNHOI",
-       0.865
+       0.866
       ],
       [
        "YM8T7p2Cwe0",
-       0.861
+       0.86
       ]
      ]
     },
@@ -4485,15 +4489,15 @@
      "results": [
       [
        "oN5G-J_DVnM",
-       0.842
+       0.84
       ],
       [
        "c7wESjXziUw",
-       0.825
+       0.826
       ],
       [
-       "yLjisqkknHA",
-       0.824
+       "p2bQ1zNGo0A",
+       0.825
       ]
      ]
     },
@@ -4504,15 +4508,15 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.892
+       0.893
       ],
       [
        "hvq-NobNHOI",
-       0.884
+       0.883
       ],
       [
        "lIY_WrGoLYc",
-       0.877
+       0.876
       ]
      ]
     },
@@ -4523,11 +4527,11 @@
      "results": [
       [
        "3Am0dTvWsTc",
-       0.866
+       0.867
       ],
       [
        "UuOMnw4w3aU",
-       0.859
+       0.858
       ],
       [
        "YM8T7p2Cwe0",
@@ -4549,7 +4553,7 @@
        0.86
       ],
       [
-       "lcCWObnwMJI",
+       "LnWdvyujiUs",
        0.855
       ]
      ]
@@ -4557,19 +4561,19 @@
     {
      "id": "ita14",
      "text": "It's from my traditional SEP IRA.",
-     "outcome": "right first, refused",
+     "outcome": "right in three, refused",
      "results": [
       [
-       "lIY_WrGoLYc",
-       0.848
+       "3Am0dTvWsTc",
+       0.847
       ],
       [
-       "3Am0dTvWsTc",
-       0.846
+       "lIY_WrGoLYc",
+       0.847
       ],
       [
        "13D9CrREenc",
-       0.842
+       0.843
       ]
      ]
     },
@@ -4583,12 +4587,12 @@
        0.879
       ],
       [
-       "3Am0dTvWsTc",
-       0.839
+       "YRI30K2uwgc",
+       0.838
       ],
       [
-       "YRI30K2uwgc",
-       0.839
+       "PB7CPE6UkPE",
+       0.837
       ]
      ]
     },
@@ -4599,15 +4603,15 @@
      "results": [
       [
        "01AoqUoiDgI",
-       0.833
-      ],
-      [
-       "lIY_WrGoLYc",
        0.832
       ],
       [
+       "lIY_WrGoLYc",
+       0.831
+      ],
+      [
        "ve4zhoij3S8",
-       0.823
+       0.825
       ]
      ]
     },
@@ -4618,15 +4622,15 @@
      "results": [
       [
        "yU501EkNmTo",
-       0.925
+       0.923
       ],
       [
        "1goXXX6GIqg",
-       0.859
+       0.86
       ],
       [
        "UuOMnw4w3aU",
-       0.846
+       0.847
       ]
      ]
     },
@@ -4641,11 +4645,11 @@
       ],
       [
        "lIY_WrGoLYc",
-       0.91
+       0.909
       ],
       [
        "YM8T7p2Cwe0",
-       0.873
+       0.871
       ]
      ]
     },
@@ -4656,7 +4660,7 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.907
+       0.906
       ],
       [
        "01AoqUoiDgI",
@@ -4664,7 +4668,7 @@
       ],
       [
        "1goXXX6GIqg",
-       0.862
+       0.861
       ]
      ]
     },
@@ -4675,11 +4679,11 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.878
+       0.88
       ],
       [
        "3eGvT-BvvFA",
-       0.876
+       0.874
       ],
       [
        "1goXXX6GIqg",
@@ -4694,14 +4698,14 @@
      "results": [
       [
        "ndhqb8KbY3k",
-       0.864
-      ],
-      [
-       "byptBf2ve78",
-       0.861
+       0.867
       ],
       [
        "LnWdvyujiUs",
+       0.861
+      ],
+      [
+       "byptBf2ve78",
        0.86
       ]
      ]
@@ -4717,11 +4721,11 @@
       ],
       [
        "7oGic9zIlhY",
-       0.855
+       0.854
       ],
       [
        "yU501EkNmTo",
-       0.817
+       0.816
       ]
      ]
     },
@@ -4732,15 +4736,15 @@
      "results": [
       [
        "cgzB_KdqWgc",
-       0.889
+       0.888
       ],
       [
        "lcCWObnwMJI",
-       0.865
+       0.864
       ],
       [
        "oN5G-J_DVnM",
-       0.863
+       0.864
       ]
      ]
     },
@@ -4751,14 +4755,14 @@
      "results": [
       [
        "01AoqUoiDgI",
-       0.858
-      ],
-      [
-       "wlSmZ-cTIFI",
-       0.849
+       0.857
       ],
       [
        "YRI30K2uwgc",
+       0.849
+      ],
+      [
+       "wlSmZ-cTIFI",
        0.848
       ]
      ]
@@ -4770,11 +4774,11 @@
      "results": [
       [
        "oN5G-J_DVnM",
-       0.876
+       0.877
       ],
       [
        "3eGvT-BvvFA",
-       0.87
+       0.871
       ],
       [
        "lcCWObnwMJI",
@@ -4789,15 +4793,15 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.879
+       0.877
       ],
       [
        "lcCWObnwMJI",
-       0.87
+       0.872
       ],
       [
        "1goXXX6GIqg",
-       0.866
+       0.865
       ]
      ]
     },
@@ -4808,15 +4812,15 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.883
-      ],
-      [
-       "lIY_WrGoLYc",
-       0.877
+       0.884
       ],
       [
        "UuOMnw4w3aU",
        0.877
+      ],
+      [
+       "lIY_WrGoLYc",
+       0.876
       ]
      ]
     },
@@ -4831,11 +4835,11 @@
       ],
       [
        "lIY_WrGoLYc",
-       0.858
+       0.856
       ],
       [
-       "yU501EkNmTo",
-       0.852
+       "ioB0JcapkYA",
+       0.854
       ]
      ]
     },
@@ -4868,11 +4872,11 @@
        0.867
       ],
       [
-       "ioB0JcapkYA",
-       0.856
+       "cgzB_KdqWgc",
+       0.853
       ],
       [
-       "cgzB_KdqWgc",
+       "ioB0JcapkYA",
        0.852
       ]
      ]
@@ -4884,34 +4888,34 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.939
+       0.938
       ],
       [
        "cgzB_KdqWgc",
-       0.891
+       0.889
       ],
       [
        "yU501EkNmTo",
-       0.859
+       0.86
       ]
      ]
     },
     {
      "id": "ita32",
      "text": "Can I deduct my moving expenses?",
-     "outcome": "no video answers it, refused",
+     "outcome": "no video answers it, shown",
      "results": [
       [
        "QF4TY7JVfbM",
-       0.858
+       0.859
       ],
       [
        "3eGvT-BvvFA",
-       0.856
+       0.854
       ],
       [
        "cgzB_KdqWgc",
-       0.854
+       0.853
       ]
      ]
     },
@@ -4926,7 +4930,7 @@
       ],
       [
        "cgzB_KdqWgc",
-       0.873
+       0.876
       ],
       [
        "QF4TY7JVfbM",
@@ -4941,15 +4945,15 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.856
+       0.857
       ],
       [
        "f1Uh4vgHTno",
-       0.83
+       0.832
       ],
       [
        "AI-8QWh5WfM",
-       0.829
+       0.826
       ]
      ]
     },
@@ -4960,11 +4964,11 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.884
+       0.885
       ],
       [
        "oN5G-J_DVnM",
-       0.869
+       0.866
       ],
       [
        "1goXXX6GIqg",
@@ -4987,7 +4991,7 @@
       ],
       [
        "Fjmp3Fs9UJA",
-       0.839
+       0.838
       ]
      ]
     },
@@ -4998,15 +5002,15 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.916
+       0.915
       ],
       [
        "aKNX2yigVvo",
-       0.868
+       0.87
       ],
       [
        "pjhkIb6FuBE",
-       0.865
+       0.862
       ]
      ]
     },
@@ -5021,11 +5025,11 @@
       ],
       [
        "pjhkIb6FuBE",
-       0.864
+       0.863
       ],
       [
        "hJagjLycxoI",
-       0.863
+       0.861
       ]
      ]
     },
@@ -5036,7 +5040,7 @@
      "results": [
       [
        "aKNX2yigVvo",
-       0.871
+       0.872
       ],
       [
        "TxgNzyfxCzI",
@@ -5044,7 +5048,7 @@
       ],
       [
        "YRI30K2uwgc",
-       0.858
+       0.857
       ]
      ]
     },
@@ -5055,15 +5059,15 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.848
+       0.85
       ],
       [
        "pjhkIb6FuBE",
-       0.833
+       0.832
       ],
       [
        "7oGic9zIlhY",
-       0.822
+       0.821
       ]
      ]
     },
@@ -5074,15 +5078,15 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.838
+       0.836
       ],
       [
        "AI-8QWh5WfM",
-       0.828
+       0.829
       ],
       [
        "byptBf2ve78",
-       0.824
+       0.826
       ]
      ]
     },
@@ -5101,7 +5105,7 @@
       ],
       [
        "hJagjLycxoI",
-       0.861
+       0.86
       ]
      ]
     },
@@ -5112,15 +5116,15 @@
      "results": [
       [
        "hVb-nlii6ho",
-       0.861
+       0.862
       ],
       [
        "aKNX2yigVvo",
-       0.856
+       0.858
       ],
       [
        "M1ifBCyBUCg",
-       0.85
+       0.851
       ]
      ]
     },
@@ -5139,7 +5143,7 @@
       ],
       [
        "aKNX2yigVvo",
-       0.846
+       0.843
       ]
      ]
     },
@@ -5150,15 +5154,15 @@
      "results": [
       [
        "cgzB_KdqWgc",
-       0.854
+       0.857
       ],
       [
        "2N8uqag9kcI",
-       0.846
+       0.845
       ],
       [
        "1goXXX6GIqg",
-       0.832
+       0.834
       ]
      ]
     },
@@ -5169,15 +5173,15 @@
      "results": [
       [
        "1goXXX6GIqg",
-       0.838
+       0.839
       ],
       [
        "lcCWObnwMJI",
-       0.824
+       0.826
       ],
       [
        "hJagjLycxoI",
-       0.823
+       0.824
       ]
      ]
     },
@@ -5188,11 +5192,11 @@
      "results": [
       [
        "yU501EkNmTo",
-       0.91
+       0.909
       ],
       [
        "1goXXX6GIqg",
-       0.864
+       0.863
       ],
       [
        "lIY_WrGoLYc",
@@ -5206,16 +5210,16 @@
      "outcome": "no video answers it, shown",
      "results": [
       [
+       "hLImhh11q8E",
+       0.888
+      ],
+      [
        "c7wESjXziUw",
        0.888
       ],
       [
        "GdC19D_Jzb0",
        0.873
-      ],
-      [
-       "YyS9mxUdG_U",
-       0.871
       ]
      ]
     },
@@ -5234,7 +5238,7 @@
       ],
       [
        "hvq-NobNHOI",
-       0.818
+       0.816
       ]
      ]
     },
@@ -5245,15 +5249,15 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.862
+       0.861
       ],
       [
        "1goXXX6GIqg",
-       0.849
+       0.85
       ],
       [
-       "hvq-NobNHOI",
-       0.846
+       "YyS9mxUdG_U",
+       0.845
       ]
      ]
     },
@@ -5264,7 +5268,7 @@
      "results": [
       [
        "aBReSfGiJq8",
-       0.83
+       0.828
       ],
       [
        "PB7CPE6UkPE",
@@ -5272,7 +5276,7 @@
       ],
       [
        "ndhqb8KbY3k",
-       0.814
+       0.816
       ]
      ]
     },
@@ -5283,15 +5287,15 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.934
+       0.933
       ],
       [
        "ndhqb8KbY3k",
-       0.89
+       0.893
       ],
       [
-       "i6JWKxnoWR8",
-       0.89
+       "LnWdvyujiUs",
+       0.892
       ]
      ]
     },
@@ -5302,15 +5306,15 @@
      "results": [
       [
        "Fjmp3Fs9UJA",
-       0.835
+       0.836
       ],
       [
        "iSjW_68up0w",
-       0.828
+       0.83
       ],
       [
        "RKujnzb39Rs",
-       0.823
+       0.822
       ]
      ]
     },
@@ -5321,15 +5325,15 @@
      "results": [
       [
        "3eGvT-BvvFA",
-       0.886
+       0.885
       ],
       [
        "lcCWObnwMJI",
-       0.87
+       0.871
       ],
       [
-       "LnWdvyujiUs",
-       0.869
+       "ndhqb8KbY3k",
+       0.87
       ]
      ]
     },
@@ -5339,11 +5343,11 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "wOwlx__5HsM",
+       "2N8uqag9kcI",
        0.837
       ],
       [
-       "2N8uqag9kcI",
+       "wOwlx__5HsM",
        0.837
       ],
       [
@@ -5359,7 +5363,7 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.878
+       0.88
       ],
       [
        "oN5G-J_DVnM",

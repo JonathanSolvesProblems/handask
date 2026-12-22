@@ -1,12 +1,12 @@
 // Finds the signed video that answers a question, or says that none does. It never writes an answer.
 import fs from 'node:fs'; import path from 'node:path';
 import { embed } from './embed.ts';
-import { missingCount, unsaid, vocabulary, type Vocabulary } from './words.ts';
+import { missingCount, respell, unsaid, vocabulary, type Vocabulary } from './words.ts';
 
-export interface Video { id: string; title: string; signer: string | null; seconds: number; page: string; reviewed: string; published: string; caution?: string; expired?: boolean; forInterpreters?: boolean }
+export interface Video { id: string; title: string; signer: string | null; seconds: number; page: string; reviewed: string; published: string; caution?: string; expired?: boolean; forInterpreters?: boolean; openCaptions?: boolean }
 export interface Found extends Video { start: number | null; score: number; unsaid: string[]; missing: number }
 export interface Written { text: string; page: string; from: string }
-export interface Answer { text: string; kind: 'found' | 'none'; results: Found[]; written: Written | null }
+export interface Answer { text: string; kind: 'found' | 'none'; results: Found[]; written: Written | null; maybe?: string }
 
 /** Fitted by scripts/fit-refusal.py, which writes data/rules.json and reports the formula by cross-validation in results/refusal_cv.json. Below 0 means no video answers the question. */
 interface Rules { refuse: { start: number; score: number; lead_over_third: number; missing_words: number; question_words: number } }
@@ -59,11 +59,16 @@ async function sameQuestion(text: string): Promise<Same | null> {
 
 /** The closest videos, best first, or none. It never claims to be sure: the page asks "Is this it?" and offers the next one. */
 export function decide(text: string, ranked: Found[], same: Same | null = null): Answer {
-  const known = same && same.score - ranked[0]!.score >= CLEARLY_CLOSER ? same.videos : null, written = same && { text: same.text, page: same.page, from: same.from };
+  const known = same && same.score - ranked[0]!.score >= CLEARLY_CLOSER ? same.videos : null, unsigned = same?.videos?.length === 0 && same.score >= ranked[0]!.score && ranked[0]!.missing > 0, written = same && { text: same.text, page: same.page, from: same.from };
   if (known?.length) { const yes = ranked.filter((r) => known.includes(r.id)); return { text, kind: 'found', results: [...yes, ...ranked.filter((r) => !yes.includes(r))].slice(0, 3), written }; }
-  if (!known && answerable(text, ranked)) return { text, kind: 'found', results: ranked.slice(0, 3), written };
+  // The nearest written question has no signed answer, and the closest video never uses a word that matters here. "Student loan interest" is not "mortgage interest".
+  if (!known && !unsigned && answerable(text, ranked)) return { text, kind: 'found', results: ranked.slice(0, 3), written };
   return { text, kind: 'none', results: ranked.slice(0, 3).filter((r) => r.score >= NEAR_SCORE), written };
 }
 
 /** known: false leaves out the IRS's written questions. The scores in results/ are made that way, because those are the test questions. */
-export async function match(raw: string, { known = true } = {}): Promise<Answer> { const text = tidy(raw); return decide(text, await rank(text), known ? await sameQuestion(text) : null); }
+export async function match(raw: string, { known = true } = {}): Promise<Answer> { 
+  const text = tidy(raw), look = async (t: string) => decide(t, await rank(t), known ? await sameQuestion(t) : null), a = await look(text); if (a.kind === 'found') return a;
+  // Nothing fits, but a word may be misspelled. The page offers the other spelling and never swaps it by itself.
+  const other = respell(text, load().words); return other && (await look(other)).kind === 'found' ? { ...a, maybe: other } : a;
+}
