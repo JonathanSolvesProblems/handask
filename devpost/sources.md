@@ -4,7 +4,7 @@ Checked by `python scripts/check_claims.py`, which fails when a number here or i
 
 | Claim | Value | Source |
 |---|---|---|
-| Signed IRS videos in the library | 71 | `data/videos.json`, from the IRS list of ASL videos at irs.gov, read December 22, 2026. Four more on the list no longer play |
+| Signed IRS videos in the library | 71 | `data/videos.json`, from the IRS list of ASL videos at irs.gov, read December 22, 2026. Four more are on the list: two are private (4bQuygyHrXM, mIDxyMHfWtk), and YouTube does not let two play on other sites (PNEp-vwPW8I, AdL4JYc8laU) |
 | Videos published in 2018 or earlier | 25 | same file, publish dates from YouTube |
 | Videos that can start at the matching moment | 58 | `data/library.json`. The other 13 have no captions to take times from |
 | IRS written questions checked | 174 | 118 FAQ questions and 56 Interactive Tax Assistant questions |
@@ -18,16 +18,17 @@ Checked by `python scripts/check_claims.py`, which fails when a number here or i
 | Signed questions wrongly refused | 5 of 16 | same run |
 | Keyword search, right video first on the signed questions | 8 of 16 | `results/baseline.json`, run "ita, signed" |
 | Same questions typed, right video first | 13 of 16 | `results/search_eval.json`, run "ita, typed, seen" |
-| IRS questions with no signed answer that Handask refuses | 94 of 140 | `results/refusal_cv.json`, sets "faq" and "ita", 5-fold cross-validation, so each question is judged by a rule that never saw it |
-| Practice questions with no signed answer that Handask refuses | 41 of 50 | same file, set "dev". AI wrote these from the scripts. 20 of the 50 are not about tax |
+| IRS questions with no signed answer that Handask refuses | 99 of 140 | `results/refusal_cv.json`, sets "faq" and "ita", 5-fold cross-validation, so each question is judged by a rule that never saw it |
+| Practice questions with no signed answer that Handask refuses | 43 of 50 | same file, set "dev". AI wrote these from the scripts. 20 of the 50 are not about tax |
 | Questions with a signed answer that it refuses by mistake | 2 of 100 | same file |
 | Wrong first videos among the 50 questions a "surely the answer" rule was surest about | 2 of 50 | `results/sure_rule.json`, 5-fold cross-validation over 290 typed questions. This is why Handask asks instead of deciding |
 | Keyword search returns a video when none answers | 101 of 101 | `results/baseline.json`, run "faq, typed" |
-| IRS Tax Topics compared with each question | 120 | `data/topics.json`, from irs.gov/taxtopics, read December 22, 2026 |
-| Of those, with no signed video | 95 | same file, two labelers. 2 more are disputed between them |
+| IRS pages compared with each question | 144 | `data/topics.json`, 120 from irs.gov/taxtopics and 24 others I chose, all read December 22, 2026 |
+| Of the 120 Tax Topics, with no signed video | 95 | same file, two labelers. 2 more are disputed between them. I labeled the other 24 pages myself |
+| Questions with no signed answer that the second refusal rule adds | 4 of 190 | `results/refusal_cv.json`. The rule was chosen on these questions, so this is not a test |
 | IRS letters and forms known by number | 432 | `data/notices.json`, from the IRS sitemap. 5071C and CP5071F were added by hand, because the page for CP5071 covers them |
-| Questions about a written IRS topic that get the right page | 102 of 120 | `results/topic_links.json`. One question per topic, written by an AI that saw only the titles and first lines (`eval/topic_questions.json`). The line for showing a link was chosen on these questions |
-| The same questions, sent to a wrong page | 1 of 120 | same file. The other 17 get no link |
+| Questions about a written IRS topic that get the right page | 100 of 120 | `results/topic_links.json`. One question per topic, written by an AI that saw only the titles and first lines (`eval/topic_questions.json`). The line for showing a link was chosen on these questions |
+| The same questions, sent to another page | 5 of 120 | same file. The other 15 get no link |
 | Off-topic questions that get a page they should not | 1 of 40 | same file |
 
 All scores leave out the list of written IRS questions that the site also uses, because those are the test questions.

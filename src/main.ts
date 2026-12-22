@@ -150,7 +150,7 @@ function none(asked: Asked, a: Answer) {
   }
   themFrame.replaceChildren(el('div', { class: 'gap' }, el('h2', { tabindex: '-1' }, 'No signed video answers this'), el('p', { class: 'theirs' }, asked.text),
     a.written ? el('p', {}, { same: 'The IRS answers a question like this in English:', named: 'The IRS explains it in English:', nearest: 'This is the closest page the IRS has, in English:' }[a.written.how]) : el('p', {}, 'Handask only plays videos that exist. It does not write an answer of its own.'), a.written ? wrote(a.written) : '',
-    listed ? el('p', { class: 'note' }, 'It is on the list below of questions that still need a signed answer.') : listOpen ? offer : ''));
+    listed ? el('p', { class: 'note' }, 'It is on the list below of questions that still need a signed answer.') : listOpen && !asked.how.endsWith('clip') ? offer : '')); // a sample is nobody's own question
   themUnder.replaceChildren(a.results.length ? el('div', { class: 'others' }, el('h3', {}, 'The nearest topics'), el('ul', { class: 'cards' }, ...a.results.map((o) => card(o, () => show({ ...a, kind: 'found' }, asked, a.results.indexOf(o)))))) : ''); land();
 }
 
@@ -180,6 +180,7 @@ function understood(asked: Asked) {
 function fix(asked: Asked) {
   // Sign-Speak takes a correction for one sentence at a time. With more than one, there is no telling which part of the new text belongs to which.
   const one = asked.segments.length === 1 ? asked.segments[0] : undefined, input = el('textarea', { id: 'fix', rows: 2, maxlength: 300, required: true }); input.value = asked.text;
+  input.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } };
   const form = el('form', { class: 'fix', onsubmit: (e: Event) => {
     e.preventDefault(); const text = input.value.trim(); if (!text) { input.value = ''; input.reportValidity(); return; }
     if (one && text !== asked.text) void fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ segment_id: one.id, correction: text }) }).catch(() => undefined);
@@ -317,13 +318,14 @@ async function playSample(s: Sample) {
 async function sendClip(s: Sample, why: LiveFailure) {
   const me = run, saved = () => { live?.cancel(); live?.result.catch(() => undefined); return answer({ text: s.saved, how: 'saved clip', savedOn: s.savedOn, why, segments: [] }); };
   replay.textContent = 'Sign that again'; prompt.onended = () => { replay.hidden = false; }; prompt.currentTime = 0; void prompt.play().catch(() => undefined);
-  if (why === 'live_closed' || why === 'too_many') { signingPanel('Playing the question'); await new Promise((r) => setTimeout(r, 1000 * Math.min(prompt.duration || 5, 9))); if (me === run) await saved(); return; }
+  const signed = Promise.race([new Promise((r) => prompt.addEventListener('ended', r, { once: true })), new Promise((r) => setTimeout(r, 9000))]); // no answer before the question is over
+  if (why === 'live_closed' || why === 'too_many') { signingPanel('Playing the question'); await signed; if (me === run) await saved(); return; }
   room.dataset.state = 'reading'; reading('Sign-Speak is reading this clip', `${WHY[why]} This way usually takes about 20 seconds.`, button('Use an earlier reading', 'quiet', () => void saved()));
   try {
     const file = await (await fetch(`/signs/${s.name}.mp4`)).blob(); if (me !== run) return;
     live = readFile(file); const r = await live.result; if (me !== run) return;
     await answer({ text: r.text, how: 'sent clip', confidence: r.confidence, segments: r.segments });
-  } catch { if (me === run) await saved(); }
+  } catch { await signed; if (me === run) await saved(); }
 }
 $('samples').append(...(samples as Sample[]).map((s) => el('li', {}, el('button', { type: 'button', class: 'try', onclick: () => void playSample(s) }, el('video', { src: `/signs/${s.name}.mp4#t=1.2`, muted: true, playsinline: true, preload: 'metadata', 'aria-hidden': 'true' }), el('span', {}, s.label)))));
 

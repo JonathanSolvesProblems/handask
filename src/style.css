@@ -141,6 +141,7 @@ dialog p { margin-top: 10px; }
   .room[data-floor="them"]:has(.them iframe) .you .under { padding-top: 0; }
   .room::before { width: calc(100% + 36px); left: -18px; top: -8%; }
   .room[data-floor="them"]::before { transform: none; }
+  .room[data-floor="them"]:has(.them iframe)::before { display: none; } /* the small text stands here now, and needs the plain wall behind it */
   .frame { height: auto; aspect-ratio: 4 / 3; }
   .them .frame:has(iframe, .still) { aspect-ratio: 16 / 9; }
   .them .frame:has(.gap) { aspect-ratio: auto; }

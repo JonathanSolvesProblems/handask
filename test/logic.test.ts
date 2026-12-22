@@ -8,7 +8,7 @@ const { seal, open } = await import('../lib/ticket.ts');
 const { dailySeconds, tooMany } = await import('../lib/limits.ts');
 const { codes, hideNumbers, respell, unsaid, vocabulary } = await import('../lib/words.ts');
 const v = (id: string, score: number, unsaid: string[] = []) => ({ id, title: id, signer: null, seconds: 60, page: '', reviewed: '', published: '', start: null, score, unsaid, missing: unsaid.length, unnamed: false });
-const near = { other: () => 0.8, page: null, beside: () => null, signed: [] };
+const near = { other: () => 0.8, page: null, beside: () => null, signed: [], unsigned: () => false };
 
 test('the fingerspelled IRS read as Iris is put right', () => {
   assert.equal(tidy('Iris sent me a letter. What should I do?'), 'The IRS sent me a letter. What should I do?');
@@ -113,3 +113,12 @@ test('fixing a return that was sent plays the video about that, not tips to avoi
 test('asking for an interpreter does not play training for interpreters', async () => assert.equal((await match('Can the IRS give me an ASL interpreter?')).results[0]!.title, 'IRS tax help for people with disabilities'));
 test('an ordinary word is not offered as a misspelling, and a long number does not hide the question', async () => { assert.equal((await match('Do I pay tax on money my mother gave me?')).maybe, undefined); const a = await match('My SSN is 123-45-6789 where is my refund'); assert.equal(a.kind, 'found'); assert.match(a.results[0]!.title, /refund/i); });
 test('a note about what changed always says where the IRS says so', () => { for (const x of JSON.parse(readFileSync('data/videos.json', 'utf8')) as { title: string; caution?: string; now?: string }[]) if (x.now) { assert.ok(x.caution, x.title); assert.match(x.now, /^https:\/\/www\.irs\.gov\//, x.title); } });
+test('the IRS page next to a video is about the question, not only the closest one on a list', async () => {
+  for (const q of ['where my refund', 'REFUND WHERE', 'I cant pay the IRS all at once', 'Someone stole my social security number']) { const a = await match(q); assert.equal(a.kind, 'found', q); assert.equal(a.written, null, `${q}: ${a.written?.text}`); }
+  assert.match((await match('My tax preparer stole my refund')).written?.page ?? '', /preparer-misconduct/);
+});
+test('when only a written page is about the question, that page is linked and no video plays', async () => {
+  for (const [q, page] of [['How much is the child tax credit?', /child-tax-credit/], ['How do I report cryptocurrency?', /digital-assets/], ['No tax on overtime', /working-families/]] as const) { const a = await match(q); assert.equal(a.kind, 'none', q); assert.match(a.written?.page ?? '', page); }
+  const top = v('a', 0.9); assert.equal(decide('q', [top, v('b', 0.85), v('c', 0.8)], { ...near, unsigned: () => true }).kind, 'none');
+});
+test('a missing apostrophe changes nothing', async () => { for (const q of ['i dont get my w2 form', 'i dont have w2 form']) { const a = await match(q); assert.equal(a.kind, 'found', q); assert.equal(a.results[0]!.title, 'Missing W-2'); } });

@@ -13,9 +13,10 @@ for _ in range(10):
     f = rng.permutation(len(y)) % 5
     for k in range(5): a, b = fit(X[f != k], y[f != k].astype(float)); P[f == k] += (a + X[f == k] @ b) / 10
 KEEP = 0.98  # 0.95 refused more questions without an answer, but wrongly refused 5 of the 16 signed ones that have one, against 3
-def report(s):
-    t = np.quantile(s[y], 1 - KEEP); r = s < t
+page = np.array([bool(d['only_written']) for d in D])  # the closest page is about something no video covers, see ONLY_WRITTEN in lib/match.ts
+def report(s, extra=False):
+    t = np.quantile(s[y], 1 - KEEP); r = (s < t) | (page & extra)
     return {'refused_with_no_answer': int((r & ~y).sum()), 'no_answer': int((~y).sum()), 'refused_with_answer': int((r & y).sum()), 'has_answer': int(y.sum()), 'by_set': {k: [int((r & ~y & (src == k)).sum()), int((~y & (src == k)).sum())] for k in ('dev', 'faq', 'ita')}}
 a, b = fit(X, y.astype(float)); full = a + X @ b; line = float(np.quantile(full[y], 1 - KEEP))
-out = {'keep_answerable': KEEP, 'score_alone': report(X[:, 0]), 'formula_cross_validated': report(P), 'formula': {'start': round(float(a - line), 3), **{n: round(float(v), 4) for n, v in zip(N, b)}}, 'rule': 'refuse when the formula is below 0'}
+out = {'keep_answerable': KEEP, 'score_alone': report(X[:, 0]), 'formula_cross_validated': report(P), 'and_the_only_written_rule': report(P, True), 'formula': {'start': round(float(a - line), 3), **{n: round(float(v), 4) for n, v in zip(N, b)}}, 'rule': 'refuse when the formula is below 0'}
 json.dump(out, open('results/refusal_cv.json', 'w'), indent=1); json.dump({'made_by': 'scripts/fit-refusal.py', 'refuse': out['formula']}, open('data/rules.json', 'w'), indent=1); print(json.dumps(out, indent=1))

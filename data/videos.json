@@ -97,7 +97,9 @@
   "page": "https://www.irs.gov/newsroom/do-it-yourself-free-tax-preparation-asl-youtube-video-text-script",
   "reviewed": "16-Oct-2026",
   "published": "2021-02-25",
-  "openCaptions": true
+  "openCaptions": true,
+  "caution": "IRS Free File is closed for the season and opens again in January 2027.",
+  "now": "https://www.irs.gov/e-file-do-your-taxes-for-free"
  },
  {
   "id": "ve4zhoij3S8",
@@ -188,7 +190,9 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/file-your-irs-tax-return-electronically-for-free-asl-youtube-video-text-script",
   "reviewed": "18-Nov-2026",
-  "published": "2023-02-21"
+  "published": "2023-02-21",
+  "caution": "IRS Free File is closed for the season and opens again in January 2027.",
+  "now": "https://www.irs.gov/e-file-do-your-taxes-for-free"
  },
  {
   "id": "byptBf2ve78",
@@ -199,7 +203,9 @@
   "page": "https://www.irs.gov/newsroom/first-time-filing-a-tax-return-asl-youtube-video-text-script",
   "reviewed": "06-Nov-2026",
   "published": "2021-04-29",
-  "openCaptions": true
+  "openCaptions": true,
+  "caution": "IRS Free File is closed for the season and opens again in January 2027.",
+  "now": "https://www.irs.gov/e-file-do-your-taxes-for-free"
  },
  {
   "id": "zAUWcZqY8sg",
@@ -615,7 +621,9 @@
   "start": null,
   "page": "https://www.irs.gov/newsroom/protect-your-identity-asl-youtube-video-text-script",
   "reviewed": "25-Apr-2026",
-  "published": "2022-08-19"
+  "published": "2022-08-19",
+  "caution": "The IRS site for getting an Identity Protection PIN is offline until mid-January 2027.",
+  "now": "https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin"
  },
  {
   "id": "c7wESjXziUw",

@@ -1,7 +1,7 @@
 {
- "source": "https://www.irs.gov/taxtopics",
+ "source": "https://www.irs.gov/taxtopics and, from the 121st on, the IRS pages given in page",
  "read": "2026-12-22",
- "how": "Two labelers read the 71 scripts and each topic separately. videos: named by both. An empty list means neither found one, null means they disagreed. ways: everyday questions for the topic, written by an AI that saw only the titles and first lines, plus the abbreviation in the title.",
+ "how": "Two labelers read the 71 scripts and each topic separately. videos: named by both. An empty list means neither found one, null means they disagreed. ways: everyday questions for the topic, written by an AI that saw only the titles and first lines, plus the abbreviation in the title. The last 24 are IRS pages about common subjects the Tax Topics do not cover. I chose them, wrote their everyday questions and labeled their videos myself, from the scripts.",
  "topics": [
   {
    "title": "IRS services – Volunteer tax assistance, outreach programs and identity theft",
@@ -2164,6 +2164,375 @@
    "ways": [
     "My company in Puerto Rico has workers, what payroll taxes?",
     "BOSS PUERTO RICO, WORKER TAX PAY?"
+   ]
+  },
+  {
+   "title": "Refunds",
+   "page": "https://www.irs.gov/refunds",
+   "videos": [
+    "LstwbSg2eaY",
+    "tMZ5T5ILq1o"
+   ],
+   "passages": [
+    "Where’s my refund? Your refund status is available: 24 hours after you e-file a current year return 3 days after you e-file a prior-year return 4 weeks after you file a paper return Check in your account Sign in to access your: Sign in or create account Check without signing in You’ll need this information from your tax return: Social Security number or ITIN Filing status (married, single, etc.) Where",
+    "to find this information Other ways to check your refund status Mobile app Check your refund with the IRS app Automated hotline When to expect your refund The typical time to receive your refund depends on how you filed your taxes: E-filed return - 3 weeks from the date you e-filed Mailed return - 6 or more weeks from the date we received your mailed return Refund delays can happen",
+    "when a tax return needs corrections or further review. Refund help The exact amount of your refund, your Social Security number or ITIN, your filing status, and the tax year are all listed on your tax return. If you don’t have your tax return, you can view your transcript in your account . You can also get a transcript by mail . Your refund might be delayed for any of"
+   ],
+   "ways": [
+    "Where is my refund?",
+    "My refund has not come yet",
+    "When will the IRS send my money?",
+    "My refund is smaller than I expected"
+   ]
+  },
+  {
+   "title": "Child Tax Credit and Credit for Other Dependents",
+   "page": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit-and-credit-for-other-dependents",
+   "videos": [],
+   "passages": [
+    "The Child Tax Credit helps families with qualifying children get a tax break. You may be able to claim the credit even if you don't normally file a tax return. The Child Tax Credit (CTC) is a non-refundable credit that allows people with a qualifying child to reduce their tax liability. The Additional Child Tax Credit (ACTC) is a refundable part of the CTC. ACTC allows certain taxpayers who are",
+    "eligible for the CTC to receive a refund if the CTC is more than their tax liability. Credit for Other Dependents (ODC) is a non-refundable credit for taxpayers with dependents who are not eligible for the CTC/ACTC. Who qualifies for the Child Tax Credit/Additional Child Tax Credit To qualify for the Child Tax Credit, you or your spouse (if married filing jointly) and each qualifying child must have a Social",
+    "Security number that is valid for employment in the United States and issued before the due date of the tax return (including extensions). Additionally, to be a qualifying child for the 2026 tax year, your child generally must: Be under 17 at the end of the tax year. Be your son, daughter, stepchild, eligible foster child, brother, sister, stepbrother, stepsister, half-brother, half-sister, or a descendant of one of these (for"
+   ],
+   "ways": [
+    "How much is the child tax credit?",
+    "Do I get money for having kids?",
+    "I had a baby this year, what can I claim?"
+   ]
+  },
+  {
+   "title": "Identity theft central",
+   "page": "https://www.irs.gov/identity-theft-central",
+   "videos": [
+    "hLImhh11q8E"
+   ],
+   "passages": [
+    "Get help if someone steals your information to commit tax fraud. Learn how to prevent and report tax-related identity theft. Find guides, letters, notices and forms. Guides on identity theft IRS letters, notices, faxes and forms Find out if it’s really the IRS. Know what to do if we contact you or you need a form or return. Identity and Tax Return Verification Service Common forms of identity theft Deceased",
+    "persons Dependents Employment Unemployment Data breaches for individuals and for businesses Prevent and report identity theft Get an Identity Protection PIN (IP PIN) Report identity theft, tax scams and fraud Let us help you IRS videos on preventing identity theft Protect your identity Protect your computer and phone Avoid phishing emails Related Tax scams: What to know, what to do Security Summit Check your refund"
+   ],
+   "ways": [
+    "Someone stole my Social Security number",
+    "Someone filed a tax return in my name",
+    "My identity was stolen, what do I do?"
+   ]
+  },
+  {
+   "title": "Where to file paper tax returns with or without a payment",
+   "page": "https://www.irs.gov/filing/where-to-file-paper-tax-returns-with-or-without-a-payment",
+   "videos": [],
+   "passages": [
+    "E-file for free using the IRS Free File service or by using online fillable forms. Individual tax returns by state Addresses by state for Form 1040, 1040-SR, 1040-ES, 1040-V, amended returns, and extensions (also addresses for taxpayers in foreign countries, U.S. possessions, or with other international filing characteristics). Taxpayers or tax professionals can use certain Private Delivery Services (PDS) designated by the IRS to meet the \"timely mailing as",
+    "timely filing/paying\" rule for tax returns and payments. Form numbers Mailing addresses for all types of returns: individual, corporation, partnership, and many others. Each form number has its own page with the needed address for example 1040, 1040-SR , 1040-X , 7004 and 941 . Tax-exempt and government entities Where to file addresses for tax exempt and government entities . International - Where to file addresses If you are a",
+    "taxpayer or tax professional filing an individual federal tax return for International, use the return type below for the appropriate filing addresses. If you are a taxpayer or tax professional filing an individual federal tax return for International, use the return type below for the appropriate filing addresses: Form 1040-NR, 1040-NR-EZ, 1040 (PR), or 1040-SS States where to file addresses These where to file addresses are to be used only"
+   ],
+   "ways": [
+    "What address do I mail my tax return to?",
+    "Where do I send my tax forms?",
+    "Where do I mail my paper return?"
+   ]
+  },
+  {
+   "title": "Dependents",
+   "page": "https://www.irs.gov/faqs/filing-requirements-status-dependents/dependents",
+   "videos": [],
+   "passages": [
+    "As a prospective adoptive parent in the process of adopting a U.S. citizen or resident, you'll need a taxpayer identifying number (TIN) for the child who is being adopted to claim the child as a dependent. If you don't have and are unable to obtain the child's Social Security number (SSN), you should request an adoption taxpayer identification number (ATIN) or individual taxpayer identification number (ITIN). Please note that an",
+    "ATIN will expire 2 years after the date of issue. An ATIN is available if a child who is a U.S. citizen or resident is lawfully placed in your household for legal adoption. To obtain an ATIN, use Form W-7A, Application for Taxpayer Identification Number for Pending U.S. Adoptions . For more information, refer to the Instructions for Form W-7A PDF and to Adoption taxpayer identification number . If the",
+    "child isn't a U.S. citizen or resident, and if the child qualifies as a dependent, a TIN is still required. To obtain an ITIN, use Form W-7, Application for IRS Individual Taxpayer Identification Number . For more information, refer to Individual taxpayer identification number . Please note that you may not claim the child tax credit on either your original or an amended return if your child doesn't have an"
+   ],
+   "ways": [
+    "Can I claim my parent as a dependent?",
+    "Can I claim my child on my taxes?",
+    "Who can I claim as a dependent?"
+   ]
+  },
+  {
+   "title": "Let us help you",
+   "page": "https://www.irs.gov/help/let-us-help-you",
+   "videos": null,
+   "passages": [
+    "We can help you online, by phone or in person. Online tools and resources You can get help online with self-service options. Received a refund but wasn't expecting one The IRS issues most refunds in less than 21 days. You can check the status of your refund: E-filed return: within 24 hours after we receive it Paper return: 4 weeks after you mailed it You should only call about your:",
+    "E-filed return: 3 weeks after you filed it Paper return: 6 weeks after you mailed it Form 8379, Injured Spouse Allocation: 12 weeks for e-filed and 14 weeks for paper return filing Refund: If the Where’s My Refund? tool directs you to contact us. Get the latest information on IRS operations and services . Should you file an amended return Amended return Frequently Asked Questions To check the status of",
+    "your amended return: Wait 3 weeks after filing then use the Where’s My Amended Return? tool. You should only call if: It’s more than 16 weeks since you mailed your amended return or The Where’s My Amended Return? tool directs you to call us Payment plan or installment agreement View your balance and payment activity Help for struggling taxpayers Offer in Compromise Understanding a federal tax lien Publication 594, The"
+   ],
+   "ways": [
+    "What is the IRS phone number?",
+    "How do I contact the IRS?",
+    "I want to talk to a person at the IRS"
+   ]
+  },
+  {
+   "title": "Check if you need to file a tax return",
+   "page": "https://www.irs.gov/individuals/check-if-you-need-to-file-a-tax-return",
+   "videos": null,
+   "passages": [
+    "In this series: How to file your taxes: step by step Check if you need to file Gather your documents Get credits and deductions File your return Get your refund Pay taxes on time Be ready to file taxes next year Who must file Most U.S. citizens or permanent residents who work in the U.S. have to file a tax return. Generally, you need to file if: Your income is",
+    "over the filing requirement You have over $400 in net earnings from self-employment (side jobs or other independent work) You had other situations that require you to file It might pay you to file even if you don’t have to . Income amount that requires you to file If you were under 65 at the end of 2026 You may want to file a return even if you made less",
+    "to get a refund of taxes your employer withheld from your pay. If you were 65 or older at the end of 2026 Dependents Use this table if your parent or someone else can claim you as a dependent in 2026: Earned income: Salaries, wages, tips, professional fees, and taxable scholarship and fellowship grants. Unearned income: Taxable interest, ordinary dividends, and capital gain distributions, unemployment compensation, taxable Social Security benefits,"
+   ],
+   "ways": [
+    "Do I have to file taxes?",
+    "I did not work this year, do I need to file?",
+    "How much can I earn before I must file?"
+   ]
+  },
+  {
+   "title": "Filing past due tax returns",
+   "page": "https://www.irs.gov/businesses/small-businesses-self-employed/filing-past-due-tax-returns",
+   "videos": [],
+   "passages": [
+    "File all tax returns that are due, regardless of whether or not you can pay in full. File your past due return the same way and to the same location where you would file an on-time return. If you have received a notice , make sure to send your past due return to the location indicated on the notice you received. Why you should file your past due return now",
+    "Avoid interest and penalties File your past due return and pay now to limit interest charges and late payment penalties. Claim a refund You risk losing your refund if you don't file your return. If you are due a refund for withholding or estimated taxes, you must file your return to claim it within 3 years of the return due date. The same rule applies to a right to claim",
+    "tax credits such as the Earned Income Credit. We hold income tax refunds in cases where our records show that one or more income tax returns are past due. We hold them until we get the past due return or receive an acceptable reason for not filing a past due return. Protect Social Security benefits If you are self-employed and do not file your federal income tax return, any self-employment"
+   ],
+   "ways": [
+    "I have not filed taxes in years",
+    "I forgot to file last year",
+    "How do I file an old tax return?"
+   ]
+  },
+  {
+   "title": "Closing a business",
+   "page": "https://www.irs.gov/businesses/small-businesses-self-employed/closing-a-business",
+   "videos": [
+    "d24jXiOmsss"
+   ],
+   "passages": [
+    "Closing your business can be a difficult and challenging task. The IRS has resources that can help you navigate this. On this page, you’ll find the steps you’ll need to take to close your business from a federal tax perspective regardless of your business type and information to help you take care of your employees. Whether a sole proprietorship, partnership or corporation, information on this page will help you understand",
+    "what to file and how to report income you receive and expenses you incur before closure. Remember to check your state responsibilities when closing a business. Steps to take to close your business File a final return and related forms Take care of your employees Pay the tax you owe Report payments to contract workers Cancel your EIN and close your IRS business account 1. File a final return and",
+    "related forms You must file a final return for the year you close your business. The type of return you file – and related forms you need – will depend on the type of business you have. A limited liability company (LLC) is a business organized under state law. An LLC may be classified for federal income tax purposes as a partnership, a corporation or an entity disregarded as separate"
+   ],
+   "ways": [
+    "I am closing my business, what do I do?",
+    "I shut down my company"
+   ]
+  },
+  {
+   "title": "Tax return preparer misconduct",
+   "page": "https://www.irs.gov/help/report-fraud/tax-return-preparer-misconduct",
+   "videos": null,
+   "passages": [
+    "If you suspect a paid tax return preparer is engaged in fraud or misconduct, report it to us. We’re committed to investigating return preparers who act improperly. You can also use this service if you received a Letter 4733 or Letter 6623. Be sure it’s return preparer fraud or misconduct. Use specific and credible information. Don’t submit AI-generated, unsupported or purely speculative reports. Have your tax return and related documents",
+    "on hand. You can attach these with your report. Types of tax return preparer fraud or misconduct Most paid tax return preparers are honest professionals. The IRS has rules of ethical behavior that paid tax return preparers must follow. These are enforced and governed by the Tax Professional Management Office and Circular 230 . Steals or embezzles all or part of a client’s federal tax refund Diverts a refund to",
+    "an account that’s not the client’s Provides a copy of the return to the client with direct deposit information that’s not theirs Provides a copy of the return to the client that doesn’t match the return that was filed with the IRS Fails to explain that a cash advance, fast refund or instant refund was actually a refund anticipation loan with fees and interest, borrowed against an income tax refund"
+   ],
+   "ways": [
+    "My tax preparer cheated me",
+    "How do I report a dishonest tax preparer?",
+    "The person who did my taxes took my refund"
+   ]
+  },
+  {
+   "title": "State government websites",
+   "page": "https://www.irs.gov/businesses/small-businesses-self-employed/state-government-websites",
+   "videos": [],
+   "passages": [
+    "What's available here? Visit the state websites below and find information on doing business in the state, taxation, links for employers, and more."
+   ],
+   "ways": [
+    "How do I pay state taxes?",
+    "Where is my state refund?",
+    "Who do I ask about state tax?"
+   ]
+  },
+  {
+   "title": "Working Families Tax Cuts",
+   "page": "https://www.irs.gov/newsroom/working-families-tax-cuts",
+   "videos": [],
+   "passages": [
+    "The Working Families Tax Cuts significantly affect federal taxes, credits and deductions. On this page Tax-exempt entities and charitable giving Individuals and workers View tax provisions affecting individuals and workers under the Working Families Tax Cuts. Families and dependents Parents, guardians, or others can open a Trump Account for an eligible child Contributions began on July 4, 2026 The federal government will make a one-time $1,000 contribution for each eligible",
+    "child’s account Authorized contributions from individuals and employers are allowed up to $5,000 per year Employers can contribute up to $2,500 per year toward an employee’s or dependent’s Trump Account. These contributions are generally deductible by the employer and are excluded from employees’ taxable income, making them a valuable new workplace benefit. Funds must be invested in certain mutual funds or exchange-traded funds that track a U.S. stock index such",
+    "as the S&P 500 Generally, money cannot be withdrawn before the year the child turns 18 After that point, the account is treated like a traditional IRA with similar tax rules Treasury, IRS issue proposed regulations on eligible investments for Trump Accounts under the Working Families Tax Cuts (IR-2026-96) Treasury, IRS issue proposed regulations on employer contributions to Trump Accounts under the Working Families Tax Cuts (IR-2026-90) IRS provide safe"
+   ],
+   "ways": [
+    "Is overtime pay taxed now?",
+    "Are tips tax free now?",
+    "What changed in the new tax law?",
+    "What is a Trump account?"
+   ]
+  },
+  {
+   "title": "Verify your return",
+   "page": "https://www.irs.gov/identity-theft-fraud-scams/verify-your-return",
+   "videos": [],
+   "passages": [
+    "If you got an IRS notice to verify your identity and tax return, use this service. Only use this service if we sent you a CP5071 series notice or letter 5447C . Before you start Have your IRS notice on hand. If you filed a return: Have your original or amended Form 1040 series return for the year shown on the letter. If you don’t have it, check your tax",
+    "software or ask your tax return preparer. If you didn’t file a return: Use this service to notify us. Someone may have tried to file a return with your information. If you’re under age 18: Contact us . Sign in to verify your identity and tax return Sign in or create an account, then answer a few questions to verify your return. If you create an account, you may need",
+    "to sign in again to complete your return verification. Sign in or create account Get help creating an account Help topics Get help signing in or creating an IRS account. Follow the instructions for your CP5071 series notice or letter 5447C To prevent someone from filing a return with your Social Security number (SSN) or individual taxpayer identification number (ITIN), get an identity protection (IP) PIN . If you verify"
+   ],
+   "ways": [
+    "The IRS wants me to verify my identity",
+    "I got a letter that says to prove who I am"
+   ]
+  },
+  {
+   "title": "Digital assets",
+   "page": "https://www.irs.gov/filing/digital-assets",
+   "videos": [],
+   "passages": [
+    "Digital assets include cryptocurrencies, stablecoins, and non-fungible tokens (NFTs). Digital assets generally are treated as property for federal income tax purposes. Depending on your activity, you may have income, gain, or loss to report even if you do not receive a tax form. On this page Digital assets and how they are used Answer the digital asset question on your tax return How to report digital asset income and transactions",
+    "Digital asset guidance and other authorities Digital assets and how they are used A digital asset is a digital representation of value recorded on a cryptographically secured distributed ledger, such as a blockchain, or similar technology. Examples include cryptocurrencies such as bitcoin and ether, stablecoins, non-fungible tokens (NFTs), tokenized securities, and other tokenized financial assets. Digital assets generally are treated as property for federal income tax purposes. Receiving a digital",
+    "asset may result in taxable income, and selling, exchanging, or otherwise disposing of one may result in gain or loss. Digital assets may be bought and held, sold for U.S. dollars or other currency, exchanged for other digital assets, used to pay for goods or services, or received as payment, compensation, rewards, or other income. Answer the digital asset question on your tax return Several federal tax returns ask whether"
+   ],
+   "ways": [
+    "Do I pay tax on crypto?",
+    "I sold bitcoin, do I report it?"
+   ]
+  },
+  {
+   "title": "Online account for individuals",
+   "page": "https://www.irs.gov/payments/online-account-for-individuals",
+   "videos": [],
+   "passages": [
+    "Access your individual account information including balance, payments, tax records and more. Sign in or create account If you're a new user, have your photo identification ready. More information about identity verification is available on the sign-in page. Access tax records View key tax return information, including your adjusted gross income, and access transcripts or tax compliance report Check the status of your refund or amended return View digital notices",
+    "from the IRS View your audit status (currently available for certain audits conducted by mail) View available information return documents, such as Forms W-2 and certain 1099s Make and view payments Make a same-day payment or schedule payments up to 365 days in advance from your bank account You can cancel payments before their scheduled date You can also make a guest payment without logging in or by debit/credit card",
+    "View up to 5 years of payment history, including your estimated tax payments View pending and scheduled payments View or create payment plans Learn about payment plan options and apply for a new payment plan View and revise details of your existing payment plan Create a payment plan for the amount you expect to owe in the current tax year View your balance View balances owed to the IRS by"
+   ],
+   "ways": [
+    "How do I see how much I owe?",
+    "How do I make an IRS account online?",
+    "I cannot log in to my IRS account"
+   ]
+  },
+  {
+   "title": "E-file: Do your taxes for free",
+   "page": "https://www.irs.gov/e-file-do-your-taxes-for-free",
+   "videos": [
+    "P3uqyCO0P_8",
+    "PB7CPE6UkPE"
+   ],
+   "passages": [
+    "Choose an IRS Free File option: Guided tax software For $95,000 adjusted gross income (AGI) or less Let the software do the work You choose from IRS partner tax software companies Simple questions to guide you Some free state tax preparation and filing Spanish tax preparation and filing available How to use the Find Your Trusted Partner Tool Fillable Forms",
+    "Enter your information into online forms you select Frequently asked questions (FAQs): Find what you need to get started, your protections and security, available forms and more about IRS Free File. About Start at IRS.gov/freefile — always go through the IRS.gov site to access the IRS Free File tax preparation software. You won’t get IRS Free File if you go directly to a partner’s commercial website. Choose an IRS Free",
+    "File option (1) Guided tax software or (2) Free File Fillable Forms. Please note: for guided tax, there is an Adjusted Gross Income (AGI) threshold to qualify for a free federal tax return. If you select Guided Tax, choose an IRS Free File partner using the (1) “ Find your trusted partner ” tool or the (2) Browse All page. Each partner sets its own eligibility criteria (income, age, state"
+   ],
+   "ways": [
+    "How do I file my taxes for free online?",
+    "Is there free tax software?"
+   ]
+  },
+  {
+   "title": "Tax scams",
+   "page": "https://www.irs.gov/help/tax-scams",
+   "videos": [
+    "v2DyeW1-5Dg",
+    "LHYB-g-pTTc",
+    "YUgzqbRqbwA",
+    "abj5oDhyRUU",
+    "3m00utYuncs"
+   ],
+   "passages": [
+    "If you get an email, text, letter or call that claims to be from the IRS — or if you see social media posts about how to get a big refund — it might be a scam or bad tax advice. What to know An email, call or message could be a scam if it: Offers refunds, credits or deductions Pressures for personal or financial information Tells you to pay",
+    "now \"or else\" How to know it's the IRS Report a scam If you were scammed, had your information stolen or suspect fraud, there are actions you can take. Report fraud, a scam or identity theft Take steps if you were scammed Current tax scams Protect yourself. Be aware of current scams: Fake charities take advantage of the public’s generosity, especially during a crisis or disaster. You can’t deduct donations",
+    "to fake charities. Before you donate, verify the charity is real. Search for a tax-exempt organization . IRS impersonators call disaster victims, offering to “help” file casualty loss claims. We don’t call without notifying you by mail. Get help on the IRS disaster assistance line at 866-562-5227 . Our representatives can answer questions about disaster assistance and relief . Donate carefully after a disaster . Fraudsters are mailing fake IRS"
+   ],
+   "ways": [
+    "Is this IRS call a scam?",
+    "Did the IRS really email me?",
+    "Someone says they are from the IRS and wants money"
+   ]
+  },
+  {
+   "title": "Get an identity protection PIN",
+   "page": "https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin",
+   "videos": null,
+   "passages": [
+    "An identity protection PIN (IP PIN) is a six-digit number that prevents someone else from filing a tax return using your Social Security number (SSN) or individual taxpayer identification number (ITIN). The IP PIN is known only to you and the IRS. It helps us verify",
+    "your identity when you file your electronic or paper tax return. If you don't already have an IP PIN, you may get an IP PIN as a proactive step to protect yourself from tax-related identity theft, even if you are not required to file a tax return. Who is eligible to get an IP PIN Anyone who has an SSN or individual taxpayer identification number (ITIN) and is able to",
+    "verify his/her identity is eligible to enroll into the IP PIN program. Parents and legal guardians can also request an IP PIN for dependents. How to get an IP PIN The fastest way to receive an IP PIN is to request one through the IRS app or your online account , in the IP PIN section of your profile page. If you don’t already have an account on IRS.gov, you"
+   ],
+   "ways": [
+    "How do I get an IP PIN?",
+    "I lost my identity protection PIN"
+   ]
+  },
+  {
+   "title": "Contact your local IRS office",
+   "page": "https://www.irs.gov/help/contact-your-local-irs-office",
+   "videos": [],
+   "passages": [
+    "Get in-person help at a local IRS Taxpayer Assistance Center. Find a center near you and call for an appointment for priority service. Find a Taxpayer Assistance Center office IRS offices are closed on federal holidays . Prepare for your appointment Call to schedule your appointment ahead of time by calling 844-545-5640 . When scheduling your appointment, you can sign up to receive text messages from the IRS to help",
+    "you manage your TAC appointment. Bring these items with you: A current government-issued photo ID. Two original forms of ID, including a current government-issued photo ID and, if filed, a copy of the tax return for the year in question. Please see acceptable forms of ID below. A driver’s license Tribal membership document Note: A tribal membership card is not a federally issued ID. Currently, the Bureau of Indian Affairs",
+    "is not involved with which individuals the various tribes chose to recognize as members. There is also no uniform procedure amongst the tribes to verify a member’s identity. Those cards can be an additional form of ID but they are not a valid alternative to a driver’s license or passport. Lease agreement for rental domicile Utility bill with current address School records (Under the age of 14 and/or students only"
+   ],
+   "ways": [
+    "Where is the closest IRS office?",
+    "Can I meet with someone at the IRS in person?",
+    "I need an appointment at an IRS office"
+   ]
+  },
+  {
+   "title": "Economic impact payments",
+   "page": "https://www.irs.gov/coronavirus/economic-impact-payments",
+   "videos": [],
+   "passages": [
+    "Unclaimed stimulus payments - Dec. 20, 2024: Latest news on the 2021 Recovery Rebate Credit - IRS announces special payments going this month to 1 million taxpayers who did not claim 2021 Recovery Rebate Credit; encourages non-filers about approaching deadline to claim credits The IRS has issued all first, second and third Economic Impact Payments. You can no longer use the Get My Payment application to check your payment status.",
+    "Most eligible people already received their Economic Impact Payments. However, people who are missing stimulus payments should review the information below to determine their eligibility to claim a Recovery Rebate Credit for tax year 2020 or 2021. Didn't get the full third payment? Claim the 2021 Recovery Rebate Credit You may be eligible to claim a 2021 Recovery Rebate Credit on your 2021 federal tax return. Individuals can view the",
+    "total amount of their third Economic Impact Payments through their individual Online Account. Through March 2022, we'll also send Letter 6475 to the address we have on file for you confirming the total amount of your third Economic Impact Payment and any plus-up payments you received for tax year 2021. You will need this information from your online account or your letter to accurately calculate your 2021 Recovery Rebate Credit"
+   ],
+   "ways": [
+    "I never got my stimulus check",
+    "Is there a new stimulus payment?"
+   ]
+  },
+  {
+   "title": "Where’s My Amended Return?",
+   "page": "https://www.irs.gov/filing/wheres-my-amended-return",
+   "videos": [],
+   "passages": [
+    "Your amended return status is available 3 weeks after you submit Form 1040-X. You can check your amended return status for this tax year and 3 prior years. Check in your account Sign in to your Individual Account to access your: Sign in or create account Check without signing in Check your amended return status Processing time for amended returns Please allow 8 to 12 weeks to process your amended",
+    "return. In some cases, it may take up to 16 weeks. Find our current processing status . If it’s been over 12 weeks Some amended returns take longer than 12 weeks. Further review may be needed if the return has: Form 8379, Injured Spouse Allocation Identity theft or fraud suspected An amended return may take longer to process if we need to: Route it to a specialized area Obtain clearance",
+    "from the bankruptcy unit at the IRS Get a review and approval by a revenue officer Review an appeal or requested reconsideration of an IRS decision If we need more information to process your amended return, we’ll contact you. Returns you can’t check You can’t check the status of: Form 1040 marked as an amended or corrected (instead of Form 1040-X) Returns processed by Examination, Bankruptcy or other special units"
+   ],
+   "ways": [
+    "Where is my amended return?",
+    "How long does an amended return take?"
+   ]
+  },
+  {
+   "title": "IRS audits",
+   "page": "https://www.irs.gov/businesses/small-businesses-self-employed/irs-audits",
+   "videos": [
+    "ls1TvywJgps",
+    "-s7VtdIV3L4"
+   ],
+   "passages": [
+    "An IRS audit is a review/examination of an organization's or individual's books, accounts and financial records to ensure information reported on their tax return is reported correctly according to the tax laws and to verify the reported amount of tax is correct. Why am I being selected for an audit? How will the IRS conduct my audit? What do I need to provide? How do I know if the IRS",
+    "received my response? What if I need more time to respond? What happens if I don't respond by the due date? How far back can the IRS go to audit my return? How long does an audit take? How does the IRS conclude an audit? What happens when I agree with the audit findings? What happens when I disagree with the audit findings? Why am I being selected for an",
+    "audit? Selection for an audit does not always suggest there's a problem. The IRS uses several different selection methods: Random selection and computer screening - sometimes returns are selected based solely on a statistical formula. We compare your tax return against \"norms\" for similar returns. We develop these \"norms\" from audits of a statistically valid random sample of returns, as part of the National Research Program the IRS conducts. The"
+   ],
+   "ways": [
+    "The IRS is auditing me",
+    "Why did the IRS pick me for an audit?"
+   ]
+  },
+  {
+   "title": "More information for people with disabilities",
+   "page": "https://www.irs.gov/individuals/more-information-for-people-with-disabilities",
+   "videos": [],
+   "passages": [
+    "Special assistance is available for persons with disabilities. If you are unable to complete your tax return because of a disability, you may be able to obtain assistance from an IRS office or the Volunteer Income Tax Assistance or Tax Counseling for the Elderly Programs sponsored by IRS. Disability tax benefits As a person with a disability, you may qualify for certain tax deductions, income exclusions, and credits. More detailed",
+    "information may be found in the IRS publications referred to below. are legally blind, refer to Publication 501, Exemptions, Standard Deduction, and Filing Information PDF to see if you qualify for an increased standard deduction. had gross income, refer to Publication 525, Taxable and Nontaxable Information to see if you qualify for any special credits or deductions. have a physical or mental disability that limits your employment, refer to Publication",
+    "529, Miscellaneous Deductions . are elderly or disabled, refer to Publication 524, Credit for the Elderly or Disabled PDF . had medical expenses, refer to Publication 502, Medical and Dental Expenses PDF . worked and had earned income, refer to Publication 596, Earned Income Credit . For more information about the tax benefits available to persons with disabilities and the parents of children with disabilities, please refer to Publication 3966,"
+   ],
+   "ways": [
+    "Do I get a tax break because I am disabled?",
+    "Are my disability benefits taxed?",
+    "Is SSDI taxable?"
+   ]
+  },
+  {
+   "title": "Adoption Credit",
+   "page": "https://www.irs.gov/credits-deductions/individuals/adoption-credit",
+   "videos": [],
+   "passages": [
+    "Adoption credit carryforward may be refundable for tax year 2025 For tax year 2025 only, unused adoption credit carryforwards from 2020–2024 may be refundable up to $5,000 per eligible child. Most refunds will be issued automatically by December 31, 2026. To learn more, see Questions and Answers about Adoption Tax Credit Carryforward . If you adopt an eligible child, you may be able to claim the Adoption Credit and/or income",
+    "exclusion for employer-provided adoption benefits. The credit and the exclusion apply to international, domestic, private or public foster care adoptions. Adoption Credit: A tax credit for qualified adoption expenses. Income exclusion for employer-provided adoption benefits: The amount excluded from income for qualified adoption expenses under a qualified adoption assistance program and paid by your employer. You can claim both the credit and income exclusion, but you can’t claim both for",
+    "the same qualifying expenses . Additionally, the maximum credit amount applies to the adoption of each child individually, not each calendar year. Qualified adoption expenses are limited to $17,670 per qualifying child. Up to $5,120 is refundable per qualifying child. You may have to complete Schedule 3-A (Form 1040), Federal Public Benefit, if you are claiming the refundable Adoption Credit. You may carry forward the non-refundable portion of the credit"
+   ],
+   "ways": [
+    "We adopted a child, is there a tax credit?",
+    "Can I get money back for adoption costs?"
    ]
   }
  ]

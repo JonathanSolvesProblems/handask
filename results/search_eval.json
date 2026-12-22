@@ -13,7 +13,7 @@
    "top3": 14,
    "refused_wrongly": 0,
    "unanswerable": 101,
-   "refused": 67,
+   "refused": 73,
    "not_read": 0,
    "rows": [
     {
@@ -133,7 +133,7 @@
     {
      "id": "faq007",
      "text": "How can I check the status of my amended return?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "7nQNjO3NSXg",
@@ -380,7 +380,7 @@
     {
      "id": "faq021",
      "text": "Are there conditions that could change the amount of my refund?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "hVb-nlii6ho",
@@ -551,7 +551,7 @@
     {
      "id": "faq030",
      "text": "Are child support payments deductible by the payer and may the payer claim the child as a dependent?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "TxgNzyfxCzI",
@@ -1330,7 +1330,7 @@
     {
      "id": "faq072",
      "text": "May I claim the child tax credit/additional child tax credit or the credit for other dependents as well as the child and dependent care credit?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "TxgNzyfxCzI",
@@ -1368,7 +1368,7 @@
     {
      "id": "faq074",
      "text": "Do tuition and related expenses paid to attend a private high school qualify for an education credit?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "wlSmZ-cTIFI",
@@ -2166,7 +2166,7 @@
     {
      "id": "faq117",
      "text": "How can I recognize an abusive tax avoidance transaction?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "abj5oDhyRUU",
@@ -2211,7 +2211,7 @@
    "top3": 14,
    "refused_wrongly": 2,
    "unanswerable": 39,
-   "refused": 32,
+   "refused": 34,
    "not_read": 0,
    "rows": [
     {
@@ -2312,7 +2312,7 @@
     {
      "id": "ita07",
      "text": "Whom may I claim as a dependent?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "pjhkIb6FuBE",
@@ -2901,7 +2901,7 @@
     {
      "id": "ita38",
      "text": "Does my child/dependent qualify for the child tax credit or the credit for other dependents?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "TxgNzyfxCzI",
@@ -3269,7 +3269,7 @@
    "top3": 11,
    "refused_wrongly": 5,
    "unanswerable": 39,
-   "refused": 27,
+   "refused": 30,
    "not_read": 0,
    "rows": [
     {
@@ -3370,7 +3370,7 @@
     {
      "id": "ita07",
      "text": "Who can I claim as a dependent?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "pjhkIb6FuBE",
@@ -3446,7 +3446,7 @@
     {
      "id": "ita11",
      "text": "My pension or annuity payment is taxable.",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "YM8T7p2Cwe0",
@@ -3959,7 +3959,7 @@
     {
      "id": "ita38",
      "text": "Does my child qualify for the child tax credit or the credit for other dependents?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "TxgNzyfxCzI",
@@ -4327,7 +4327,7 @@
    "top3": 12,
    "refused_wrongly": 4,
    "unanswerable": 39,
-   "refused": 28,
+   "refused": 31,
    "not_read": 0,
    "rows": [
     {
@@ -4428,7 +4428,7 @@
     {
      "id": "ita07",
      "text": "Who can I claim as a dependent?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "pjhkIb6FuBE",
@@ -4504,7 +4504,7 @@
     {
      "id": "ita11",
      "text": "My pension or annuity payment is taxable.",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "YM8T7p2Cwe0",
@@ -5017,7 +5017,7 @@
     {
      "id": "ita38",
      "text": "Does my child qualify for the Child Tax Credit or the Credit for Other Dependents?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "TxgNzyfxCzI",

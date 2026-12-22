@@ -21,30 +21,50 @@
   }
  },
  "formula_cross_validated": {
-  "refused_with_no_answer": 135,
+  "refused_with_no_answer": 142,
   "no_answer": 190,
   "refused_with_answer": 2,
   "has_answer": 100,
   "by_set": {
    "dev": [
-    41,
+    43,
     50
    ],
    "faq": [
-    63,
+    66,
     101
    ],
    "ita": [
-    31,
+    33,
+    39
+   ]
+  }
+ },
+ "and_the_only_written_rule": {
+  "refused_with_no_answer": 146,
+  "no_answer": 190,
+  "refused_with_answer": 2,
+  "has_answer": 100,
+  "by_set": {
+   "dev": [
+    46,
+    50
+   ],
+   "faq": [
+    67,
+    101
+   ],
+   "ita": [
+    33,
     39
    ]
   }
  },
  "formula": {
-  "start": -32.178,
-  "score": 75.2583,
-  "other_topic": -36.919,
-  "missing_words": -0.6062
+  "start": -30.924,
+  "score": 75.1804,
+  "other_topic": -38.0878,
+  "missing_words": -0.6758
  },
  "rule": "refuse when the formula is below 0"
 }

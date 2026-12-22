@@ -1,6 +1,9 @@
 // Which words in a question matter, and which of them a video never uses.
 // Matching by meaning puts "student loan interest" close to "mortgage interest". A plain word check catches that.
-const COMMON = new Set(`a about after again all also always am an and another any anyone anything are as ask at away back be because been before being both but by came can cannot can't come could did didn't do does doesn't doing don't done down during each either else even ever every few find first for from gave get getting give go going gone got had has have having he hear help her here him his how i i'm i've if im in instead into is isn't it it's its just keep kind know last late later let like long lot made make many may maybe me mean might mine more most much must my myself need never new next no not nothing now of off often ok old on once one only or other our out over own part people person place please possible put question real really receive received right said same say see send sent she should show since so some somebody someone something soon still such sure take tell than thank that that's the their them then there these they thing things think this those though through time to today together told too took try two under until up us use used using very want wanted was wasn't way we week well went were what what's when where which while who whom whose why will with without won't work would wrong year years yes yet you your yours eligible qualify able certain good bad big small little few start stop happen happens`.split(/\s+/));
+const COMMON = new Set(`a about after again all also always am an and another any anyone anything are as ask at away back be because been before being both but by came can cannot can't come could did didn't do does doesn't doing don't done down during each either else even ever every few find first for from gave get getting give go going gone got had has have having he hear help her here him his how i i'm i've if im in instead into is isn't it it's its just keep kind know last late later let like long lot made make many may maybe me mean might mine more most much must my myself need never new next no not nothing now of off often ok old on once one only or other our out over own part people person place please possible put question real really receive received right said same say see send sent she should show since so some somebody someone something soon still such sure take tell than thank that that's the their them then there these they thing things think this those though through time to today together told too took try two under until up us use used using very want wanted was wasn't way we week well went were what what's when where which while who whom whose why will with without won't work would wrong year years yes yet you your yours eligible qualify able certain good bad big small little few start stop happen happens haven't hasn't hadn't aren't weren't couldn't wouldn't shouldn't they're we're you're he's she's i'd we've they've`.split(/\s+/));
+/** Many people type "dont" and "wheres". They matter as little as "don't" and "where". */
+const PLAIN = new Set([...COMMON].map((w) => w.replace("'", '')));
+const common = (l: string): boolean => COMMON.has(l) || PLAIN.has(l) || COMMON.has(l.replace(/'?s$/, ''));
 export const stem = (w: string): string => { let s = w.toLowerCase().replace(/[’']s?$/, ''); if (s.length > 4 && s.endsWith('ies')) s = s.slice(0, -3) + 'y'; else if (s.length > 4 && /(ss|sh|ch|x)es$/.test(s)) s = s.slice(0, -2); else if (s.length > 3 && s.endsWith('s') && !/(ss|us|is)$/.test(s)) s = s.slice(0, -1); if (s.length > 5 && s.endsWith('ing')) s = s.slice(0, -3); else if (s.length > 4 && s.endsWith('ed')) s = s.slice(0, -2); return s.length > 4 && s.endsWith('e') ? s.slice(0, -1) : s; };
 /** Amounts such as $10,000 are left out: they are about the person, not the topic. */
 const tokens = (t: string) => t.replace(/’/g, "'").replace(/\$\s?\d[\d,.]*|\b\d{1,3}(?:,\d{3})+\b/g, ' ').match(/[A-Za-z][A-Za-z0-9'-]*|\d{3,}[A-Za-z(]?[A-Za-z)]*/g) ?? [];
@@ -15,14 +18,14 @@ export function vocabulary(texts: string[]): Vocabulary {
  *  A word no video uses ("my husband's") says little, because people have many everyday words for the same thing. */
 export function unsaid(question: string, v: number, voc: Vocabulary): string[] {
   const out = new Map<string, string>();
-  for (const w of tokens(question)) { const l = w.toLowerCase(); if (COMMON.has(l) || l.length < 3) continue; const s = stem(w); if (voc.general.has(s) || voc.perVideo[v]!.has(s) || !voc.known.has(s)) continue; out.set(s, l); }
+  for (const w of tokens(question)) { const l = w.toLowerCase(); if (common(l) || l.length < 3) continue; const s = stem(w); if (voc.general.has(s) || voc.perVideo[v]!.has(s) || !voc.known.has(s)) continue; out.set(s, l); }
   return [...out.values()];
 }
 
 /** How many words that matter in the question this video never uses, whether or not another video does. */
 export function missingCount(question: string, v: number, voc: Vocabulary): number {
   const out = new Set<string>();
-  for (const w of tokens(question)) { const l = w.toLowerCase(), s = stem(w); if (!COMMON.has(l) && l.length > 2 && !voc.general.has(s) && !voc.perVideo[v]!.has(s)) out.add(s); }
+  for (const w of tokens(question)) { const l = w.toLowerCase(), s = stem(w); if (!common(l) && l.length > 2 && !voc.general.has(s) && !voc.perVideo[v]!.has(s)) out.add(s); }
   return out.size;
 }
 
@@ -38,7 +41,7 @@ export function codes(text: string): string[] {
 
 /** "I got a letter from the IRS, what do I do?" says nothing about which letter. Every video about letters is about as close, and playing one about an audit would be a guess that scares people. */
 const LETTER_TALK = new Set('letter notice irs tax understand mean explain scared scary afraid worried nervous confused come keep send arrive read reply answer respond help'.split(' ').map(stem));
-export const vagueLetter = (text: string): boolean => /\b(letter|notice)s?\b/i.test(text) && !codes(text).length && !/\b(real|fake|scam|true|legit)\b/i.test(text) && tokens(text).every((w) => COMMON.has(w.toLowerCase()) || LETTER_TALK.has(stem(w)));
+export const vagueLetter = (text: string): boolean => /\b(letter|notice)s?\b/i.test(text) && !codes(text).length && !/\b(real|fake|scam|true|legit)\b/i.test(text) && tokens(text).every((w) => common(w.toLowerCase()) || LETTER_TALK.has(stem(w)));
 
 /** One letter added, dropped, changed or swapped. */
 function oneOff(a: string, b: string): boolean {
@@ -50,7 +53,7 @@ function oneOff(a: string, b: string): boolean {
 export function respell(question: string, voc: Vocabulary): string | null {
   let changed = false;
   const out = question.replace(/[A-Za-z]{4,}/g, (w) => {
-    const l = w.toLowerCase(); if (COMMON.has(l) || voc.spelled.has(l) || voc.known.has(stem(l))) return w;
+    const l = w.toLowerCase(); if (common(l) || voc.spelled.has(l) || voc.known.has(stem(l))) return w;
     const [best] = [...voc.spelled].filter(([k, n]) => n >= 3 && k.length > 4 && !COMMON.has(k) && oneOff(l, k)).sort((a, b) => b[1] - a[1]); if (!best) return w;
     changed = true; return w[0] === w[0]!.toUpperCase() ? best[0][0]!.toUpperCase() + best[0].slice(1) : best[0];
   });
