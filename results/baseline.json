@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-22",
+ "runs": [
+  {
+   "engine": "titles only",
+   "set": "faq, typed",
+   "answerable": 14,
+   "first": 8,
+   "top3": 9,
+   "unanswerable": 101,
+   "un_returns_something": 100
+  },
+  {
+   "engine": "titles only",
+   "set": "ita, typed",
+   "answerable": 16,
+   "first": 8,
+   "top3": 13,
+   "unanswerable": 39,
+   "un_returns_something": 36
+  },
+  {
+   "engine": "titles only",
+   "set": "ita, signed",
+   "answerable": 16,
+   "first": 8,
+   "top3": 11,
+   "unanswerable": 39,
+   "un_returns_something": 35
+  },
+  {
+   "engine": "titles and scripts",
+   "set": "faq, typed",
+   "answerable": 14,
+   "first": 10,
+   "top3": 14,
+   "unanswerable": 101,
+   "un_returns_something": 101
+  },
+  {
+   "engine": "titles and scripts",
+   "set": "ita, typed",
+   "answerable": 16,
+   "first": 13,
+   "top3": 16,
+   "unanswerable": 39,
+   "un_returns_something": 39
+  },
+  {
+   "engine": "titles and scripts",
+   "set": "ita, signed",
+   "answerable": 16,
+   "first": 8,
+   "top3": 12,
+   "unanswerable": 39,
+   "un_returns_something": 38
+  }
+ ]
+}

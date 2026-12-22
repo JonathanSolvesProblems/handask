@@ -16,3 +16,9 @@ Checked by `python scripts/check_claims.py`, which fails when a number here or i
 | Of those, answered by a signed video | 30 | both answer keys; 4 more are disputed between the labelers |
 | Signed test questions that reach the right video | 13 of 16 | `results/search_eval.json`, run "ita, signed, no hint". Signed by Sign-Speak's computer signer, not a person. The refusal formula was fitted on typed versions of the same questions, among others; with the score alone it was 12 of 16 |
 | Same questions typed | 16 of 16 | same file, run "ita, typed, seen" |
+| Keyword search, right video first on the same unseen questions | 10 of 14 | `results/baseline.json`, BM25 over titles and scripts of the same 70 videos. All 14 are in its first three |
+| Keyword search returns a video when none answers | 101 of 101 | same run |
+| Keyword search, right video first on the signed questions | 8 of 16 | same file, run "ita, signed" |
+| Handask, right video first on the signed questions | 12 of 16 | `results/search_eval.json`, run "ita, signed, no hint" |
+
+IRS.gov's own search is not compared: its robots.txt asks scripts to stay out of the search pages.
