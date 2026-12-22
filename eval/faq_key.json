@@ -1,5 +1,5 @@
 {
- "how": "Two labelers read all 70 scripts separately and did not see any search result. An answer counts when both named it. A question where only one of them found an answer is marked disputed and left out of the score.",
+ "how": "Two labelers, who were AI agents, read 70 scripts separately and did not see any search result. The 71st video was added later: two more labelers read its script against every question and neither found one it answers. An answer counts when both named it. A question where only one of them found an answer is marked disputed and left out of the score.",
  "labels": [
   {
    "id": "faq001",

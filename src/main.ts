@@ -3,11 +3,11 @@ import '@fontsource/andika/latin-700.css';
 import library from '../data/videos.json';
 import samples from '../data/samples.json';
 import gap from '../data/gap.json';
-import { canRecord, clipTrack, LiveError, readSigning, recordSigning, type LiveCall, type LiveFailure, type Reading, type Segment } from './live.ts';
+import { canRecord, clipTrack, LiveError, readSigning, RECORD_MS, recordSigning, type LiveCall, type LiveFailure, type Reading, type Segment } from './live.ts';
 import { loose, monthYear } from './wording.ts';
 
 interface Found { id: string; title: string; signer: string | null; seconds: number; start: number | null; page: string; published: string; caution?: string; openCaptions?: boolean }
-interface Written { text: string; page: string; from: string }
+interface Written { text: string; page: string; from: string; how: 'same' | 'named' | 'nearest' }
 interface Answer { kind: 'found' | 'none'; results: Found[]; written: Written | null; maybe?: string }
 interface Sample { name: string; label: string; english: string; saved: string; savedOn: string }
 interface Asked { text: string; how: 'camera' | 'recording' | 'live clip' | 'saved clip' | 'typed'; savedOn?: string; why?: LiveFailure; confidence?: number | null; segments: Segment[] }
@@ -32,7 +32,7 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
 const still = (id: string, n = 'hq2') => `https://i.ytimg.com/vi/${id}/${n}.jpg`;
 
 let run = 0; // every new question gets a number, so a late reply to an old one is ignored
-let live: LiveCall | null = null, camera: MediaStream | null = null, stopClip: (() => void) | null = null;
+let live: LiveCall | null = null, camera: MediaStream | null = null, stopClip: (() => void) | null = null, ticking: ReturnType<typeof setInterval> | undefined;
 
 /* ---------- the room ---------- */
 function floor(who: 'you' | 'them', state: State) {
@@ -52,7 +52,7 @@ function showClip(name: string, label: string, sound = false) {
 replay.onclick = () => { replay.hidden = true; prompt.currentTime = 0; void prompt.play(); };
 
 function stopAll() {
-  run++; live?.cancel(); live?.result.catch(() => undefined); live = null; stopClip?.(); stopClip = null;
+  run++; clearInterval(ticking); live?.cancel(); live?.result.catch(() => undefined); live = null; stopClip?.(); stopClip = null;
   camera?.getTracks().forEach((t) => t.stop()); camera = null; self.srcObject = null;
 }
 /** A new question: the old answer stops, so two people never sign at once, and the person asking is in view. */
@@ -61,12 +61,15 @@ function fresh() {
   requestAnimationFrame(() => $('you-frame').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'nearest' })); // on a phone the two sides swap places first
 }
 
-function idle() {
+/** When the button that had the keyboard is gone, the keyboard goes to the next one, not back to the top of the page. */
+function keep(sel = 'button') { if (document.activeElement === document.body || !document.activeElement?.isConnected) youUnder.querySelector<HTMLElement>(sel)?.focus(); }
+
+function idle(pressed?: Event) {
   stopAll(); floor('you', 'idle'); showClip('hello', 'Computer signer');
   youUnder.replaceChildren(
     el('div', { class: 'row' }, button('Open my camera', 'go', () => openConsent()), button('Type it instead', 'quiet', () => typing())),
   );
-  poster(byId.get(FEATURED)!);
+  poster(byId.get(FEATURED)!); if (pressed) keep();
 }
 
 /* ---------- the answer side ---------- */
@@ -106,7 +109,9 @@ const card = (v: Found, onclick: () => void) => el('li', {}, el('button', { type
 /** Takes the keyboard and the view to the answer, unless the person is typing somewhere else by now. */
 function land() {
   if (!(document.activeElement instanceof HTMLInputElement && !room.contains(document.activeElement))) room.querySelector<HTMLElement>('.them [tabindex="-1"]')?.focus({ preventScroll: true });
-  const r = themFrame.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.45) themFrame.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
+  // On a phone, what Handask understood stands above the video, so a misread question is seen before the wrong video is watched.
+  const above = youUnder.getBoundingClientRect().top < themFrame.getBoundingClientRect().top, to = above ? room : themFrame, r = to.getBoundingClientRect();
+  if (r.top < 0 || r.top > innerHeight * (above ? 0.1 : 0.45)) to.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
 }
 const wrote = (w: Written) => el('a', { class: 'written', href: w.page, target: '_blank', rel: 'noopener' }, el('small', {}, `${w.from}, in writing`), el('span', {}, w.text));
 
@@ -114,12 +119,14 @@ const wrote = (w: Written) => el('a', { class: 'written', href: w.page, target: 
 function show(a: Answer, asked: Asked, at = 0) {
   const v = a.results[at]; if (a.kind === 'none' || !v) return none(asked, a);
   floor('them', 'answer'); hush(); play(v, v.start ?? 0); announce(`Video ${at + 1} of ${a.results.length}: ${v.title}. Is this it?`);
-  const others = a.results.filter((o) => o !== v);
+  const others = a.results.filter((o) => o !== v), written = a.written ? el('div', { class: 'others' }, el('h3', {}, { same: 'A question like this, answered in English', named: 'The IRS page about it, in English', nearest: 'The closest IRS page, in English' }[a.written.how]), wrote(a.written)) : '';
   themUnder.replaceChildren(
-    el('div', { class: 'ask-back' }, el('h2', { tabindex: '-1' }, at ? 'What about this one?' : 'Closest video. Is this it?'), el('div', { class: 'row' }, at < a.results.length - 1 ? button('No, next video', 'go', () => show(a, asked, at + 1)) : null, button('None of these', 'quiet', () => none(asked, { ...a, results: [] })))),
+    a.maybe ? el('p', { class: 'meant' }, 'Did you mean ', button(a.maybe, 'link', () => { const text = a.maybe!; fresh(); void answer({ text, how: 'typed', segments: [] }); }), '?') : '',
+    el('div', { class: 'ask-back' }, el('h2', { tabindex: '-1' }, at ? 'What about this one?' : 'Closest video. Is this it?'), el('div', { class: 'row' }, button('Yes', 'go', () => { themUnder.replaceChildren(facts(v, v.start), written); themUnder.querySelector<HTMLElement>('.title')?.focus({ preventScroll: true }); }), at < a.results.length - 1 ? button('No, next video', 'quiet', () => show(a, asked, at + 1)) : null, button('None of these', 'quiet', () => none(asked, { ...a, results: [] })))),
     facts(v, v.start),
+    a.written && a.written.how !== 'same' ? written : '', // a page about this very thing comes before two more guesses
     others.length ? el('div', { class: 'others' }, el('h3', {}, 'The other two'), el('ul', { class: 'cards' }, ...others.map((o) => card(o, () => show(a, asked, a.results.indexOf(o)))))) : '',
-    a.written ? el('div', { class: 'others' }, el('h3', {}, 'A question like this, answered in English'), wrote(a.written)) : '');
+    a.written?.how === 'same' ? written : '');
   land();
 }
 
@@ -141,7 +148,7 @@ function none(asked: Asked, a: Answer) {
     return land();
   }
   themFrame.replaceChildren(el('div', { class: 'gap' }, el('h2', { tabindex: '-1' }, 'No signed video answers this'), el('p', { class: 'theirs' }, asked.text),
-    a.written ? el('p', {}, 'The IRS answers a question like this in English:') : el('p', {}, 'Handask only plays videos that exist. It does not write an answer of its own.'), a.written ? wrote(a.written) : '',
+    a.written ? el('p', {}, { same: 'The IRS answers a question like this in English:', named: 'The IRS explains it in English:', nearest: 'This is the closest page the IRS has, in English:' }[a.written.how]) : el('p', {}, 'Handask only plays videos that exist. It does not write an answer of its own.'), a.written ? wrote(a.written) : '',
     listed ? el('p', { class: 'note' }, 'It is on the list below of questions that still need a signed answer.') : listOpen ? offer : ''));
   themUnder.replaceChildren(a.results.length ? el('div', { class: 'others' }, el('h3', {}, 'The nearest topics'), el('ul', { class: 'cards' }, ...a.results.map((o) => card(o, () => show({ ...a, kind: 'found' }, asked, a.results.indexOf(o)))))) : ''); land();
 }
@@ -159,13 +166,13 @@ function understood(asked: Asked) {
 }
 
 function fix(asked: Asked) {
-  const input = el('textarea', { id: 'fix', rows: 2, maxlength: 300 }); input.value = asked.text;
+  // Sign-Speak takes a correction for one sentence at a time. With more than one, there is no telling which part of the new text belongs to which.
+  const one = asked.segments.length === 1 ? asked.segments[0] : undefined, input = el('textarea', { id: 'fix', rows: 2, maxlength: 300 }); input.value = asked.text;
   const form = el('form', { class: 'fix', onsubmit: (e: Event) => {
     e.preventDefault(); const text = input.value.trim(); if (!text) return;
-    const seg = asked.segments[0];
-    if (seg && text !== asked.text) void fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ segment_id: seg.id, correction: text }) }).catch(() => undefined);
+    if (one && text !== asked.text) void fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ segment_id: one.id, correction: text }) }).catch(() => undefined);
     fresh(); void answer({ text, how: 'typed', segments: [] });
-  } }, el('label', { for: 'fix' }, 'What did you sign?'), input, asked.segments.length ? el('p', { class: 'note' }, 'Your correction also goes to Sign-Speak, so their reading can improve.') : null, el('div', { class: 'row' }, el('button', { class: 'go' }, 'Ask this'), button('Go back', 'quiet', () => understood(asked))));
+  } }, el('label', { for: 'fix' }, 'What did you sign?'), input, one ? el('p', { class: 'note' }, 'Your correction also goes to Sign-Speak, so their reading can improve.') : null, el('div', { class: 'row' }, el('button', { class: 'go' }, 'Ask this'), button('Go back', 'quiet', () => { understood(asked); keep(); })));
   youUnder.replaceChildren(form); input.focus();
 }
 
@@ -210,18 +217,25 @@ function listen(track: MediaStreamTrack, onReady?: () => void): Promise<Reading>
 function panelCamera(status: string, words: string) {
   const had = youUnder.querySelector<HTMLElement>('.heard.live');
   if (had && youUnder.querySelector('.stop')) { youUnder.querySelector('.heard-h')!.textContent = status; had.textContent = words; return; }
-  youUnder.replaceChildren(el('p', { class: 'heard-h' }, status), el('p', { class: 'heard live' }, words), el('div', { class: 'row' }, button('I am finished', 'go stop', () => live?.done()), button('Cancel', 'quiet', idle)), el('p', { class: 'note' }, 'Or put your hands down and wait. It stops by itself.')); reach();
+  youUnder.replaceChildren(el('p', { class: 'heard-h' }, status), el('p', { class: 'heard live' }, words), el('div', { class: 'row' }, button('I am finished', 'go stop', () => live?.done()), button('Cancel', 'quiet', idle)), el('p', { class: 'note' }, 'Or put your hands down and wait. It stops by itself.')); reach(); keep('.stop');
 }
 /** On a short screen the button that ends the question must not be below the edge. */
 function reach() { youUnder.querySelector('.stop')?.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'nearest' }); }
 
 /** Nobody is turned away because two others are signing. This takes longer than a live reading, so the page says how long. */
 function record(stream: MediaStream, why: LiveFailure): Promise<Reading> {
-  const me = run; floor('you', 'ready');
-  youUnder.replaceChildren(el('p', { class: 'heard' }, 'Sign your question now'), el('p', { class: 'note' }, `${why === 'busy' ? 'Both live places are taken' : 'The live connection did not open'}, so this is a recording. Press the button when you are done. You have about 25 seconds.`),
-    el('div', { class: 'row' }, button('I am finished', 'go stop', () => live?.done()), button('Cancel', 'quiet', idle))); reach(); announce('Recording. Sign your question.');
-  live = recordSigning(stream, () => { if (me !== run) return; freeze(); room.dataset.state = 'reading'; signingPanel('Reading your recording. This takes about 15 seconds', '', true); announce('Reading your recording.'); });
-  return live.result;
+  const me = run, left = el('b', {}); floor('you', 'ready');
+  const until = Date.now() + RECORD_MS, tick = () => { const s = Math.max(0, Math.ceil((until - Date.now()) / 1000)); left.textContent = `${s} second${s === 1 ? '' : 's'} left`; }; tick(); clearInterval(ticking); ticking = setInterval(tick, 250);
+  youUnder.replaceChildren(el('p', { class: 'heard' }, 'Sign your question now'), el('p', { class: 'note' }, `${why === 'busy' ? 'Both live places are taken' : 'The live connection did not open'}, so this is a recording. Press the button when you are done.`), el('p', { class: 'note' }, left),
+    el('div', { class: 'row' }, button('I am finished', 'go stop', () => live?.done()), button('Cancel', 'quiet', idle))); reach(); keep('.stop'); announce('Recording. Sign your question.');
+  live = recordSigning(stream, () => { if (me !== run) return; freeze(); room.dataset.state = 'reading'; reading(); });
+  return live.result.finally(() => { if (me === run) clearInterval(ticking); });
+}
+/** An upload has no words to show while it is read, so the page counts instead of standing still. */
+function reading() {
+  const began = Date.now(), so = el('p', { class: 'note' }), tick = () => { const s = Math.floor((Date.now() - began) / 1000); so.textContent = `This usually takes about half a minute.${s > 1 ? ` ${s} seconds so far.` : ''}`; };
+  youUnder.replaceChildren(el('p', { class: 'heard' }, 'Reading your recording'), so, el('div', { class: 'row' }, button('Cancel', 'quiet', idle)));
+  tick(); clearInterval(ticking); ticking = setInterval(tick, 1000); keep(); announce('Reading your recording. This usually takes about half a minute.');
 }
 
 const consent = $<HTMLDialogElement>('consent');
@@ -284,7 +298,7 @@ $('samples').append(...(samples as Sample[]).map((s) => el('li', {}, el('button'
 
 /* ---------- library and list ---------- */
 const list = $('videos'), filter = $<HTMLInputElement>('filter');
-const cards = videos.map((v) => ({ v, li: card(v, () => { stopAll(); floor('them', 'answer'); play(v, 0); themUnder.replaceChildren(facts(v, null)); youUnder.replaceChildren(el('div', { class: 'row' }, button('Ask a question', 'go', idle))); hush(); announce(`${v.title}. Signed video playing.`); land(); }) }));
+const cards = [...videos].sort((a, b) => a.title.localeCompare(b.title, 'en')).map((v) => ({ v, li: card(v, () => { stopAll(); floor('them', 'answer'); play(v, 0); themUnder.replaceChildren(facts(v, null)); youUnder.replaceChildren(el('div', { class: 'row' }, button('Ask a question', 'go', idle))); hush(); announce(`${v.title}. Signed video playing.`); land(); }) }));
 list.append(...cards.map((c) => c.li));
 const noTitle = $('videos-none');
 filter.oninput = () => {

@@ -3,31 +3,32 @@ import { loose, monthYear } from '../src/wording.ts';
 import { sharpFromTheStart } from '../src/live.ts';
 import { readFileSync } from 'node:fs'; import { test } from 'node:test'; import assert from 'node:assert/strict';
 process.env.SIGNSPEAK_API_KEY = 'test-key';
-const { tidy, decide } = await import('../lib/match.ts');
+const { tidy, decide, match } = await import('../lib/match.ts');
 const { seal, open } = await import('../lib/ticket.ts');
-const { tooMany } = await import('../lib/limits.ts');
-const { hideNumbers, respell, unsaid, vocabulary } = await import('../lib/words.ts');
-const v = (id: string, score: number, unsaid: string[] = []) => ({ id, title: id, signer: null, seconds: 60, page: '', reviewed: '', published: '', start: null, score, unsaid, missing: unsaid.length });
+const { dailySeconds, tooMany } = await import('../lib/limits.ts');
+const { codes, hideNumbers, respell, unsaid, vocabulary } = await import('../lib/words.ts');
+const v = (id: string, score: number, unsaid: string[] = []) => ({ id, title: id, signer: null, seconds: 60, page: '', reviewed: '', published: '', start: null, score, unsaid, missing: unsaid.length, unnamed: false });
+const near = { other: () => 0.8, page: null };
 
 test('the fingerspelled IRS read as Iris is put right', () => {
   assert.equal(tidy('Iris sent me a letter. What should I do?'), 'The IRS sent me a letter. What should I do?');
   assert.equal(tidy('I owe the Iris money'), 'I owe the IRS money');
   assert.equal(tidy('  Where   is my refund? '), 'Where is my refund?');
 });
-test('a clear match is found, with the next two behind it', () => { const a = decide('q', [v('a', 0.93), v('b', 0.9), v('c', 0.8)]); assert.equal(a.kind, 'found'); assert.deepEqual(a.results.map((r) => r.id), ['a', 'b', 'c']); });
-const same = (videos: string[] | null, score = 1) => ({ score, text: 'Can I deduct my moving expenses?', page: 'https://www.irs.gov/x', from: 'IRS tax assistant', videos });
-test('a question the IRS answers only in writing is refused, however close a video looks, and keeps the link', () => { const a = decide('q', [v('a', 0.95), v('b', 0.9), v('c', 0.8)], same([])); assert.equal(a.kind, 'none'); assert.equal(a.written?.page, 'https://www.irs.gov/x'); });
-test('a video known to answer the question comes first', () => assert.deepEqual(decide('q', [v('a', 0.8), v('b', 0.79), v('c', 0.78), v('d', 0.7)], same(['d'])).results.map((r) => r.id), ['d', 'a', 'b']));
+test('a clear match is found, with the next two behind it', () => { const a = decide('q', [v('a', 0.93), v('b', 0.9), v('c', 0.8)], near); assert.equal(a.kind, 'found'); assert.deepEqual(a.results.map((r) => r.id), ['a', 'b', 'c']); });
+const same = (videos: string[] | null, score = 1) => ({ score, text: 'Can I deduct my moving expenses?', page: 'https://www.irs.gov/x', from: 'IRS tax assistant', how: 'same' as const, videos });
+test('a question the IRS answers only in writing is refused, however close a video looks, and keeps the link', () => { const a = decide('q', [v('a', 0.95), v('b', 0.9), v('c', 0.8)], near, same([])); assert.equal(a.kind, 'none'); assert.equal(a.written?.page, 'https://www.irs.gov/x'); });
+test('a video known to answer the question comes first', () => assert.deepEqual(decide('q', [v('a', 0.8), v('b', 0.79), v('c', 0.78), v('d', 0.7)], near, same(['d'])).results.map((r) => r.id), ['d', 'a', 'b']));
 test('unsaid names a word other videos use and this one does not', () => {
   const voc = vocabulary(['mortgage interest on your home loan', 'a student can claim an education credit', 'gambling winnings', 'late refunds']);
   assert.deepEqual(unsaid('Can I deduct student loan interest for my husband?', 0, voc), ['student']);
   assert.deepEqual(unsaid('Are students able to claim it?', 1, voc), []);
 });
-test('a written question that is only nearby does not overrule a good video, but stays as a link', () => { const a = decide('q', [v('a', 0.93), v('b', 0.9), v('c', 0.8)], same([], 0.918)); assert.equal(a.kind, 'found'); assert.ok(a.written); });
-test('when the labelers disagreed, the search decides', () => assert.equal(decide('q', [v('a', 0.93), v('b', 0.9), v('c', 0.8)], same(null)).kind, 'found'));
+test('a written question that is only nearby does not overrule a good video, but stays as a link', () => { const a = decide('q', [v('a', 0.93), v('b', 0.9), v('c', 0.8)], near, same([], 0.918)); assert.equal(a.kind, 'found'); assert.ok(a.written); });
+test('when the labelers disagreed, the search decides', () => assert.equal(decide('q', [v('a', 0.93), v('b', 0.9), v('c', 0.8)], near, same(null)).kind, 'found'));
 test('a weak match for a real question is refused, and the nearest topics are kept', () => {
   const weak = (id: string, score: number) => ({ ...v(id, score), missing: 2 });
-  const a = decide('How do I get a new passport before my trip in June', [weak('a', 0.846), weak('b', 0.843), weak('c', 0.836)]);
+  const a = decide('How do I get a new passport before my trip in June', [weak('a', 0.846), weak('b', 0.843), weak('c', 0.836)], { other: () => 0.85, page: null });
   assert.equal(a.kind, 'none'); assert.deepEqual(a.results.map((r) => r.id), ['a', 'b']);
 });
 test('a ticket opens once sealed, and not when expired or changed', () => {
@@ -41,11 +42,11 @@ test('one address cannot open calls back to back', () => {
 
 test('a nearby written question with no signed answer wins when the video never uses a word that matters', () => {
   const top = { ...v('a', 0.9), missing: 1 }, rest = [v('b', 0.85), v('c', 0.8)];
-  assert.equal(decide('q', [top, ...rest], same([], 0.91)).kind, 'none'); assert.equal(decide('q', [v('a', 0.9), ...rest], same([], 0.91)).kind, 'found'); assert.equal(decide('q', [top, ...rest], same([], 0.89)).kind, 'found');
+  assert.equal(decide('q', [top, ...rest], near, same([], 0.91)).kind, 'none'); assert.equal(decide('q', [v('a', 0.9), ...rest], near, same([], 0.91)).kind, 'found'); assert.equal(decide('q', [top, ...rest], near, same([], 0.89)).kind, 'found');
 });
-test('student loan interest is not mortgage interest', async () => { const { match } = await import('../lib/match.ts'); const a = await match('student loan interest deduction'); assert.equal(a.kind, 'none'); assert.match(a.written?.text ?? '', /student loan/i); });
+test('student loan interest is not mortgage interest', async () => { const a = await match('student loan interest deduction'); assert.equal(a.kind, 'none'); assert.match(a.written?.text ?? '', /student loan/i); });
 test('a misspelled word is offered back, never swapped by itself', async () => {
-  const { match } = await import('../lib/match.ts'), a = await match('refnd'); assert.equal(a.kind, 'none'); assert.equal(a.text, 'refnd'); assert.equal(a.maybe, 'refund');
+  const a = await match('refnd'); assert.equal(a.kind, 'none'); assert.equal(a.text, 'refnd'); assert.equal(a.maybe, 'refund');
   const voc = vocabulary(['an audit letter', 'an audit by mail', 'the audit']); assert.equal(respell('audt lettr', voc), 'audit lettr'); assert.equal(respell('Where is the pizza', voc), null);
 });
 test('long numbers never reach the public list', () => { for (const n of ['123456789', '123-45-6789', '123.45.6789', '123 45 6789', '(555) 123-4567']) assert.ok(!/\d/.test(hideNumbers(`My number is ${n}`)), n); assert.equal(hideNumbers('I owe $25,000 for 2024 on Form 1040'), 'I owe $25,000 for 2024 on Form 1040'); });
@@ -58,7 +59,7 @@ test('a call asks for a sharp picture on every video codec and leaves the audio 
   assert.match(out, /a=fmtp:96 x-google-start-bitrate=2000/); assert.match(out, /a=fmtp:102 packetization-mode=1;x-google-start-bitrate=2000/); assert.doesNotMatch(out, /fmtp:(97|111)/);
 });
 test('no question on the "not signed yet" list plays a video', async () => {
-  const { match } = await import('../lib/match.ts'), list = JSON.parse(readFileSync('data/gap.json', 'utf8')).questions as { text: string }[], shown: string[] = [];
+  const list = JSON.parse(readFileSync('data/gap.json', 'utf8')).questions as { text: string }[], shown: string[] = [];
   for (const q of list) if ((await match(q.text)).kind !== 'none') shown.push(q.text);
   assert.deepEqual(shown, []);
 });
@@ -81,3 +82,18 @@ test('a recording is checked before it goes to Sign-Speak, and the job id stays 
     assert.equal((await GET(new Request('http://x/api/recording?job=slrtx_1'))).status, 400);
   } finally { globalThis.fetch = real; }
 });
+
+test('a blank daily limit means the default, not zero', () => assert.deepEqual([undefined, '', ' ', 'abc', '-5', '0', '600'].map(dailySeconds), [2400, 2400, 2400, 2400, 2400, 0, 600]));
+test('letters and forms are read by number, amounts and dates are not', () => {
+  const same: [string, string[]][] = [['I got a CP 14 notice', ['CP14']], ['my W2 is wrong', ['W2']], ['a W-2 and a 1099-K', ['W2', '1099K']], ['money in my 401(k)', ['401K']], ['letter 5071C came', ['5071C']], ['Do I need Form 8962?', ['8962']], ['I made $50,000 in 2024', []], ['the 100th day, 50k, 1200 dollars', []], ['notice 2024 came at 1130pm', []]];
+  for (const [q, want] of same) assert.deepEqual(codes(q), want, q);
+});
+test('a letter no video names gets its own IRS page, never a video about another letter', async () => {
+  for (const [q, page] of [['I got a CP14 notice', 'cp14-notice'], ['I got a CP05 letter', 'cp05-notice'], ['What is a 1099-K?', 'form-1099-k'], ['I got letter 5071C', '']] as const) { const a = await match(q); assert.equal(a.kind, 'none', q); assert.ok((a.written?.page ?? '').includes(page), q); }
+  assert.match((await match('I got a CP2000 letter')).results[0]!.title, /CP2000/);
+});
+test('a question about something the IRS only wrote about gets that page, even when a video plays', async () => {
+  for (const [q, page] of [['I sold my house, do I pay tax?', 'tc701'], ['how do i get an itin', 'tc857'], ['HOUSE SELL TAX HOW MUCH', 'tc701']] as const) assert.ok((await match(q)).written?.page.includes(page), q);
+  assert.equal((await match('how do I deduct my hearing aids')).kind, 'none');
+});
+test('questions that have nothing to do with tax are refused', async () => { for (const q of ['How do I renew my passport?', 'How do I register to vote?', 'Someone hacked my Facebook', 'What is the best pizza place near me?']) assert.equal((await match(q)).kind, 'none', q); });

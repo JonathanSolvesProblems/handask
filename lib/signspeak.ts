@@ -40,7 +40,7 @@ export async function endLiveCall(callId: string): Promise<void> {
   await call('DELETE', `/realtime/calls/${callId}`).catch((e: unknown) => { if (!(e instanceof SignSpeakError && e.status === 404)) throw e; });
 }
 
-/** A recorded question, for when both live places are taken. Sign-Speak reads it as a background job, in about 15 seconds. */
+/** A recorded question, for when both live places are taken. Sign-Speak reads it as a background job, usually in about half a minute. */
 export async function sendRecording(bytes: Uint8Array, mime_type: string): Promise<string> {
   return ((await (await call('POST', '/sign/translations', { model: 'iris.5.glance', input: { data: Buffer.from(bytes).toString('base64'), mime_type } })).json()) as { id: string }).id;
 }

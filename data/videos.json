@@ -708,7 +708,8 @@
   "reviewed": "14-Sep-2026",
   "published": "2019-12-20",
   "forInterpreters": true,
-  "openCaptions": true
+  "openCaptions": true,
+  "caution": "It is made for interpreters, not for taxpayers."
  },
  {
   "id": "ioB0JcapkYA",
@@ -720,7 +721,8 @@
   "reviewed": "14-Sep-2026",
   "published": "2019-12-20",
   "forInterpreters": true,
-  "openCaptions": true
+  "openCaptions": true,
+  "caution": "It is made for interpreters, not for taxpayers."
  },
  {
   "id": "LstwbSg2eaY",
@@ -753,5 +755,17 @@
   "reviewed": "16-Apr-2026",
   "published": "2017-02-22",
   "openCaptions": true
+ },
+ {
+  "id": "FoXltBZhZQo",
+  "title": "IRS Small Business and Self-Employed Tax Center",
+  "signer": "Patrick",
+  "seconds": 389,
+  "start": null,
+  "page": "https://www.irs.gov/newsroom/irs-small-business-self-employed-tax-center-asl-youtube-video",
+  "reviewed": "14-Sep-2026",
+  "published": "2017-09-05",
+  "openCaptions": true,
+  "caution": "It shows the IRS website as it was in 2017."
  }
 ]

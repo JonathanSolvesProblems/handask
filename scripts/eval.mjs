@@ -1,6 +1,6 @@
 // Scores the frozen matcher on the IRS's own questions. Input text is what the matcher would really receive.
 // Usage: node scripts/eval.mjs            typed questions, then the signed readings if eval/test_signed.json exists
-import fs from 'node:fs'; import { decide, rank, tidy } from '../lib/match.ts';
+import fs from 'node:fs'; import { decide, nearestTopics, rank, tidy } from '../lib/match.ts';
 const load = (f) => JSON.parse(fs.readFileSync(f, 'utf8')), key = (f) => new Map(load(f).labels.map((k) => [k.id, k]));
 // Ranking was frozen (tag eval-freeze-2) before the 118 faq questions were scored. The 56 ita questions were scored earlier, with the first version, so they are a seen set.
 // The refusal formula was fitted later on both sets, so quote refusals only from results/refusal_cv.json, where they are cross-validated.
@@ -12,7 +12,7 @@ const score = async (name, [Q, K], textOf) => {
   for (const q of Q) {
     const k = K.get(q.id); if (k.disputed) continue; const text = textOf(q), has = k.answers.length > 0; n[has ? 'answerable' : 'unanswerable']++;
     if (!text) { n.not_read++; rows.push({ id: q.id, text: null, outcome: 'not read' }); continue; }
-    const ranked = await rank(tidy(text)), a = decide(tidy(text), ranked), ids = ranked.slice(0, 3).map((r) => r.id), hit = (m) => ids.slice(0, m).some((i) => k.answers.includes(i));
+    const ranked = await rank(tidy(text)), a = decide(tidy(text), ranked, await nearestTopics(tidy(text))), ids = (a.kind === 'none' ? ranked : a.results).slice(0, 3).map((r) => r.id), hit = (m) => ids.slice(0, m).some((i) => k.answers.includes(i));
     // A video the page refuses to play helps nobody, so first and top3 only count what a person would see. ranked_first ignores refusals.
     if (has) { const seen = a.kind !== 'none'; if (hit(1)) n.ranked_first++; if (seen && hit(1)) n.first++; if (seen && hit(3)) n.top3++; if (!seen) n.refused_wrongly++; } else if (a.kind === 'none') n.refused++;
     rows.push({ id: q.id, text: a.text, outcome: `${has ? (hit(1) ? 'right first' : hit(3) ? 'right in three' : 'right missing') : 'no video answers it'}, ${a.kind === 'none' ? 'refused' : 'shown'}`, results: ranked.slice(0, 3).map((r) => [r.id, Math.round(r.score * 1000) / 1000]) });

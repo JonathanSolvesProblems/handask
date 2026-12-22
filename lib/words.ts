@@ -26,6 +26,16 @@ export function missingCount(question: string, v: number, voc: Vocabulary): numb
   return out.size;
 }
 
+/** Letters, notices and forms by number: "CP 14", "W2", "1099-K", "401(k)", "letter 5071C". Written one way, so they can be compared. */
+export function codes(text: string): string[] {
+  const t = text.replace(/\$\s?\d[\d,.]*\s?[kKmM]?\b/g, ' '), out = new Set<string>();
+  const add = (s: string) => { const c = s.replace(/[^A-Za-z0-9]/g, '').toUpperCase(); if (!/^\d+(ST|ND|RD|TH|AM|PM|S)$/.test(c) && (!/^\d+K$/.test(c) || /^(401|1099)K$/.test(c))) out.add(c); }; // "100th" and "50k" are not forms
+  for (const m of t.matchAll(/\b(?:CP|LT|LP|SS|W)[- ]?\d{1,5}(?:-?[A-Z]{1,2})?\b/gi)) add(m[0]);
+  for (const m of t.matchAll(/(?<![\w-])\d{3,4}(?:-?[A-Z]{1,2}\b|\([a-z]\))/gi)) add(m[0]);
+  for (const m of t.matchAll(/\b(?:form|letter|notice|publication|pub\.?)\s+(?!(?:19|20)\d\d\b)(\d{2,5}(?:-?[A-Z]{1,2})?)\b/gi)) add(m[1]!);
+  return [...out];
+}
+
 /** One letter added, dropped, changed or swapped. */
 function oneOff(a: string, b: string): boolean {
   if (Math.abs(a.length - b.length) > 1 || a === b) return false;

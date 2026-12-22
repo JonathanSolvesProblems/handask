@@ -1,4 +1,4 @@
-// What ordinary keyword search (BM25, k1 1.2, b 0.75) does with the same questions and the same 70 videos. Writes results/baseline.json.
+// What ordinary keyword search (BM25, k1 1.2, b 0.75) does with the same questions and the same 71 videos. Writes results/baseline.json.
 // IRS.gov's own search is not scored here: its robots.txt asks scripts to stay out of the search pages.
 import fs from 'node:fs';
 const load = (f) => JSON.parse(fs.readFileSync(f, 'utf8')), lib = load('data/library.json'), videos = lib.videos.map((v, i) => ({ ...v, words: lib.passages.filter((p) => p.v === i).map((p) => p.text).join(' ') }));

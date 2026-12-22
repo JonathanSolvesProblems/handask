@@ -13,7 +13,7 @@
    "top3": 14,
    "refused_wrongly": 0,
    "unanswerable": 101,
-   "refused": 57,
+   "refused": 74,
    "not_read": 0,
    "rows": [
     {
@@ -23,41 +23,41 @@
      "results": [
       [
        "wOwlx__5HsM",
-       0.915
+       0.912
       ],
       [
        "nAQi-k1pPYA",
-       0.888
+       0.889
       ],
       [
        "ls1TvywJgps",
-       0.871
+       0.872
       ]
      ]
     },
     {
      "id": "faq002",
      "text": "Can I get a transcript or copy of Form W-2, Wage and Tax Statement, from the IRS?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "p2bQ1zNGo0A",
-       0.872
+       0.873
       ],
       [
        "Fjmp3Fs9UJA",
-       0.862
+       0.863
       ],
       [
-       "c7wESjXziUw",
-       0.861
+       "byptBf2ve78",
+       0.862
       ]
      ]
     },
     {
      "id": "faq003",
      "text": "What if I entered the correct account and routing numbers, but there was an issue in depositing my refund?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "hvq-NobNHOI",
@@ -65,11 +65,11 @@
       ],
       [
        "13D9CrREenc",
-       0.875
+       0.874
       ],
       [
        "c7wESjXziUw",
-       0.869
+       0.87
       ]
      ]
     },
@@ -84,11 +84,11 @@
       ],
       [
        "tMZ5T5ILq1o",
-       0.882
+       0.883
       ],
       [
        "UuOMnw4w3aU",
-       0.881
+       0.882
       ]
      ]
     },
@@ -99,7 +99,7 @@
      "results": [
       [
        "p2bQ1zNGo0A",
-       0.904
+       0.905
       ],
       [
        "c7wESjXziUw",
@@ -107,22 +107,22 @@
       ],
       [
        "yLjisqkknHA",
-       0.872
+       0.871
       ]
      ]
     },
     {
      "id": "faq006",
      "text": "What should I do if I entered an incorrect routing or account number for direct deposit of my refund?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "13D9CrREenc",
-       0.887
+       0.886
       ],
       [
        "hvq-NobNHOI",
-       0.884
+       0.883
       ],
       [
        "7nQNjO3NSXg",
@@ -137,15 +137,15 @@
      "results": [
       [
        "7nQNjO3NSXg",
-       0.91
+       0.908
       ],
       [
        "p2bQ1zNGo0A",
-       0.884
+       0.883
       ],
       [
        "tMZ5T5ILq1o",
-       0.879
+       0.878
       ]
      ]
     },
@@ -155,12 +155,12 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "7nQNjO3NSXg",
-       0.864
+       "2N8uqag9kcI",
+       0.865
       ],
       [
-       "2N8uqag9kcI",
-       0.864
+       "7nQNjO3NSXg",
+       0.863
       ],
       [
        "wOwlx__5HsM",
@@ -175,7 +175,7 @@
      "results": [
       [
        "i6JWKxnoWR8",
-       0.88
+       0.879
       ],
       [
        "cMYuiPjkaT0",
@@ -198,7 +198,7 @@
       ],
       [
        "nAQi-k1pPYA",
-       0.874
+       0.873
       ],
       [
        "lcCWObnwMJI",
@@ -212,16 +212,16 @@
      "outcome": "no video answers it, shown",
      "results": [
       [
-       "bVfRAUYKusg",
+       "f1Uh4vgHTno",
        0.905
       ],
       [
-       "f1Uh4vgHTno",
+       "bVfRAUYKusg",
        0.904
       ],
       [
-       "cMYuiPjkaT0",
-       0.896
+       "ndhqb8KbY3k",
+       0.895
       ]
      ]
     },
@@ -232,7 +232,7 @@
      "results": [
       [
        "hLImhh11q8E",
-       0.888
+       0.89
       ],
       [
        "GdC19D_Jzb0",
@@ -251,15 +251,15 @@
      "results": [
       [
        "hvq-NobNHOI",
-       0.879
+       0.878
       ],
       [
        "7nQNjO3NSXg",
-       0.877
+       0.876
       ],
       [
        "2N8uqag9kcI",
-       0.873
+       0.874
       ]
      ]
     },
@@ -285,15 +285,15 @@
     {
      "id": "faq015",
      "text": "What software is endorsed or approved by the IRS for IRS e-file?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "hJagjLycxoI",
-       0.88
+       0.881
       ],
       [
        "m0jA-EfaA60",
-       0.878
+       0.877
       ],
       [
        "bVfRAUYKusg",
@@ -304,7 +304,7 @@
     {
      "id": "faq016",
      "text": "If I file my Form 1040 or 1040-SR electronically, what do I do with my Forms W-2?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "byptBf2ve78",
@@ -312,11 +312,11 @@
       ],
       [
        "p2bQ1zNGo0A",
-       0.882
+       0.883
       ],
       [
        "iSjW_68up0w",
-       0.877
+       0.875
       ]
      ]
     },
@@ -327,14 +327,14 @@
      "results": [
       [
        "tMZ5T5ILq1o",
-       0.916
-      ],
-      [
-       "SipLW4fO0Ro",
-       0.897
+       0.917
       ],
       [
        "byptBf2ve78",
+       0.897
+      ],
+      [
+       "SipLW4fO0Ro",
        0.896
       ]
      ]
@@ -350,11 +350,11 @@
       ],
       [
        "LstwbSg2eaY",
-       0.869
+       0.868
       ],
       [
-       "ioB0JcapkYA",
-       0.86
+       "UuOMnw4w3aU",
+       0.857
       ]
      ]
     },
@@ -373,7 +373,7 @@
       ],
       [
        "2N8uqag9kcI",
-       0.882
+       0.883
       ]
      ]
     },
@@ -384,15 +384,15 @@
      "results": [
       [
        "hVb-nlii6ho",
-       0.873
+       0.872
+      ],
+      [
+       "UuOMnw4w3aU",
+       0.868
       ],
       [
        "LstwbSg2eaY",
-       0.87
-      ],
-      [
-       "tMZ5T5ILq1o",
-       0.867
+       0.868
       ]
      ]
     },
@@ -403,11 +403,11 @@
      "results": [
       [
        "13D9CrREenc",
-       0.896
+       0.895
       ],
       [
        "LstwbSg2eaY",
-       0.884
+       0.882
       ],
       [
        "byptBf2ve78",
@@ -426,7 +426,7 @@
       ],
       [
        "2N8uqag9kcI",
-       0.834
+       0.835
       ],
       [
        "TxgNzyfxCzI",
@@ -437,19 +437,19 @@
     {
      "id": "faq024",
      "text": "Can I change my bank account information after I filed my tax return?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "GdC19D_Jzb0",
-       0.875
+       0.874
       ],
       [
        "nAQi-k1pPYA",
-       0.864
+       0.865
       ],
       [
        "ls1TvywJgps",
-       0.861
+       0.862
       ]
      ]
     },
@@ -460,11 +460,11 @@
      "results": [
       [
        "pjhkIb6FuBE",
-       0.866
+       0.856
       ],
       [
        "PB7CPE6UkPE",
-       0.851
+       0.852
       ],
       [
        "GdC19D_Jzb0",
@@ -479,34 +479,34 @@
      "results": [
       [
        "pjhkIb6FuBE",
-       0.868
-      ],
-      [
-       "01AoqUoiDgI",
-       0.846
+       0.859
       ],
       [
        "2N8uqag9kcI",
-       0.846
+       0.848
+      ],
+      [
+       "01AoqUoiDgI",
+       0.845
       ]
      ]
     },
     {
      "id": "faq027",
      "text": "Is there an age limit on claiming my child as a dependent?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
-       "pjhkIb6FuBE",
-       0.863
+       "TxgNzyfxCzI",
+       0.858
       ],
       [
-       "TxgNzyfxCzI",
-       0.859
+       "pjhkIb6FuBE",
+       0.854
       ],
       [
        "hJagjLycxoI",
-       0.839
+       0.838
       ]
      ]
     },
@@ -517,15 +517,15 @@
      "results": [
       [
        "pjhkIb6FuBE",
-       0.869
+       0.859
+      ],
+      [
+       "2N8uqag9kcI",
+       0.855
       ],
       [
        "lIY_WrGoLYc",
        0.854
-      ],
-      [
-       "TxgNzyfxCzI",
-       0.853
       ]
      ]
     },
@@ -536,15 +536,15 @@
      "results": [
       [
        "2N8uqag9kcI",
-       0.886
+       0.888
       ],
       [
        "wOwlx__5HsM",
-       0.886
+       0.887
       ],
       [
        "hvq-NobNHOI",
-       0.856
+       0.857
       ]
      ]
     },
@@ -558,12 +558,12 @@
        0.863
       ],
       [
-       "pjhkIb6FuBE",
-       0.856
+       "lIY_WrGoLYc",
+       0.855
       ],
       [
-       "lIY_WrGoLYc",
-       0.854
+       "pjhkIb6FuBE",
+       0.845
       ]
      ]
     },
@@ -574,11 +574,11 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.862
+       0.863
       ],
       [
        "pjhkIb6FuBE",
-       0.857
+       0.849
       ],
       [
        "01AoqUoiDgI",
@@ -589,7 +589,7 @@
     {
      "id": "faq032",
      "text": "My daughter was born on December 31. May I claim the child tax credit for her?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "LstwbSg2eaY",
@@ -601,7 +601,7 @@
       ],
       [
        "hJagjLycxoI",
-       0.864
+       0.863
       ]
      ]
     },
@@ -627,19 +627,19 @@
     {
      "id": "faq034",
      "text": "My child was stillborn. May I claim my child as a dependent on my tax return?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
-       "pjhkIb6FuBE",
-       0.864
+       "01AoqUoiDgI",
+       0.855
       ],
       [
-       "01AoqUoiDgI",
-       0.857
+       "pjhkIb6FuBE",
+       0.854
       ],
       [
        "TxgNzyfxCzI",
-       0.853
+       0.852
       ]
      ]
     },
@@ -650,15 +650,15 @@
      "results": [
       [
        "2N8uqag9kcI",
-       0.905
+       0.906
       ],
       [
        "lIY_WrGoLYc",
-       0.858
+       0.857
       ],
       [
        "01AoqUoiDgI",
-       0.851
+       0.85
       ]
      ]
     },
@@ -668,16 +668,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "pjhkIb6FuBE",
-       0.853
-      ],
-      [
        "UuOMnw4w3aU",
-       0.853
+       0.855
       ],
       [
        "byptBf2ve78",
-       0.852
+       0.853
+      ],
+      [
+       "pjhkIb6FuBE",
+       0.843
       ]
      ]
     },
@@ -688,7 +688,7 @@
      "results": [
       [
        "p2bQ1zNGo0A",
-       0.891
+       0.893
       ],
       [
        "iSjW_68up0w",
@@ -703,38 +703,38 @@
     {
      "id": "faq038",
      "text": "What's the difference between a Form W-2 and a Form 1099-MISC or Form 1099-NEC?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "byptBf2ve78",
-       0.873
+       0.872
       ],
       [
        "iSjW_68up0w",
-       0.862
+       0.863
       ],
       [
        "RKujnzb39Rs",
-       0.847
+       0.846
       ]
      ]
     },
     {
      "id": "faq039",
      "text": "How do you determine if a worker is an employee or an independent contractor?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "3eGvT-BvvFA",
-       0.875
+       0.874
       ],
       [
-       "RKujnzb39Rs",
-       0.852
+       "xC_8qnRrUxg",
+       0.851
       ],
       [
        "oN5G-J_DVnM",
-       0.85
+       0.851
       ]
      ]
     },
@@ -745,7 +745,7 @@
      "results": [
       [
        "yLjisqkknHA",
-       0.876
+       0.875
       ],
       [
        "oN5G-J_DVnM",
@@ -753,7 +753,7 @@
       ],
       [
        "d24jXiOmsss",
-       0.857
+       0.858
       ]
      ]
     },
@@ -764,15 +764,15 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.919
+       0.918
       ],
       [
        "d24jXiOmsss",
-       0.88
+       0.881
       ],
       [
        "LnWdvyujiUs",
-       0.864
+       0.862
       ]
      ]
     },
@@ -798,19 +798,19 @@
     {
      "id": "faq043",
      "text": "I use my home for business. Can I deduct the expenses?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
-       "QF4TY7JVfbM",
-       0.883
+       "3eGvT-BvvFA",
+       0.885
       ],
       [
-       "3eGvT-BvvFA",
-       0.882
+       "QF4TY7JVfbM",
+       0.881
       ],
       [
        "cgzB_KdqWgc",
-       0.869
+       0.868
       ]
      ]
     },
@@ -836,19 +836,19 @@
     {
      "id": "faq045",
      "text": "How do you distinguish between a business and a hobby?",
-     "outcome": "no video answers it, refused",
+     "outcome": "no video answers it, shown",
      "results": [
       [
-       "xC_8qnRrUxg",
-       0.826
+       "FoXltBZhZQo",
+       0.884
       ],
       [
-       "3eGvT-BvvFA",
-       0.808
+       "xC_8qnRrUxg",
+       0.827
       ],
       [
        "1goXXX6GIqg",
-       0.807
+       0.809
       ]
      ]
     },
@@ -859,15 +859,15 @@
      "results": [
       [
        "2N8uqag9kcI",
-       0.839
+       0.838
       ],
       [
        "d24jXiOmsss",
-       0.83
+       0.829
       ],
       [
        "wOwlx__5HsM",
-       0.827
+       0.828
       ]
      ]
     },
@@ -878,34 +878,34 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.884
+       0.883
       ],
       [
        "1goXXX6GIqg",
-       0.855
+       0.856
       ],
       [
        "yU501EkNmTo",
-       0.854
+       0.853
       ]
      ]
     },
     {
      "id": "faq049",
      "text": "I received a Form 1099-NEC instead of a Form W-2. I'm not self-employed and don't have a business. How do I report this income?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "lcCWObnwMJI",
-       0.9
+       0.899
       ],
       [
        "byptBf2ve78",
        0.88
       ],
       [
-       "c7wESjXziUw",
-       0.868
+       "p2bQ1zNGo0A",
+       0.869
       ]
      ]
     },
@@ -916,7 +916,7 @@
      "results": [
       [
        "cgzB_KdqWgc",
-       0.851
+       0.852
       ],
       [
        "lcCWObnwMJI",
@@ -939,7 +939,7 @@
       ],
       [
        "YM8T7p2Cwe0",
-       0.862
+       0.863
       ],
       [
        "lcCWObnwMJI",
@@ -954,7 +954,7 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.875
+       0.874
       ],
       [
        "iSjW_68up0w",
@@ -973,7 +973,7 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.888
+       0.887
       ],
       [
        "iSjW_68up0w",
@@ -981,7 +981,7 @@
       ],
       [
        "oN5G-J_DVnM",
-       0.855
+       0.856
       ]
      ]
     },
@@ -991,16 +991,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
+       "hVb-nlii6ho",
+       0.849
+      ],
+      [
        "lIY_WrGoLYc",
        0.847
       ],
       [
-       "hVb-nlii6ho",
-       0.847
-      ],
-      [
        "1goXXX6GIqg",
-       0.846
+       0.847
       ]
      ]
     },
@@ -1011,15 +1011,15 @@
      "results": [
       [
        "p2bQ1zNGo0A",
-       0.871
+       0.872
       ],
       [
        "Fjmp3Fs9UJA",
-       0.856
+       0.854
       ],
       [
        "oN5G-J_DVnM",
-       0.855
+       0.854
       ]
      ]
     },
@@ -1037,7 +1037,7 @@
        0.837
       ],
       [
-       "hVb-nlii6ho",
+       "1goXXX6GIqg",
        0.827
       ]
      ]
@@ -1049,15 +1049,15 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.877
+       0.878
       ],
       [
        "UuOMnw4w3aU",
-       0.874
+       0.875
       ],
       [
        "01AoqUoiDgI",
-       0.855
+       0.857
       ]
      ]
     },
@@ -1067,12 +1067,12 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "RKujnzb39Rs",
-       0.836
+       "YM8T7p2Cwe0",
+       0.837
       ],
       [
-       "YM8T7p2Cwe0",
-       0.835
+       "RKujnzb39Rs",
+       0.836
       ],
       [
        "M1ifBCyBUCg",
@@ -1087,15 +1087,15 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.883
+       0.882
       ],
       [
        "cgzB_KdqWgc",
-       0.865
+       0.864
       ],
       [
        "7nQNjO3NSXg",
-       0.849
+       0.847
       ]
      ]
     },
@@ -1106,15 +1106,15 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.876
+       0.877
       ],
       [
        "QF4TY7JVfbM",
-       0.858
+       0.857
       ],
       [
-       "pjhkIb6FuBE",
-       0.844
+       "byptBf2ve78",
+       0.846
       ]
      ]
     },
@@ -1124,16 +1124,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "2N8uqag9kcI",
-       0.871
+       "wOwlx__5HsM",
+       0.872
       ],
       [
-       "wOwlx__5HsM",
+       "2N8uqag9kcI",
        0.87
       ],
       [
        "hvq-NobNHOI",
-       0.859
+       0.86
       ]
      ]
     },
@@ -1144,14 +1144,14 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.856
-      ],
-      [
-       "byptBf2ve78",
-       0.855
+       0.857
       ],
       [
        "PB7CPE6UkPE",
+       0.855
+      ],
+      [
+       "byptBf2ve78",
        0.855
       ]
      ]
@@ -1163,7 +1163,7 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.926
+       0.925
       ],
       [
        "cgzB_KdqWgc",
@@ -1190,7 +1190,7 @@
       ],
       [
        "ioB0JcapkYA",
-       0.838
+       0.826
       ]
      ]
     },
@@ -1200,15 +1200,15 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "ioB0JcapkYA",
-       0.854
-      ],
-      [
-       "QF4TY7JVfbM",
+       "UuOMnw4w3aU",
        0.846
       ],
       [
-       "UuOMnw4w3aU",
+       "ioB0JcapkYA",
+       0.845
+      ],
+      [
+       "QF4TY7JVfbM",
        0.845
       ]
      ]
@@ -1216,15 +1216,15 @@
     {
      "id": "faq066",
      "text": "May I claim my job-related education expenses as an itemized deduction or an education credit on my tax return?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.886
+       0.885
       ],
       [
        "m0jA-EfaA60",
-       0.855
+       0.854
       ],
       [
        "aKNX2yigVvo",
@@ -1239,15 +1239,15 @@
      "results": [
       [
        "YUgzqbRqbwA",
-       0.858
+       0.86
       ],
       [
        "YM8T7p2Cwe0",
-       0.856
+       0.855
       ],
       [
        "LstwbSg2eaY",
-       0.854
+       0.853
       ]
      ]
     },
@@ -1258,15 +1258,15 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.928
+       0.927
       ],
       [
        "lIY_WrGoLYc",
-       0.864
+       0.863
       ],
       [
        "lcCWObnwMJI",
-       0.857
+       0.858
       ]
      ]
     },
@@ -1277,15 +1277,15 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.897
+       0.9
       ],
       [
        "lIY_WrGoLYc",
-       0.883
+       0.886
       ],
       [
-       "pjhkIb6FuBE",
-       0.838
+       "01AoqUoiDgI",
+       0.833
       ]
      ]
     },
@@ -1296,15 +1296,15 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.876
+       0.875
       ],
       [
        "7nQNjO3NSXg",
-       0.871
+       0.873
       ],
       [
        "nAQi-k1pPYA",
-       0.86
+       0.859
       ]
      ]
     },
@@ -1315,7 +1315,7 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.867
+       0.866
       ],
       [
        "lIY_WrGoLYc",
@@ -1334,7 +1334,7 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.895
+       0.894
       ],
       [
        "wlSmZ-cTIFI",
@@ -1342,7 +1342,7 @@
       ],
       [
        "aKNX2yigVvo",
-       0.853
+       0.854
       ]
      ]
     },
@@ -1357,11 +1357,11 @@
       ],
       [
        "wlSmZ-cTIFI",
-       0.866
+       0.867
       ],
       [
-       "pjhkIb6FuBE",
-       0.851
+       "M1ifBCyBUCg",
+       0.841
       ]
      ]
     },
@@ -1372,7 +1372,7 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.881
+       0.879
       ],
       [
        "TxgNzyfxCzI",
@@ -1380,7 +1380,7 @@
       ],
       [
        "01AoqUoiDgI",
-       0.834
+       0.836
       ]
      ]
     },
@@ -1391,15 +1391,15 @@
      "results": [
       [
        "aKNX2yigVvo",
-       0.864
+       0.865
       ],
       [
        "hJagjLycxoI",
-       0.863
+       0.862
       ],
       [
        "ve4zhoij3S8",
-       0.855
+       0.856
       ]
      ]
     },
@@ -1410,15 +1410,15 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.873
+       0.872
       ],
       [
        "hLImhh11q8E",
-       0.848
+       0.847
       ],
       [
        "UuOMnw4w3aU",
-       0.838
+       0.837
       ]
      ]
     },
@@ -1429,7 +1429,7 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.898
+       0.896
       ],
       [
        "TxgNzyfxCzI",
@@ -1448,15 +1448,15 @@
      "results": [
       [
        "p2bQ1zNGo0A",
-       0.87
+       0.871
       ],
       [
        "Fjmp3Fs9UJA",
        0.86
       ],
       [
-       "oN5G-J_DVnM",
-       0.85
+       "RKujnzb39Rs",
+       0.849
       ]
      ]
     },
@@ -1467,15 +1467,15 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.876
-      ],
-      [
-       "pjhkIb6FuBE",
        0.875
       ],
       [
        "hJagjLycxoI",
-       0.873
+       0.871
+      ],
+      [
+       "pjhkIb6FuBE",
+       0.865
       ]
      ]
     },
@@ -1494,7 +1494,7 @@
       ],
       [
        "lIY_WrGoLYc",
-       0.855
+       0.856
       ]
      ]
     },
@@ -1509,11 +1509,11 @@
       ],
       [
        "TxgNzyfxCzI",
-       0.857
+       0.856
       ],
       [
        "2N8uqag9kcI",
-       0.854
+       0.855
       ]
      ]
     },
@@ -1524,7 +1524,7 @@
      "results": [
       [
        "hJagjLycxoI",
-       0.867
+       0.866
       ],
       [
        "TxgNzyfxCzI",
@@ -1532,7 +1532,7 @@
       ],
       [
        "LstwbSg2eaY",
-       0.86
+       0.859
       ]
      ]
     },
@@ -1547,11 +1547,11 @@
       ],
       [
        "i6JWKxnoWR8",
-       0.868
+       0.867
       ],
       [
        "JRTW5gXnyg8",
-       0.865
+       0.866
       ]
      ]
     },
@@ -1562,15 +1562,15 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.9
+       0.899
       ],
       [
        "i6JWKxnoWR8",
-       0.843
+       0.841
       ],
       [
        "YM8T7p2Cwe0",
-       0.836
+       0.837
       ]
      ]
     },
@@ -1585,11 +1585,11 @@
       ],
       [
        "i6JWKxnoWR8",
-       0.875
+       0.873
       ],
       [
-       "yLjisqkknHA",
-       0.865
+       "LnWdvyujiUs",
+       0.864
       ]
      ]
     },
@@ -1600,34 +1600,34 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.903
+       0.904
       ],
       [
        "YM8T7p2Cwe0",
-       0.874
+       0.873
       ],
       [
        "LnWdvyujiUs",
-       0.869
+       0.87
       ]
      ]
     },
     {
      "id": "faq088",
      "text": "Are there any special provisions related to estimated tax payments for income from farming and fishing?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "lcCWObnwMJI",
-       0.885
+       0.89
       ],
       [
        "lIY_WrGoLYc",
-       0.857
+       0.858
       ],
       [
        "1goXXX6GIqg",
-       0.853
+       0.854
       ]
      ]
     },
@@ -1638,15 +1638,15 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.923
+       0.921
       ],
       [
        "RKujnzb39Rs",
-       0.856
+       0.855
       ],
       [
        "JRTW5gXnyg8",
-       0.856
+       0.855
       ]
      ]
     },
@@ -1657,11 +1657,11 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.91
+       0.912
       ],
       [
        "i6JWKxnoWR8",
-       0.855
+       0.854
       ],
       [
        "LnWdvyujiUs",
@@ -1684,7 +1684,7 @@
       ],
       [
        "i6JWKxnoWR8",
-       0.833
+       0.832
       ]
      ]
     },
@@ -1699,11 +1699,11 @@
       ],
       [
        "cMYuiPjkaT0",
-       0.855
+       0.857
       ],
       [
        "lIY_WrGoLYc",
-       0.839
+       0.84
       ]
      ]
     },
@@ -1714,15 +1714,15 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.881
+       0.88
       ],
       [
        "yU501EkNmTo",
-       0.874
+       0.873
       ],
       [
        "cgzB_KdqWgc",
-       0.864
+       0.863
       ]
      ]
     },
@@ -1733,15 +1733,15 @@
      "results": [
       [
        "yU501EkNmTo",
-       0.822
+       0.823
       ],
       [
        "cMYuiPjkaT0",
-       0.82
+       0.821
       ],
       [
        "UuOMnw4w3aU",
-       0.819
+       0.818
       ]
      ]
     },
@@ -1752,14 +1752,14 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.838
-      ],
-      [
-       "wlSmZ-cTIFI",
-       0.828
+       0.837
       ],
       [
        "yU501EkNmTo",
+       0.829
+      ],
+      [
+       "wlSmZ-cTIFI",
        0.827
       ]
      ]
@@ -1779,7 +1779,7 @@
       ],
       [
        "iSjW_68up0w",
-       0.85
+       0.849
       ]
      ]
     },
@@ -1789,12 +1789,12 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "xC_8qnRrUxg",
+       "yLjisqkknHA",
        0.806
       ],
       [
-       "yLjisqkknHA",
-       0.806
+       "xC_8qnRrUxg",
+       0.804
       ],
       [
        "cgzB_KdqWgc",
@@ -1809,11 +1809,11 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.853
+       0.854
       ],
       [
        "cgzB_KdqWgc",
-       0.842
+       0.845
       ],
       [
        "yU501EkNmTo",
@@ -1851,11 +1851,11 @@
       ],
       [
        "7nQNjO3NSXg",
-       0.84
+       0.841
       ],
       [
        "cgzB_KdqWgc",
-       0.833
+       0.832
       ]
      ]
     },
@@ -1866,15 +1866,15 @@
      "results": [
       [
        "iSjW_68up0w",
-       0.842
+       0.843
       ],
       [
        "tMZ5T5ILq1o",
-       0.84
+       0.842
       ],
       [
        "YM8T7p2Cwe0",
-       0.839
+       0.84
       ]
      ]
     },
@@ -1885,15 +1885,15 @@
      "results": [
       [
        "iSjW_68up0w",
-       0.813
-      ],
-      [
-       "nAQi-k1pPYA",
-       0.807
+       0.815
       ],
       [
        "7nQNjO3NSXg",
-       0.805
+       0.806
+      ],
+      [
+       "nAQi-k1pPYA",
+       0.806
       ]
      ]
     },
@@ -1904,22 +1904,22 @@
      "results": [
       [
        "cgzB_KdqWgc",
-       0.866
+       0.867
       ],
       [
        "TxgNzyfxCzI",
-       0.854
+       0.852
       ],
       [
        "2N8uqag9kcI",
-       0.831
+       0.834
       ]
      ]
     },
     {
      "id": "faq104",
      "text": "What form(s) do we need to fill out to report the sale of rental property?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "cgzB_KdqWgc",
@@ -1927,7 +1927,7 @@
       ],
       [
        "c7wESjXziUw",
-       0.83
+       0.831
       ],
       [
        "oN5G-J_DVnM",
@@ -1942,15 +1942,15 @@
      "results": [
       [
        "cgzB_KdqWgc",
-       0.871
+       0.873
       ],
       [
        "QF4TY7JVfbM",
-       0.831
+       0.83
       ],
       [
        "1goXXX6GIqg",
-       0.816
+       0.817
       ]
      ]
     },
@@ -1969,7 +1969,7 @@
       ],
       [
        "UuOMnw4w3aU",
-       0.83
+       0.828
       ]
      ]
     },
@@ -1980,15 +1980,15 @@
      "results": [
       [
        "cgzB_KdqWgc",
-       0.877
+       0.876
       ],
       [
        "QF4TY7JVfbM",
-       0.869
+       0.868
       ],
       [
        "d24jXiOmsss",
-       0.833
+       0.836
       ]
      ]
     },
@@ -1999,14 +1999,14 @@
      "results": [
       [
        "3eGvT-BvvFA",
-       0.841
+       0.839
+      ],
+      [
+       "FoXltBZhZQo",
+       0.827
       ],
       [
        "aKNX2yigVvo",
-       0.825
-      ],
-      [
-       "ioB0JcapkYA",
        0.825
       ]
      ]
@@ -2018,15 +2018,15 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.888
+       0.887
       ],
       [
        "cgzB_KdqWgc",
-       0.859
+       0.858
       ],
       [
        "3eGvT-BvvFA",
-       0.854
+       0.857
       ]
      ]
     },
@@ -2037,53 +2037,53 @@
      "results": [
       [
        "abj5oDhyRUU",
-       0.85
-      ],
-      [
-       "RYQmG46ZBtM",
        0.849
       ],
       [
+       "RYQmG46ZBtM",
+       0.848
+      ],
+      [
        "wOwlx__5HsM",
-       0.846
+       0.845
       ]
      ]
     },
     {
      "id": "faq111",
      "text": "I have a small business. Am I required to file Forms W-2 electronically?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "p2bQ1zNGo0A",
-       0.88
-      ],
-      [
-       "d24jXiOmsss",
-       0.876
+       0.882
       ],
       [
        "aKNX2yigVvo",
-       0.876
+       0.878
+      ],
+      [
+       "d24jXiOmsss",
+       0.875
       ]
      ]
     },
     {
      "id": "faq112",
      "text": "How do I request approval to file information returns electronically?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "iSjW_68up0w",
-       0.888
+       0.887
       ],
       [
        "7nQNjO3NSXg",
        0.857
       ],
       [
-       "bVfRAUYKusg",
-       0.856
+       "P3uqyCO0P_8",
+       0.855
       ]
      ]
     },
@@ -2094,15 +2094,15 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.862
+       0.864
       ],
       [
        "3Am0dTvWsTc",
-       0.845
+       0.846
       ],
       [
        "yLjisqkknHA",
-       0.844
+       0.842
       ]
      ]
     },
@@ -2113,15 +2113,15 @@
      "results": [
       [
        "01AoqUoiDgI",
-       0.835
+       0.834
       ],
       [
        "UuOMnw4w3aU",
-       0.83
+       0.828
       ],
       [
        "2N8uqag9kcI",
-       0.822
+       0.823
       ]
      ]
     },
@@ -2136,11 +2136,11 @@
       ],
       [
        "YM8T7p2Cwe0",
-       0.832
+       0.833
       ],
       [
        "hVb-nlii6ho",
-       0.831
+       0.83
       ]
      ]
     },
@@ -2151,7 +2151,7 @@
      "results": [
       [
        "yU501EkNmTo",
-       0.858
+       0.859
       ],
       [
        "1goXXX6GIqg",
@@ -2170,7 +2170,7 @@
      "results": [
       [
        "abj5oDhyRUU",
-       0.884
+       0.886
       ],
       [
        "cMYuiPjkaT0",
@@ -2188,16 +2188,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "YUgzqbRqbwA",
-       0.854
+       "-s7VtdIV3L4",
+       0.856
       ],
       [
-       "-s7VtdIV3L4",
-       0.854
+       "YUgzqbRqbwA",
+       0.855
       ],
       [
        "RYQmG46ZBtM",
-       0.85
+       0.851
       ]
      ]
     }
@@ -2207,25 +2207,25 @@
    "name": "ita, typed, seen",
    "answerable": 16,
    "ranked_first": 14,
-   "first": 14,
-   "top3": 16,
-   "refused_wrongly": 0,
+   "first": 13,
+   "top3": 14,
+   "refused_wrongly": 2,
    "unanswerable": 39,
-   "refused": 17,
+   "refused": 30,
    "not_read": 0,
    "rows": [
     {
      "id": "ita01",
      "text": "How much is my standard deduction?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "QF4TY7JVfbM",
-       0.881
+       0.88
       ],
       [
        "ioB0JcapkYA",
-       0.851
+       0.841
       ],
       [
        "yLjisqkknHA",
@@ -2240,11 +2240,11 @@
      "results": [
       [
        "7nQNjO3NSXg",
-       0.93
+       0.929
       ],
       [
        "nAQi-k1pPYA",
-       0.922
+       0.921
       ],
       [
        "p2bQ1zNGo0A",
@@ -2263,22 +2263,22 @@
       ],
       [
        "UuOMnw4w3aU",
-       0.883
+       0.882
       ],
       [
        "01AoqUoiDgI",
-       0.862
+       0.86
       ]
      ]
     },
     {
      "id": "ita04",
      "text": "What is the due date of my federal tax return or am I eligible to request an extension?",
-     "outcome": "right in three, shown",
+     "outcome": "right in three, refused",
      "results": [
       [
        "cMYuiPjkaT0",
-       0.899
+       0.9
       ],
       [
        "ndhqb8KbY3k",
@@ -2301,11 +2301,11 @@
       ],
       [
        "byptBf2ve78",
-       0.885
+       0.883
       ],
       [
        "iSjW_68up0w",
-       0.881
+       0.879
       ]
      ]
     },
@@ -2316,15 +2316,15 @@
      "results": [
       [
        "pjhkIb6FuBE",
-       0.899
+       0.89
       ],
       [
        "TxgNzyfxCzI",
-       0.852
+       0.851
       ],
       [
        "M1ifBCyBUCg",
-       0.844
+       0.845
       ]
      ]
     },
@@ -2335,7 +2335,7 @@
      "results": [
       [
        "2N8uqag9kcI",
-       0.958
+       0.956
       ],
       [
        "tMZ5T5ILq1o",
@@ -2343,7 +2343,7 @@
       ],
       [
        "wOwlx__5HsM",
-       0.873
+       0.872
       ]
      ]
     },
@@ -2354,14 +2354,14 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.866
-      ],
-      [
-       "hvq-NobNHOI",
-       0.853
+       0.867
       ],
       [
        "YM8T7p2Cwe0",
+       0.853
+      ],
+      [
+       "hvq-NobNHOI",
        0.851
       ]
      ]
@@ -2373,14 +2373,14 @@
      "results": [
       [
        "hvq-NobNHOI",
-       0.839
+       0.84
       ],
       [
        "3Am0dTvWsTc",
        0.828
       ],
       [
-       "ioB0JcapkYA",
+       "p2bQ1zNGo0A",
        0.828
       ]
      ]
@@ -2388,11 +2388,11 @@
     {
      "id": "ita11",
      "text": "Is my pension or annuity payment taxable?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.882
+       0.881
       ],
       [
        "hvq-NobNHOI",
@@ -2407,19 +2407,19 @@
     {
      "id": "ita12",
      "text": "Do I need to report the transfer or rollover of an IRA or retirement plan on my tax return?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "3Am0dTvWsTc",
-       0.88
+       0.881
+      ],
+      [
+       "UuOMnw4w3aU",
+       0.854
       ],
       [
        "13D9CrREenc",
        0.854
-      ],
-      [
-       "UuOMnw4w3aU",
-       0.851
       ]
      ]
     },
@@ -2434,7 +2434,7 @@
       ],
       [
        "YM8T7p2Cwe0",
-       0.843
+       0.842
       ],
       [
        "lcCWObnwMJI",
@@ -2445,11 +2445,11 @@
     {
      "id": "ita14",
      "text": "Is the distribution from my traditional, SEP or SIMPLE IRA taxable?",
-     "outcome": "right first, shown",
+     "outcome": "right first, refused",
      "results": [
       [
        "lIY_WrGoLYc",
-       0.873
+       0.874
       ],
       [
        "13D9CrREenc",
@@ -2468,15 +2468,15 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.907
+       0.908
       ],
       [
        "lIY_WrGoLYc",
-       0.858
+       0.857
       ],
       [
        "hvq-NobNHOI",
-       0.835
+       0.832
       ]
      ]
     },
@@ -2495,7 +2495,7 @@
       ],
       [
        "YyS9mxUdG_U",
-       0.827
+       0.828
       ]
      ]
     },
@@ -2510,11 +2510,11 @@
       ],
       [
        "1goXXX6GIqg",
-       0.86
+       0.858
       ],
       [
        "UuOMnw4w3aU",
-       0.847
+       0.845
       ]
      ]
     },
@@ -2529,11 +2529,11 @@
       ],
       [
        "lIY_WrGoLYc",
-       0.925
+       0.924
       ],
       [
        "1goXXX6GIqg",
-       0.873
+       0.871
       ]
      ]
     },
@@ -2552,7 +2552,7 @@
       ],
       [
        "1goXXX6GIqg",
-       0.854
+       0.855
       ]
      ]
     },
@@ -2567,7 +2567,7 @@
       ],
       [
        "yU501EkNmTo",
-       0.863
+       0.862
       ],
       [
        "lcCWObnwMJI",
@@ -2586,11 +2586,11 @@
       ],
       [
        "YM8T7p2Cwe0",
-       0.848
+       0.849
       ],
       [
        "yU501EkNmTo",
-       0.843
+       0.842
       ]
      ]
     },
@@ -2620,15 +2620,15 @@
      "results": [
       [
        "cgzB_KdqWgc",
-       0.89
+       0.891
       ],
       [
        "lcCWObnwMJI",
-       0.852
+       0.851
       ],
       [
        "QF4TY7JVfbM",
-       0.849
+       0.848
       ]
      ]
     },
@@ -2638,16 +2638,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
+       "01AoqUoiDgI",
+       0.856
+      ],
+      [
        "YRI30K2uwgc",
        0.856
       ],
       [
-       "01AoqUoiDgI",
-       0.855
-      ],
-      [
        "wlSmZ-cTIFI",
-       0.85
+       0.852
       ]
      ]
     },
@@ -2661,8 +2661,8 @@
        0.901
       ],
       [
-       "PB7CPE6UkPE",
-       0.866
+       "FoXltBZhZQo",
+       0.873
       ],
       [
        "lIY_WrGoLYc",
@@ -2677,26 +2677,26 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.877
+       0.878
       ],
       [
        "lcCWObnwMJI",
-       0.872
+       0.873
       ],
       [
        "1goXXX6GIqg",
-       0.865
+       0.867
       ]
      ]
     },
     {
      "id": "ita27",
      "text": "Are payments I receive for being unemployed taxable?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.874
+       0.875
       ],
       [
        "lcCWObnwMJI",
@@ -2704,52 +2704,52 @@
       ],
       [
        "oN5G-J_DVnM",
-       0.868
+       0.867
       ]
      ]
     },
     {
      "id": "ita28",
      "text": "Can I deduct my charitable contributions?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
-      [
-       "ioB0JcapkYA",
-       0.857
-      ],
       [
        "yU501EkNmTo",
        0.855
       ],
       [
        "m0jA-EfaA60",
-       0.851
+       0.853
+      ],
+      [
+       "3eGvT-BvvFA",
+       0.849
       ]
      ]
     },
     {
      "id": "ita29",
      "text": "Can I deduct my medical and dental expenses?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "aKNX2yigVvo",
-       0.858
+       0.859
       ],
       [
        "3eGvT-BvvFA",
-       0.848
+       0.851
       ],
       [
-       "ioB0JcapkYA",
-       0.847
+       "cgzB_KdqWgc",
+       0.839
       ]
      ]
     },
     {
      "id": "ita30",
      "text": "Can I claim my expenses as miscellaneous itemized deductions on Schedule A?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "yU501EkNmTo",
@@ -2760,8 +2760,8 @@
        0.856
       ],
       [
-       "QF4TY7JVfbM",
-       0.854
+       "1goXXX6GIqg",
+       0.855
       ]
      ]
     },
@@ -2772,41 +2772,41 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.929
+       0.931
       ],
       [
        "cgzB_KdqWgc",
-       0.883
+       0.881
       ],
       [
        "yU501EkNmTo",
-       0.863
+       0.862
       ]
      ]
     },
     {
      "id": "ita32",
      "text": "Can I deduct my moving expenses?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "QF4TY7JVfbM",
-       0.859
+       0.858
       ],
       [
        "3eGvT-BvvFA",
-       0.854
+       0.857
       ],
       [
        "cgzB_KdqWgc",
-       0.853
+       0.851
       ]
      ]
     },
     {
      "id": "ita33",
      "text": "Can I deduct personal taxes that I pay as an itemized deduction on Schedule A?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "yU501EkNmTo",
@@ -2814,26 +2814,26 @@
       ],
       [
        "cgzB_KdqWgc",
-       0.874
+       0.873
       ],
       [
        "QF4TY7JVfbM",
-       0.867
+       0.866
       ]
      ]
     },
     {
      "id": "ita34",
      "text": "Can I claim a deduction for student loan interest?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "QF4TY7JVfbM",
-       0.911
+       0.91
       ],
       [
        "cgzB_KdqWgc",
-       0.862
+       0.861
       ],
       [
        "wlSmZ-cTIFI",
@@ -2844,19 +2844,19 @@
     {
      "id": "ita35",
      "text": "Are my work-related education expenses deductible?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
-       "wlSmZ-cTIFI",
+       "3eGvT-BvvFA",
        0.868
       ],
       [
-       "3eGvT-BvvFA",
+       "wlSmZ-cTIFI",
        0.866
       ],
       [
        "ioB0JcapkYA",
-       0.845
+       0.836
       ]
      ]
     },
@@ -2866,16 +2866,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "hJagjLycxoI",
-       0.854
-      ],
-      [
        "TxgNzyfxCzI",
        0.853
       ],
       [
+       "hJagjLycxoI",
+       0.852
+      ],
+      [
        "aKNX2yigVvo",
-       0.849
+       0.85
       ]
      ]
     },
@@ -2886,14 +2886,14 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.923
-      ],
-      [
-       "hJagjLycxoI",
-       0.858
+       0.921
       ],
       [
        "aKNX2yigVvo",
+       0.858
+      ],
+      [
+       "hJagjLycxoI",
        0.856
       ]
      ]
@@ -2905,15 +2905,15 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.89
+       0.889
       ],
       [
        "pjhkIb6FuBE",
-       0.869
+       0.86
       ],
       [
        "hJagjLycxoI",
-       0.858
+       0.857
       ]
      ]
     },
@@ -2924,7 +2924,7 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.851
+       0.85
       ],
       [
        "aKNX2yigVvo",
@@ -2932,7 +2932,7 @@
       ],
       [
        "hJagjLycxoI",
-       0.84
+       0.839
       ]
      ]
     },
@@ -2943,7 +2943,7 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.907
+       0.904
       ],
       [
        "hJagjLycxoI",
@@ -2951,7 +2951,7 @@
       ],
       [
        "TxgNzyfxCzI",
-       0.861
+       0.86
       ]
      ]
     },
@@ -2962,11 +2962,11 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.836
+       0.838
       ],
       [
        "AI-8QWh5WfM",
-       0.829
+       0.828
       ],
       [
        "byptBf2ve78",
@@ -2977,7 +2977,7 @@
     {
      "id": "ita42",
      "text": "Am I eligible to claim the foreign tax credit?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "hJagjLycxoI",
@@ -2989,7 +2989,7 @@
       ],
       [
        "TxgNzyfxCzI",
-       0.847
+       0.848
       ]
      ]
     },
@@ -3000,7 +3000,7 @@
      "results": [
       [
        "hVb-nlii6ho",
-       0.893
+       0.894
       ],
       [
        "aKNX2yigVvo",
@@ -3008,7 +3008,7 @@
       ],
       [
        "M1ifBCyBUCg",
-       0.877
+       0.876
       ]
      ]
     },
@@ -3019,15 +3019,15 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.849
+       0.848
       ],
       [
        "ve4zhoij3S8",
-       0.842
+       0.844
       ],
       [
        "3Am0dTvWsTc",
-       0.839
+       0.84
       ]
      ]
     },
@@ -3046,7 +3046,7 @@
       ],
       [
        "lIY_WrGoLYc",
-       0.837
+       0.839
       ]
      ]
     },
@@ -3057,15 +3057,15 @@
      "results": [
       [
        "7oGic9zIlhY",
-       0.878
+       0.877
       ],
       [
        "1goXXX6GIqg",
-       0.857
+       0.858
       ],
       [
        "lIY_WrGoLYc",
-       0.848
+       0.849
       ]
      ]
     },
@@ -3094,15 +3094,15 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "hLImhh11q8E",
-       0.858
-      ],
-      [
        "YyS9mxUdG_U",
-       0.858
+       0.859
       ],
       [
        "zAUWcZqY8sg",
+       0.857
+      ],
+      [
+       "hLImhh11q8E",
        0.857
       ]
      ]
@@ -3110,19 +3110,19 @@
     {
      "id": "ita49",
      "text": "As a U.S. citizen or resident alien married to a nonresident alien, what's my filing status?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "2N8uqag9kcI",
-       0.875
+       0.876
       ],
       [
        "wOwlx__5HsM",
-       0.871
+       0.868
       ],
       [
        "tMZ5T5ILq1o",
-       0.823
+       0.822
       ]
      ]
     },
@@ -3133,15 +3133,15 @@
      "results": [
       [
        "UuOMnw4w3aU",
-       0.865
+       0.866
       ],
       [
        "P3uqyCO0P_8",
-       0.855
+       0.854
       ],
       [
        "PB7CPE6UkPE",
-       0.854
+       0.853
       ]
      ]
     },
@@ -3152,15 +3152,15 @@
      "results": [
       [
        "aBReSfGiJq8",
-       0.801
-      ],
-      [
-       "pjhkIb6FuBE",
-       0.796
+       0.802
       ],
       [
        "ndhqb8KbY3k",
-       0.791
+       0.793
+      ],
+      [
+       "YyS9mxUdG_U",
+       0.789
       ]
      ]
     },
@@ -3171,15 +3171,15 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.936
+       0.937
       ],
       [
        "i6JWKxnoWR8",
-       0.881
+       0.879
       ],
       [
-       "LnWdvyujiUs",
-       0.871
+       "YM8T7p2Cwe0",
+       0.869
       ]
      ]
     },
@@ -3190,11 +3190,11 @@
      "results": [
       [
        "7nQNjO3NSXg",
-       0.83
+       0.832
       ],
       [
        "QF4TY7JVfbM",
-       0.816
+       0.815
       ],
       [
        "cgzB_KdqWgc",
@@ -3209,15 +3209,15 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.853
-      ],
-      [
-       "3eGvT-BvvFA",
        0.851
       ],
       [
+       "3eGvT-BvvFA",
+       0.85
+      ],
+      [
        "yU501EkNmTo",
-       0.834
+       0.835
       ]
      ]
     },
@@ -3232,11 +3232,11 @@
       ],
       [
        "UuOMnw4w3aU",
-       0.852
+       0.851
       ],
       [
        "QF4TY7JVfbM",
-       0.844
+       0.843
       ]
      ]
     },
@@ -3247,15 +3247,15 @@
      "results": [
       [
        "oN5G-J_DVnM",
-       0.865
+       0.866
       ],
       [
        "yLjisqkknHA",
-       0.861
+       0.86
       ],
       [
        "lcCWObnwMJI",
-       0.86
+       0.859
       ]
      ]
     }
@@ -3265,11 +3265,11 @@
    "name": "ita, signed, no hint",
    "answerable": 16,
    "ranked_first": 12,
-   "first": 11,
-   "top3": 13,
-   "refused_wrongly": 3,
+   "first": 10,
+   "top3": 11,
+   "refused_wrongly": 5,
    "unanswerable": 39,
-   "refused": 18,
+   "refused": 25,
    "not_read": 0,
    "rows": [
     {
@@ -3278,15 +3278,15 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "ioB0JcapkYA",
-       0.836
-      ],
-      [
        "UuOMnw4w3aU",
-       0.832
+       0.833
       ],
       [
        "oN5G-J_DVnM",
+       0.829
+      ],
+      [
+       "lcCWObnwMJI",
        0.828
       ]
      ]
@@ -3298,7 +3298,7 @@
      "results": [
       [
        "LHYB-g-pTTc",
-       0.802
+       0.801
       ],
       [
        "zAUWcZqY8sg",
@@ -3306,7 +3306,7 @@
       ],
       [
        "byptBf2ve78",
-       0.795
+       0.797
       ]
      ]
     },
@@ -3317,11 +3317,11 @@
      "results": [
       [
        "UuOMnw4w3aU",
-       0.926
+       0.925
       ],
       [
        "byptBf2ve78",
-       0.905
+       0.904
       ],
       [
        "SipLW4fO0Ro",
@@ -3332,7 +3332,7 @@
     {
      "id": "ita04",
      "text": "What is the due date for my tax return, or should I request an extension?",
-     "outcome": "right in three, shown",
+     "outcome": "right in three, refused",
      "results": [
       [
        "cMYuiPjkaT0",
@@ -3340,7 +3340,7 @@
       ],
       [
        "ndhqb8KbY3k",
-       0.908
+       0.909
       ],
       [
        "f1Uh4vgHTno",
@@ -3354,16 +3354,16 @@
      "outcome": "no video answers it, shown",
      "results": [
       [
-       "byptBf2ve78",
-       0.88
+       "LnWdvyujiUs",
+       0.879
       ],
       [
-       "LnWdvyujiUs",
-       0.88
+       "byptBf2ve78",
+       0.879
       ],
       [
        "m0jA-EfaA60",
-       0.875
+       0.874
       ]
      ]
     },
@@ -3374,11 +3374,11 @@
      "results": [
       [
        "pjhkIb6FuBE",
-       0.9
+       0.89
       ],
       [
        "TxgNzyfxCzI",
-       0.857
+       0.856
       ],
       [
        "M1ifBCyBUCg",
@@ -3397,11 +3397,11 @@
       ],
       [
        "xC_8qnRrUxg",
-       0.831
+       0.833
       ],
       [
        "Fjmp3Fs9UJA",
-       0.808
+       0.811
       ]
      ]
     },
@@ -3412,14 +3412,14 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.861
+       0.862
       ],
       [
-       "3Am0dTvWsTc",
+       "YM8T7p2Cwe0",
        0.85
       ],
       [
-       "hvq-NobNHOI",
+       "3Am0dTvWsTc",
        0.849
       ]
      ]
@@ -3434,11 +3434,11 @@
        0.84
       ],
       [
-       "c7wESjXziUw",
-       0.826
+       "p2bQ1zNGo0A",
+       0.825
       ],
       [
-       "p2bQ1zNGo0A",
+       "c7wESjXziUw",
        0.825
       ]
      ]
@@ -3450,7 +3450,7 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.893
+       0.892
       ],
       [
        "hvq-NobNHOI",
@@ -3473,11 +3473,11 @@
       ],
       [
        "UuOMnw4w3aU",
-       0.858
+       0.86
       ],
       [
        "YM8T7p2Cwe0",
-       0.848
+       0.849
       ]
      ]
     },
@@ -3495,8 +3495,8 @@
        0.86
       ],
       [
-       "LnWdvyujiUs",
-       0.855
+       "cgzB_KdqWgc",
+       0.856
       ]
      ]
     },
@@ -3507,34 +3507,34 @@
      "results": [
       [
        "3Am0dTvWsTc",
-       0.847
+       0.849
       ],
       [
        "13D9CrREenc",
-       0.837
+       0.838
       ],
       [
        "lIY_WrGoLYc",
-       0.836
+       0.837
       ]
      ]
     },
     {
      "id": "ita15",
      "text": "My Social Security and Railroad Retirement Tier benefits.",
-     "outcome": "right first, shown",
+     "outcome": "right first, refused",
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.875
+       0.876
       ],
       [
        "3Am0dTvWsTc",
-       0.84
+       0.841
       ],
       [
        "PB7CPE6UkPE",
-       0.829
+       0.83
       ]
      ]
     },
@@ -3553,7 +3553,7 @@
       ],
       [
        "ve4zhoij3S8",
-       0.825
+       0.824
       ]
      ]
     },
@@ -3564,15 +3564,15 @@
      "results": [
       [
        "yU501EkNmTo",
-       0.923
+       0.922
       ],
       [
        "1goXXX6GIqg",
-       0.86
+       0.859
       ],
       [
        "UuOMnw4w3aU",
-       0.847
+       0.845
       ]
      ]
     },
@@ -3583,7 +3583,7 @@
      "results": [
       [
        "01AoqUoiDgI",
-       0.918
+       0.917
       ],
       [
        "lIY_WrGoLYc",
@@ -3591,7 +3591,7 @@
       ],
       [
        "YM8T7p2Cwe0",
-       0.871
+       0.874
       ]
      ]
     },
@@ -3602,22 +3602,22 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.889
+       0.888
       ],
       [
        "yU501EkNmTo",
-       0.85
+       0.851
       ],
       [
        "01AoqUoiDgI",
-       0.85
+       0.849
       ]
      ]
     },
     {
      "id": "ita20",
      "text": "I received a payment for a fairy pumpkin taxable.",
-     "outcome": "no video answers it, refused",
+     "outcome": "no video answers it, shown",
      "results": [
       [
        "lIY_WrGoLYc",
@@ -3625,11 +3625,11 @@
       ],
       [
        "1goXXX6GIqg",
-       0.849
+       0.848
       ],
       [
-       "c7wESjXziUw",
-       0.846
+       "lcCWObnwMJI",
+       0.844
       ]
      ]
     },
@@ -3640,15 +3640,15 @@
      "results": [
       [
        "ndhqb8KbY3k",
-       0.867
+       0.866
       ],
       [
        "LnWdvyujiUs",
-       0.861
+       0.862
       ],
       [
        "byptBf2ve78",
-       0.86
+       0.861
       ]
      ]
     },
@@ -3663,11 +3663,11 @@
       ],
       [
        "7oGic9zIlhY",
-       0.854
+       0.852
       ],
       [
        "yU501EkNmTo",
-       0.816
+       0.817
       ]
      ]
     },
@@ -3678,7 +3678,7 @@
      "results": [
       [
        "cgzB_KdqWgc",
-       0.872
+       0.873
       ],
       [
        "3eGvT-BvvFA",
@@ -3686,7 +3686,7 @@
       ],
       [
        "lIY_WrGoLYc",
-       0.855
+       0.856
       ]
      ]
     },
@@ -3697,14 +3697,14 @@
      "results": [
       [
        "YRI30K2uwgc",
-       0.869
-      ],
-      [
-       "PB7CPE6UkPE",
-       0.864
+       0.868
       ],
       [
        "wlSmZ-cTIFI",
+       0.864
+      ],
+      [
+       "PB7CPE6UkPE",
        0.864
       ]
      ]
@@ -3715,16 +3715,16 @@
      "outcome": "no video answers it, shown",
      "results": [
       [
+       "FoXltBZhZQo",
+       0.892
+      ],
+      [
        "lcCWObnwMJI",
-       0.879
+       0.88
       ],
       [
        "oN5G-J_DVnM",
-       0.878
-      ],
-      [
-       "3eGvT-BvvFA",
-       0.873
+       0.88
       ]
      ]
     },
@@ -3735,33 +3735,33 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.877
+       0.878
       ],
       [
        "lcCWObnwMJI",
-       0.872
+       0.873
       ],
       [
        "1goXXX6GIqg",
-       0.865
+       0.867
       ]
      ]
     },
     {
      "id": "ita27",
      "text": "The unemployment payment I received is taxable.",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "UuOMnw4w3aU",
-       0.882
+       0.883
       ],
       [
        "YM8T7p2Cwe0",
-       0.881
+       0.882
       ],
       [
-       "oN5G-J_DVnM",
+       "cMYuiPjkaT0",
        0.876
       ]
      ]
@@ -3769,7 +3769,7 @@
     {
      "id": "ita28",
      "text": "Can I deduct my charitable gift?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "01AoqUoiDgI",
@@ -3780,8 +3780,8 @@
        0.856
       ],
       [
-       "ioB0JcapkYA",
-       0.854
+       "7oGic9zIlhY",
+       0.852
       ]
      ]
     },
@@ -3792,15 +3792,15 @@
      "results": [
       [
        "3eGvT-BvvFA",
-       0.846
+       0.848
       ],
       [
        "aKNX2yigVvo",
-       0.84
+       0.841
       ],
       [
        "cgzB_KdqWgc",
-       0.838
+       0.836
       ]
      ]
     },
@@ -3815,11 +3815,11 @@
       ],
       [
        "cgzB_KdqWgc",
-       0.867
+       0.868
       ],
       [
-       "1goXXX6GIqg",
-       0.856
+       "3eGvT-BvvFA",
+       0.858
       ]
      ]
     },
@@ -3830,41 +3830,41 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.938
+       0.939
       ],
       [
        "cgzB_KdqWgc",
-       0.889
+       0.887
       ],
       [
        "yU501EkNmTo",
-       0.86
+       0.859
       ]
      ]
     },
     {
      "id": "ita32",
      "text": "Can I deduct my moving expenses?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "QF4TY7JVfbM",
-       0.859
+       0.858
       ],
       [
        "3eGvT-BvvFA",
-       0.854
+       0.857
       ],
       [
        "cgzB_KdqWgc",
-       0.853
+       0.851
       ]
      ]
     },
     {
      "id": "ita33",
      "text": "Can I deduct the personal taxes I pay as an itemized deduction on the schedule?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "yU501EkNmTo",
@@ -3872,10 +3872,10 @@
       ],
       [
        "cgzB_KdqWgc",
-       0.873
+       0.872
       ],
       [
-       "QF4TY7JVfbM",
+       "3eGvT-BvvFA",
        0.865
       ]
      ]
@@ -3883,15 +3883,15 @@
     {
      "id": "ita34",
      "text": "Can I actually check on student loan interest?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "QF4TY7JVfbM",
-       0.855
+       0.853
       ],
       [
        "f1Uh4vgHTno",
-       0.826
+       0.825
       ],
       [
        "AI-8QWh5WfM",
@@ -3902,19 +3902,19 @@
     {
      "id": "ita35",
      "text": "My work is related to education and expenses.",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.87
+       0.869
       ],
       [
        "oN5G-J_DVnM",
-       0.858
+       0.859
       ],
       [
        "1goXXX6GIqg",
-       0.847
+       0.848
       ]
      ]
     },
@@ -3924,16 +3924,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "pjhkIb6FuBE",
-       0.846
-      ],
-      [
-       "M1ifBCyBUCg",
+       "7oGic9zIlhY",
        0.84
       ],
       [
-       "7oGic9zIlhY",
-       0.838
+       "M1ifBCyBUCg",
+       0.839
+      ],
+      [
+       "pjhkIb6FuBE",
+       0.836
       ]
      ]
     },
@@ -3944,15 +3944,15 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.915
+       0.914
       ],
       [
        "aKNX2yigVvo",
-       0.87
+       0.871
       ],
       [
-       "pjhkIb6FuBE",
-       0.862
+       "hJagjLycxoI",
+       0.859
       ]
      ]
     },
@@ -3963,15 +3963,15 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.89
-      ],
-      [
-       "pjhkIb6FuBE",
-       0.863
+       0.889
       ],
       [
        "hJagjLycxoI",
        0.861
+      ],
+      [
+       "lIY_WrGoLYc",
+       0.859
       ]
      ]
     },
@@ -3982,7 +3982,7 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.851
+       0.85
       ],
       [
        "aKNX2yigVvo",
@@ -3990,7 +3990,7 @@
       ],
       [
        "hJagjLycxoI",
-       0.84
+       0.839
       ]
      ]
     },
@@ -4001,15 +4001,15 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.85
+       0.849
       ],
       [
        "pjhkIb6FuBE",
-       0.832
+       0.822
       ],
       [
        "7oGic9zIlhY",
-       0.821
+       0.822
       ]
      ]
     },
@@ -4020,11 +4020,11 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.836
+       0.838
       ],
       [
        "AI-8QWh5WfM",
-       0.829
+       0.828
       ],
       [
        "byptBf2ve78",
@@ -4035,19 +4035,19 @@
     {
      "id": "ita42",
      "text": "I'm claiming foreign tax credits.",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
-       "pjhkIb6FuBE",
-       0.87
+       "aKNX2yigVvo",
+       0.865
       ],
       [
-       "aKNX2yigVvo",
-       0.864
+       "pjhkIb6FuBE",
+       0.861
       ],
       [
        "hJagjLycxoI",
-       0.86
+       0.861
       ]
      ]
     },
@@ -4058,11 +4058,11 @@
      "results": [
       [
        "hVb-nlii6ho",
-       0.873
+       0.875
       ],
       [
        "aKNX2yigVvo",
-       0.861
+       0.86
       ],
       [
        "M1ifBCyBUCg",
@@ -4077,15 +4077,15 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.866
+       0.865
       ],
       [
        "ve4zhoij3S8",
-       0.848
+       0.849
       ],
       [
        "aKNX2yigVvo",
-       0.843
+       0.845
       ]
      ]
     },
@@ -4096,11 +4096,11 @@
      "results": [
       [
        "cgzB_KdqWgc",
-       0.853
+       0.852
       ],
       [
        "2N8uqag9kcI",
-       0.845
+       0.847
       ],
       [
        "1goXXX6GIqg",
@@ -4119,11 +4119,11 @@
       ],
       [
        "lcCWObnwMJI",
-       0.826
+       0.824
       ],
       [
        "hJagjLycxoI",
-       0.824
+       0.823
       ]
      ]
     },
@@ -4142,26 +4142,26 @@
       ],
       [
        "lIY_WrGoLYc",
-       0.861
+       0.86
       ]
      ]
     },
     {
      "id": "ita48",
      "text": "I applied for an Individual Taxpayer Identification Number.",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
-      [
-       "hLImhh11q8E",
-       0.888
-      ],
       [
        "c7wESjXziUw",
        0.888
       ],
       [
-       "GdC19D_Jzb0",
-       0.873
+       "hLImhh11q8E",
+       0.888
+      ],
+      [
+       "zAUWcZqY8sg",
+       0.872
       ]
      ]
     },
@@ -4172,15 +4172,15 @@
      "results": [
       [
        "2N8uqag9kcI",
-       0.841
+       0.843
       ],
       [
        "wOwlx__5HsM",
-       0.838
+       0.835
       ],
       [
        "GdC19D_Jzb0",
-       0.825
+       0.827
       ]
      ]
     },
@@ -4198,7 +4198,7 @@
        0.852
       ],
       [
-       "P3uqyCO0P_8",
+       "YRI30K2uwgc",
        0.85
       ]
      ]
@@ -4210,15 +4210,15 @@
      "results": [
       [
        "aBReSfGiJq8",
-       0.83
+       0.831
       ],
       [
        "ndhqb8KbY3k",
-       0.815
+       0.816
       ],
       [
        "PB7CPE6UkPE",
-       0.814
+       0.812
       ]
      ]
     },
@@ -4229,15 +4229,15 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.933
+       0.934
       ],
       [
        "ndhqb8KbY3k",
-       0.893
+       0.891
       ],
       [
        "LnWdvyujiUs",
-       0.892
+       0.891
       ]
      ]
     },
@@ -4267,15 +4267,15 @@
      "results": [
       [
        "3eGvT-BvvFA",
-       0.885
+       0.884
       ],
       [
        "lcCWObnwMJI",
-       0.871
+       0.87
       ],
       [
        "ndhqb8KbY3k",
-       0.87
+       0.869
       ]
      ]
     },
@@ -4285,16 +4285,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
+       "wOwlx__5HsM",
+       0.838
+      ],
+      [
        "2N8uqag9kcI",
        0.837
       ],
       [
-       "wOwlx__5HsM",
-       0.837
-      ],
-      [
        "01AoqUoiDgI",
-       0.834
+       0.833
       ]
      ]
     },
@@ -4312,7 +4312,7 @@
        0.892
       ],
       [
-       "lcCWObnwMJI",
+       "UuOMnw4w3aU",
        0.878
       ]
      ]
@@ -4324,10 +4324,10 @@
    "answerable": 16,
    "ranked_first": 12,
    "first": 11,
-   "top3": 13,
-   "refused_wrongly": 3,
+   "top3": 12,
+   "refused_wrongly": 4,
    "unanswerable": 39,
-   "refused": 16,
+   "refused": 25,
    "not_read": 0,
    "rows": [
     {
@@ -4337,15 +4337,15 @@
      "results": [
       [
        "13D9CrREenc",
-       0.834
-      ],
-      [
-       "ioB0JcapkYA",
-       0.832
+       0.833
       ],
       [
        "UuOMnw4w3aU",
-       0.829
+       0.83
+      ],
+      [
+       "xC_8qnRrUxg",
+       0.825
       ]
      ]
     },
@@ -4356,7 +4356,7 @@
      "results": [
       [
        "LHYB-g-pTTc",
-       0.802
+       0.801
       ],
       [
        "zAUWcZqY8sg",
@@ -4364,7 +4364,7 @@
       ],
       [
        "byptBf2ve78",
-       0.795
+       0.797
       ]
      ]
     },
@@ -4375,11 +4375,11 @@
      "results": [
       [
        "UuOMnw4w3aU",
-       0.926
+       0.925
       ],
       [
        "byptBf2ve78",
-       0.905
+       0.904
       ],
       [
        "SipLW4fO0Ro",
@@ -4390,7 +4390,7 @@
     {
      "id": "ita04",
      "text": "What is the due date for my tax return, or should I request an extension?",
-     "outcome": "right in three, shown",
+     "outcome": "right in three, refused",
      "results": [
       [
        "cMYuiPjkaT0",
@@ -4398,7 +4398,7 @@
       ],
       [
        "ndhqb8KbY3k",
-       0.908
+       0.909
       ],
       [
        "f1Uh4vgHTno",
@@ -4412,16 +4412,16 @@
      "outcome": "no video answers it, shown",
      "results": [
       [
-       "byptBf2ve78",
-       0.88
+       "LnWdvyujiUs",
+       0.879
       ],
       [
-       "LnWdvyujiUs",
-       0.88
+       "byptBf2ve78",
+       0.879
       ],
       [
        "m0jA-EfaA60",
-       0.875
+       0.874
       ]
      ]
     },
@@ -4432,11 +4432,11 @@
      "results": [
       [
        "pjhkIb6FuBE",
-       0.9
+       0.89
       ],
       [
        "TxgNzyfxCzI",
-       0.857
+       0.856
       ],
       [
        "M1ifBCyBUCg",
@@ -4455,30 +4455,30 @@
       ],
       [
        "xC_8qnRrUxg",
-       0.831
+       0.833
       ],
       [
        "Fjmp3Fs9UJA",
-       0.808
+       0.811
       ]
      ]
     },
     {
      "id": "ita09",
      "text": "There are exceptions to the additional tax on early withdrawals from IRAs or retirement plans.",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "lIY_WrGoLYc",
-       0.891
+       0.892
       ],
       [
        "hvq-NobNHOI",
-       0.866
+       0.865
       ],
       [
        "YM8T7p2Cwe0",
-       0.86
+       0.862
       ]
      ]
     },
@@ -4492,11 +4492,11 @@
        0.84
       ],
       [
-       "c7wESjXziUw",
-       0.826
+       "p2bQ1zNGo0A",
+       0.825
       ],
       [
-       "p2bQ1zNGo0A",
+       "c7wESjXziUw",
        0.825
       ]
      ]
@@ -4508,7 +4508,7 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.893
+       0.892
       ],
       [
        "hvq-NobNHOI",
@@ -4531,11 +4531,11 @@
       ],
       [
        "UuOMnw4w3aU",
-       0.858
+       0.86
       ],
       [
        "YM8T7p2Cwe0",
-       0.848
+       0.849
       ]
      ]
     },
@@ -4553,8 +4553,8 @@
        0.86
       ],
       [
-       "LnWdvyujiUs",
-       0.855
+       "cgzB_KdqWgc",
+       0.856
       ]
      ]
     },
@@ -4565,11 +4565,11 @@
      "results": [
       [
        "3Am0dTvWsTc",
-       0.847
+       0.85
       ],
       [
        "lIY_WrGoLYc",
-       0.847
+       0.848
       ],
       [
        "13D9CrREenc",
@@ -4584,15 +4584,15 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.879
+       0.878
       ],
       [
        "YRI30K2uwgc",
-       0.838
+       0.839
       ],
       [
-       "PB7CPE6UkPE",
-       0.837
+       "3Am0dTvWsTc",
+       0.838
       ]
      ]
     },
@@ -4611,7 +4611,7 @@
       ],
       [
        "ve4zhoij3S8",
-       0.825
+       0.824
       ]
      ]
     },
@@ -4622,15 +4622,15 @@
      "results": [
       [
        "yU501EkNmTo",
-       0.923
+       0.922
       ],
       [
        "1goXXX6GIqg",
-       0.86
+       0.859
       ],
       [
        "UuOMnw4w3aU",
-       0.847
+       0.845
       ]
      ]
     },
@@ -4641,7 +4641,7 @@
      "results": [
       [
        "01AoqUoiDgI",
-       0.918
+       0.917
       ],
       [
        "lIY_WrGoLYc",
@@ -4649,7 +4649,7 @@
       ],
       [
        "YM8T7p2Cwe0",
-       0.871
+       0.874
       ]
      ]
     },
@@ -4667,8 +4667,8 @@
        0.865
       ],
       [
-       "1goXXX6GIqg",
-       0.861
+       "yU501EkNmTo",
+       0.86
       ]
      ]
     },
@@ -4679,11 +4679,11 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.88
+       0.879
       ],
       [
        "3eGvT-BvvFA",
-       0.874
+       0.876
       ],
       [
        "1goXXX6GIqg",
@@ -4698,15 +4698,15 @@
      "results": [
       [
        "ndhqb8KbY3k",
-       0.867
+       0.866
       ],
       [
        "LnWdvyujiUs",
-       0.861
+       0.862
       ],
       [
        "byptBf2ve78",
-       0.86
+       0.861
       ]
      ]
     },
@@ -4721,11 +4721,11 @@
       ],
       [
        "7oGic9zIlhY",
-       0.854
+       0.852
       ],
       [
        "yU501EkNmTo",
-       0.816
+       0.817
       ]
      ]
     },
@@ -4739,12 +4739,12 @@
        0.888
       ],
       [
-       "lcCWObnwMJI",
-       0.864
+       "oN5G-J_DVnM",
+       0.865
       ],
       [
-       "oN5G-J_DVnM",
-       0.864
+       "lcCWObnwMJI",
+       0.865
       ]
      ]
     },
@@ -4755,14 +4755,14 @@
      "results": [
       [
        "01AoqUoiDgI",
-       0.857
-      ],
-      [
-       "YRI30K2uwgc",
-       0.849
+       0.858
       ],
       [
        "wlSmZ-cTIFI",
+       0.849
+      ],
+      [
+       "YRI30K2uwgc",
        0.848
       ]
      ]
@@ -4773,16 +4773,16 @@
      "outcome": "no video answers it, shown",
      "results": [
       [
+       "FoXltBZhZQo",
+       0.885
+      ],
+      [
        "oN5G-J_DVnM",
-       0.877
+       0.878
       ],
       [
        "3eGvT-BvvFA",
        0.871
-      ],
-      [
-       "lcCWObnwMJI",
-       0.865
       ]
      ]
     },
@@ -4793,15 +4793,15 @@
      "results": [
       [
        "lIY_WrGoLYc",
-       0.877
+       0.878
       ],
       [
        "lcCWObnwMJI",
-       0.872
+       0.873
       ],
       [
        "1goXXX6GIqg",
-       0.865
+       0.867
       ]
      ]
     },
@@ -4812,7 +4812,7 @@
      "results": [
       [
        "YM8T7p2Cwe0",
-       0.884
+       0.885
       ],
       [
        "UuOMnw4w3aU",
@@ -4827,7 +4827,7 @@
     {
      "id": "ita28",
      "text": "Can I deduct my charitable gift?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "01AoqUoiDgI",
@@ -4838,8 +4838,8 @@
        0.856
       ],
       [
-       "ioB0JcapkYA",
-       0.854
+       "7oGic9zIlhY",
+       0.852
       ]
      ]
     },
@@ -4850,15 +4850,15 @@
      "results": [
       [
        "3eGvT-BvvFA",
-       0.846
+       0.848
       ],
       [
        "aKNX2yigVvo",
-       0.84
+       0.841
       ],
       [
        "cgzB_KdqWgc",
-       0.838
+       0.836
       ]
      ]
     },
@@ -4873,11 +4873,11 @@
       ],
       [
        "cgzB_KdqWgc",
-       0.853
+       0.852
       ],
       [
-       "ioB0JcapkYA",
-       0.852
+       "3eGvT-BvvFA",
+       0.849
       ]
      ]
     },
@@ -4888,41 +4888,41 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.938
+       0.939
       ],
       [
        "cgzB_KdqWgc",
-       0.889
+       0.887
       ],
       [
        "yU501EkNmTo",
-       0.86
+       0.859
       ]
      ]
     },
     {
      "id": "ita32",
      "text": "Can I deduct my moving expenses?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "QF4TY7JVfbM",
-       0.859
+       0.858
       ],
       [
        "3eGvT-BvvFA",
-       0.854
+       0.857
       ],
       [
        "cgzB_KdqWgc",
-       0.853
+       0.851
       ]
      ]
     },
     {
      "id": "ita33",
      "text": "Can I deduct personal taxes I pay as an itemized deduction on the schedule?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "yU501EkNmTo",
@@ -4930,22 +4930,22 @@
       ],
       [
        "cgzB_KdqWgc",
-       0.876
+       0.875
       ],
       [
-       "QF4TY7JVfbM",
-       0.869
+       "3eGvT-BvvFA",
+       0.868
       ]
      ]
     },
     {
      "id": "ita34",
      "text": "Can I actually check for student loan interest?",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "QF4TY7JVfbM",
-       0.857
+       0.855
       ],
       [
        "f1Uh4vgHTno",
@@ -4953,26 +4953,26 @@
       ],
       [
        "AI-8QWh5WfM",
-       0.826
+       0.827
       ]
      ]
     },
     {
      "id": "ita35",
      "text": "My work is related to education expenses.",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.885
+       0.884
       ],
       [
        "oN5G-J_DVnM",
-       0.866
+       0.868
       ],
       [
        "1goXXX6GIqg",
-       0.853
+       0.854
       ]
      ]
     },
@@ -4982,16 +4982,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
-       "pjhkIb6FuBE",
-       0.85
-      ],
-      [
        "M1ifBCyBUCg",
-       0.843
+       0.842
       ],
       [
        "Fjmp3Fs9UJA",
-       0.838
+       0.841
+      ],
+      [
+       "7oGic9zIlhY",
+       0.84
       ]
      ]
     },
@@ -5002,15 +5002,15 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.915
+       0.914
       ],
       [
        "aKNX2yigVvo",
-       0.87
+       0.871
       ],
       [
-       "pjhkIb6FuBE",
-       0.862
+       "hJagjLycxoI",
+       0.859
       ]
      ]
     },
@@ -5021,26 +5021,26 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.89
-      ],
-      [
-       "pjhkIb6FuBE",
-       0.863
+       0.889
       ],
       [
        "hJagjLycxoI",
        0.861
+      ],
+      [
+       "lIY_WrGoLYc",
+       0.859
       ]
      ]
     },
     {
      "id": "ita39",
      "text": "I qualify for the credit for the elderly or disabled.",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
        "aKNX2yigVvo",
-       0.872
+       0.871
       ],
       [
        "TxgNzyfxCzI",
@@ -5048,7 +5048,7 @@
       ],
       [
        "YRI30K2uwgc",
-       0.857
+       0.859
       ]
      ]
     },
@@ -5059,15 +5059,15 @@
      "results": [
       [
        "wlSmZ-cTIFI",
-       0.85
+       0.849
       ],
       [
        "pjhkIb6FuBE",
-       0.832
+       0.822
       ],
       [
        "7oGic9zIlhY",
-       0.821
+       0.822
       ]
      ]
     },
@@ -5078,11 +5078,11 @@
      "results": [
       [
        "QF4TY7JVfbM",
-       0.836
+       0.838
       ],
       [
        "AI-8QWh5WfM",
-       0.829
+       0.828
       ],
       [
        "byptBf2ve78",
@@ -5093,19 +5093,19 @@
     {
      "id": "ita42",
      "text": "I'm claiming foreign tax credits.",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
       [
-       "pjhkIb6FuBE",
-       0.87
+       "aKNX2yigVvo",
+       0.865
       ],
       [
-       "aKNX2yigVvo",
-       0.864
+       "pjhkIb6FuBE",
+       0.861
       ],
       [
        "hJagjLycxoI",
-       0.86
+       0.861
       ]
      ]
     },
@@ -5116,15 +5116,15 @@
      "results": [
       [
        "hVb-nlii6ho",
-       0.862
+       0.864
       ],
       [
        "aKNX2yigVvo",
-       0.858
+       0.857
       ],
       [
        "M1ifBCyBUCg",
-       0.851
+       0.85
       ]
      ]
     },
@@ -5135,15 +5135,15 @@
      "results": [
       [
        "TxgNzyfxCzI",
-       0.866
+       0.865
       ],
       [
        "ve4zhoij3S8",
-       0.848
+       0.849
       ],
       [
        "aKNX2yigVvo",
-       0.843
+       0.845
       ]
      ]
     },
@@ -5154,15 +5154,15 @@
      "results": [
       [
        "cgzB_KdqWgc",
-       0.857
+       0.856
       ],
       [
        "2N8uqag9kcI",
-       0.845
+       0.847
       ],
       [
        "1goXXX6GIqg",
-       0.834
+       0.833
       ]
      ]
     },
@@ -5177,11 +5177,11 @@
       ],
       [
        "lcCWObnwMJI",
-       0.826
+       0.824
       ],
       [
        "hJagjLycxoI",
-       0.824
+       0.823
       ]
      ]
     },
@@ -5200,26 +5200,26 @@
       ],
       [
        "lIY_WrGoLYc",
-       0.861
+       0.86
       ]
      ]
     },
     {
      "id": "ita48",
      "text": "I applied for an Individual Taxpayer Identification Number.",
-     "outcome": "no video answers it, shown",
+     "outcome": "no video answers it, refused",
      "results": [
-      [
-       "hLImhh11q8E",
-       0.888
-      ],
       [
        "c7wESjXziUw",
        0.888
       ],
       [
-       "GdC19D_Jzb0",
-       0.873
+       "hLImhh11q8E",
+       0.888
+      ],
+      [
+       "zAUWcZqY8sg",
+       0.872
       ]
      ]
     },
@@ -5230,7 +5230,7 @@
      "results": [
       [
        "2N8uqag9kcI",
-       0.827
+       0.829
       ],
       [
        "wOwlx__5HsM",
@@ -5238,7 +5238,7 @@
       ],
       [
        "hvq-NobNHOI",
-       0.816
+       0.817
       ]
      ]
     },
@@ -5268,15 +5268,15 @@
      "results": [
       [
        "aBReSfGiJq8",
-       0.828
-      ],
-      [
-       "PB7CPE6UkPE",
-       0.817
+       0.83
       ],
       [
        "ndhqb8KbY3k",
        0.816
+      ],
+      [
+       "PB7CPE6UkPE",
+       0.815
       ]
      ]
     },
@@ -5287,15 +5287,15 @@
      "results": [
       [
        "lcCWObnwMJI",
-       0.933
+       0.934
       ],
       [
        "ndhqb8KbY3k",
-       0.893
+       0.891
       ],
       [
        "LnWdvyujiUs",
-       0.892
+       0.891
       ]
      ]
     },
@@ -5310,11 +5310,11 @@
       ],
       [
        "iSjW_68up0w",
-       0.83
+       0.829
       ],
       [
        "RKujnzb39Rs",
-       0.822
+       0.821
       ]
      ]
     },
@@ -5325,15 +5325,15 @@
      "results": [
       [
        "3eGvT-BvvFA",
-       0.885
+       0.884
       ],
       [
        "lcCWObnwMJI",
-       0.871
+       0.87
       ],
       [
        "ndhqb8KbY3k",
-       0.87
+       0.869
       ]
      ]
     },
@@ -5343,16 +5343,16 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
+       "wOwlx__5HsM",
+       0.838
+      ],
+      [
        "2N8uqag9kcI",
        0.837
       ],
       [
-       "wOwlx__5HsM",
-       0.837
-      ],
-      [
        "01AoqUoiDgI",
-       0.834
+       0.833
       ]
      ]
     },
@@ -5371,7 +5371,7 @@
       ],
       [
        "UuOMnw4w3aU",
-       0.869
+       0.868
       ]
      ]
     }

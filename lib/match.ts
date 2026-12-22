@@ -1,26 +1,35 @@
 // Finds the signed video that answers a question, or says that none does. It never writes an answer.
 import fs from 'node:fs'; import path from 'node:path';
 import { embed } from './embed.ts';
-import { missingCount, respell, unsaid, vocabulary, type Vocabulary } from './words.ts';
+import { codes, missingCount, respell, unsaid, vocabulary, type Vocabulary } from './words.ts';
 
 export interface Video { id: string; title: string; signer: string | null; seconds: number; page: string; reviewed: string; published: string; caution?: string; expired?: boolean; forInterpreters?: boolean; openCaptions?: boolean }
-export interface Found extends Video { start: number | null; score: number; unsaid: string[]; missing: number }
-export interface Written { text: string; page: string; from: string }
+/** unnamed: the question names a letter or form by number, and this video never mentions it. */
+export interface Found extends Video { start: number | null; score: number; unsaid: string[]; missing: number; unnamed: boolean }
+/** same: the IRS answers this question. named: the page about the letter or form in the question. nearest: only the closest page. */
+export interface Written { text: string; page: string; from: string; how: 'same' | 'named' | 'nearest' }
 export interface Answer { text: string; kind: 'found' | 'none'; results: Found[]; written: Written | null; maybe?: string }
 
 /** Fitted by scripts/fit-refusal.py, which writes data/rules.json and reports the formula by cross-validation in results/refusal_cv.json. Below 0 means no video answers the question. */
-interface Rules { refuse: { start: number; score: number; lead_over_third: number; missing_words: number; question_words: number } }
+interface Rules { refuse: { start: number; score: number; other_topic: number; missing_words: number; question_words: number } }
+/** other: how close the question comes to a written Tax Topic that this video is not about. page: the closest topic, when it is close enough to link. */
+export interface Near { other(video: string): number; page: Written | null }
+/** A video further away than this is not played or offered. No question that has a signed answer, typed or read well, came in below it. */
 export const NEAR_SCORE = 0.84;
 /** Two questions this close are about the same thing. Checked by eye on the practice questions: every pair above it was on topic. */
 export const SAME_QUESTION = 0.9;
 /** What the IRS's written questions tell about the videos only counts when the written question is closer than the closest video by this much. "I never got my W-2" is near "my W-2 is incorrect", but the video about a missing W-2 is nearer. */
 export const CLEARLY_CLOSER = 0.05;
-export const features = (text: string, r: Found[]) => ({ score: r[0]!.score, lead_over_third: r[0]!.score - r[2]!.score, missing_words: Math.min(r[0]!.missing, 5), question_words: Math.min(text.split(/\s+/).length, 30) });
-export function answerable(text: string, r: Found[]): boolean { const f = features(text, r), k = load().rules.refuse; return k.start + k.score * f.score + k.lead_over_third * f.lead_over_third + k.missing_words * f.missing_words + k.question_words * f.question_words >= 0; }
+/** Below this, the closest written topic was often about something else, so it is not linked. */
+export const LINK_TOPIC = 0.88;
+export const features = (text: string, r: Found[], near: Near) => ({ score: r[0]!.score, other_topic: near.other(r[0]!.id), missing_words: Math.min(r[0]!.missing, 5), question_words: Math.min(text.split(/\s+/).length, 30) });
+export function answerable(text: string, r: Found[], near: Near): boolean { const f = features(text, r, near), k = load().rules.refuse; return f.score >= NEAR_SCORE && k.start + k.score * f.score + k.other_topic * f.other_topic + k.missing_words * f.missing_words + k.question_words * f.question_words >= 0; }
+/** Two videos are training for interpreters. Someone with a tax question wants the other video when both are about as close. */
+const FOR_INTERPRETERS = 0.01;
 /** Signers often start a sentence a moment before its caption, so playback begins a little early. */
 const LEAD_SECONDS = 2;
 
-interface Index { rows: [number, 'p' | 'w', number | null][]; dims: number; vecs: Float32Array; videos: Video[]; words: Vocabulary; rules: Rules; written: (Written & { videos: string[] | null })[]; writtenVecs: Float32Array }
+interface Index { rows: [number, 'p' | 'w', number | null][]; dims: number; vecs: Float32Array; videos: Video[]; words: Vocabulary; rules: Rules; written: (Omit<Written, 'how'> & { videos: string[] | null })[]; writtenVecs: Float32Array; named: Set<string>[]; notices: Record<string, string>; topics: { title: string; page: string; videos: string[] | null; passages: string[] }[]; topicVecs: Float32Array }
 let index: Index | null = null;
 function load(): Index {
   if (index) return index;
@@ -30,27 +39,41 @@ function load(): Index {
   if (vecs.length !== rows.length * dims || writtenVecs.length !== written.length * dims) throw new Error('index files do not match');
   const videos = JSON.parse(fs.readFileSync(at('videos.json'), 'utf8')) as Video[], ways = JSON.parse(fs.readFileSync(at('ways_to_ask.json'), 'utf8')) as Record<string, string[]>;
   const { passages } = JSON.parse(fs.readFileSync(at('library.json'), 'utf8')) as { passages: { v: number; text: string }[] };
-  const words = vocabulary(videos.map((v, i) => [v.title, ...passages.filter((p) => p.v === i).map((p) => p.text), ...(ways[v.id] ?? [])].join(' ')));
-  return (index = { rows, dims, vecs, videos, words, rules, written, writtenVecs });
+  const texts = videos.map((v, i) => [v.title, ...passages.filter((p) => p.v === i).map((p) => p.text), ...(ways[v.id] ?? [])].join(' ')), { topics } = JSON.parse(fs.readFileSync(at('topics.json'), 'utf8')) as Pick<Index, 'topics'>, topicVecs = floats('topics.f32');
+  if (topicVecs.length !== topics.reduce((n, t) => n + 1 + t.passages.length, 0) * dims) throw new Error('topic files do not match');
+  const { pages: notices } = JSON.parse(fs.readFileSync(at('notices.json'), 'utf8')) as { pages: Record<string, string> };
+  return (index = { rows, dims, vecs, videos, words: vocabulary(texts), rules, written, writtenVecs, named: texts.map((t) => new Set(codes(t))), notices, topics, topicVecs });
 }
 
 /** IRIS 5 sometimes reads the fingerspelled "IRS" as the name "Iris". In this library it is never a person. */
 export const tidy = (text: string) => text.replace(/\s+/g, ' ').trim().replace(/\b(?:The |the )?Iris\b(?:['’]s)?/g, (m) => (m.toLowerCase().startsWith('the ') ? m.slice(0, 4) : 'the ') + 'IRS').replace(/^the IRS/, 'The IRS');
 
 export async function rank(text: string): Promise<Found[]> {
-  const { rows, dims, vecs, videos, words } = load(), [q] = await embed([text]);
+  const { rows, dims, vecs, videos, words, named } = load(), [q] = await embed([text]), asked = codes(text);
   const p = new Float32Array(videos.length).fill(-1), w = new Float32Array(videos.length).fill(-1), start: (number | null)[] = videos.map(() => null);
   rows.forEach(([v, kind, t], i) => {
     const s = dot(q!, vecs, i, dims);
     if (kind === 'w') { if (s > w[v]!) w[v] = s; } else if (s > p[v]!) { p[v] = s; start[v] = t; }
   });
-  return videos.map((v, i) => { const t = start[i]; return { ...v, score: (p[i]! + w[i]!) / 2, start: t != null && t - LEAD_SECONDS >= 8 ? Math.floor(t - LEAD_SECONDS) : null, unsaid: unsaid(text, i, words), missing: missingCount(text, i, words) }; }).filter((v) => !v.expired).sort((a, b) => b.score - a.score);
+  return videos.map((v, i) => { const t = start[i]; return { ...v, score: (p[i]! + w[i]!) / 2 - (v.forInterpreters ? FOR_INTERPRETERS : 0), start: t != null && t - LEAD_SECONDS >= 8 ? Math.floor(t - LEAD_SECONDS) : null, unsaid: unsaid(text, i, words), missing: missingCount(text, i, words), unnamed: asked.length > 0 && !asked.some((c) => [...named[i]!].some((n) => n.startsWith(c))) }; }).filter((v) => !v.expired).sort((a, b) => b.score - a.score);
 }
 
 const dot = (a: ArrayLike<number>, b: Float32Array, row: number, dims: number) => { let s = 0; for (let d = 0, o = row * dims; d < dims; d++) s += a[d]! * b[o + d]!; return s; };
 
 /** The same question among the ones the IRS answers in writing, if it is there. `videos` holds the signed videos known to answer it: none, some, or null when the labelers disagreed. */
 type Same = Index['written'][number] & { score: number };
+export async function nearestTopics(text: string): Promise<Near> {
+  const { topics, topicVecs, dims } = load(), [q] = await embed([text]), close: number[] = []; let row = 0;
+  for (const t of topics) { let s = -1; for (let n = 0; n <= t.passages.length; n++) s = Math.max(s, dot(q!, topicVecs, row++, dims)); close.push(s); }
+  const top = Math.max(...close), at = close.indexOf(top);
+  // A topic the labelers disagreed on counts neither for nor against a video.
+  return { other: (video) => Math.max(...topics.map((t, i) => (t.videos && !t.videos.includes(video) ? close[i]! : -1))), page: top >= LINK_TOPIC ? { text: topics[at]!.title, page: topics[at]!.page, from: 'IRS Tax Topic', how: 'nearest' } : null };
+}
+/** The IRS's own page about a letter or form the question names by number. */
+function noticePage(text: string): Written | null {
+  const c = codes(text).find((x) => load().notices[x]); if (!c) return null;
+  const page = load().notices[c]!; return { text: `Understanding your ${/^1099/.test(c) ? `Form 1099-${c.slice(4)}` : /^(CP|LT|LP)/.test(c) ? `${c} notice` : `letter ${c}`}`, page, from: 'IRS', how: 'named' };
+}
 async function sameQuestion(text: string): Promise<Same | null> {
   const { written, writtenVecs, dims } = load(), [q] = await embed([text]); let best = SAME_QUESTION, at = -1;
   for (let i = 0; i < written.length; i++) { const s = dot(q!, writtenVecs, i, dims); if (s >= best) { best = s; at = i; } }
@@ -58,17 +81,21 @@ async function sameQuestion(text: string): Promise<Same | null> {
 }
 
 /** The closest videos, best first, or none. It never claims to be sure: the page asks "Is this it?" and offers the next one. */
-export function decide(text: string, ranked: Found[], same: Same | null = null): Answer {
-  const known = same && same.score - ranked[0]!.score >= CLEARLY_CLOSER ? same.videos : null, unsigned = same?.videos?.length === 0 && same.score >= ranked[0]!.score && ranked[0]!.missing > 0, written = same && { text: same.text, page: same.page, from: same.from };
+export function decide(text: string, found: Found[], near: Near, same: Same | null = null): Answer {
+  // "I got a CP14 notice" is close to every video about letters. A video that names another letter frightens, so one that names this letter goes first, or none plays.
+  const inTitle = (r: Found) => codes(r.title).some((c) => codes(text).includes(c)), about = found.slice(0, 3).filter((r) => !r.unnamed).sort((a, b) => Number(inTitle(b)) - Number(inTitle(a))), ranked = about.length ? [...about, ...found.filter((r) => !about.includes(r))] : found;
+
+  const known = same && same.score - ranked[0]!.score >= CLEARLY_CLOSER ? same.videos : null, unsigned = same?.videos?.length === 0 && same.score >= ranked[0]!.score && ranked[0]!.missing > 0, written: Written | null = same ? { text: same.text, page: same.page, from: same.from, how: 'same' } : noticePage(text);
   if (known?.length) { const yes = ranked.filter((r) => known.includes(r.id)); return { text, kind: 'found', results: [...yes, ...ranked.filter((r) => !yes.includes(r))].slice(0, 3), written }; }
   // The nearest written question has no signed answer, and the closest video never uses a word that matters here. "Student loan interest" is not "mortgage interest".
-  if (!known && !unsigned && answerable(text, ranked)) return { text, kind: 'found', results: ranked.slice(0, 3), written };
-  return { text, kind: 'none', results: ranked.slice(0, 3).filter((r) => r.score >= NEAR_SCORE), written };
+  if (!known && !unsigned && about.length && answerable(text, ranked, near)) return { text, kind: 'found', results: ranked.slice(0, 3), written: written ?? (near.other(ranked[0]!.id) > ranked[0]!.score ? near.page : null) }; // a written topic closer than the video is shown next to it
+  return { text, kind: 'none', results: ranked.slice(0, 3).filter((r) => r.score >= NEAR_SCORE && !r.unnamed), written: written ?? near.page };
 }
 
 /** known: false leaves out the IRS's written questions. The scores in results/ are made that way, because those are the test questions. */
 export async function match(raw: string, { known = true } = {}): Promise<Answer> { 
-  const text = tidy(raw), look = async (t: string) => decide(t, await rank(t), known ? await sameQuestion(t) : null), a = await look(text); if (a.kind === 'found') return a;
-  // Nothing fits, but a word may be misspelled. The page offers the other spelling and never swaps it by itself.
-  const other = respell(text, load().words); return other && (await look(other)).kind === 'found' ? { ...a, maybe: other } : a;
+  const text = tidy(raw), look = async (t: string) => decide(t, await rank(t), await nearestTopics(t), known ? await sameQuestion(t) : null), a = await look(text);
+  // A word may be misspelled. The page offers the other spelling and never swaps it by itself. When a video plays anyway, the offer only comes if the other spelling fits a video better.
+  const other = respell(text, load().words); if (!other) return a;
+  const b = await look(other); return b.kind === 'found' && (a.kind === 'none' || (b.results[0]!.id !== a.results[0]!.id && b.results[0]!.score > a.results[0]!.score)) ? { ...a, maybe: other } : a;
 }

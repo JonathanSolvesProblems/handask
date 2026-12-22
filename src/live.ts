@@ -89,7 +89,7 @@ const KINDS = ['video/webm;codecs=vp8', 'video/webm', 'video/mp4'];
 const recordKind = () => (typeof MediaRecorder === 'undefined' ? undefined : KINDS.find((k) => MediaRecorder.isTypeSupported(k)));
 export const canRecord = () => recordKind() !== undefined;
 /** 28 seconds at 1 Mbps stays under what the server accepts. */
-const RECORD_MS = 28_000;
+export const RECORD_MS = 28_000;
 
 /** The way in when both live places are taken, or when a network blocks live video. The recording goes through the Handask server, which passes it on and does not keep it. */
 export function recordSigning(stream: MediaStream, onSent?: () => void): LiveCall {

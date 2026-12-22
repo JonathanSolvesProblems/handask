@@ -100,6 +100,8 @@ button:disabled { opacity: 0.6; cursor: progress; }
 .gap { justify-items: start; }
 .offer { display: grid; gap: 10px; justify-items: start; }
 .wait { color: var(--soft); }
+.meant { margin-bottom: 8px; }
+.meant .link { font-weight: 700; padding: 0; }
 .theirs { font-size: 1.15rem; border-left: 4px solid var(--soft); padding-left: 14px; }
 
 /* ---------- below the room ---------- */
@@ -133,6 +135,10 @@ dialog p { margin-top: 10px; }
   :root { --gap: 18px; }
   .room, .room[data-floor="them"] { grid-template-columns: 1fr; }
   .room[data-floor="them"] .them { order: -1; }
+  /* While a video plays, what Handask understood stands right above it. The person asking has nothing left to show, so that frame goes. */
+  .room[data-floor="them"]:has(.them iframe) .them { order: 0; }
+  .room[data-floor="them"]:has(.them iframe) .you .frame { display: none; }
+  .room[data-floor="them"]:has(.them iframe) .you .under { padding-top: 0; }
   .room::before { width: calc(100% + 36px); left: -18px; top: -8%; }
   .room[data-floor="them"]::before { transform: none; }
   .frame { height: auto; aspect-ratio: 4 / 3; }

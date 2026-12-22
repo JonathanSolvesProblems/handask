@@ -15,6 +15,7 @@ faq, ita = J('eval/faq_key.json')['labels'], J('eval/test_key.json')['labels']
 cv, gap = J('results/refusal_cv.json'), J('data/gap.json'); sure = next(r for r in J('results/sure_rule.json')['by_how_sure'] if r['most_sure'] == 50)
 un, si, ty = runs['faq, typed, unseen'], runs['ita, signed, no hint'], runs['ita, typed, seen']
 base = {(r['engine'], r['set']): r for r in J('results/baseline.json')['runs']}; kw, kws = base['titles and scripts', 'faq, typed'], base['titles and scripts', 'ita, signed']
+topics = J('data/topics.json')['topics']
 has = lambda ks: sum(bool(k['answers']) and not k['disputed'] for k in ks)
 lib = J('data/library.json'); no_times = {p['v'] for p in lib['passages']} - {p['v'] for p in lib['passages'] if p['t'] is not None}; f = cv['formula_cross_validated']
 
@@ -27,14 +28,19 @@ facts = {
     'Questions in the unseen test': f"{len(faq)}",
     'Right video first on the unseen questions that have one': f"{un['first']} of {un['answerable']}",
     'Keyword search, right video first on the same questions': f"{kw['first']} of {kw['answerable']}",
+    'Keyword search, right video in the first three on the same questions': f"{kw['top3']} of {kw['answerable']}",
     'Signed questions, right video first': f"{si['first']} of {si['answerable']}",
     'Signed questions, right video in the first three': f"{si['top3']} of {si['answerable']}",
     'Signed questions wrongly refused': f"{si['refused_wrongly']} of {si['answerable']}",
     'Keyword search, right video first on the signed questions': f"{kws['first']} of {kws['answerable']}",
     'Same questions typed, right video first': f"{ty['first']} of {ty['answerable']}",
-    'Questions with no signed answer that Handask refuses': f"{f['refused_with_no_answer']} of {f['no_answer']}",
+    'IRS questions with no signed answer that Handask refuses': f"{f['by_set']['faq'][0] + f['by_set']['ita'][0]} of {f['by_set']['faq'][1] + f['by_set']['ita'][1]}",
+    'Practice questions with no signed answer that Handask refuses': f"{f['by_set']['dev'][0]} of {f['by_set']['dev'][1]}",
     'Questions with a signed answer that it refuses by mistake': f"{f['refused_with_answer']} of {f['has_answer']}",
     'Wrong first videos among the 50 questions a "surely the answer" rule was surest about': f"{sure['wrong']} of {sure['most_sure']}",
+    'IRS Tax Topics compared with each question': f"{len(topics)}",
+    'Of those, with no signed video': f"{sum(t['videos'] == [] for t in topics)}",
+    'IRS letters and forms known by number': f"{len(J('data/notices.json')['pages'])}",
     'Keyword search returns a video when none answers': f"{kw['un_returns_something']} of {kw['unanswerable']}",
 }
 rows = {m[1].strip(): m[2].strip() for m in re.finditer(r'^\| ([^|]+) \| ([^|]+) \|', T('devpost/sources.md'), re.M)}
@@ -42,7 +48,7 @@ for name, value in facts.items():
     if rows.get(name) != value: bad.append(f'sources.md says "{rows.get(name)}" for "{name}", the files say "{value}"')
 for name, value in re.findall(r'^\| ([^|]+) \| ([^|]+) \|', T('README.md').split('## Results')[1].split('## Limits')[0], re.M):
     if name.strip() not in {'Claim', '---'} and facts.get(name.strip()) != value.strip(): bad.append(f'README.md says "{value}" for "{name}", the files say "{facts.get(name.strip())}"')
-for text in (f"compares the question with {len(lib['passages'])} passages", f"has {len(videos)} tax videos in ASL", f"Of the 50 questions it was surest about, the first video was wrong for {sure['wrong']}.", f"For {f['no_answer'] - f['refused_with_no_answer']} of {f['no_answer']} questions with no signed answer", f"{['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'][sum(bool(v.get('caution')) and not v.get('expired') for v in videos)]} others carry a note"):
+for text in (f"compares the question with {len(lib['passages'])} passages", f"has {len(videos)} tax videos in ASL that still play", f"compares the question with {len(topics)} IRS Tax Topics", f"It knows {len(J('data/notices.json')['pages'])} letters and forms by number", f"were written by AI from the scripts, and {sum(q['group'] in ('out-gov', 'out-other') for q in J('eval/dev_questions.json'))} of those {f['by_set']['dev'][1]} are not about tax", f"Of the 50 questions it was surest about, the first video was wrong for {sure['wrong']}.", f"For {sum(f['by_set'][k][1] - f['by_set'][k][0] for k in ('faq', 'ita'))} of {sum(f['by_set'][k][1] for k in ('faq', 'ita'))} IRS questions with no signed answer", f"{['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'][sum(bool(v.get('caution')) and not v.get('expired') for v in videos)]} others carry a note"):
     if text not in T('README.md'): bad.append(f'README.md should say "{text}"')
 for name in rows.keys() - facts.keys() - {'Claim', '---'}: bad.append(f'sources.md has a row nothing checks: "{name}"')
 
@@ -67,6 +73,8 @@ BANNED = {
     r'break(s|ing)? (down )?barriers': 'a phrase many Deaf readers object to',
     r'replac\w+ (an |the )?interpreter': 'Handask does not replace an interpreter',
     r'tested (by|with) (a )?Deaf': 'no Deaf person has tested it yet',
+    r'wrote no test questions': 'AI wrote the practice questions',
+    r'about 15 seconds': 'reading an upload takes about half a minute',
     r'\d+% accura': 'accuracy is reported as counts, with the set named',
     r'[\u2014\u2013]': 'no long dashes',
 }

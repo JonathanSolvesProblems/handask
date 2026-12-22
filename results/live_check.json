@@ -1,6 +1,6 @@
 {
- "base": "http://localhost:5198",
- "date": "2026-12-22T12:19:15.613Z",
+ "base": "http://localhost:5199",
+ "date": "2026-12-22T13:16:04.577Z",
  "passed": 13,
  "of": 13,
  "checks": [
@@ -8,79 +8,79 @@
    "name": "the page opens",
    "ok": true,
    "note": "",
-   "ms": 105
+   "ms": 93
   },
   {
    "name": "a relay scam question brings up the relay scam video",
    "ok": true,
    "note": "found: Tax scams via video relay service",
-   "ms": 1346
+   "ms": 28
   },
   {
    "name": "a missing W-2 question brings up the W-2 video",
    "ok": true,
    "note": "found",
-   "ms": 97
+   "ms": 30
   },
   {
    "name": "a question the IRS answers only in English is refused, with the IRS link",
    "ok": true,
    "note": "https://www.irs.gov/help/ita/can-i-deduct-my-moving-expenses",
-   "ms": 42
+   "ms": 27
   },
   {
    "name": "the expired 2021 video is never an answer",
    "ok": true,
    "note": "found",
-   "ms": 42
+   "ms": 30
   },
   {
    "name": "a passport question is refused",
    "ok": true,
    "note": "none",
-   "ms": 34
+   "ms": 22
   },
   {
    "name": "pizza is refused",
    "ok": true,
    "note": "none",
-   "ms": 36
+   "ms": 22
   },
   {
    "name": "every video it offers is a real, playable YouTube video",
    "ok": true,
    "note": "IRSvideosASL, IRSvideosASL, IRSvideosASL",
-   "ms": 370
+   "ms": 196
   },
   {
    "name": "an empty question is turned away",
    "ok": true,
    "note": "",
-   "ms": 29
+   "ms": 2
   },
   {
    "name": "a made-up ticket cannot open a call",
    "ok": true,
    "note": "",
-   "ms": 1187
+   "ms": 2
   },
   {
    "name": "the page never contains the secret key",
    "ok": true,
    "note": "",
-   "ms": 31
+   "ms": 6
   },
   {
    "name": "a recorded question is read by IRIS 5",
    "ok": true,
    "note": "I never got my W-2 from my old job. What do I do?",
-   "ms": 15008
+   "ms": 14410
   },
   {
    "name": "live reading says whether it is open",
    "ok": true,
-   "note": "open true, 1371 s left today",
-   "ms": 5
+   "note": "open true, 1318 s left today",
+   "ms": 4
   }
  ]
 }
