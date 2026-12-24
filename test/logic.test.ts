@@ -1,6 +1,6 @@
 import { withDuration } from '../src/webm.ts';
 import { loose, monthYear } from '../src/wording.ts';
-import { sharpFromTheStart } from '../src/live.ts';
+import { READ_MS, readSigning, sharpFromTheStart, signed } from '../src/live.ts';
 import { readFileSync } from 'node:fs'; import { test } from 'node:test'; import assert from 'node:assert/strict';
 process.env.SIGNSPEAK_API_KEY = 'test-key';
 const { tidy, decide, match } = await import('../lib/match.ts');
@@ -137,3 +137,32 @@ test('hearing aids, interpreters and SSI get the IRS page about them', async () 
 });
 test('a letter question written down sign by sign still asks which letter', async () => assert.equal((await match('LETTER IRS GIVE-ME, MEAN WHAT?')).which, 'letter'));
 test('a mistyped question that plays a video is still offered the right spelling when that leads to an IRS page', async () => assert.equal((await match('can I deduct my studnet loan intrest')).maybe, 'can I deduct my student loan interest'));
+
+/** readSigning() with a stand-in for the browser's call, so the events and the clock are ours. */
+async function call(t: { mock: { timers: { enable(o: object): void; tick(ms: number): void } } }) {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const sent: string[] = [], dc = { readyState: 'open', send: (s: string) => sent.push((JSON.parse(s) as { type: string }).type), onmessage: (_: { data: string }) => {} };
+  const fake = { createDataChannel: () => dc, close() {}, setConfiguration() {}, addTransceiver() {}, createOffer: async () => ({}), setLocalDescription: async () => {}, setRemoteDescription: async () => {}, iceGatheringState: 'complete', localDescription: { sdp: '' }, connectionState: 'connected' };
+  const g = globalThis as unknown as Record<string, unknown>, before = [g.RTCPeerConnection, g.fetch];
+  g.RTCPeerConnection = function () { return fake; }; g.fetch = async () => ({ ok: true, json: async () => ({ ice: [], ticket: 't', sdp: '', end: 'e' }) });
+  const seen: boolean[] = [], live = readSigning({} as MediaStreamTrack, { onSigning: (on) => seen.push(on) });
+  live.result.catch(() => undefined);
+  return { live, sent, seen, say: (m: object) => dc.onmessage({ data: JSON.stringify(m) }), tick: (ms: number) => t.mock.timers.tick(ms), restore: () => { [g.RTCPeerConnection, g.fetch] = before; } };
+}
+const act = (state: string) => ({ type: 'sign_activity_detection.activity', state }), delta = (text: string) => ({ type: 'slr.transcript.delta', text }), final = (text: string) => ({ type: 'slr.transcript.done', text, confidence: 0.9, segments: [] });
+
+test('someone still signing when the time is up is asked for the final sentence, not told nothing was seen', async (t) => {
+  const c = await call(t); c.say({ type: 'session.admitted' }); c.say(act('signing')); c.say(delta('Where is my')); c.tick(READ_MS); assert.deepEqual(c.sent, ['slr.stop']);
+  c.say(final('Where is my refund?')); assert.equal((await c.live.result).text, 'Where is my refund?'); c.restore();
+});
+test('words already on screen are kept when no final sentence comes', async (t) => {
+  const c = await call(t); c.say({ type: 'session.admitted' }); c.say(act('signing')); c.say(final('I moved.')); c.say(delta('Where do I file?')); c.say(act('idle')); c.tick(8000);
+  const r = await c.live.result; assert.equal(r.text, 'I moved. Where do I file?'); c.restore();
+});
+test('a stop report before any signing changes nothing, and nothing seen is still said plainly', async (t) => {
+  const c = await call(t); c.say({ type: 'session.admitted' }); c.say(act('idle')); assert.deepEqual(c.seen, []); c.say(act('signing')); c.say(act('idle')); assert.deepEqual(c.seen, [true, false]);
+  c.say(final('')); c.tick(1100); await assert.rejects(c.live.result, { reason: 'nothing_seen' }); c.restore();
+});
+test('a caption credit the reader makes up is never shown as something the person signed', () => {
+  assert.equal(signed('Captioned by aslcaptions.com'), ''); assert.equal(signed(' Can I get captions for my IRS call? '), 'Can I get captions for my IRS call?'); assert.equal(signed(undefined), '');
+});
