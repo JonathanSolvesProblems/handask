@@ -1,7 +1,7 @@
 // Finds the signed video that answers a question, or says that none does. It never writes an answer.
 import fs from 'node:fs'; import path from 'node:path';
 import { embedQuestion, isWord } from './embed.ts';
-import { codes, fakeMessage, hideNumbers, missingCount, respell, stateTax, unsaid, vagueLetter, vocabulary, type Vocabulary } from './words.ts';
+import { codes, fakeMessage, hideNumbers, missingCount, respell, stateRefund, stateTax, unsaid, vagueLetter, vocabulary, type Vocabulary } from './words.ts';
 
 export interface Video { id: string; title: string; signer: string | null; seconds: number; page: string; reviewed: string; published: string; caution?: string; now?: string; expired?: boolean; forInterpreters?: boolean; openCaptions?: boolean }
 /** unnamed: the question names a letter or form by number, and this video never mentions it. */
@@ -28,11 +28,14 @@ export const ONLY_WRITTEN = 0.025;
 export const features = (r: Found[], near: Near) => ({ score: r[0]!.score, other_topic: near.other(r[0]!.id), missing_words: Math.min(r[0]!.missing, 5) });
 export function answerable(r: Found[], near: Near): boolean { const f = features(r, near), k = load().rules.refuse; return f.score >= NEAR_SCORE && k.start + k.score * f.score + k.other_topic * f.other_topic + k.missing_words * f.missing_words >= 0; }
 /** Two videos teach interpreters how to sign tax words. They only come up for somebody who interprets, not for somebody who asks about a dependent or an interpreter's fee. */
-const FOR_INTERPRETERS = 0.08, interprets = (text: string) => /\bi(['’]m| am)? (an )?(asl )?interpret|\bas an? (asl )?interpreter\b|\bhow (do|should|can|would) (i|you|we) sign\b|\b(explain|say)\b.* in (sign|asl)\b/i.test(text);
+const FOR_INTERPRETERS = 0.08, interprets = (text: string) => /\bi(['’]m| am)? (an )?(asl )?interpret|\bas an? (asl )?interpreter\b|\b(explain|say|sign)\b.* in (sign|asl)\b/i.test(text) || (/\bhow (do|should|can|would) (i|you|we) sign\b(?! (up|in|into|on|off|out|for|as|my|our|the|a|an|this|that|it)\b)/i.test(text) && !/\b(returns?|forms?|checks?|documents?|papers?|electronic\w*|digital\w*|online)\b/i.test(text));
 const CLOSE_CALL = 0.025;
 /** The two videos that say the IRS does not start with a text, an email or a social media message. */
 const FAKE_MESSAGES = ['YUgzqbRqbwA', 'abj5oDhyRUU'];
 const STATE_TAX: Written = { text: 'State government websites', page: 'https://www.irs.gov/businesses/small-businesses-self-employed/state-government-websites', from: 'IRS', how: 'named' };
+const STATE_REFUND: Record<'income' | 'taken', Written> = {
+  income: { text: 'I received a Form 1099-G reporting the state tax refund I received during the year. Do I have to include this as income on my federal tax return?', page: 'https://www.irs.gov/faqs/interest-dividends-other-types-of-income', from: 'IRS FAQ', how: 'named' },
+  taken: { text: 'Reduced refund', page: 'https://www.irs.gov/refunds/reduced-refund', from: 'IRS', how: 'named' } };
 /** Signers often start a sentence a moment before its caption, so playback begins a little early. */
 const LEAD_SECONDS = 2;
 
@@ -102,7 +105,8 @@ export function decide(text: string, found: Found[], near: Near, same: Same | nu
   if (known?.length) { const yes = ranked.filter((r) => known.includes(r.id)); return { text, kind: 'found', results: [...yes, ...ranked.filter((r) => !yes.includes(r))].slice(0, 3), written }; }
   // "I got an email that my refund is ready" is near every video about refunds, and playing one would back up the scammer.
   if (fakeMessage(text)) { const warn = ranked.filter((r) => FAKE_MESSAGES.includes(r.id)); if (warn.length) return { text, kind: 'found', results: [...warn, ...ranked.filter((r) => !warn.includes(r))].slice(0, 3), written: written?.how === 'same' ? null : written }; }
-  if (stateTax(text)) return { text, kind: 'none', results: [], written: STATE_TAX };
+  const refund = stateRefund(text); if (refund) return { text, kind: 'none', results: [], written: STATE_REFUND[refund] };
+  if (stateTax(text)) return { text, kind: 'none', results: [], written: written?.how === 'same' && /\bstate\b/i.test(written.text) ? written : STATE_TAX };
   if (vagueLetter(text)) return { text, kind: 'none', results: ranked.filter((r) => /letter|audit/i.test(r.title)).slice(0, 3), written, which: 'letter' };
   // The nearest written question has no signed answer, and the closest video never uses a word that matters here. "Student loan interest" is not "mortgage interest".
   if (!known && !unsigned && !near.unsigned(ranked[0]!.score) && about.length && answerable(ranked, near)) {
@@ -118,6 +122,6 @@ export async function match(raw: string, { known = true } = {}): Promise<Answer>
   const text = tidy(raw), bare = hideNumbers(text).replaceAll('[number removed]', ' '), look = async (t: string) => decide(t, await rank(t), await nearestTopics(t), known ? await sameQuestion(t) : null), a = { ...(await look(bare.trim() ? bare : text)), text }; // a Social Security number says nothing about the question
   // A word may be misspelled. The page offers the other spelling and never swaps it by itself. When a video plays anyway, the offer only comes if the other spelling fits a video better.
   const other = respell(bare, load().words, isWord); if (!other) return a;
-  const b = await look(other); const helps = b.kind === 'found' ? a.kind === 'none' || (b.results[0]!.id !== a.results[0]!.id && b.results[0]!.score > a.results[0]!.score) : a.kind === 'found' && Boolean(b.written); // "studnet loan intrest" played the mortgage video, and spelled right it has its own page
+  const b = await look(other); const helps = fakeMessage(other) && !fakeMessage(bare) ? true : b.kind === 'found' ? a.kind === 'none' || (b.results[0]!.id !== a.results[0]!.id && b.results[0]!.score > a.results[0]!.score) : a.kind === 'found' && Boolean(b.written); // "studnet loan intrest" played the mortgage video, and spelled right it has its own page
   return helps ? { ...a, maybe: other } : a;
 }

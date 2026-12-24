@@ -44,14 +44,19 @@ const LETTER_TALK = new Set('letter notice irs tax understand mean explain scare
 export const vagueLetter = (text: string): boolean => /\b(letter|notice)s?\b/i.test(text) && !codes(text).length && !/\b(real|fake|scam|true|legit)\b/i.test(text) && tokens(text).every((w) => common(w.toLowerCase()) || LETTER_TALK.has(stem(w)));
 
 /** Someone wrote to the person, by email, text or online message, about tax or a refund. The IRS does not start that way, so this is about a scam even when the words are about the refund.
+ *  The question has to say that something came in. "I sell things on Facebook" and "Can Deaf people text the IRS?" do not.
  *  Left out: asking to email or text somebody oneself, messages from a program or an employer, and error messages. */
-export const fakeMessage = (text: string): boolean => /\b(e-?mail(s|ed|ing)?|text(s|ed|ing)?|text messages?|messages?|messaged|sms|whatsapp|facebook|instagram|telegram)\b/i.test(text)
+const CAME_IN = /\b(says?|said|saying|told|tells?|claim(s|ed|ing)|sent|sends?|sending|click(ed|ing)?|links?|real|fake|scam(s|mers?)?|legit|offer(s|ed|ing)?)\b/i, GOT = /\b(got|get|gets|getting|receiv\w+|from|came|coming|contact(s|ed)?)\b|\b(e-?mail|text|message)(s|ed|d)?( to)? me\b/i;
+export const fakeMessage = (text: string): boolean => (/\b(e-?mail(s|ed|ing)?|text(s|ed|ing)?|text messages?|messages?|messaged|sms)\b/i.test(text) ? CAME_IN.test(text) || GOT.test(text) || (tokens(text).length <= 4 && !/\b(what|how|where|can|do|does|is)\b/i.test(text)) : /\b(whatsapp|facebook|instagram|telegram)\b/i.test(text) && CAME_IN.test(text))
   && /\b(irs|refunds?|tax(es)?|treasury|stimulus|government)\b/i.test(text)
-  && !/\b(can|may|could|do|should|how|where|want to|need to) (i|to|do i|can i|we) (e-?mail|text|message|send|contact|get|sign|file|write)\b|\bby (e-?mail|text)\b|\b(e-?mail|text) (address|alerts?|size)\b|\b(error|reject\w*|software|turbotax|app|accountant|preparer|boss|job|employer|work|company|school|voice ?mail)\b/i.test(text);
+  && !/\b(can|may|could|do|should|how|where|want to|need to) (i|to|do i|can i|we) (e-?mail|text|message|send|contact|get|sign|file|write)\b|\bby (e-?mail|text)\b|\b(e-?mail|text) (address|number|alerts?|size)\b|\bwhat(['’]?s| is)? (the |an )?(irs )?(e-?mail|text)\b|\b(error|reject\w*|software|turbotax|app|accountant|preparer|boss|job|employer|work|company|school|voice ?mail)\b/i.test(text);
 
 const STATES = 'alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming';
-/** "Where is my state refund?" and "California state taxes" are not for the IRS. Deducting state tax on a federal return is. */
-export const stateTax = (text: string): boolean => new RegExp(`\\b(state|${STATES})('s)?( state)?( income)? (tax(es)?|refund|return)\\b`, 'i').test(text) && !/\b(deduct\w*|salt|itemi[sz]e|federal|write off|claim)\b/i.test(text);
+/** "Where is my state refund?" and "California state taxes" are not for the IRS. Deducting state tax on a federal return is, and so are a state refund as income and one the IRS takes for a debt. */
+export const stateTax = (text: string): boolean => new RegExp(`\\b(state|${STATES})('s)?( state)?( income)? (tax(es)?|refund|return)\\b`, 'i').test(text) && !/\b(deduct\w*|salt|itemi[sz]\w*|federal|write off|claim|taxable|taxed|as income|includ\w*|report\w*|1099\S*|take|takes|took|taken|keep|kept|offset|seiz\w*)\b|\brefund\b.*\bincome\b/i.test(text);
+
+/** A state refund does matter to the IRS in two cases: as income on the federal return, and when it goes to a debt. No signed video covers either. */
+export const stateRefund = (text: string): 'income' | 'taken' | null => (!new RegExp(`\\b(state|${STATES})\\b[^.?!]*\\brefund\\b`, 'i').test(text) ? null : /\b(taxable|taxed|income|includ\w*|report\w*|1099\S*)\b/i.test(text) ? 'income' : /\b(take|takes|took|taken|keep|kept|offset|seiz\w*)\b/i.test(text) ? 'taken' : null);
 
 /** One letter added, dropped, changed or swapped. */
 function oneOff(a: string, b: string): boolean {

@@ -3,14 +3,14 @@ import '@fontsource/andika/latin-700.css';
 import library from '../data/videos.json';
 import samples from '../data/samples.json';
 import gap from '../data/gap.json';
-import { canRecord, clipTrack, LiveError, readFile, readSigning, RECORD_MS, recordSigning, type LiveCall, type LiveFailure, type Reading, type Segment } from './live.ts';
+import { canRecord, clipTrack, LiveError, readFile, READ_MS, readSigning, RECORD_MS, recordSigning, UNSURE, type LiveCall, type LiveFailure, type Reading, type Segment } from './live.ts';
 import { loose, monthYear } from './wording.ts';
 
 interface Found { id: string; title: string; signer: string | null; seconds: number; start: number | null; page: string; published: string; caution?: string; now?: string; openCaptions?: boolean }
 interface Written { text: string; page: string; from: string; how: 'same' | 'named' | 'nearest' }
 interface Answer { kind: 'found' | 'none'; results: Found[]; written: Written | null; maybe?: string; which?: 'letter' }
 interface Sample { name: string; label: string; english: string; saved: string; savedOn: string }
-interface Asked { text: string; how: 'camera' | 'recording' | 'live clip' | 'sent clip' | 'saved clip' | 'typed'; savedOn?: string; why?: LiveFailure; confidence?: number | null; segments: Segment[] }
+interface Asked { text: string; how: 'camera' | 'recording' | 'live clip' | 'sent clip' | 'saved clip' | 'typed'; savedOn?: string; why?: LiveFailure; confidence?: number | null; note?: Reading['note']; left?: string; segments: Segment[] }
 type State = 'idle' | 'connecting' | 'ready' | 'signing' | 'reading' | 'answer';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -100,7 +100,7 @@ function play(v: Found, start: number) {
 function facts(v: Found, start: number | null): HTMLElement {
   return el('div', { class: 'facts' },
     el('p', { class: 'title', tabindex: '-1' }, v.title),
-    el('p', { class: 'note' }, `${signerLine(v)}, ${monthYear(v.published)}. ${v.caution ? '' : 'Rules may have changed since. '}${start ? `Starts at ${clock(start)} of ${clock(v.seconds)}` : `Starts at the beginning, ${clock(v.seconds)} long`}. `, el('a', { href: v.page, target: '_blank', rel: 'noopener' }, 'Read it on IRS.gov')),
+    el('p', { class: 'note' }, `${signerLine(v)}, ${monthYear(v.published)}. Rules may have changed since. ${start ? `Starts at ${clock(start)} of ${clock(v.seconds)}` : `Starts at the beginning, ${clock(v.seconds)} long`}. `, el('a', { href: v.page, target: '_blank', rel: 'noopener' }, 'Read it on IRS.gov')),
     v.caution ? el('p', { class: 'caution' }, v.caution, v.now ? ' ' : null, v.now ? el('a', { href: v.now, target: '_blank', rel: 'noopener' }, 'What the IRS says now') : null) : null,
     start ? button('Play from the beginning', 'quiet', () => { play(v, 0); }) : null);
 }
@@ -168,13 +168,12 @@ function whichLetter(asked: Asked, a: Answer) {
 
 /* ---------- what was understood ---------- */
 const WHY: Record<LiveFailure, string> = { busy: 'Both live places were taken just now.', live_closed: 'Live reading has reached its limit for today.', too_many: 'Too many live readings from this network just now.', no_connection: 'The live reading did not open.', nothing_seen: 'The live reading did not come through.', not_read: 'The recording could not be read.' };
-/** Right readings came back at 0.8 or more in my runs, and the two that made something up at 0.63 and 0.30. A high number is no proof, so nothing is said then. */
-const UNSURE = 0.7;
 function understood(asked: Asked) {
   const how = { camera: 'Read live from your camera.', recording: 'Read from your recording.', 'live clip': 'Read live from this clip, just now.', 'sent clip': 'Read by Sign-Speak from this clip, just now.', 'saved clip': `${WHY[asked.why ?? 'no_connection']} This is the reading saved on ${asked.savedOn}.`, typed: '' }[asked.how];
   youUnder.replaceChildren(
     el('p', { class: 'heard-h' }, asked.how === 'typed' ? 'You asked' : 'Handask understood'), el('p', { class: 'heard' }, asked.text), how ? el('p', { class: 'note' }, how) : '',
-    (asked.confidence ?? 1) < UNSURE ? el('p', { class: 'caution' }, 'Sign-Speak was not sure about this one. Check it, or sign it again.') : '',
+    asked.left ? el('p', { class: 'caution' }, `Left out, because Sign-Speak was not sure of it: “${asked.left}”`) : '',
+    asked.note || (asked.confidence ?? 1) < UNSURE ? el('p', { class: 'caution' }, asked.note === 'unfinished' ? 'The final reading did not come, so these are the words from while you signed. Check them, or sign it again.' : asked.note === 'cut' ? `Live reading stops after ${READ_MS / 1000} seconds, so the end may be missing. Check it, or sign it again.` : 'Sign-Speak was not sure about this one. Check it, or sign it again.') : '',
     el('div', { class: 'row' }, asked.how === 'camera' || asked.how === 'recording' ? button('Sign it again', 'go', () => void openCamera()) : button('Ask another', 'go', idle), asked.how === 'typed' ? null : button('That is wrong', 'quiet', () => fix(asked))));
 }
 
@@ -218,13 +217,13 @@ function signingPanel(status: string, words = '', cancel = Boolean(camera)) {
 /** Both live places were taken a moment ago, so the next question does not queue for them again. */
 let takenUntil = 0;
 function listen(track: MediaStreamTrack, onReady?: () => void): Promise<Reading> {
-  const clip = !camera, me = run; let words = '';
+  const clip = !camera, me = run; let words = '', status = 'Reading your signing';
   if (Date.now() < takenUntil) return Promise.reject(new LiveError('busy'));
   live = readSigning(track, {
     onReady: () => { if (me !== run) return; floor('you', 'ready'); if (camera) panelCamera('Sign your question', ''); onReady?.(); },
     onWaiting: () => { if (me === run && !clip) signingPanel('Waiting for a free place. Keep your hands down for now'); },
-    onSigning: (on) => { if (me !== run) return; room.dataset.state = on ? 'signing' : 'reading'; if (camera) panelCamera(on ? 'Reading your signing' : 'One moment', words); },
-    onWords: (t) => { if (me !== run) return; words = t; if (camera) panelCamera('Reading your signing', t); else signingPanel('Reading the signing', t); },
+    onSigning: (on) => { if (me !== run) return; room.dataset.state = on ? 'signing' : 'reading'; status = on ? 'Reading your signing' : 'One moment'; if (camera) panelCamera(status, words); },
+    onWords: (t) => { if (me !== run) return; words = t; if (camera) panelCamera(status, t); else signingPanel('Reading the signing', t); },
   }, { clip, waitMs: clip ? 1500 : 3000 });
   return live.result.catch((e: unknown) => { if (e instanceof LiveError && e.reason === 'busy') takenUntil = Date.now() + 60_000; throw e; });
 }
@@ -287,7 +286,7 @@ async function openCamera() {
       if (me !== run || !camera || !canRecord() || !(e instanceof LiveError) || (e.reason !== 'busy' && e.reason !== 'no_connection')) throw e;
       how = 'recording'; return record(camera, e.reason);
     }); if (me !== run) return;
-    freeze(); await answer({ text: r.text, how, confidence: r.confidence, segments: r.segments });
+    freeze(); await answer({ text: r.text, how, confidence: r.confidence, note: r.note, left: r.left, segments: r.segments });
   } catch (e) { if (me === run) notRead(e); }
 }
 /** The camera goes off as soon as it is not needed. The last picture stays, so the frame does not go black. */
@@ -310,7 +309,7 @@ async function playSample(s: Sample) {
   };
   try {
     const r = await listen(c.track, roll); if (me !== run) return; c.stop();
-    await answer({ text: r.text, how: 'live clip', confidence: r.confidence, segments: r.segments });
+    await answer({ text: r.text, how: 'live clip', confidence: r.confidence, note: r.note, left: r.left, segments: r.segments });
   } catch (e) {
     if (me === run) { c.stop(); await sendClip(s, e instanceof LiveError ? e.reason : 'no_connection'); }
   }

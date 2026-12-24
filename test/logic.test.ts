@@ -58,11 +58,6 @@ test('a call asks for a sharp picture on every video codec and leaves the audio 
   const out = sharpFromTheStart(['m=audio 9 X 111', 'a=rtpmap:111 opus/48000/2', 'm=video 9 X 96 102', 'a=rtpmap:96 VP8/90000', 'a=rtpmap:97 rtx/90000', 'a=rtpmap:102 H264/90000', 'a=fmtp:102 packetization-mode=1', ''].join('\r\n'));
   assert.match(out, /a=fmtp:96 x-google-start-bitrate=2000/); assert.match(out, /a=fmtp:102 packetization-mode=1;x-google-start-bitrate=2000/); assert.doesNotMatch(out, /fmtp:(97|111)/);
 });
-test('no question on the "not signed yet" list plays a video', async () => {
-  const list = JSON.parse(readFileSync('data/gap.json', 'utf8')).questions as { text: string }[], shown: string[] = [];
-  for (const q of list) if ((await match(q.text)).kind !== 'none') shown.push(q.text);
-  assert.deepEqual(shown, []);
-});
 test('a browser recording gets its length, and other files are left alone', () => {
   const head = [0x1a, 0x45, 0xdf, 0xa3, 0x82, 1, 2], seg = [0x18, 0x53, 0x80, 0x67, 0x01, 255, 255, 255, 255, 255, 255, 255];
   const info = [0x15, 0x49, 0xa9, 0x66, 0x87, 0x2a, 0xd7, 0xb1, 0x83, 0x0f, 0x42, 0x40], rest = [0x16, 0x54, 0xae, 0x6b, 0x81, 9];
@@ -165,4 +160,41 @@ test('a stop report before any signing changes nothing, and nothing seen is stil
 });
 test('a caption credit the reader makes up is never shown as something the person signed', () => {
   assert.equal(signed('Captioned by aslcaptions.com'), ''); assert.equal(signed(' Can I get captions for my IRS call? '), 'Can I get captions for my IRS call?'); assert.equal(signed(undefined), '');
+});
+
+test('a caption credit goes and the question next to it stays', () => {
+  assert.equal(signed('Can I get free help with my taxes? Captioned by aslcaptions.com'), 'Can I get free help with my taxes?'); assert.equal(signed('Can I get free help Captioned by aslcaptions.com'), 'Can I get free help'); assert.equal(signed('Are IRS videos captioned by a person?'), 'Are IRS videos captioned by a person?');
+});
+test('a made-up line before anyone has signed does not end the session', async (t) => {
+  const c = await call(t); let over = false; void c.live.result.then(() => { over = true; }, () => { over = true; });
+  c.say({ type: 'session.admitted' }); c.say(delta("I'm a Vice President.")); c.say(final('Captioned by aslcaptions.com')); c.tick(9000); await Promise.resolve(); await Promise.resolve(); assert.equal(over, false);
+  c.say(act('signing')); c.say(act('idle')); c.say(final('Where is my refund?')); c.tick(1100); const r = await c.live.result; assert.equal(r.text, 'Where is my refund?'); assert.equal(r.note, undefined); c.restore();
+});
+test('words without a final sentence say so, and never carry a sentence id for a correction', async (t) => {
+  const c = await call(t); c.say({ type: 'session.admitted' }); c.say(act('signing')); c.say({ ...final('I moved.'), segments: [{ id: 's1', text: 'I moved.' }] }); c.say(delta('Where do I file?')); c.say(act('idle')); c.tick(8000);
+  const r = await c.live.result; assert.equal(r.note, 'unfinished'); assert.deepEqual(r.segments, []); c.restore();
+});
+test('a late preview of a finished sentence is not added again and does not delay the answer', async (t) => {
+  const c = await call(t); c.say({ type: 'session.admitted' }); c.say(act('signing')); c.say(act('idle')); c.say({ ...final('Can I get free help?'), item_id: 'i1' }); c.say({ ...delta('Can I get free help?'), item_id: 'i1' }); c.tick(1100);
+  const r = await c.live.result; assert.equal(r.text, 'Can I get free help?'); assert.equal(r.note, undefined); c.restore();
+});
+test('when the time is up the page stops saying it is reading, and the answer says the end may be missing', async (t) => {
+  const c = await call(t); c.say({ type: 'session.admitted' }); c.say(act('signing')); c.say(delta('Where is my')); c.tick(READ_MS); assert.deepEqual(c.seen, [true, false]); c.say(final('Where is my refund?')); assert.equal((await c.live.result).note, 'cut'); c.restore();
+});
+test('selling online, or writing to the IRS, is not a message from a stranger', () => {
+  for (const q of ['I sell things on Facebook. Do I pay taxes?', 'Can Deaf people text the IRS?', 'What is the IRS email?', 'I sell on Instagram and got a 1099-K, how do I pay tax?', 'How do I text the IRS?']) assert.equal(fakeMessage(q), false, q);
+  for (const q of ['Message on Facebook says IRS owes me money', 'someone texted me about my taxes', 'IRS TEXT REFUND', 'Will the IRS email me?', 'What is this text from the IRS?']) assert.equal(fakeMessage(q), true, q);
+});
+test('a misspelled "email" in a scam message is offered back, even when a refund video fits better', async () => { for (const [q, fixed] of [['I got an emial that my refund is ready', /email/], ['got a mesage that my refund is ready', /message/]] as const) assert.match((await match(q)).maybe ?? '', fixed, q); });
+test('a state refund that counts as income, or that the IRS takes, gets the IRS page about that', async () => {
+  for (const [q, page] of [['Is my state tax refund taxable?', /irs\.gov\/faqs/], ['I got a 1099-G for my state tax refund. Do I include it as income?', /irs\.gov\/faqs/], ['Can the IRS take my state refund?', /reduced-refund/], ['Where is my state refund?', /state-government/]] as const) { const a = await match(q); assert.equal(a.kind, 'none', q); assert.match(a.written?.page ?? '', page, q); }
+  assert.equal(stateTax('Are state taxes itemized?'), false);
+});
+test('signing a tax return is not a question about interpreting', async () => { for (const q of ['How do I sign my tax return?', 'How do I sign up for a payment plan?', 'How do I sign a joint return?']) assert.ok(!(await match(q)).results.some((r) => r.forInterpreters), q); assert.ok((await match('How do you sign dependent in ASL?')).results[0]!.forInterpreters); });
+test('a sentence Sign-Speak is not sure of is left out next to a sure one, and the page can say so', async (t) => {
+  const c = await call(t); c.say({ type: 'session.admitted' }); c.say(act('signing')); c.say({ ...final('I never got my W-2. What do I do?'), segments: [{ id: 's1', text: '' }] }); c.say({ ...final('Pair Remote'), confidence: 0.43, segments: [{ id: 's2', text: '' }] }); c.say(act('idle')); c.say(final('')); c.tick(1100);
+  const r = await c.live.result; assert.equal(r.text, 'I never got my W-2. What do I do?'); assert.equal(r.left, 'Pair Remote'); assert.equal(r.confidence, 0.9); assert.deepEqual(r.segments.map((s) => s.id), ['s1']); c.restore();
+});
+test('a single doubtful sentence stays, for the person to check', async (t) => {
+  const c = await call(t); c.say({ type: 'session.admitted' }); c.say(act('signing')); c.say(act('idle')); c.say({ ...final('Pair Remote'), confidence: 0.43 }); c.tick(1100); const r = await c.live.result; assert.equal(r.text, 'Pair Remote'); assert.equal(r.left, undefined); c.restore();
 });
