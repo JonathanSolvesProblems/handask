@@ -52,6 +52,8 @@ h1 span { display: inline-block; }
 .room[data-state="ready"] .you .frame, .room[data-state="signing"] .you .frame, .room[data-floor="them"] .them .frame { box-shadow: 0 0 0 5px var(--lamp), 0 26px 60px rgb(10 30 22 / 0.35); }
 .badge { position: absolute; left: 14px; bottom: 12px; background: var(--well); color: var(--ink); font-size: 0.8rem; padding: 3px 11px; border-radius: 99px; }
 .badge:empty { display: none; }
+.dark { position: absolute; inset: 12px 14px auto; background: var(--lamp); color: var(--lamp-ink); border-radius: 10px; padding: 5px 13px; line-height: 1.3; }
+.dark[hidden] { display: none; }
 .again { position: absolute; right: 12px; bottom: 9px; }
 .them iframe { display: block; width: 100%; height: 100%; border: 0; }
 .still { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }

@@ -1,5 +1,5 @@
 import { withDuration } from '../src/webm.ts';
-import { loose, monthYear } from '../src/wording.ts';
+import { looksDark, loose, monthYear } from '../src/wording.ts';
 import { READ_MS, readSigning, sharpFromTheStart, signed } from '../src/live.ts';
 import { readFileSync } from 'node:fs'; import { test } from 'node:test'; import assert from 'node:assert/strict';
 process.env.SIGNSPEAK_API_KEY = 'test-key';
@@ -197,4 +197,8 @@ test('a sentence Sign-Speak is not sure of is left out next to a sure one, and t
 });
 test('a single doubtful sentence stays, for the person to check', async (t) => {
   const c = await call(t); c.say({ type: 'session.admitted' }); c.say(act('signing')); c.say(act('idle')); c.say({ ...final('Pair Remote'), confidence: 0.43 }); c.tick(1100); const r = await c.live.result; assert.equal(r.text, 'Pair Remote'); assert.equal(r.left, undefined); c.restore();
+});
+test('a dark room is told apart from dark clothes in a lit one', () => {
+  const frame = (dim: number, bright: number, share: number) => Array.from({ length: 768 }, (_, i) => { const x = i < 768 * share ? bright : dim; return [x, x, x, 255]; }).flat();
+  assert.equal(looksDark(frame(22, 60, 0.3)), true); assert.equal(looksDark(frame(25, 130, 0.06)), false); assert.equal(looksDark(frame(180, 220, 0.2)), false); assert.equal(looksDark([]), false);
 });

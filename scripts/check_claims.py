@@ -20,7 +20,7 @@ new, now, pages, kwn = J('results/new_questions_frozen.json')['score'], J('resul
 has = lambda ks: sum(bool(k['answers']) and not k['disputed'] for k in ks)
 lib = J('data/library.json'); no_times = {p['v'] for p in lib['passages']} - {p['v'] for p in lib['passages'] if p['t'] is not None}; f = cv['formula_cross_validated']
 
-live = J('results/live_camera.json')
+live = J('results/live_camera.json'); seen = J('results/views.json')['videos']
 facts = {
     'Signed IRS videos in the library': f"{len(videos)}",
     'Videos published in 2018 or earlier': f"{sum(v['published'] < '2019' for v in videos)}",
@@ -55,6 +55,8 @@ facts = {
     'The same questions, sent to another page': f"{links['wrong_page']} of {links['questions']}",
     'Off-topic questions that get a page they should not': f"{links['linked_for_nothing']} of {links['off_topic']}",
     'Keyword search returns a video when none answers': f"{kw['un_returns_something']} of {kw['unanswerable']}",
+    'Times the middle one of the 71 videos was watched': f"{seen[len(seen) // 2]['views']:,}",
+    'Times the most watched one, about scams on video relay, was watched': f"{seen[0]['views']:,}",
     'Live readings that led to the right video or refusal': f"{sum(r['right'] for r in live['readings'])} of {len(live['readings'])}",
 }
 rows = {m[1].strip(): m[2].strip() for m in re.finditer(r'^\| ([^|]+) \| ([^|]+) \|', T('devpost/sources.md'), re.M)}

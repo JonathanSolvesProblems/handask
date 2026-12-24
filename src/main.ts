@@ -4,7 +4,7 @@ import library from '../data/videos.json';
 import samples from '../data/samples.json';
 import gap from '../data/gap.json';
 import { canRecord, clipTrack, LiveError, readFile, READ_MS, readSigning, RECORD_MS, recordSigning, UNSURE, type LiveCall, type LiveFailure, type Reading, type Segment } from './live.ts';
-import { loose, monthYear } from './wording.ts';
+import { looksDark, loose, monthYear } from './wording.ts';
 
 interface Found { id: string; title: string; signer: string | null; seconds: number; start: number | null; page: string; published: string; caution?: string; now?: string; openCaptions?: boolean }
 interface Written { text: string; page: string; from: string; how: 'same' | 'named' | 'nearest' }
@@ -53,7 +53,7 @@ replay.onclick = () => { replay.hidden = true; prompt.currentTime = 0; void prom
 
 function stopAll() {
   run++; clearInterval(ticking); live?.cancel(); live?.result.catch(() => undefined); live = null; stopClip?.(); stopClip = null;
-  camera?.getTracks().forEach((t) => t.stop()); camera = null; self.srcObject = null;
+  camera?.getTracks().forEach((t) => t.stop()); camera = null; self.srcObject = null; $('dark').hidden = true;
 }
 /** A new question: the old answer stops, so two people never sign at once, and the person asking is in view. */
 function fresh() {
@@ -278,7 +278,7 @@ async function openCamera() {
   try { camera = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 }, facingMode: 'user' }, audio: false }); }
   catch { return trouble('Your camera did not open. Allow it in the browser, or play a question below.', () => void openCamera()); }
   if (me !== run) { camera?.getTracks().forEach((t) => t.stop()); return; }
-  prompt.pause(); prompt.hidden = true; replay.hidden = true; self.hidden = false; self.srcObject = camera; badge.textContent = 'You'; void self.play();
+  prompt.pause(); prompt.hidden = true; replay.hidden = true; self.hidden = false; self.srcObject = camera; badge.textContent = 'You'; void self.play(); watchLight(me);
   signingPanel('Connecting. Wait for the light');
   try {
     let how: Asked['how'] = 'camera';
@@ -289,10 +289,18 @@ async function openCamera() {
     freeze(); await answer({ text: r.text, how, confidence: r.confidence, note: r.note, left: r.left, segments: r.segments });
   } catch (e) { if (me === run) notRead(e); }
 }
+/** Two dark looks in a row, so a camera that is still adjusting does not set it off. */
+function watchLight(me: number) {
+  const c = document.createElement('canvas'), dark = $('dark'); c.width = 32; c.height = 24; const g = c.getContext('2d', { willReadFrequently: true })!; let row = 0;
+  const iv = setInterval(() => {
+    if (me !== run || !camera) { clearInterval(iv); dark.hidden = true; return; } if (!self.videoWidth) return;
+    g.drawImage(self, 0, 0, 32, 24); row = looksDark(g.getImageData(0, 0, 32, 24).data) ? row + 1 : 0; dark.hidden = row < 2;
+  }, 800);
+}
 /** The camera goes off as soon as it is not needed. The last picture stays, so the frame does not go black. */
 function freeze() {
   if (camera && self.videoWidth) { const c = document.createElement('canvas'); c.width = self.videoWidth; c.height = self.videoHeight; c.getContext('2d')!.drawImage(self, 0, 0); self.poster = c.toDataURL('image/jpeg', 0.8); self.srcObject = null; self.load(); }
-  camera?.getTracks().forEach((t) => t.stop()); camera = null;
+  camera?.getTracks().forEach((t) => t.stop()); camera = null; $('dark').hidden = true;
 }
 
 /* ---------- sample questions ---------- */
