@@ -34,7 +34,22 @@ node scripts/check-live.mjs <site address>   # 13 checks against a running site
 
 The IRS lists 75 tax videos in ASL. Two are private now and YouTube does not let two play on other sites, which leaves 71 for Handask. Some of them warn about scams that target people who use video relay. To find one, you have to read a long list of English titles or type an English search. For many people whose first language is ASL, that is the hard part.
 
+People have not found them either. Half of the 71 have 2,355 views or fewer, after years online. The most watched, with 19,039, is the one about relay scams.
+
 So the question should be signed too.
+
+## What Deaf people have already said
+
+I am hearing, and no Deaf person has tried Handask yet. This is what Deaf people have said in public or told researchers, and what I did with it. None of them has seen Handask.
+
+| What they said | What Handask does |
+|---|---|
+| Joshua Beal, who is deaf and founded the tax firm DeafTax: "Anytime you can communicate in your natural language, it's always a big benefit. Another thing is a lot of clients now have access to information that they didn't know about before." ([LEX 18, 2021](https://www.lex18.com/news/national/unique-deaf-owned-tax-firm-helps-the-hearing-impaired-handle-their-finances)) | You ask in ASL and the answer is in ASL |
+| Beal again: "We have many deaf clients who are overwhelmed by 10- to 15-page-long letters from the IRS." He adds that hearing people struggle with financial language too. ([Christian Science Monitor, 2018](https://www.csmonitor.com/World/Progress-Watch/2018/1019/US-businesses-begin-to-increase-services-for-deaf-people)) | Knows 432 IRS letters and forms by number, and asks which one when you do not say |
+| In a randomized study of 150 Deaf ASL users about cancer genetics, the 45 with less education learned from captioned ASL video and not from English text. The others learned from both. ([Palmer and others, 2017](https://pubmed.ncbi.nlm.nih.gov/27594054/)) | The answer is a signed video with captions. The English page is a link next to it |
+| 60 deaf and hard of hearing signers rated what would help them film themselves for social media. Recording without touching the phone came first, 6.2 out of 7. 65% said good light is hard to find. ([Mack and others, 2020](https://arxiv.org/abs/2008.05691)) | It starts and stops by itself, and tells you when the picture is too dark |
+| They also rated having no time limit 5.7 out of 7. | **Not met.** Live reading stops after 38 seconds, and says so if you were still signing |
+| Video misuse worried 68% of the deaf and hard of hearing people asked about giving signing videos to a dataset. ([Bragg and others, 2020](https://danibragg.com/papers/Exploring_Collection_of_Sign_Language_Datasets.pdf)) | It says who gets the video and what they may do with it before the camera opens. You can also ask without a camera |
 
 ## How it works
 
@@ -103,7 +118,7 @@ All these scores leave out the list of 174 IRS questions that the site also uses
 
 - **No Deaf person has tried it yet.** The signed tests and the sample questions use Sign-Speak's computer signer, not a person. Real signing will be harder to read.
 - **It can misread signs and still be confident.** One clear test question came back with a different meaning at 0.99 confidence. That is why it always shows what it understood.
-- **Live reading slips more than I would like.** With a sample clip playing as the webcam, 24 of 30 live readings led to the right video or the right refusal. All 6 misses were on the missing W-2 and the "I can't pay" questions, which I repeated the most. Pressing "Sign it again" or fixing the words is the way out.
+- **Live reading slips more than I would like.** With a sample clip playing as the webcam, 28 of 36 live readings led to the right video or the right refusal. Of the 8 misses, 7 were on the missing W-2 and the "I can't pay" questions, which I repeated the most. Pressing "Sign it again" or fixing the words is the way out.
 - **It refuses too little.** For 42 of 140 IRS questions with no signed answer, the fitted rule still plays the closest video and asks if that is it. A second rule refuses when a page no video covers is much closer than the best video. I chose it on the same questions, where it stops 5 more wrong videos, so the table leaves it out.
 - **The videos are old.** 25 of the 71 were published in 2018 or earlier, and the newest is from June 2023. Tax law changed in 2025. Each video shows its date and says that rules may have changed.
 - **13 videos start at the beginning,** because they have no captions to take times from.

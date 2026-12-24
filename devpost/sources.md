@@ -32,7 +32,7 @@ Checked by `python scripts/check_claims.py`, which fails when a number here or i
 | Keyword search returns a video when none answers | 101 of 101 | `results/baseline.json`, run "faq, typed" |
 | Times the middle one of the 71 videos was watched | 2,355 | `results/views.json`, YouTube's own counts, read December 24, 2026 by `scripts/views.py`. Half of the videos have this many views or fewer. A count does not say who watched, or why |
 | Times the most watched one, about scams on video relay, was watched | 19,039 | same file |
-| Live readings that led to the right video or refusal | 24 of 30 | `results/live_camera.json`, sample clips playing as the webcam |
+| Live readings that led to the right video or refusal | 28 of 36 | `results/live_camera.json`, sample clips playing as the webcam |
 | IRS pages compared with each question | 158 | `data/topics.json`, 120 from irs.gov/taxtopics and 38 others I chose, all read December 22, 2026 |
 | Of the 120 Tax Topics, with no signed video | 95 | same file, two labelers. 2 more are disputed between them. I labeled the other 38 pages myself |
 | Questions with no signed answer that the second refusal rule adds | 5 of 190 | `results/refusal_cv.json`. The rule was chosen on these questions, so this is not a test |
@@ -42,6 +42,8 @@ Checked by `python scripts/check_claims.py`, which fails when a number here or i
 | Off-topic questions that get a page they should not | 2 of 40 | same file |
 
 All scores leave out the list of written IRS questions that the site also uses, because those are the test questions.
+
+The quotes and studies in the README section "What Deaf people have already said" were opened at their links on December 24, 2026. For Palmer and others I read the abstract, not the full paper.
 
 Notes on videos about what has changed link to the IRS page they come from (`now` in `data/videos.json`, all read December 22, 2026). Three facts in them have other sources: the Federal Relay Service [ended on February 13, 2022](https://www.section508.gov/tools/glossary/), AIM [closed on December 15, 2017](https://en.wikipedia.org/wiki/AIM_(software)), and I looked for email reminders on the [IRS tax calendar page](https://www.irs.gov/taxcalendar) and found none.
 

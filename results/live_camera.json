@@ -1,12 +1,12 @@
 {
- "what": "Live reading through the camera path, with a sample clip playing as the webcam. Computer signer, not a person. Commit 952a42d, Chrome engine (Edge), Dec 23, 2026.",
- "right": 24,
- "runs": 30,
+ "what": "Live reading through the camera path, with a sample clip playing as the webcam. Computer signer, not a person. Commit 952a42d and later, Chrome engine (Edge), Dec 23 and 24, 2026. Every run is counted. One miss came while two other checks were running on the same computer.",
+ "right": 28,
+ "runs": 36,
  "by_clip": {
-  "ask-free-help": "3 of 3",
-  "ask-w2": "13 of 17",
+  "ask-free-help": "4 of 4",
+  "ask-relay-scam": "3 of 4",
+  "ask-w2": "14 of 19",
   "ask-cannot-pay": "5 of 7",
-  "ask-relay-scam": "1 of 1",
   "ask-uber": "1 of 1",
   "ask-passport": "1 of 1"
  },
@@ -191,6 +191,42 @@
    "read": "I can't wait to see what I'm doing.",
    "confidence": 0.38,
    "right": false
+  },
+  {
+   "clip": "ask-w2",
+   "read": "I never got my W-2 from my old job. What do I do? Pair Remote Pair Remote",
+   "confidence": 0.43,
+   "right": true
+  },
+  {
+   "clip": "ask-w2",
+   "read": "I never got my vitamins from my old job. What do I do?",
+   "confidence": 0.81,
+   "right": false
+  },
+  {
+   "clip": "ask-free-help",
+   "read": "Can I get free help with my taxes? Can I get free help with my taxes?",
+   "confidence": 1.0,
+   "right": true
+  },
+  {
+   "clip": "ask-relay-scam",
+   "read": "That's right, isn't it?",
+   "confidence": 0.43,
+   "right": false
+  },
+  {
+   "clip": "ask-relay-scam",
+   "read": "Someone called me on video and said I owe the IRS money. He's real.",
+   "confidence": 0.82,
+   "right": true
+  },
+  {
+   "clip": "ask-relay-scam",
+   "read": "Someone called me on the video relay service and told me I owe the IRS money. He's telling the truth.",
+   "confidence": null,
+   "right": true
   }
  ]
 }

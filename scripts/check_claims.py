@@ -95,7 +95,7 @@ BANNED = {
     r'[\u2014\u2013]': 'no long dashes',
 }
 for p in ['README.md', 'index.html', 'src/main.ts', *glob.glob('devpost/*.md')]:
-    try: text = T(p)
+    try: text = re.sub(r'https?://[^\s)"\']+', '', T(p)) # the wording rules are for my words, not for other people's web addresses
     except FileNotFoundError: continue
     for pat, why in BANNED.items():
         for m in re.finditer(pat, text, re.I): bad.append(f'{p}: "{text[max(0, m.start() - 20):m.end() + 20]!r}" ({why})')
