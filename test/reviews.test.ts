@@ -1,0 +1,57 @@
+// One test for each thing the last reviews found.
+import { readFileSync } from 'node:fs'; import { test } from 'node:test'; import assert from 'node:assert/strict';
+import { act, call, delta, final } from './call.ts';
+process.env.SIGNSPEAK_API_KEY ??= 'test';
+const { match } = await import('../lib/match.ts');
+const { codes, hideNumbers, misread, sameCode, seizure, YEAR_LIKE } = await import('../lib/words.ts');
+const { videoSeconds } = await import('../lib/length.ts');
+
+test('when the connection drops, the words already read are answered, and the page can say so', async (t) => {
+  const c = await call(t); c.say({ type: 'session.admitted' }); c.say(act('signing')); c.say(delta("I can't pay my taxes all at once.")); c.turn('failed');
+  const r = await c.live.result; assert.equal(r.text, "I can't pay my taxes all at once."); assert.equal(r.note, 'dropped'); assert.deepEqual(r.segments, []); c.restore();
+});
+test('a final sentence survives a dropped connection too', async (t) => {
+  const c = await call(t); c.say({ type: 'session.admitted' }); c.say(act('signing')); c.say(final('Where is my refund?')); c.turn('failed'); const r = await c.live.result; assert.equal(r.text, 'Where is my refund?'); assert.equal(r.note, 'dropped'); c.restore();
+});
+test('a connection that comes back within five seconds is not a drop, and one that does not is', async (t) => {
+  const c = await call(t); let over = ''; void c.live.result.catch((e: { reason: string }) => { over = e.reason; }); c.say({ type: 'session.admitted' });
+  c.turn('disconnected'); c.tick(4000); c.turn('connected'); c.tick(4000); await Promise.resolve(); assert.equal(over, ''); c.turn('disconnected'); c.tick(5000); await new Promise((r) => setImmediate(r)); assert.equal(over, 'dropped'); c.restore();
+});
+test('finishing early waits for the sentence still on screen', async (t) => {
+  const c = await call(t); c.say({ type: 'session.admitted' }); c.say(act('signing')); c.say({ ...delta('I got a letter.'), item_id: 'a' }); c.say(act('idle')); c.say(act('signing')); c.say({ ...delta('It says I owe money.'), item_id: 'b' });
+  c.live.done(); c.say({ ...final('I got a letter.'), item_id: 'a' }); c.say({ ...final('It says I owe money.'), item_id: 'b' }); assert.equal((await c.live.result).text, 'I got a letter. It says I owe money.'); c.restore();
+});
+
+const id = (...x: number[]) => x, unknown = [0x01, 255, 255, 255, 255, 255, 255, 255];
+const webm = (ms: number) => { const scale = [0x2a, 0xd7, 0xb1, 0x83, 0x0f, 0x42, 0x40], frame = [0xa3, 0x85, 0x81, 0, 0, 0x80, 0]; return new Uint8Array([0x1a, 0x45, 0xdf, 0xa3, 0x80, 0x18, 0x53, 0x80, 0x67, ...unknown, ...id(0x15, 0x49, 0xa9, 0x66), 0x80 | scale.length, ...scale, ...id(0x1f, 0x43, 0xb6, 0x75), ...unknown, 0xe7, 0x84, ...[24, 16, 8, 0].map((n) => (ms >>> n) & 255), ...frame]); };
+/** The page's own clip, with its clock slowed down so that the same few bytes last for hours. */
+const slowed = () => { const b = new Uint8Array(readFileSync('public/signs/ask-free-help.mp4')), d = new DataView(b.buffer); for (let i = 0; i < b.length - 24; i++) if (String.fromCharCode(...b.subarray(i, i + 4)) === 'mdhd') d.setUint32(i + 4 + 12, 1); return b; };
+test('a small file that holds hours of video is refused before it reaches Sign-Speak', async () => {
+  assert.equal(videoSeconds(webm(20_000)), 20); assert.equal(videoSeconds(webm(14_000_000)), 14_000); assert.ok(videoSeconds(slowed())! > 1000); assert.equal(videoSeconds(new Uint8Array(readFileSync('public/signs/ask-free-help.mp4')))!.toFixed(1), '2.5'); assert.equal(videoSeconds(new Uint8Array(50)), null);
+  const { POST } = await import('../api/recording.ts'), real = globalThis.fetch; let sent = 0; globalThis.fetch = (async () => { sent++; return Response.json({}); }) as typeof fetch;
+  try { for (const b of [webm(14_000_000), slowed()]) assert.equal((await POST(new Request('http://x/api/recording', { method: 'POST', body: b as BodyInit }))).status, 413); assert.equal(sent, 0); } finally { globalThis.fetch = real; }
+});
+test('a copy without a key says so, instead of blaming the recording', async () => {
+  const key = process.env.SIGNSPEAK_API_KEY; delete process.env.SIGNSPEAK_API_KEY;
+  try { const { POST } = await import('../api/live.ts'), r = await POST(new Request('http://x/api/live', { method: 'POST', body: '{}' })); assert.deepEqual(await r.json(), { error: 'no_key' }); } finally { process.env.SIGNSPEAK_API_KEY = key; }
+});
+
+const letters = Object.keys((JSON.parse(readFileSync('data/notices.json', 'utf8')) as { pages: object }).pages);
+test('none of the 432 letters and forms, whole or cut short, plays a video about another one', async () => {
+  for (const c of [...letters, 'CP20', 'CP200', 'CP32']) { const a = await match(/^\d/.test(c) ? `I got letter ${c}` : `I got a ${c} notice`), other = a.kind === 'found' ? codes(a.results[0]!.title) : []; assert.ok(!other.length || other.some((n) => sameCode(c, n)), `${c} plays ${a.results[0]?.title}`); }
+  assert.match((await match('I got letter 2000')).results[0]!.title, /CP2000/); assert.deepEqual(letters.map((c) => c.replace(/^CP/, '')).filter((c) => /^(19|20)\d\d$/.test(c)).sort(), [...YEAR_LIKE].sort());
+});
+test('losing a house, a paycheck or a bank account to the IRS gets the IRS page, not a scam warning', async () => {
+  for (const [q, page] of [['The IRS put a lien on my house', /tax-lien/], ['Can the IRS take my house?', /levy/], ['IRS froze my bank account', /levy/], ['How do I stop IRS from taking my paycheck?', /levy/]] as const) { const a = await match(q); assert.equal(a.kind, 'none', q); assert.match(a.written!.page, page, q); }
+  for (const q of ['Someone called and said the IRS will take my house', 'Can the IRS take my refund?', 'Can I take child care out of my paycheck?', 'I took a loan from my bank']) assert.equal(seizure(q), null, q);
+});
+test('app drivers and delivery workers get the video about that work', async () => { for (const q of ['I drive for DoorDash, how do I pay tax?', 'I deliver food with my car', 'I deliver for Uber Eats', 'I drive for Instacart']) assert.equal((await match(q)).results[0]!.title, 'Your taxes in the sharing economy', q); });
+test('fingerspelling that was read wrong before is offered back, and ordinary words are left alone', async () => {
+  assert.equal((await match('I never got my two from my old school. What do I do?')).maybe, 'I never got my W-2 from my old school. What do I do?'); assert.equal((await match("I can't pay my TDS all at once. What can I do?")).maybe, "I can't pay my taxes all at once. What can I do?");
+  for (const q of ['I have two kids', 'I got my two kids a gift', 'Can I claim my two?', 'Do I need two forms?']) assert.equal(misread(q), null, q);
+});
+test('numbers that name a person never reach the list, and amounts and years do', () => {
+  for (const q of ['My SSN is 1, 2, 3, 4, 5, 6, 7, 8, 9', 'My SSN is 123, 45, 6789', 'My SSN is one two three four five six seven eight nine', 'My IP PIN is 482913', '482913 is my code']) assert.match(hideNumbers(q), /\[number removed\]/, q);
+  for (const q of ['I made $25,000 and $1,200,000', 'In 2022, 2023, 2024 I got 1040, 1099', 'I have one or two kids', 'My zip is 90210']) assert.equal(hideNumbers(q), q);
+});
+test('the closest IRS page is kept for somebody who says none of the videos is it', async () => assert.match((await match("I can't pay my taxes all at once. What can I do?")).after!.page, /irs\.gov/));

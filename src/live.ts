@@ -3,10 +3,10 @@ import { withDuration } from './webm.ts';
 // One live reading session. Video goes from this browser straight to Sign-Speak over WebRTC.
 // The Handask server only passes the connection details. It sees video only in readFile(), the way in when no live call opens.
 export interface Segment { id: string; text: string }
-/** note: 'unfinished' when the final sentence never came and these are the words from while the person signed, 'cut' when the time ran out before they stopped. left: words that were left out because Sign-Speak was not sure of them. The page says so. */
-export interface Reading { text: string; confidence: number | null; segments: Segment[]; ms: number; note?: 'unfinished' | 'cut'; left?: string }
+/** note: 'unfinished' when the final sentence never came and these are the words from while the person signed, 'cut' when the time ran out before they stopped, 'dropped' when the connection broke and these are the words that had come through. left: words that were left out because Sign-Speak was not sure of them. The page says so. */
+export interface Reading { text: string; confidence: number | null; segments: Segment[]; ms: number; note?: 'unfinished' | 'cut' | 'dropped'; left?: string }
 export interface LiveEvents { onReady?: () => void; onWaiting?: () => void; onSigning?: (on: boolean) => void; onWords?: (text: string) => void }
-export type LiveFailure = 'live_closed' | 'busy' | 'too_many' | 'no_connection' | 'nothing_seen' | 'not_read';
+export type LiveFailure = 'live_closed' | 'busy' | 'too_many' | 'no_connection' | 'dropped' | 'no_key' | 'nothing_seen' | 'not_read';
 /** file: the recording that could not be read, so it can be sent again. It stays in the browser. */
 export class LiveError extends Error { reason: LiveFailure; file?: Blob; constructor(reason: LiveFailure) { super(reason); this.reason = reason; } }
 
@@ -14,7 +14,7 @@ const post = async (body: object): Promise<Record<string, unknown>> => {
   const r = await fetch('/api/live', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
   if (!r) throw new LiveError('no_connection');
   const j = (await r.json().catch(() => ({}))) as Record<string, unknown>;
-  if (!r.ok) throw new LiveError(j.error === 'live_closed' || j.error === 'too_many' || j.error === 'busy' ? j.error : 'no_connection');
+  if (!r.ok) throw new LiveError(j.error === 'live_closed' || j.error === 'too_many' || j.error === 'busy' || j.error === 'no_key' ? j.error : 'no_connection');
   return j;
 };
 
@@ -45,29 +45,31 @@ export function sharpFromTheStart(sdp: string): string {
 const SETTLE_MS = 1100;
 /** Someone still signing after this long is asked for no more: the final sentence is requested. It leaves time to arrive before the server hangs up at 60 seconds. */
 export const READ_MS = 38_000;
+/** A call can lose its connection for a moment and get it back. After this long it counts as dropped. */
+const DROP_MS = 5000;
 /** The final sentence usually lands a bit over a second after the signing stops. Past this, go on with what there is. */
 const FINAL_MS = 8000;
 
 /** clip: the page says when the signing starts and stops. Otherwise Sign-Speak watches for it. waitMs: how long to stand in Sign-Speak's waiting room, which holds everyone after the first two callers. */
 export function readSigning(track: MediaStreamTrack, ev: LiveEvents = {}, { clip = false, waitMs = 20_000 } = {}): LiveCall {
   const pc = new RTCPeerConnection(), dc = pc.createDataChannel('sign-speak-events');
-  let end: string | null = null, closed = false, n = 0, shown = '', settle: ReturnType<typeof setTimeout> | undefined, asked = 0, signing = false, stopping = false, cut = false;
-  let seen = false; const finished = new Set<string>(); // seen: Sign-Speak noticed signing at least once. finished: sentences that already have their final text
+  let end: string | null = null, closed = false, n = 0, shown = '', settle: ReturnType<typeof setTimeout> | undefined, asked = 0, signing = false, stopping = false, cut = false, dropped = false;
+  let seen = false, opened = false, shownId: string | undefined, lost: ReturnType<typeof setTimeout> | undefined; const finished = new Set<string>(); // seen: Sign-Speak noticed signing at least once. shownId: which sentence the words on screen belong to. finished: sentences that already have their final text
   const parts: Reading[] = [];
   const timers: ReturnType<typeof setTimeout>[] = []; let waiting: ReturnType<typeof setTimeout> | undefined;
   let resolve!: (r: Reading) => void, reject!: (e: unknown) => void;
   const result = new Promise<Reading>((a, b) => { resolve = a; reject = b; });
   const close = () => {
-    if (closed) return; closed = true; clearTimeout(settle); clearTimeout(waiting); timers.forEach(clearTimeout); pc.close();
+    if (closed) return; closed = true; clearTimeout(settle); clearTimeout(waiting); clearTimeout(lost); timers.forEach(clearTimeout); pc.close();
     if (end) void fetch('/api/live', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ end }) }).catch(() => undefined);
   };
-  const fail = (e: unknown) => { if (!closed) { close(); reject(e instanceof LiveError ? e : new LiveError('no_connection')); } };
-  const finish = () => {
+  const fail = (e: unknown): void => { if (!closed && (shown || parts.length)) { dropped = true; return finish(); } if (!closed) { close(); reject(e instanceof LiveError ? e : new LiveError('no_connection')); } };
+  const finish = (): void => {
     if (closed) return;
     const unfinished = Boolean(shown); if (shown) parts.push({ text: shown, confidence: null, segments: [], ms: 0 }); // no final sentence came: keep the words the person already saw
     if (!parts.length) return fail(new LiveError('nothing_seen'));
     const kept = keep(parts), left = parts.filter((p) => !kept.includes(p)).map((p) => p.text).join(' '), c = kept.map((p) => p.confidence).filter((x): x is number => x != null);
-    const r = { text: kept.map((p) => p.text).join(' '), confidence: c.length ? Math.min(...c) : null, segments: unfinished ? [] : kept.flatMap((p) => p.segments), ms: asked ? Math.round(performance.now() - asked) : 0, ...(unfinished ? { note: 'unfinished' as const } : cut ? { note: 'cut' as const } : {}), ...(left ? { left } : {}) }; // without segments, a correction is not sent for the wrong sentence
+    const r = { text: kept.map((p) => p.text).join(' '), confidence: c.length ? Math.min(...c) : null, segments: unfinished ? [] : kept.flatMap((p) => p.segments), ms: asked ? Math.round(performance.now() - asked) : 0, ...(dropped ? { note: 'dropped' as const } : unfinished ? { note: 'unfinished' as const } : cut ? { note: 'cut' as const } : {}), ...(left ? { left } : {}) }; // without segments, a correction is not sent for the wrong sentence
     close(); resolve(r);
   };
   const done = () => { if (stopping || closed) return; stopping = true; asked = performance.now(); signing = false; ev.onSigning?.(false); send('slr.stop'); timers.push(setTimeout(finish, FINAL_MS)); };
@@ -77,23 +79,25 @@ export function readSigning(track: MediaStreamTrack, ev: LiveEvents = {}, { clip
     const m = JSON.parse(e.data) as { type: string; state?: string; text?: string; confidence?: number | null; segments?: Segment[]; fatal?: boolean; item_id?: string; error?: { code?: string }; session?: { status: string } };
     if (m.type.startsWith('slr.transcript')) m.text = signed(m.text);
     if (m.type === 'session.waiting') { ev.onWaiting?.(); waiting ??= setTimeout(() => fail(new LiveError('busy')), waitMs); }
-    else if (m.type === 'session.admitted' || (m.type === 'session.created' && m.session?.status === 'active')) { clearTimeout(waiting); ev.onReady?.(); timers.push(setTimeout(() => { if (!shown && !signing) return finish(); cut = signing; done(); }, READ_MS)); }
+    else if (m.type === 'session.admitted' || (m.type === 'session.created' && m.session?.status === 'active')) { clearTimeout(waiting); opened = true; ev.onReady?.(); timers.push(setTimeout(() => { if (!shown && !signing) return finish(); cut = signing; done(); }, READ_MS)); }
     else if (m.type === 'sign_activity_detection.activity') {
       const on = m.state === 'signing'; if (on === signing || stopping) return; // "idle" can arrive before anyone has signed
       signing = on; if (on) seen = true; ev.onSigning?.(on); clearTimeout(settle); if (!on) { asked = performance.now(); settle = setTimeout(finish, FINAL_MS); }
     }
     else if (m.type === 'slr.transcript.delta' && m.text) {
       if (m.item_id && finished.has(m.item_id)) return; // a late preview of a sentence that already has its final text
-      clearTimeout(settle); if (!clip && !signing && !stopping) settle = setTimeout(finish, FINAL_MS); shown = m.text; ev.onWords?.([...keep(parts).map((p) => p.text), m.text].join(' '));
+      clearTimeout(settle); if (!clip && !signing && !stopping) settle = setTimeout(finish, FINAL_MS); shown = m.text; shownId = m.item_id; ev.onWords?.([...keep(parts).map((p) => p.text), m.text].join(' '));
     }
     else if (m.type === 'slr.transcript.done') {
       if (m.item_id) finished.add(m.item_id);
-      if (m.text) { shown = ''; parts.push({ text: m.text, confidence: m.confidence ?? null, segments: m.segments ?? [], ms: 0 }); ev.onWords?.(keep(parts).map((p) => p.text).join(' ')); }
-      else if (parts.length || !seen) shown = ''; // an empty final after a real one, or before anyone has signed, takes those words back
-      clearTimeout(settle); if (stopping) finish(); else if (!signing && (parts.length || seen)) settle = setTimeout(finish, SETTLE_MS); // before anyone has signed, keep waiting
+      const other = Boolean(shown && shownId && m.item_id && shownId !== m.item_id); // the words on screen are already the next sentence, and its final text is still to come
+      if (m.text) { if (!other) shown = ''; parts.push({ text: m.text, confidence: m.confidence ?? null, segments: m.segments ?? [], ms: 0 }); ev.onWords?.([...keep(parts).map((p) => p.text), shown].join(' ').trim()); }
+      else if (!other && (parts.length || !seen)) shown = ''; // an empty final after a real one, or before anyone has signed, takes those words back
+      clearTimeout(settle); if (stopping) { if (!other) finish(); } else if (!signing && (parts.length || seen)) settle = setTimeout(finish, other ? FINAL_MS : SETTLE_MS); // before anyone has signed, keep waiting
     } else if (m.type === 'error' && m.fatal) fail(new LiveError(/quota|credits|suspended/.test(m.error?.code ?? '') ? 'live_closed' : /waiting/.test(m.error?.code ?? '') ? 'busy' : 'no_connection'));
   };
-  pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') fail(new LiveError('no_connection')); };
+  const gone = () => fail(new LiveError(opened ? 'dropped' : 'no_connection'));
+  pc.onconnectionstatechange = () => { clearTimeout(lost); if (pc.connectionState === 'failed') gone(); else if (pc.connectionState === 'disconnected') lost = setTimeout(gone, DROP_MS); };
 
   void (async () => {
     const s = await post({ clip }); if (closed) return;
@@ -124,7 +128,7 @@ export function readFile(file: Blob): LiveCall {
   const result = new Promise<Reading>((a, b) => { resolve = a; reject = b; }), began = performance.now();
   const ask = async (path: string, init?: RequestInit) => {
     const r = await fetch('/api/recording' + path, init).catch(() => null), j = (await r?.json().catch(() => null)) as { job?: string; status?: string; text?: string; confidence?: number | null; segments?: Segment[]; error?: string } | null;
-    if (!r?.ok || !j) throw new LiveError(j?.error === 'live_closed' || j?.error === 'too_many' ? j.error : 'not_read');
+    if (!r?.ok || !j) throw new LiveError(j?.error === 'live_closed' || j?.error === 'too_many' || j?.error === 'no_key' ? j.error : 'not_read');
     return j;
   };
   const read = async (): Promise<Reading> => {

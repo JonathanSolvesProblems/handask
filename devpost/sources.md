@@ -9,7 +9,7 @@ Checked by `python scripts/check_claims.py`, which fails when a number here or i
 | Videos that can start at the matching moment | 58 | `data/library.json`. The other 13 have no captions to take times from |
 | IRS written questions checked | 174 | 118 FAQ questions and 56 Interactive Tax Assistant questions |
 | Of those, answered by a signed video | 30 | both answer keys, two labelers. 4 more are disputed between them |
-| New questions with a signed answer, right video first | 58 of 68 | `results/new_questions_frozen.json`, the first run on 150 questions written after the search was frozen (tag eval-freeze-3). Questions and key: `eval/new_questions.json`. Written and labeled by AI agents that saw no results |
+| New questions with a signed answer, right video first | 58 of 68 | `results/new_questions_frozen.json`, the first run on 150 typed questions. The search was frozen in git (tag eval-freeze-3) after they were written and before any was run. Questions and key: `eval/new_questions.json`. Written and labeled by AI agents that saw no results |
 | New questions with a signed answer that Handask refuses by mistake | 5 of 68 | same run. For one of them it asks which letter it was |
 | New questions with no signed answer that Handask refuses | 50 of 77 | same run |
 | Keyword search on the same questions, right video first | 39 of 68 | `results/baseline.json`, run "new, typed" |
@@ -25,6 +25,8 @@ Checked by `python scripts/check_claims.py`, which fails when a number here or i
 | Signed questions wrongly refused | 5 of 16 | same run |
 | Keyword search, right video first on the signed questions | 8 of 16 | `results/baseline.json`, run "ita, signed" |
 | Same questions typed, right video first | 13 of 16 | `results/search_eval.json`, run "ita, typed, seen" |
+| Keyword search, right video first on those typed questions | 13 of 16 | `results/baseline.json`, run "ita, typed" |
+| Keyword search, right video in the first three on those typed questions | 16 of 16 | same run |
 | IRS questions with no signed answer that Handask refuses | 98 of 140 | `results/refusal_cv.json`, sets "faq" and "ita", 5-fold cross-validation, so each question is judged by a rule that never saw it |
 | Practice questions with no signed answer that Handask refuses | 42 of 50 | same file, set "dev". AI wrote these from the scripts. 20 of the 50 are not about tax |
 | Questions with a signed answer that it refuses by mistake | 2 of 100 | same file |
@@ -41,7 +43,7 @@ Checked by `python scripts/check_claims.py`, which fails when a number here or i
 | The same questions, sent to another page | 8 of 120 | same file. The other 15 get no link |
 | Off-topic questions that get a page they should not | 2 of 40 | same file |
 
-All scores leave out the list of written IRS questions that the site also uses, because those are the test questions.
+The FAQ, assistant and practice scores leave out the list of written IRS questions that the site also uses, because those are the test questions. The 150 new questions were run with the list, as a visitor gets the site. Without it the same frozen search scores 58 of 68 and 47 of 77 (`results/new_questions_no_list.json`).
 
 The quotes and studies in the README section "What Deaf people have already said" were opened at their links on December 24, 2026. For Palmer and others I read the abstract, not the full paper.
 

@@ -1,15 +1,15 @@
 // Finds the signed video that answers a question, or says that none does. It never writes an answer.
 import fs from 'node:fs'; import path from 'node:path';
 import { embedQuestion, isWord } from './embed.ts';
-import { codes, fakeMessage, hideNumbers, missingCount, respell, stateRefund, stateTax, unsaid, vagueLetter, vocabulary, type Vocabulary } from './words.ts';
+import { codes, fakeMessage, hideNumbers, misread, missingCount, respell, sameCode, seizure, stateRefund, stateTax, unsaid, vagueLetter, vocabulary, type Vocabulary } from './words.ts';
 
 export interface Video { id: string; title: string; signer: string | null; seconds: number; page: string; reviewed: string; published: string; caution?: string; now?: string; expired?: boolean; forInterpreters?: boolean; openCaptions?: boolean }
 /** unnamed: the question names a letter or form by number, and this video never mentions it. */
 export interface Found extends Video { start: number | null; score: number; unsaid: string[]; missing: number; unnamed: boolean }
 /** same: the IRS answers this question. named: the page about the letter or form in the question. nearest: only the closest page. */
 export interface Written { text: string; page: string; from: string; how: 'same' | 'named' | 'nearest' }
-/** which: the question is about a letter and does not say which one, so the page asks for its number. */
-export interface Answer { text: string; kind: 'found' | 'none'; results: Found[]; written: Written | null; maybe?: string; which?: 'letter' }
+/** which: the question is about a letter and does not say which one, so the page asks for its number. after: the closest IRS page, for when the person says none of the videos is it. */
+export interface Answer { text: string; kind: 'found' | 'none'; results: Found[]; written: Written | null; maybe?: string; which?: 'letter'; after?: Written }
 
 /** Fitted by scripts/fit-refusal.py, which writes data/rules.json and reports the formula by cross-validation in results/refusal_cv.json. Below 0 means no video answers the question. */
 interface Rules { refuse: { start: number; score: number; other_topic: number; missing_words: number } }
@@ -36,6 +36,9 @@ const STATE_TAX: Written = { text: 'State government websites', page: 'https://w
 const STATE_REFUND: Record<'income' | 'taken', Written> = {
   income: { text: 'I received a Form 1099-G reporting the state tax refund I received during the year. Do I have to include this as income on my federal tax return?', page: 'https://www.irs.gov/faqs/interest-dividends-other-types-of-income', from: 'IRS FAQ', how: 'named' },
   taken: { text: 'Reduced refund', page: 'https://www.irs.gov/refunds/reduced-refund', from: 'IRS', how: 'named' } };
+const SEIZURE: Record<'levy' | 'lien', Written> = {
+  levy: { text: 'What is a levy?', page: 'https://www.irs.gov/businesses/small-businesses-self-employed/what-is-a-levy', from: 'IRS', how: 'named' },
+  lien: { text: 'Understanding a federal tax lien', page: 'https://www.irs.gov/businesses/small-businesses-self-employed/understanding-a-federal-tax-lien', from: 'IRS', how: 'named' } };
 /** Signers often start a sentence a moment before its caption, so playback begins a little early. */
 const LEAD_SECONDS = 2;
 
@@ -65,7 +68,7 @@ export async function rank(text: string): Promise<Found[]> {
     const s = dot(q, vecs, i, dims);
     if (kind === 'w') { if (s > w[v]!) w[v] = s; } else if (s > p[v]!) { p[v] = s; start[v] = t; }
   });
-  return videos.map((v, i) => { const t = start[i]; return { ...v, score: (p[i]! + w[i]!) / 2 - (v.forInterpreters ? training : 0), start: t != null && t - LEAD_SECONDS >= 8 ? Math.floor(t - LEAD_SECONDS) : null, unsaid: unsaid(text, i, words), missing: missingCount(text, i, words), unnamed: asked.length > 0 && !asked.some((c) => [...named[i]!].some((n) => n.startsWith(c))) }; }).filter((v) => !v.expired).sort((a, b) => b.score - a.score);
+  return videos.map((v, i) => { const t = start[i]; return { ...v, score: (p[i]! + w[i]!) / 2 - (v.forInterpreters ? training : 0), start: t != null && t - LEAD_SECONDS >= 8 ? Math.floor(t - LEAD_SECONDS) : null, unsaid: unsaid(text, i, words), missing: missingCount(text, i, words), unnamed: asked.length > 0 && !asked.some((c) => [...named[i]!].some((n) => sameCode(c, n))) }; }).filter((v) => !v.expired).sort((a, b) => b.score - a.score);
 }
 
 const dot = (a: ArrayLike<number>, b: Float32Array, row: number, dims: number) => { let s = 0; for (let d = 0, o = row * dims; d < dims; d++) s += a[d]! * b[o + d]!; return s; };
@@ -87,7 +90,7 @@ export async function nearestTopics(text: string): Promise<Near> {
 const ANY_LETTER: Written = { text: 'Understanding your IRS notice or letter', page: 'https://www.irs.gov/individuals/understanding-your-irs-notice-or-letter', from: 'IRS', how: 'named' };
 /** The IRS's own page about a letter or form the question names by number. */
 function noticePage(text: string): Written | null {
-  const c = codes(text).find((x) => load().notices[x]); if (!c) return /\b(letter|notice)s?\b/i.test(text) ? ANY_LETTER : null;
+  const c = codes(text).flatMap((x) => [x, `CP${x}`]).find((x) => load().notices[x]); if (!c) return /\b(letter|notice)s?\b/i.test(text) ? ANY_LETTER : null;
   const page = load().notices[c]!; return { text: `Understanding your ${/^1099/.test(c) ? `Form 1099-${c.slice(4)}` : /^(CP|LT|LP)/.test(c) ? `${c} notice` : `letter ${c}`}`, page, from: 'IRS', how: 'named' };
 }
 async function sameQuestion(text: string): Promise<Same | null> {
@@ -99,15 +102,18 @@ async function sameQuestion(text: string): Promise<Same | null> {
 /** The closest videos, best first, or none. It never claims to be sure: the page asks "Is this it?" and offers the next one. */
 export function decide(text: string, found: Found[], near: Near, same: Same | null = null): Answer {
   // "I got a CP14 notice" is close to every video about letters. A video that names another letter frightens, so one that names this letter goes first, or none plays.
-  const inTitle = (r: Found) => codes(r.title).some((c) => codes(text).includes(c)), about = found.slice(0, 3).filter((r) => !r.unnamed).sort((a, b) => Number(inTitle(b)) - Number(inTitle(a))), ranked = about.length ? [...about, ...found.filter((r) => !about.includes(r))] : found;
+  const inTitle = (r: Found) => codes(r.title).some((n) => codes(text).some((c) => sameCode(c, n))), about = found.slice(0, 3).filter((r) => !r.unnamed).sort((a, b) => Number(inTitle(b)) - Number(inTitle(a))), ranked = about.length ? [...about, ...found.filter((r) => !about.includes(r))] : [...found];
 
   const known = same && same.score - ranked[0]!.score >= CLEARLY_CLOSER ? same.videos : null, unsigned = same?.videos?.length === 0 && same.score >= ranked[0]!.score && ranked[0]!.missing > 0, written: Written | null = same && same.score >= near.top ? { text: same.text, page: same.page, from: same.from, how: 'same' } : noticePage(text); // when a whole page is closer than the one written question, the page is linked instead
   if (known?.length) { const yes = ranked.filter((r) => known.includes(r.id)); return { text, kind: 'found', results: [...yes, ...ranked.filter((r) => !yes.includes(r))].slice(0, 3), written }; }
+  // A letter that did not say its number, from somebody who cannot pay: the videos about one numbered letter go last.
+  if (/\b(letter|notice)s?\b/i.test(text) && /\b(can['’]?t|cannot|unable to|not able to) (afford|pay)\b/i.test(text) && !codes(text).length) ranked.sort((x, y) => Number(codes(x.title).length > 0) - Number(codes(y.title).length > 0));
   // "I got an email that my refund is ready" is near every video about refunds, and playing one would back up the scammer.
   if (fakeMessage(text)) { const warn = ranked.filter((r) => FAKE_MESSAGES.includes(r.id)); if (warn.length) return { text, kind: 'found', results: [...warn, ...ranked.filter((r) => !warn.includes(r))].slice(0, 3), written: written?.how === 'same' ? null : written }; }
   const refund = stateRefund(text); if (refund) return { text, kind: 'none', results: [], written: STATE_REFUND[refund] };
+  const taken = seizure(text); if (taken) return { text, kind: 'none', results: [], written: SEIZURE[taken] };
   if (stateTax(text)) return { text, kind: 'none', results: [], written: written?.how === 'same' && /\bstate\b/i.test(written.text) ? written : STATE_TAX };
-  if (vagueLetter(text)) return { text, kind: 'none', results: ranked.filter((r) => /letter|audit/i.test(r.title)).slice(0, 3), written, which: 'letter' };
+  if (vagueLetter(text)) return { text, kind: 'none', results: ranked.filter((r) => (/\b(ow(e|ed|ing)|bill|balance|debt)\b/i.test(text) ? /letter|owe/i : /letter|audit/i).test(r.title)).slice(0, 3), written, which: 'letter' };
   // The nearest written question has no signed answer, and the closest video never uses a word that matters here. "Student loan interest" is not "mortgage interest".
   if (!known && !unsigned && !near.unsigned(ranked[0]!.score) && about.length && answerable(ranked, near)) {
     // Close call: the written topic nearest to the question has a signed video too, and that video uses more of the person's words. "I made a mistake on my taxes" then plays the one about amended returns, not tips to avoid errors.
@@ -119,9 +125,9 @@ export function decide(text: string, found: Found[], near: Near, same: Same | nu
 
 /** known: false leaves out the IRS's written questions. The scores in results/ are made that way, because those are the test questions. */
 export async function match(raw: string, { known = true } = {}): Promise<Answer> { 
-  const text = tidy(raw), bare = hideNumbers(text).replaceAll('[number removed]', ' '), look = async (t: string) => decide(t, await rank(t), await nearestTopics(t), known ? await sameQuestion(t) : null), a = { ...(await look(bare.trim() ? bare : text)), text }; // a Social Security number says nothing about the question
+  const text = tidy(raw), bare = hideNumbers(text).replaceAll('[number removed]', ' '), look = async (t: string): Promise<Answer> => { const near = await nearestTopics(t), d = decide(t, await rank(t), near, known ? await sameQuestion(t) : null); return d.kind === 'found' && !d.written && near.page ? { ...d, after: near.page } : d; }, a = { ...(await look(bare.trim() ? bare : text)), text }; // a Social Security number says nothing about the question
   // A word may be misspelled. The page offers the other spelling and never swaps it by itself. When a video plays anyway, the offer only comes if the other spelling fits a video better.
-  const other = respell(bare, load().words, isWord); if (!other) return a;
-  const b = await look(other); const helps = fakeMessage(other) && !fakeMessage(bare) ? true : b.kind === 'found' ? a.kind === 'none' || (b.results[0]!.id !== a.results[0]!.id && b.results[0]!.score > a.results[0]!.score) : a.kind === 'found' && Boolean(b.written); // "studnet loan intrest" played the mortgage video, and spelled right it has its own page
+  const heard = misread(bare), other = respell(heard ?? bare, load().words, isWord) ?? heard; if (!other) return a;
+  const b = await look(other); const helps = heard ? b.kind === 'found' && b.results[0]!.id !== (a.kind === 'found' ? a.results[0]!.id : '') : fakeMessage(other) && !fakeMessage(bare) ? true : b.kind === 'found' ? a.kind === 'none' || (b.results[0]!.id !== a.results[0]!.id && b.results[0]!.score > a.results[0]!.score) : a.kind === 'found' && Boolean(b.written); // "studnet loan intrest" played the mortgage video, and spelled right it has its own page
   return helps ? { ...a, maybe: other } : a;
 }

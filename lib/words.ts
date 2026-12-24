@@ -29,18 +29,24 @@ export function missingCount(question: string, v: number, voc: Vocabulary): numb
   return out.size;
 }
 
+/** Letters whose number looks like a year. "I got letter 2000" is a letter, and "my 2023 letter" or "letter 2023" is not. A test compares this with data/notices.json. */
+export const YEAR_LIKE = new Set(['2000', '2005', '2006', '2030', '2057']);
+/** Whether a number in the question means this letter or form. "CP3219" is CP3219A with the last letter left off, and "CP32" is another letter. */
+export const sameCode = (asked: string, code: string): boolean => code === asked || code === `CP${asked}` || (code.startsWith(asked) && /^[A-Z]{1,2}$/.test(code.slice(asked.length)));
+
 /** Letters, notices and forms by number: "CP 14", "W2", "1099-K", "401(k)", "letter 5071C". Written one way, so they can be compared. */
 export function codes(text: string): string[] {
   const t = text.replace(/\$\s?\d[\d,.]*\s?[kKmM]?\b/g, ' '), out = new Set<string>();
   const add = (s: string) => { const c = s.replace(/[^A-Za-z0-9]/g, '').toUpperCase(); if (!/^\d+(ST|ND|RD|TH|AM|PM|S)$/.test(c) && (!/^\d+K$/.test(c) || /^(401|1099)K$/.test(c))) out.add(c); }; // "100th" and "50k" are not forms
   for (const m of t.matchAll(/\b(?:CP|LT|LP|SS|W)[- ]?\d{1,5}(?:-?[A-Z]{1,2})?\b/gi)) add(m[0]);
   for (const m of t.matchAll(/(?<![\w-])\d{3,4}(?:-?[A-Z]{1,2}\b|\([a-z]\))/gi)) add(m[0]);
+  for (const m of t.matchAll(/\b(?:letter|notice)\s+(?:number |no\.? ?)?((?:19|20)\d\d)\b/gi)) if (YEAR_LIKE.has(m[1]!)) add(m[1]!);
   for (const m of t.matchAll(/\b(?:form|letter|notice|publication|pub\.?)\s+(?!(?:19|20)\d\d\b)(\d{2,5}(?:-?[A-Z]{1,2})?)\b/gi)) add(m[1]!);
   return [...out];
 }
 
-/** "I got a letter from the IRS, what do I do?" says nothing about which letter. Every video about letters is about as close, and playing one about an audit would be a guess that scares people. */
-const LETTER_TALK = new Set('letter notice irs tax understand mean explain scared scary afraid worried nervous confused come keep send arrive read reply answer respond help'.split(' ').map(stem));
+/** "I got a letter from the IRS, what do I do?" says nothing about which letter. Every video about letters is about as close, and playing one about an audit would be a guess that scares people. "It says I owe" does not tell either: many letters say that. */
+const LETTER_TALK = new Set('letter notice irs tax understand mean explain scared scary afraid worried nervous confused come keep send arrive read reply answer respond help owe owing owed money bill balance due debt'.split(' ').map(stem));
 export const vagueLetter = (text: string): boolean => /\b(letter|notice)s?\b/i.test(text) && !codes(text).length && !/\b(real|fake|scam|true|legit)\b/i.test(text) && tokens(text).every((w) => common(w.toLowerCase()) || LETTER_TALK.has(stem(w)));
 
 /** Someone wrote to the person, by email, text or online message, about tax or a refund. The IRS does not start that way, so this is about a scam even when the words are about the refund.
@@ -57,6 +63,17 @@ export const stateTax = (text: string): boolean => new RegExp(`\\b(state|${STATE
 
 /** A state refund does matter to the IRS in two cases: as income on the federal return, and when it goes to a debt. No signed video covers either. */
 export const stateRefund = (text: string): 'income' | 'taken' | null => (!new RegExp(`\\b(state|${STATES})\\b[^.?!]*\\brefund\\b`, 'i').test(text) ? null : /\b(taxable|taxed|income|includ\w*|report\w*|1099\S*)\b/i.test(text) ? 'income' : /\b(take|takes|took|taken|keep|kept|offset|seiz\w*)\b/i.test(text) ? 'taken' : null);
+
+/** The IRS taking, freezing or claiming what somebody owns. No signed video covers it, and the closest one says to beware of scams, which could make a person ignore a real lien. A caller who threatens it is a scam question and stays one. */
+export const seizure = (text: string): 'levy' | 'lien' | null => (/\b(scam\w*|fake|real|legit|call(s|ed|er|ing)?|phone|relay|gift ?cards?|threat\w*|arrest\w*|police|refunds?)\b/i.test(text) ? null
+  : /\bliens?\b/i.test(text) ? 'lien'
+  : /\b(lev(y|ies|ied)|garnish\w*)\b/i.test(text) || (/\b(tak(e|es|ing|en)|took|seiz\w*|freez\w*|froze|frozen)\b[^.?!]*\b(house|home|car|property|pay ?checks?|wages?|salary|bank|account|social security|ssi|ssdi)\b/i.test(text) && /\b(irs|government)\b/i.test(text) && !/\b(out|loan|class|course|deduct\w*|credit|business)\b/i.test(text)) ? 'levy' : null);
+
+/** Fingerspelling that Sign-Speak has read wrong more than once: "my two" for "my W-2" and "TDS" for "taxes". The page offers the other words and never swaps them by itself. */
+export function misread(text: string): string | null {
+  const out = text.replace(/\b(got|get|getting|received?|sent me|lost|missing|need) (my|a|the|any)?( ?)two(?=\s+(from|for|yet|form|in the mail)\b|\s*[.?!,]|$)/gi, (_, verb: string, my: string | undefined) => `${verb} ${my ?? 'a'} W-2`).replace(/\bmy TDS\b/gi, 'my taxes');
+  return out === text ? null : out;
+}
 
 /** One letter added, dropped, changed or swapped. */
 function oneOff(a: string, b: string): boolean {
@@ -75,5 +92,10 @@ export function respell(question: string, voc: Vocabulary, isWord: (w: string) =
   return changed ? out : null;
 }
 
-/** Seven digits or more, however they are spaced: a Social Security, phone or account number. */
-export const hideNumbers = (t: string) => t.replace(/\d(?:[\s.\-\u2013_/()]*\d){6,}/g, '[number removed]');
+/** Seven digits or more, however they are spaced or spelled out: a Social Security, phone or account number. A six-digit IRS PIN or code goes too. Amounts and lists of years or forms stay. */
+const DIGIT = '(?:zero|oh|one|two|three|four|five|six|seven|eight|nine)', GAP = '[\\s,.\\-\\u2013_/()]*', REMOVED = '[number removed]';
+const PLAIN_LIST = /^(?:(?:19|20)\d\d|10[49]\d)(?:[\s,/\-\u2013]+(?:(?:19|20)\d\d|10[49]\d))+$/, AMOUNT = /^\d{1,3}(?:,\d{3})+(?:\.\d\d)?$/;
+export const hideNumbers = (t: string) => t
+  .replace(new RegExp(`\\d(?:${GAP}\\d){6,}`, 'g'), (m, at: number) => (PLAIN_LIST.test(m) || (AMOUNT.test(m) && (/\$\s?$/.test(t.slice(0, at)) || m.replace(/\D/g, '').length < 9)) ? m : REMOVED))
+  .replace(new RegExp(`\\b${DIGIT}(?:[\\s,.\\-]+(?:and )?${DIGIT}){5,}\\b`, 'gi'), REMOVED)
+  .replace(/\b(pin|code|password)\b([^.?!\d]{0,30})\b\d{5,6}\b/gi, `$1$2${REMOVED}`).replace(/\b\d{5,6}\b(?=[^.?!\d]{0,20}\b(pin|code|password)\b)/gi, REMOVED);

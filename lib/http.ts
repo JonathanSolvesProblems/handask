@@ -1,4 +1,4 @@
-import { SignSpeakError } from './signspeak.ts';
+import { NoKeyError, SignSpeakError } from './signspeak.ts';
 
 export const json = (body: unknown, status = 200, headers: Record<string, string> = {}) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...headers } });
 
@@ -16,6 +16,7 @@ export function failure(e: unknown): Response {
     if (e.status === 429) return json({ error: 'busy' }, 503);
     return json({ error: 'sign_speak_unavailable' }, 502);
   }
+  if (e instanceof NoKeyError) return json({ error: 'no_key' }, 503);
   console.error(e instanceof Error ? `${e.name}: ${e.message}` : 'unknown error');
   return json({ error: 'server' }, 500);
 }

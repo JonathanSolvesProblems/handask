@@ -2,13 +2,13 @@
 
 **Ask in ASL. A real person signs the answer.**
 
-You sign a tax question to your camera. Sign-Speak IRIS 5 reads it. Handask finds the IRS video that comes closest, already signed in ASL by a real person, plays it from the moment that matters, and asks: is this it? If not, you press once and the next one plays. If no signed video answers the question, it says so and links to the closest IRS page in English, when there is one.
+You sign a tax question to your camera. Sign-Speak IRIS 5 reads it. Handask finds the IRS video that comes closest, already signed in ASL by a real person, plays it from the part that matched when the video has captions to find it by, and asks: is this it? If not, you press once and the next one plays. When it can tell that no signed video answers the question, it says so and links to the closest IRS page in English, when there is one. It can't always tell, which is why it asks.
 
 Handask never writes an answer of its own.
 
 ## How to run it
 
-You need Node 22 or later and a Sign-Speak API key. Python 3 is only needed for the claims check.
+You need Node 22.18 or later and a Sign-Speak API key. Python 3 is only needed for the claims check. If your computer has no `python` command, run `python3 scripts/check_claims.py` instead of `npm run claims`.
 
 ```bash
 git clone <this repository>
@@ -19,12 +19,12 @@ node scripts/fetch-models.mjs # downloads the search model once, about 34 MB
 npm run dev                   # opens http://localhost:5199
 ```
 
-Without a key, everything except live signing still works: type a question, or press one of the sample questions and it uses a saved reading.
+Without a key, everything except your camera still works: type a question, or press one of the sample questions and it uses a saved reading. The camera button then says that this copy has no key.
 
 ```bash
 npm test                                     # unit tests
 npm run typecheck
-npm run claims                               # recomputes every number on this page from the files
+npm run claims                               # recomputes the numbers in the results tables, and the ones listed in the script, from the files
 node scripts/eval.mjs                        # scores the search again, about 10 seconds
 node scripts/baseline.mjs                    # keyword search on the same questions
 node scripts/check-live.mjs <site address>   # 13 checks against a running site
@@ -49,19 +49,20 @@ I am hearing, and no Deaf person has tried Handask yet. This is what Deaf people
 | In a randomized study of 150 Deaf ASL users about cancer genetics, the 45 with less education learned from captioned ASL video and not from English text. The others learned from both. ([Palmer and others, 2017](https://pubmed.ncbi.nlm.nih.gov/27594054/)) | The answer is a signed video with captions. The English page is a link next to it |
 | 60 deaf and hard of hearing signers rated what would help them film themselves for social media. Recording without touching the phone came first, 6.2 out of 7. 65% said good light is hard to find. ([Mack and others, 2020](https://arxiv.org/abs/2008.05691)) | It starts and stops by itself, and tells you when the picture is too dark |
 | They also rated having no time limit 5.7 out of 7. | **Not met.** Live reading stops after 38 seconds, and says so if you were still signing |
-| Video misuse worried 68% of the deaf and hard of hearing people asked about giving signing videos to a dataset. ([Bragg and others, 2020](https://danibragg.com/papers/Exploring_Collection_of_Sign_Language_Datasets.pdf)) | It says who gets the video and what they may do with it before the camera opens. You can also ask without a camera |
+| Video misuse worried 68% of the deaf and hard of hearing people asked about giving signing videos to a dataset. ([Bragg and others, 2020](https://danibragg.com/papers/Exploring_Collection_of_Sign_Language_Datasets.pdf)) | It says who gets the video, that they may share it and train on it, and links their terms, before the camera opens. You can also ask without a camera |
 
 ## How it works
 
-1. **The browser opens a live call to Sign-Speak** over WebRTC. The video goes straight from your browser to them. The Handask server passes on the connection details, encrypted, and never gives the browser its key. If both live places are taken, or the network blocks live video, the browser records the question instead. The server passes the recording to Sign-Speak and does not keep it. If Sign-Speak cannot read it, Handask sends it again, so nobody has to sign twice because a file failed.
+1. **The browser opens a live call to Sign-Speak** over WebRTC. The video goes straight from your browser to them. The Handask server passes on the connection details, encrypted, and never gives the browser its key. If both live places are taken, or the network blocks live video, the browser records the question instead. The server passes the recording to Sign-Speak and does not keep it. If Sign-Speak cannot read it, Handask sends it again, so nobody has to sign twice because a file failed. If a live call drops after words have come through, Handask answers those words and says what happened.
 2. **IRIS 5 reads the signing.** `iris.5.glimpse` shows words while you sign, and `iris.5.glance` writes the final text when you stop. With a camera, sign activity detection notices when you start and stop.
 3. **Handask searches 71 videos.** A small language-matching model (gte-small, on the server) compares the question with 687 passages from the IRS's own scripts and with ways people might ask for each video. There is no chatbot and no generated answer.
 4. **It plays the closest one, or refuses.** It starts two seconds before the passage that matched. I tried a rule for "this is surely the answer". Of the 50 questions it was surest about, the first video was wrong for 2. Those were typed, and signed ones are harder. So Handask never claims to be sure. It asks, and the next video is one press away. If a word is misspelled, it offers the other spelling, and still shows the IRS page it found.
-5. **It knows what the IRS only wrote about.** Handask also compares the question with 158 IRS pages: the 120 Tax Topics, and 38 pages I added on common subjects they leave out, such as refunds, the child tax credit, and hearing aids and other costs of a disability. A fitted rule refuses when a page the closest video is not about comes too close, so "how do I get an ITIN" gets the IRS page on ITINs and not a video about something else. When a video does play, a page is linked next to it only if the question is at least as close to the page as to the video. It knows 432 letters and forms by number too. "I got a CP14 notice" gets the page about CP14, never a video about another letter. "I got a letter" does not say which one, so Handask asks for the number on it. Two cases have a rule of their own. "I got an email that my refund is ready" plays the scam warning, not a video about refunds, because the IRS does not start with an email or a text. State taxes get the IRS list of state tax offices.
+5. **It knows what the IRS only wrote about.** Handask also compares the question with 158 IRS pages: the 120 Tax Topics, and 38 pages I added on common subjects they leave out, such as refunds, the child tax credit, and hearing aids and other costs of a disability. A fitted rule refuses when a page the closest video is not about comes too close, so "how do I get an ITIN" gets the IRS page on ITINs and not a video about something else. When a video does play, a page is linked next to it only if the question is at least as close to the page as to the video. It knows 432 letters and forms by number too. "I got a CP14 notice" gets the page about CP14, never a video about another letter. "I got a letter" does not say which one, and neither does "it says I owe", so Handask asks for the number on it. Three cases have a rule of their own. "I got an email that my refund is ready" plays the scam warning, not a video about refunds, because the IRS does not start with an email or a text. State taxes get the IRS list of state tax offices. A lien, or the IRS taking a house, a paycheck or a bank account, gets the IRS page about that, because the closest videos are about scams and paying.
 6. **It knows 174 questions the IRS answers in writing.** When yours is close to one of them, you also get the link to that IRS page, unless one of the 158 pages is closer. If that question has no signed answer and the closest video never uses a word that matters in yours, Handask refuses. So "student loan interest" does not play the video about mortgage interest.
 7. **It tells you how old a video is.** One video from 2021 is about payments that have ended, so it is never offered as an answer. 25 others carry a note about what has changed or who the video is for, with a link to what the IRS says now where I found one.
 8. **One set of captions.** Many of the older videos have captions in the picture, and YouTube puts its own on top of them. Handask turns the second set off.
-9. **You can correct it.** "That is wrong" lets you fix the reading. When you signed one sentence, the correction also goes to Sign-Speak as feedback.
+9. **It checks the words before it says no.** A misread question finds nothing either. So when signed words lead nowhere, Handask first asks "Is this what you signed?" and offers to read it again. It says that no video exists only after a yes.
+10. **You can correct it.** "That is wrong" lets you fix the reading. When you signed one sentence, the correction also goes to Sign-Speak as feedback.
 
 ## What each part of the Sign-Speak API does here
 
@@ -70,13 +71,13 @@ I am hearing, and no Deaf person has tried Handask yet. This is what Deaf people
 | Realtime sign recognition (`iris.5.glance`, `iris.5.glimpse`) | Reads the signed question |
 | Sign activity detection | Knows when the person starts and stops signing, so there is no button to hold |
 | Sign generation (avatars) | Signs the prompts, and asks the sample questions. It never signs an answer |
-| Sign translation (upload) | Reads a recorded question, or a sample question, when no live place is free, usually in about half a minute. Also read back every avatar clip before it was used, and the clips that came back wrong were dropped |
+| Sign translation (upload) | Reads a recorded question, or a sample question, when no live place is free, usually in about half a minute. Also read back every avatar clip before it was used. Clips whose meaning came back wrong were dropped or made again |
 | Feedback | Sends a person's correction for a misread sentence |
 | Usage | Sets the daily limit from Sign-Speak's own meter |
 
 ## Results
 
-**The unseen test.** After the search was finished and frozen in git (tag `eval-freeze-3`), an AI that had read nothing in this project wrote 150 everyday questions. Two more AI agents read the 70 scripts and marked which videos answer each one, without seeing any results. 68 have a signed answer, 77 have none, and the two disagreed on 5, which are left out.
+**The unseen test.** An AI that had read nothing in this project wrote 150 everyday questions. The search was finished by then, and I froze it in git (tag `eval-freeze-3`) before running any of them. They were typed, not signed, so this tests the search and not the reading. Two more AI agents read the 70 scripts and marked which videos answer each one, without seeing any results. 68 have a signed answer, 77 have none, and the two disagreed on 5, which are left out.
 
 | Claim | Value |
 |---|---|
@@ -86,6 +87,8 @@ I am hearing, and no Deaf person has tried Handask yet. This is what Deaf people
 | New questions with no signed answer that Handask refuses | 50 of 77 |
 | Keyword search returns a video for those | 76 of 77 |
 | Written IRS pages it linked that both agents call right | 32 of 48 |
+
+Signed questions are harder. The only set I have both ways is 16 questions from the IRS's online tax assistant: 13 right first when typed, 10 when signed by the computer signer and read by IRIS 5.
 
 That run is kept in `results/new_questions_frozen.json`. It showed me which common pages were missing, so I added more. Handask now refuses 57 of the 77, with the same 58 right, but those questions are no longer unseen.
 
@@ -102,7 +105,10 @@ That run is kept in `results/new_questions_frozen.json`. It showed me which comm
 | Signed questions, right video first | 10 of 16 |
 | Signed questions, right video in the first three | 11 of 16 |
 | Signed questions wrongly refused | 5 of 16 |
+| Keyword search, right video first on the signed questions | 8 of 16 |
 | Same questions typed, right video first | 13 of 16 |
+| Keyword search, right video first on those typed questions | 13 of 16 |
+| Keyword search, right video in the first three on those typed questions | 16 of 16 |
 | IRS questions with no signed answer that Handask refuses | 98 of 140 |
 | Practice questions with no signed answer that Handask refuses | 42 of 50 |
 | Questions with a signed answer that it refuses by mistake | 2 of 100 |
@@ -110,15 +116,16 @@ That run is kept in `results/new_questions_frozen.json`. It showed me which comm
 | Questions about a written IRS topic that get the right page | 97 of 120 |
 | The same questions, sent to another page | 8 of 120 |
 
-A question that gets refused counts as a miss, even when the right video was found. The ranking was first frozen before the FAQ questions were scored (tag `eval-freeze-2`), and it got 14 of 14. The search changed after that, so today's 14 of 14 only shows that nothing broke. The largest change: an AI that saw only the scripts, and none of these questions, wrote 12 more everyday ways to ask for each video. I also removed website menu text from three scripts, added one video I had missed, added a few phrasings of my own, and ranked the two training videos for interpreters lower. The refusal rule was fitted later too, with these questions included, so its numbers come from cross-validation, where each question is judged by a rule that never saw it. The signed and typed scores use the final rule. Its stricter line costs one signed question its right video and stops many wrong ones.
+Keyword search ties with Handask on those 16 typed questions, and has more of them in the first three. It never refuses, and it falls behind on the 68 unseen ones, 39 to 58. A question that gets refused counts as a miss, even when the right video was found. The ranking was first frozen before the FAQ questions were scored (tag `eval-freeze-2`), and it got 14 of 14. The search changed after that, so today's 14 of 14 only shows that nothing broke. The largest change: an AI that saw only the scripts, and none of these questions, wrote 12 more everyday ways to ask for each video. I also removed website menu text from three scripts, added one video I had missed, added a few phrasings of my own, and ranked the two training videos for interpreters lower. The refusal rule was fitted later too, with these questions included, so its numbers come from cross-validation, where each question is judged by a rule that never saw it. The signed and typed scores use the final rule. Its stricter line costs one signed question its right video and stops many wrong ones.
 
-All these scores leave out the list of 174 IRS questions that the site also uses, because those are the test questions.
+The scores in this second table leave out the list of 174 IRS questions that the site also uses, because those are the test questions. The unseen test above ran the site as a visitor gets it, list included. Without the list it is still 58 of 68, and 47 of 77.
 
 ## Limits
 
 - **No Deaf person has tried it yet.** The signed tests and the sample questions use Sign-Speak's computer signer, not a person. Real signing will be harder to read.
 - **It can misread signs and still be confident.** One clear test question came back with a different meaning at 0.99 confidence. That is why it always shows what it understood.
-- **Live reading slips more than I would like.** With a sample clip playing as the webcam, 28 of 36 live readings led to the right video or the right refusal. Of the 8 misses, 7 were on the missing W-2 and the "I can't pay" questions, which I repeated the most. Pressing "Sign it again" or fixing the words is the way out.
+- **Live reading slips more than I would like.** With a sample clip playing as the webcam, 28 of 36 live readings led to the right video or the right refusal. Of the 8 misses, 7 were on the missing W-2 and the "I can't pay" questions, which I repeated the most. The fingerspelled "W-2" came back as "two", so that sample now asks about a "tax form" instead. Your own W-2 can still be misread. Pressing "Sign it again" or fixing the words is the way out.
+- **The sample buttons get a second chance that you don't.** The page knows what each sample asks. When the live reading leads somewhere else, it says so and Sign-Speak reads the clip again from its file. I pressed the six samples five times each, and 30 of 30 ended at the right video or refusal, 5 of them after the clip was read again.
 - **It refuses too little.** For 42 of 140 IRS questions with no signed answer, the fitted rule still plays the closest video and asks if that is it. A second rule refuses when a page no video covers is much closer than the best video. I chose it on the same questions, where it stops 5 more wrong videos, so the table leaves it out.
 - **The videos are old.** 25 of the 71 were published in 2018 or earlier, and the newest is from June 2023. Tax law changed in 2025. Each video shows its date and says that rules may have changed.
 - **13 videos start at the beginning,** because they have no captions to take times from.
@@ -128,7 +135,7 @@ All these scores leave out the list of 174 IRS questions that the site also uses
 
 ## Your video
 
-Sign-Speak keeps the video it reads and may use it to train its software. Handask says this before the camera opens. Handask itself keeps no video. If you would rather not, play a sample question or type one.
+Sign-Speak keeps the video it reads. Its [terms](https://www.sign-speak.com/legal/commercial) let it share the video and use it to train its software. Handask says this before the camera opens, links Sign-Speak's user agreement and privacy policy, and is for people 18 and older. Handask itself keeps no video. If you would rather not, type your question.
 
 ## Where things are
 

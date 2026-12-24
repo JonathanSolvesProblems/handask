@@ -1,5 +1,5 @@
 {
- "how": "150 everyday questions written by an AI that read nothing in this project, after the search was frozen (tag eval-freeze-3). Two more AI agents then read the 70 scripts and marked, without seeing any result, which videos answer each question. An answer counts when both named it. A question where they share no answer but one found some is disputed and left out.",
+ "how": "150 everyday questions written by an AI that read nothing in this project. The search was frozen in git (tag eval-freeze-3) before any of them was run. Two more AI agents then read the 70 scripts and marked, without seeing any result, which videos answer each question. An answer counts when both named it. A question where they share no answer but one found some is disputed and left out.",
  "questions": [
   {
    "id": 1,

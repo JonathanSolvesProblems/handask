@@ -2,16 +2,16 @@
 // This writes the length into the file's Info block. Anything it does not recognise is returned unchanged.
 // The length has to come from the last frame, not from a clock. On a busy computer the recorder starts late, and Sign-Speak
 // refused every file that said it was 0.9 seconds or more longer than its last frame (results/recording_length.json).
-const size = (b: Uint8Array, at: number) => { // EBML numbers say their own width in the leading zeros of the first byte
+export const size = (b: Uint8Array, at: number) => { // EBML numbers say their own width in the leading zeros of the first byte
   const first = b[at] ?? 0, width = Math.clz32(first) - 23; if (width > 8) return null;
   let value = first & (0xff >> width); let unknown = value === 0xff >> width;
   for (let i = 1; i < width; i++) { const x = b[at + i] ?? 0; value = value * 256 + x; if (x !== 0xff) unknown = false; }
   return { width, value, unknown };
 };
-const at = (b: Uint8Array, i: number, id: number[]) => id.every((x, k) => b[i + k] === x);
+export const at = (b: Uint8Array, i: number, id: number[]) => id.every((x, k) => b[i + k] === x);
 
 /** When the last frame is shown, in the file's own time units, or null when the file cannot be followed to its end. */
-function lastFrame(b: Uint8Array, from: number): number | null {
+export function lastFrame(b: Uint8Array, from: number): number | null {
   let cluster = 0, last: number | null = null;
   for (let i = from; i < b.length; ) {
     const w = Math.clz32(b[i] ?? 0) - 23, n = size(b, i + w); if (w > 4 || !n) return null;
@@ -19,6 +19,7 @@ function lastFrame(b: Uint8Array, from: number): number | null {
     if (n.unknown && !group) return null;
     if (at(b, i, [0xe7])) cluster = b.subarray(body, body + n.value).reduce((a, x) => a * 256 + x, 0);
     if (at(b, i, [0xa3]) || at(b, i, [0xa1])) { const t = size(b, body); if (!t) return null; last = Math.max(last ?? 0, cluster + new DataView(b.buffer, b.byteOffset + body + t.width).getInt16(0)); }
+    if (at(b, i, [0x9b]) && last != null) last += b.subarray(body, body + n.value).reduce((a, x) => a * 256 + x, 0); // how long the frame before it stays
     i = group ? body : body + n.value;
   }
   return last;

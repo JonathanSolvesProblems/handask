@@ -1,6 +1,8 @@
 // The only file that talks to Sign-Speak. The secret key stays on the server.
 const BASE = 'https://api.sign-speak.com/v1';
-const key = () => { const k = process.env.SIGNSPEAK_API_KEY; if (!k) throw new Error('SIGNSPEAK_API_KEY is not set'); return k; };
+const key = () => { const k = process.env.SIGNSPEAK_API_KEY; if (!k) throw new NoKeyError(); return k; };
+/** A copy of this site without a Sign-Speak key. The page says so instead of blaming the camera or the recording. */
+export class NoKeyError extends Error { constructor() { super('SIGNSPEAK_API_KEY is not set'); } }
 
 export class SignSpeakError extends Error {
   status: number; code: string;
@@ -37,7 +39,8 @@ export async function openLiveCall(secret: string, offer: string): Promise<{ ans
 
 export async function endLiveCall(callId: string): Promise<void> {
   if (!/^[\w-]+$/.test(callId)) return;
-  await call('DELETE', `/realtime/calls/${callId}`).catch((e: unknown) => { if (!(e instanceof SignSpeakError && e.status === 404)) throw e; });
+  const hangUp = () => call('DELETE', `/realtime/calls/${callId}`).catch((e: unknown) => { if (!(e instanceof SignSpeakError && e.status === 404)) throw e; });
+  await hangUp().catch(async () => { await new Promise((r) => setTimeout(r, 2000)); await hangUp(); }); // a call that is not hung up keeps costing, so one failure is tried again
 }
 
 /** A recorded question, for when both live places are taken. Sign-Speak reads it as a background job, usually in about half a minute. */
@@ -51,11 +54,12 @@ export async function recordingReading(id: string): Promise<RecordingReading> {
   return { status: j.status === 'completed' ? 'done' : j.status === 'queued' || j.status === 'in_progress' ? 'reading' : 'failed', text: j.text?.trim() ?? '', confidence: j.confidence ?? null, segments: (j.segments ?? []).map(({ id, text }) => ({ id, text })) };
 }
 
-/** Seconds of signing billed since midnight UTC, and in the last 30 days, read from Sign-Speak's own meter. */
-export async function usage(): Promise<{ today: number; month: number; monthLimit: number }> {
+/** Seconds of signing billed since midnight UTC, and in the last 30 days, read from Sign-Speak's own meter. watched: how long calls with a camera were connected today, which is billed apart from the signing. */
+export async function usage(): Promise<{ today: number; watched: number; month: number; monthLimit: number }> {
   const midnight = Math.floor(Date.now() / 86_400_000) * 86_400;
   const j = (await (await call('GET', `/usage?start_time=${midnight}`)).json()) as { data: { line: string | null; input_seconds: number }[]; quota: { input_seconds: { limit_seconds: number; used_seconds: number } } };
-  return { today: j.data.filter((d) => d.line === null).reduce((a, d) => a + d.input_seconds, 0), month: j.quota.input_seconds.used_seconds, monthLimit: j.quota.input_seconds.limit_seconds };
+  const sum = (line: string | null) => j.data.filter((d) => d.line === line).reduce((a, d) => a + d.input_seconds, 0);
+  return { today: sum(null), watched: sum('sign_activity_detection'), month: j.quota.input_seconds.used_seconds, monthLimit: j.quota.input_seconds.limit_seconds };
 }
 
 export async function sendFeedback(segment_id: string, rating: 'good' | 'bad', correction?: string): Promise<void> {

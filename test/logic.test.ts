@@ -1,6 +1,7 @@
 import { withDuration } from '../src/webm.ts';
 import { looksDark, loose, monthYear } from '../src/wording.ts';
-import { READ_MS, readSigning, sharpFromTheStart, signed } from '../src/live.ts';
+import { READ_MS, sharpFromTheStart, signed } from '../src/live.ts';
+import { act, call, delta, final } from './call.ts';
 import { readFileSync } from 'node:fs'; import { test } from 'node:test'; import assert from 'node:assert/strict';
 process.env.SIGNSPEAK_API_KEY = 'test-key';
 const { tidy, decide, match } = await import('../lib/match.ts');
@@ -72,7 +73,8 @@ test('a recording is checked before it goes to Sign-Speak, and the job id stays 
   const post = (body: Uint8Array) => POST(new Request('http://x/api/recording', { method: 'POST', body: body as BodyInit }));
   try {
     assert.equal((await post(new Uint8Array([1, 2, 3, 4]))).status, 415); assert.equal((await post(new Uint8Array(4_000_001))).status, 413); assert.equal(sent.length, 0);
-    const r = await post(new Uint8Array([0x1a, 0x45, 0xdf, 0xa3, 0])), { job } = (await r.json()) as { job: string }; assert.equal(r.status, 202); assert.ok(!job.includes('slrtx'));
+    assert.equal((await post(new Uint8Array([0x1a, 0x45, 0xdf, 0xa3, 0]))).status, 415); assert.equal(sent.length, 0); // a file that cannot be measured is not sent
+    const r = await post(new Uint8Array(readFileSync('public/signs/ask-free-help.mp4'))), { job } = (await r.json()) as { job: string }; assert.equal(r.status, 202); assert.ok(!job.includes('slrtx'));
     assert.deepEqual(await (await GET(new Request(`http://x/api/recording?job=${job}`))).json(), { status: 'done', text: 'Where is my refund?', confidence: 0.9, segments: [{ id: 'seg_1', text: 'x' }] });
     assert.equal((await GET(new Request('http://x/api/recording?job=slrtx_1'))).status, 400);
   } finally { globalThis.fetch = real; }
@@ -101,8 +103,8 @@ test('a recording says it is as long as its last frame, however long the recorde
   assert.equal(new DataView(out.buffer).getFloat64(d + 3), 1733); // 1000 + 700, and one frame
 });
 test('a letter with no number gets the question which letter, never a guess', async () => {
-  for (const q of ['I got a letter from the IRS. What do I do?', 'LETTER IRS SEND ME WHY', 'Iris letter came']) { const a = await match(q); assert.equal(a.which, 'letter', q); assert.equal(a.kind, 'none', q); assert.ok(a.results.length && a.written, q); }
-  for (const q of ['I got a CP2000 letter', 'I got a letter that says I owe money', 'I got a letter from the IRS. Is it real?']) assert.equal((await match(q)).which, undefined, q);
+  for (const q of ['I got a letter from the IRS. What do I do?', 'LETTER IRS SEND ME WHY', 'Iris letter came', 'I got a letter that says I owe money', 'I got a letter from the IRS that I owe taxes. What do I do?', 'LETTER FROM IRS SAY OWE MONEY']) { const a = await match(q); assert.equal(a.which, 'letter', q); assert.equal(a.kind, 'none', q); assert.ok(a.results.length && a.written, q); }
+  for (const q of ['I got a CP2000 letter', 'I got a letter that I owe and I cannot pay', 'I got a letter from the IRS. Is it real?']) assert.equal((await match(q)).which, undefined, q);
 });
 test('fixing a return that was sent plays the video about that, not tips to avoid errors', async () => { for (const q of ['I made a mistake on my taxes. How do I fix it?', 'WRONG TAX FIX HOW', 'How do I change my tax return after I sent it?']) assert.equal((await match(q)).results[0]!.title, 'Amending a return', q); });
 test('asking for an interpreter does not play training for interpreters', async () => assert.equal((await match('Can the IRS give me an ASL interpreter?')).results[0]!.title, 'IRS tax help for people with disabilities'));
@@ -133,18 +135,6 @@ test('hearing aids, interpreters and SSI get the IRS page about them', async () 
 test('a letter question written down sign by sign still asks which letter', async () => assert.equal((await match('LETTER IRS GIVE-ME, MEAN WHAT?')).which, 'letter'));
 test('a mistyped question that plays a video is still offered the right spelling when that leads to an IRS page', async () => assert.equal((await match('can I deduct my studnet loan intrest')).maybe, 'can I deduct my student loan interest'));
 
-/** readSigning() with a stand-in for the browser's call, so the events and the clock are ours. */
-async function call(t: { mock: { timers: { enable(o: object): void; tick(ms: number): void } } }) {
-  t.mock.timers.enable({ apis: ['setTimeout'] });
-  const sent: string[] = [], dc = { readyState: 'open', send: (s: string) => sent.push((JSON.parse(s) as { type: string }).type), onmessage: (_: { data: string }) => {} };
-  const fake = { createDataChannel: () => dc, close() {}, setConfiguration() {}, addTransceiver() {}, createOffer: async () => ({}), setLocalDescription: async () => {}, setRemoteDescription: async () => {}, iceGatheringState: 'complete', localDescription: { sdp: '' }, connectionState: 'connected' };
-  const g = globalThis as unknown as Record<string, unknown>, before = [g.RTCPeerConnection, g.fetch];
-  g.RTCPeerConnection = function () { return fake; }; g.fetch = async () => ({ ok: true, json: async () => ({ ice: [], ticket: 't', sdp: '', end: 'e' }) });
-  const seen: boolean[] = [], live = readSigning({} as MediaStreamTrack, { onSigning: (on) => seen.push(on) });
-  live.result.catch(() => undefined);
-  return { live, sent, seen, say: (m: object) => dc.onmessage({ data: JSON.stringify(m) }), tick: (ms: number) => t.mock.timers.tick(ms), restore: () => { [g.RTCPeerConnection, g.fetch] = before; } };
-}
-const act = (state: string) => ({ type: 'sign_activity_detection.activity', state }), delta = (text: string) => ({ type: 'slr.transcript.delta', text }), final = (text: string) => ({ type: 'slr.transcript.done', text, confidence: 0.9, segments: [] });
 
 test('someone still signing when the time is up is asked for the final sentence, not told nothing was seen', async (t) => {
   const c = await call(t); c.say({ type: 'session.admitted' }); c.say(act('signing')); c.say(delta('Where is my')); c.tick(READ_MS); assert.deepEqual(c.sent, ['slr.stop']);

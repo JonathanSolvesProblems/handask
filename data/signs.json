@@ -41,14 +41,16 @@
   "avatar": "v2-subject-2",
   "read_back": "Someone called me on a video relay service and said I owe the IRS money.",
   "confidence": 0.9875681413217154,
-  "made": "2026-12-22"
+  "made": "2026-12-22",
+  "used": false
  },
  "ask-w2": {
   "english": "I never got my W-2 from my old job. What do I do?",
   "avatar": "v2-subject-3",
   "read_back": "I never got my W-2 from my old job. What do I do?",
   "confidence": 0.968382625708638,
-  "made": "2026-12-22"
+  "made": "2026-12-22",
+  "used": false
  },
  "ask-cannot-pay": {
   "english": "I can't pay my taxes all at once. What can I do?",
@@ -101,5 +103,19 @@
   "confidence": 0.9881030578405988,
   "made": "2026-12-22",
   "used": false
+ },
+ "ask-relay-call": {
+  "english": "Someone called me on video relay and said I owe the IRS money. What should I do?",
+  "avatar": "v2-subject-2",
+  "read_back": "Someone called me through video relay and said I owe the IRS money. What should I do?",
+  "confidence": 0.96,
+  "made": "2026-12-24"
+ },
+ "ask-tax-form": {
+  "english": "My old job never sent me my tax form. What do I do?",
+  "avatar": "v2-subject-2",
+  "read_back": "My old job never sent me my tax form. What should I do?",
+  "confidence": 0.88,
+  "made": "2026-12-24"
  }
 }

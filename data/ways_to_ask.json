@@ -1102,7 +1102,9 @@
   "BOSS W2 NOT SEND, TAX FILE HOW",
   "W2 NONE, DEADLINE NEAR, WAIT OR FILE?",
   "Filing with a substitute for a missing W-2",
-  "Form 4852 estimated wages and withholding"
+  "Form 4852 estimated wages and withholding",
+  "My old job never sent me my tax form",
+  "My employer never gave me the form that shows my pay"
  ],
  "QF4TY7JVfbM": [
   "Can I deduct my mortgage interest?",
@@ -1681,7 +1683,10 @@
   "GIG WORK, ME EMPLOYEE OR SELF?",
   "Sharing economy tax center",
   "Tax responsibilities for on-demand platform workers",
-  "I drive for Uber on weekends, is that taxed?"
+  "I drive for Uber on weekends, is that taxed?",
+  "I drive for DoorDash, how do I pay tax?",
+  "I deliver food for Uber Eats or Instacart, is that taxed?",
+  "I deliver packages with my own car through an app"
  ],
  "FoXltBZhZQo": [
   "Where can I learn about taxes for my business?",

@@ -12,8 +12,9 @@ let cached: { at: number; value: Awaited<ReturnType<typeof usage>> } | null = nu
 
 export async function liveAllowance(): Promise<{ open: boolean; secondsLeftToday: number }> {
   if (!cached || Date.now() - cached.at > 15_000) cached = { at: Date.now(), value: await usage() };
-  const { today, month, monthLimit } = cached.value;
-  const left = Math.max(0, Math.min(LIVE_SECONDS_PER_DAY - today, monthLimit - month));
+  const { today, watched, month, monthLimit } = cached.value;
+  // A camera left open without signing costs little but not nothing, so connected time has its own, wider limit.
+  const left = Math.max(0, Math.min(LIVE_SECONDS_PER_DAY - today, LIVE_SECONDS_PER_DAY * 3 - watched, monthLimit - month));
   return { open: left >= MAX_CALL_SECONDS, secondsLeftToday: Math.floor(left) };
 }
 

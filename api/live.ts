@@ -6,6 +6,8 @@ import { failure, json, readJson } from '../lib/http.ts';
 import { open, seal } from '../lib/ticket.ts';
 
 export const config = { maxDuration: 90 };
+/** Several people often share one address, so this is more than one person needs. A usual question takes about 10 seconds, so one address using all of these still leaves the others most of the day. */
+const CALLS_PER_DAY = 40;
 
 export async function GET(): Promise<Response> {
   try { return json({ ...(await liveAllowance()), maxCallSeconds: MAX_CALL_SECONDS }); } catch (e) { return failure(e); }
@@ -23,7 +25,7 @@ export async function POST(request: Request): Promise<Response> {
       waitUntil(new Promise<void>((r) => setTimeout(r, MAX_CALL_SECONDS * 1000)).then(() => endLiveCall(callId)).catch(() => undefined));
       return json({ sdp: answer, end: seal(callId, 10 * 60_000) });
     }
-    if (tooMany(request, 'live', 40, 10 * 60_000)) return json({ error: 'too_many' }, 429); // several people often share one address
+    if (tooMany(request, 'live', 20, 10 * 60_000) || tooMany(request, 'live-day', CALLS_PER_DAY, 86_400_000)) return json({ error: 'too_many' }, 429);
     if (!(await liveAllowance()).open) return json({ error: 'live_closed' }, 503);
     const s = await mintLiveSecret(body.clip !== true);
     return json({ ticket: seal(s.client_secret.value), ice: s.ice_servers, maxCallSeconds: MAX_CALL_SECONDS });

@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Ask in ASL. A real person signs the answer.",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   },
   "scripts": {
     "dev": "vite",

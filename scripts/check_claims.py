@@ -1,6 +1,6 @@
 """Fails when the words and the data disagree.
 
-1. Every number in devpost/sources.md is recomputed from the committed files.
+1. Every number in devpost/sources.md and in the README results tables is recomputed from the committed files, and so are the README sentences listed below.
 2. README.md, index.html and devpost/*.md may not contain a retired or untrue claim.
 Run: python scripts/check_claims.py
 """
@@ -14,13 +14,15 @@ videos = J('data/videos.json'); runs = {r['name']: r for r in J('results/search_
 faq, ita = J('eval/faq_key.json')['labels'], J('eval/test_key.json')['labels']
 cv, gap = J('results/refusal_cv.json'), J('data/gap.json'); sure = next(r for r in J('results/sure_rule.json')['by_how_sure'] if r['most_sure'] == 50)
 un, si, ty = runs['faq, typed, unseen'], runs['ita, signed, no hint'], runs['ita, typed, seen']
-base = {(r['engine'], r['set']): r for r in J('results/baseline.json')['runs']}; kw, kws = base['titles and scripts', 'faq, typed'], base['titles and scripts', 'ita, signed']
+base = {(r['engine'], r['set']): r for r in J('results/baseline.json')['runs']}; kw, kws, kwt = base['titles and scripts', 'faq, typed'], base['titles and scripts', 'ita, signed'], base['titles and scripts', 'ita, typed']
 topics = J('data/topics.json')['topics']; tax = [t for t in topics if '/taxtopics/' in t['page']]; links = J('results/topic_links.json')
 new, now, pages, kwn = J('results/new_questions_frozen.json')['score'], J('results/new_questions.json')['score'], J('results/new_questions_pages.json')['pages'], base['titles and scripts', 'new, typed']
 has = lambda ks: sum(bool(k['answers']) and not k['disputed'] for k in ks)
 lib = J('data/library.json'); no_times = {p['v'] for p in lib['passages']} - {p['v'] for p in lib['passages'] if p['t'] is not None}; f = cv['formula_cross_validated']
 
 live = J('results/live_camera.json'); seen = J('results/views.json')['videos']
+nolist, presses = J('results/new_questions_no_list.json'), J('results/sample_presses.json')
+live_misses = lambda clips: sum(not r['right'] for r in live['readings'] if r['clip'] in clips)
 facts = {
     'Signed IRS videos in the library': f"{len(videos)}",
     'Videos published in 2018 or earlier': f"{sum(v['published'] < '2019' for v in videos)}",
@@ -42,6 +44,8 @@ facts = {
     'Signed questions, right video in the first three': f"{si['top3']} of {si['answerable']}",
     'Signed questions wrongly refused': f"{si['refused_wrongly']} of {si['answerable']}",
     'Keyword search, right video first on the signed questions': f"{kws['first']} of {kws['answerable']}",
+    'Keyword search, right video first on those typed questions': f"{kwt['first']} of {kwt['answerable']}",
+    'Keyword search, right video in the first three on those typed questions': f"{kwt['top3']} of {kwt['answerable']}",
     'Same questions typed, right video first': f"{ty['first']} of {ty['answerable']}",
     'IRS questions with no signed answer that Handask refuses': f"{f['by_set']['faq'][0] + f['by_set']['ita'][0]} of {f['by_set']['faq'][1] + f['by_set']['ita'][1]}",
     'Practice questions with no signed answer that Handask refuses': f"{f['by_set']['dev'][0]} of {f['by_set']['dev'][1]}",
@@ -64,7 +68,7 @@ for name, value in facts.items():
     if rows.get(name) != value: bad.append(f'sources.md says "{rows.get(name)}" for "{name}", the files say "{value}"')
 for name, value in re.findall(r'^\| ([^|]+) \| ([^|]+) \|', T('README.md').split('## Results')[1].split('## Limits')[0], re.M):
     if name.strip() not in {'Claim', '---'} and facts.get(name.strip()) != value.strip(): bad.append(f'README.md says "{value}" for "{name}", the files say "{facts.get(name.strip())}"')
-for text in (f"{sum(r['right'] for r in live['readings'])} of {len(live['readings'])} live readings led to the right video or the right refusal", f"compares the question with {len(lib['passages'])} passages", f"which leaves {len(videos)} for Handask", f"compares the question with {len(topics)} IRS pages: the {len(tax)} Tax Topics, and {len(topics) - len(tax)} pages I added", f"Handask now refuses {now['refused']} of the {now['no_answer']}, with the same {now['first']} right", f"it stops {cv['and_the_only_written_rule']['refused_with_no_answer'] - f['refused_with_no_answer']} more wrong videos", f"It knows {len(J('data/notices.json')['pages'])} letters and forms by number", f"were written by AI from the scripts, and {sum(q['group'] in ('out-gov', 'out-other') for q in J('eval/dev_questions.json'))} of those {f['by_set']['dev'][1]} are not about tax", f"Of the 50 questions it was surest about, the first video was wrong for {sure['wrong']}.", f"For {sum(f['by_set'][k][1] - f['by_set'][k][0] for k in ('faq', 'ita'))} of {sum(f['by_set'][k][1] for k in ('faq', 'ita'))} IRS questions with no signed answer", f"{sum(bool(v.get('caution')) and not v.get('expired') for v in videos)} others carry a note"):
+for text in (f"{sum(r['right'] for r in live['readings'])} of {len(live['readings'])} live readings led to the right video or the right refusal", f"compares the question with {len(lib['passages'])} passages", f"which leaves {len(videos)} for Handask", f"compares the question with {len(topics)} IRS pages: the {len(tax)} Tax Topics, and {len(topics) - len(tax)} pages I added", f"Handask now refuses {now['refused']} of the {now['no_answer']}, with the same {now['first']} right", f"it stops {cv['and_the_only_written_rule']['refused_with_no_answer'] - f['refused_with_no_answer']} more wrong videos", f"It knows {len(J('data/notices.json')['pages'])} letters and forms by number", f"were written by AI from the scripts, and {sum(q['group'] in ('out-gov', 'out-other') for q in J('eval/dev_questions.json'))} of those {f['by_set']['dev'][1]} are not about tax", f"Of the 50 questions it was surest about, the first video was wrong for {sure['wrong']}.", f"For {sum(f['by_set'][k][1] - f['by_set'][k][0] for k in ('faq', 'ita'))} of {sum(f['by_set'][k][1] for k in ('faq', 'ita'))} IRS questions with no signed answer", f"{sum(bool(v.get('caution')) and not v.get('expired') for v in videos)} others carry a note", f"The IRS lists {len(videos) + 4} tax videos in ASL", f"Half of the {len(videos)} have {facts['Times the middle one of the 71 videos was watched']} views or fewer", f"The most watched, with {facts['Times the most watched one, about scams on video relay, was watched']}, is the one about relay scams", f"{facts['Videos published in 2018 or earlier']} of the {len(videos)} were published in 2018 or earlier", f"**{len(no_times)} videos start at the beginning,**", f"**It knows {len(faq) + len(ita)} questions the IRS answers in writing.**", f"stops after {int(re.search(r'READ_MS = ([0-9_]+)', T('src/live.ts'))[1]) // 1000} seconds", f"{si['answerable']} questions from the IRS's online tax assistant: {ty['first']} right first when typed, {si['first']} when signed", f"Without the list it is still {nolist['first']} of {nolist['has_answer']}, and {nolist['refused']} of {nolist['no_answer']}", f"{live_misses(('ask-w2', 'ask-cannot-pay'))} were on the missing W-2", f"{presses['right']} of {presses['runs']} ended", f"{presses['read_again']} of them after the clip was read again"):
     if text not in T('README.md'): bad.append(f'README.md should say "{text}"')
 for name in rows.keys() - facts.keys() - {'Claim', '---'}: bad.append(f'sources.md has a row nothing checks: "{name}"')
 

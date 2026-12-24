@@ -8,9 +8,10 @@ import { looksDark, loose, monthYear } from './wording.ts';
 
 interface Found { id: string; title: string; signer: string | null; seconds: number; start: number | null; page: string; published: string; caution?: string; now?: string; openCaptions?: boolean }
 interface Written { text: string; page: string; from: string; how: 'same' | 'named' | 'nearest' }
-interface Answer { kind: 'found' | 'none'; results: Found[]; written: Written | null; maybe?: string; which?: 'letter' }
-interface Sample { name: string; label: string; english: string; saved: string; savedOn: string }
-interface Asked { text: string; how: 'camera' | 'recording' | 'live clip' | 'sent clip' | 'saved clip' | 'typed'; savedOn?: string; why?: LiveFailure; confidence?: number | null; note?: Reading['note']; left?: string; segments: Segment[] }
+interface Answer { kind: 'found' | 'none'; results: Found[]; written: Written | null; maybe?: string; which?: 'letter'; after?: Written }
+/** video: the one that answers this sample, or null when none does. */
+interface Sample { name: string; label: string; english: string; saved: string; savedOn: string; video: string | null }
+interface Asked { text: string; how: 'camera' | 'recording' | 'live clip' | 'sent clip' | 'saved clip' | 'typed'; savedOn?: string; why?: LiveFailure | 'misread'; misread?: string; confidence?: number | null; note?: Reading['note']; left?: string; segments: Segment[]; sample?: Sample; checked?: boolean }
 type State = 'idle' | 'connecting' | 'ready' | 'signing' | 'reading' | 'answer';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -97,11 +98,12 @@ function play(v: Found, start: number) {
   if (v.openCaptions) f.onload = () => { const hello = () => { if (f.isConnected && f.hasAttribute('data-open-captions')) { f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1 }), YT); setTimeout(hello, 400); } }; hello(); };
 }
 
-function facts(v: Found, start: number | null): HTMLElement {
+const cautionOf = (v: Found) => (v.caution ? el('p', { class: 'caution' }, v.caution, v.now ? ' ' : null, v.now ? el('a', { href: v.now, target: '_blank', rel: 'noopener' }, 'What the IRS says now') : null) : null);
+function facts(v: Found, start: number | null, caution = cautionOf(v)): HTMLElement {
   return el('div', { class: 'facts' },
     el('p', { class: 'title', tabindex: '-1' }, v.title),
     el('p', { class: 'note' }, `${signerLine(v)}, ${monthYear(v.published)}. Rules may have changed since. ${start ? `Starts at ${clock(start)} of ${clock(v.seconds)}` : `Starts at the beginning, ${clock(v.seconds)} long`}. `, el('a', { href: v.page, target: '_blank', rel: 'noopener' }, 'Read it on IRS.gov')),
-    v.caution ? el('p', { class: 'caution' }, v.caution, v.now ? ' ' : null, v.now ? el('a', { href: v.now, target: '_blank', rel: 'noopener' }, 'What the IRS says now') : null) : null,
+    caution,
     start ? button('Play from the beginning', 'quiet', () => { play(v, 0); }) : null);
 }
 
@@ -122,8 +124,9 @@ function show(a: Answer, asked: Asked, at = 0) {
   const others = a.results.filter((o) => o !== v), written = a.written ? el('div', { class: 'others' }, el('h3', {}, { same: 'A question like this, answered in English', named: 'The IRS page about it, in English', nearest: 'The closest IRS page, in English' }[a.written.how]), wrote(a.written)) : '';
   themUnder.replaceChildren(
     a.maybe ? el('p', { class: 'meant' }, 'Did you mean ', button(a.maybe, 'link', () => { const text = a.maybe!; fresh(); void answer({ text, how: 'typed', segments: [] }); }), '?') : '',
-    el('div', { class: 'ask-back' }, el('h2', { tabindex: '-1' }, at ? 'What about this one?' : 'Closest video. Is this it?'), el('div', { class: 'row' }, button('Yes', 'go', () => { themUnder.replaceChildren(facts(v, v.start), written); themUnder.querySelector<HTMLElement>('.title')?.focus({ preventScroll: true }); }), at < a.results.length - 1 ? button('No, next video', 'quiet', () => show(a, asked, at + 1)) : null, button('None of these', 'quiet', () => none(asked, { ...a, maybe: undefined, results: [] }, true)))),
-    facts(v, v.start),
+    cautionOf(v) ?? '', // what changed since the video comes before the question, where it is seen
+    el('div', { class: 'ask-back' }, el('h2', { tabindex: '-1' }, at ? 'What about this one?' : 'Closest video. Is this it?'), el('div', { class: 'row' }, button('Yes', 'go', () => { themUnder.replaceChildren(facts(v, v.start), written); themUnder.querySelector<HTMLElement>('.title')?.focus({ preventScroll: true }); }), at < a.results.length - 1 ? button('No, next video', 'quiet', () => show(a, asked, at + 1)) : null, button('None of these', 'quiet', () => none(asked, { ...a, written: a.written ?? a.after ?? null, maybe: undefined, results: [] }, true)))),
+    facts(v, v.start, null),
     a.written && a.written.how !== 'same' ? written : '', // a page about this very thing comes before two more guesses
     others.length ? el('div', { class: 'others' }, el('h3', {}, 'The other two'), el('ul', { class: 'cards' }, ...others.map((o) => card(o, () => show(a, asked, a.results.indexOf(o)))))) : '',
     a.written?.how === 'same' ? written : '');
@@ -134,6 +137,7 @@ function show(a: Answer, asked: Asked, at = 0) {
 let listOpen = false;
 function none(asked: Asked, a: Answer, tried = false) { // tried: videos were offered, and the person said none of them was it
   if (a.which === 'letter') return whichLetter(asked, a);
+  if (!tried && !a.maybe && !asked.checked && asked.how !== 'typed' && asked.how !== 'saved clip' && !asRead(asked) && asked.sample?.video !== null && (!a.written || (asked.confidence ?? 1) < UNSURE)) return rightWords(asked, a);
   const says = tried ? 'None of these videos answered you' : 'No signed video answers this'; floor('them', 'answer');
   const status = el('p', { class: 'note', role: 'status', tabindex: '-1' }), listed = a.written && gap.questions.some((q) => q.text === a.written!.text);
   const add = button('Add my question', 'go', () => {
@@ -142,7 +146,7 @@ function none(asked: Asked, a: Answer, tried = false) { // tried: videos were of
       .then((r) => { if (!r.ok) throw new Error(); offer.replaceChildren(status); status.textContent = 'Thank you. It will be in the list below after a person has read it.'; status.focus(); })
       .catch(() => { add.disabled = false; status.textContent = 'That did not save. Please try again.'; });
   });
-  const offer = el('div', { class: 'offer' }, el('p', {}, 'Want this one signed? Add your question to a public list of questions that still need a signed answer. Only these English words are saved, and a person reads them first.'), add, status);
+  const offer = el('div', { class: 'offer' }, el('p', {}, 'Want this one signed? Add your question to a public list of questions that still need a signed answer. Only these English words are saved, and a person reads them first. Leave out names and numbers.'), add, status);
   if (a.maybe) { // "No video answers this" would be untrue for a misspelled word
     const other = a.maybe; themUnder.replaceChildren(); hush(); announce(`Did you mean: ${other}?`); // the signer says "I did not find a video", which is not known yet
     themFrame.replaceChildren(el('div', { class: 'gap' }, el('h2', { tabindex: '-1' }, 'Did you mean this?'), button(other, 'go', () => { fresh(); void answer({ text: other, how: 'typed', segments: [] }); }), el('p', { class: 'note' }, `Handask found no signed video for “${asked.text}”.`), a.written ? el('p', {}, 'If you did mean that, this is the closest page the IRS has, in English:') : '', a.written ? wrote(a.written) : ''));
@@ -153,6 +157,18 @@ function none(asked: Asked, a: Answer, tried = false) { // tried: videos were of
     a.written ? el('p', {}, { same: 'The IRS answers a question like this in English:', named: 'The IRS explains it in English:', nearest: 'This is the closest page the IRS has, in English:' }[a.written.how]) : el('p', {}, 'Handask only plays videos that exist. It does not write an answer of its own.'), a.written ? wrote(a.written) : '',
     listed ? el('p', { class: 'note' }, 'It is on the list below of questions that still need a signed answer.') : listOpen && !asked.how.endsWith('clip') ? offer : '')); // a sample is nobody's own question
   themUnder.replaceChildren(a.results.length ? el('div', { class: 'others' }, el('h3', {}, 'The nearest topics'), el('ul', { class: 'cards' }, ...a.results.map((o) => card(o, () => show({ ...a, kind: 'found' }, asked, a.results.indexOf(o)))))) : ''); land();
+}
+
+/** What a sample asks is known, so words that came back right need no check. */
+const asRead = ({ sample: s, text }: Asked) => Boolean(s && [s.english, s.saved].some((t) => loose(t) === loose(text)));
+/** A misread question also finds nothing. Saying that no video exists would then be wrong, so the words are checked first. */
+function rightWords(asked: Asked, a: Answer) {
+  const mine = asked.how === 'camera' || asked.how === 'recording', title = mine ? 'Is this what you signed?' : 'Is this what the clip asks?', sample = asked.sample;
+  floor('them', 'answer'); hush(); announce(`${title} ${asked.text}`);
+  themFrame.replaceChildren(el('div', { class: 'gap' }, el('h2', { tabindex: '-1' }, title), el('p', { class: 'theirs' }, asked.text),
+    el('div', { class: 'row' }, button(mine ? 'No, sign it again' : 'No, read it again', 'go', () => { if (mine || !sample) void openCamera(); else void playSample(sample); }), button('Yes', 'quiet', () => none({ ...asked, checked: true }, a))),
+    el('p', { class: 'note' }, 'Handask found no signed video for these words. If they are wrong, there may still be one.')));
+  themUnder.replaceChildren(); land();
 }
 
 /** "I got a letter" does not say which one. The number on it does, and Handask knows 432 letters and forms by number. */
@@ -167,13 +183,13 @@ function whichLetter(asked: Asked, a: Answer) {
 }
 
 /* ---------- what was understood ---------- */
-const WHY: Record<LiveFailure, string> = { busy: 'Both live places were taken just now.', live_closed: 'Live reading has reached its limit for today.', too_many: 'Too many live readings from this network just now.', no_connection: 'The live reading did not open.', nothing_seen: 'The live reading did not come through.', not_read: 'The recording could not be read.' };
+const WHY: Record<LiveFailure | 'misread', string> = { misread: 'The live reading got this clip wrong.', busy: 'Both live places were taken just now.', live_closed: 'Live reading has reached its limit for today.', too_many: 'Too many live readings from this network just now.', no_connection: 'The live reading did not open.', dropped: 'The live connection dropped.', no_key: 'This copy of Handask has no Sign-Speak key.', nothing_seen: 'The live reading did not come through.', not_read: 'The recording could not be read.' };
 function understood(asked: Asked) {
-  const how = { camera: 'Read live from your camera.', recording: 'Read from your recording.', 'live clip': 'Read live from this clip, just now.', 'sent clip': 'Read by Sign-Speak from this clip, just now.', 'saved clip': `${WHY[asked.why ?? 'no_connection']} This is the reading saved on ${asked.savedOn}.`, typed: '' }[asked.how];
+  const how = { camera: 'Read live from your camera.', recording: 'Read from your recording.', 'live clip': 'Read live from this clip, just now.', 'sent clip': asked.misread ? `Read by Sign-Speak from the file, just now. The live reading before it was wrong: “${asked.misread}”` : 'Read by Sign-Speak from this clip, just now.', 'saved clip': `${WHY[asked.why ?? 'no_connection']} This is the reading saved on ${asked.savedOn}.`, typed: '' }[asked.how];
   youUnder.replaceChildren(
     el('p', { class: 'heard-h' }, asked.how === 'typed' ? 'You asked' : 'Handask understood'), el('p', { class: 'heard' }, asked.text), how ? el('p', { class: 'note' }, how) : '',
     asked.left ? el('p', { class: 'caution' }, `Left out, because Sign-Speak was not sure of it: “${asked.left}”`) : '',
-    asked.note || (asked.confidence ?? 1) < UNSURE ? el('p', { class: 'caution' }, asked.note === 'unfinished' ? 'The final reading did not come, so these are the words from while you signed. Check them, or sign it again.' : asked.note === 'cut' ? `Live reading stops after ${READ_MS / 1000} seconds, so the end may be missing. Check it, or sign it again.` : 'Sign-Speak was not sure about this one. Check it, or sign it again.') : '',
+    asked.note || (asked.confidence ?? 1) < UNSURE ? el('p', { class: 'caution' }, asked.note === 'dropped' ? 'The live connection dropped. These are the words that came through before that. Check them, or sign it again.' : asked.note === 'unfinished' ? 'The final reading did not come, so these are the words from while you signed. Check them, or sign it again.' : asked.note === 'cut' ? `Live reading stops after ${READ_MS / 1000} seconds, so the end may be missing. Check it, or sign it again.` : 'Sign-Speak was not sure about this one. Check it, or sign it again.') : '',
     el('div', { class: 'row' }, asked.how === 'camera' || asked.how === 'recording' ? button('Sign it again', 'go', () => void openCamera()) : button('Ask another', 'go', idle), asked.how === 'typed' ? null : button('That is wrong', 'quiet', () => fix(asked))));
 }
 
@@ -192,7 +208,7 @@ function fix(asked: Asked) {
 function typing(had = '') {
   const input = el('input', { id: 'typed', type: 'text', maxlength: 300, autocomplete: 'off', required: true }); input.value = had;
   youUnder.replaceChildren(el('form', { class: 'fix', onsubmit: (e: Event) => { e.preventDefault(); const t = input.value.trim(); if (!t) { input.value = ''; input.reportValidity(); return; } fresh(); void answer({ text: t, how: 'typed', segments: [] }); } }, el('label', { for: 'typed' }, 'Your question'), input, el('div', { class: 'row' }, el('button', { class: 'go' }, 'Find the video'), button('Go back', 'quiet', idle))));
-  input.focus();
+  input.focus(); youUnder.querySelector('.go')?.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'nearest' });
 }
 
 async function answer(asked: Asked) {
@@ -205,9 +221,9 @@ async function answer(asked: Asked) {
   } catch { if (me === run) trouble('Handask could not search just now. Your question is still here.', () => void answer(asked), asked.text); }
 }
 
-function trouble(text: string, retry: () => void, had = '', label = 'Try again', other: Node | null = null) {
+function trouble(text: string, retry: (() => void) | null, had = '', label = 'Try again', other: Node | null = null) {
   announce(text); room.dataset.state = 'idle';
-  youUnder.replaceChildren(el('p', { class: 'heard' }, text), el('div', { class: 'row' }, button(label, 'go', retry), ...(other ? [other] : []), button('Type it instead', 'quiet', () => typing(had)), button('Go back', 'quiet', idle)));
+  youUnder.replaceChildren(el('p', { class: 'heard' }, text), el('div', { class: 'row' }, retry ? button(label, 'go', retry) : '', ...(other ? [other] : []), button(retry ? 'Type it instead' : 'Type your question', retry ? 'quiet' : 'go', () => typing(had)), button('Go back', 'quiet', idle)));
 }
 
 /* ---------- signing ---------- */
@@ -239,7 +255,7 @@ function reach() { youUnder.querySelector('.stop')?.scrollIntoView({ behavior: c
 function record(stream: MediaStream, why: LiveFailure): Promise<Reading> {
   const me = run, left = el('b', {}); floor('you', 'ready');
   const until = Date.now() + RECORD_MS, tick = () => { const s = Math.max(0, Math.ceil((until - Date.now()) / 1000)); left.textContent = `${s} second${s === 1 ? '' : 's'} left`; }; tick(); clearInterval(ticking); ticking = setInterval(tick, 250);
-  youUnder.replaceChildren(el('p', { class: 'heard' }, 'Sign your question now'), el('p', { class: 'note' }, `${why === 'busy' ? 'Both live places are taken' : 'The live connection did not open'}, so this is a recording. Press the button when you are done.`), el('p', { class: 'note' }, left),
+  youUnder.replaceChildren(el('p', { class: 'heard' }, 'Sign your question now'), el('p', { class: 'note' }, `${why === 'busy' ? 'Both live places are taken' : why === 'dropped' ? 'The live connection dropped' : 'The live connection did not open'}, so this is a recording. Press the button when you are done.`), el('p', { class: 'note' }, left),
     el('div', { class: 'row' }, button('I am finished', 'go stop', () => live?.done()), button('Cancel', 'quiet', idle))); reach(); keep('.stop'); announce('Recording. Sign your question.');
   live = recordSigning(stream, () => { if (me !== run) return; freeze(); room.dataset.state = 'reading'; reading(); });
   return live.result.finally(() => { if (me === run) clearInterval(ticking); });
@@ -258,10 +274,11 @@ async function resend(file: Blob) {
 }
 function notRead(e: unknown) {
   clearInterval(ticking); const why = e instanceof LiveError ? e.reason : 'no_connection', file = e instanceof LiveError ? e.file : undefined, again = () => void openCamera();
-  freeze(); self.hidden = true; prompt.hidden = false; badge.textContent = 'Computer signer';
-  if (why === 'nothing_seen') { showClip('again', 'Computer signer'); return trouble('Handask did not see any signing. Move back so your hands and face are in the picture.', again); }
+  const wasDark = !$('dark').hidden; freeze(); self.hidden = true; prompt.hidden = false; badge.textContent = 'Computer signer';
+  if (why === 'nothing_seen') { showClip('again', 'Computer signer'); return trouble(wasDark ? 'Handask did not see any signing, and the picture was dark. Turn on a light in front of you, then try again.' : 'Handask did not see any signing. Move back so your hands and face are in the picture.', again); }
   if (file) return trouble('Sign-Speak could not read your recording, and Handask sent it twice. You do not have to sign it again.', () => void resend(file), '', 'Send it again', button('Sign it again', 'quiet', again));
-  trouble(why === 'live_closed' ? 'Live reading has reached its limit for today. You can type your question, or play one below.' : why === 'busy' ? 'Two people are signing right now. Please try again in a minute.' : why === 'too_many' ? 'Too many tries from this network. Wait a few minutes, or type your question.' : why === 'not_read' ? 'Your recording could not be read just now. Try again, or type your question.' : 'The live connection did not open. Some networks block it.', () => (why === 'live_closed' ? typing() : again()));
+  if (why === 'live_closed' || why === 'no_key') return trouble(why === 'no_key' ? 'This copy of Handask has no Sign-Speak key, so it cannot read signing. You can type your question, or play one below.' : 'Live reading has reached its limit for today. You can type your question, or play one below.', null);
+  trouble(why === 'busy' ? 'Two people are signing right now. Please try again in a minute.' : why === 'too_many' ? 'Too many tries from this network. Wait a few minutes, or type your question.' : why === 'not_read' ? 'Your recording could not be read just now. Try again, or type your question.' : why === 'dropped' ? 'The live connection dropped. Please try again.' : 'The live connection did not open. Some networks block it.', again);
 }
 
 const consent = $<HTMLDialogElement>('consent');
@@ -283,7 +300,7 @@ async function openCamera() {
   try {
     let how: Asked['how'] = 'camera';
     const r = await listen(camera.getVideoTracks()[0]!).catch((e: unknown) => {
-      if (me !== run || !camera || !canRecord() || !(e instanceof LiveError) || (e.reason !== 'busy' && e.reason !== 'no_connection')) throw e;
+      if (me !== run || !camera || !canRecord() || !(e instanceof LiveError) || (e.reason !== 'busy' && e.reason !== 'no_connection' && e.reason !== 'dropped')) throw e;
       how = 'recording'; return record(camera, e.reason);
     }); if (me !== run) return;
     freeze(); await answer({ text: r.text, how, confidence: r.confidence, note: r.note, left: r.left, segments: r.segments });
@@ -304,6 +321,12 @@ function freeze() {
 }
 
 /* ---------- sample questions ---------- */
+/** True when these words lead to the video for this sample. For the one no video answers, any wrong reading leads nowhere too, so there its longest word has to be in it. When the search cannot say, the reading stands. */
+async function leadsTo(text: string, { video, english }: Sample): Promise<boolean> {
+  if (video === null) return loose(text).includes(loose(english).split(' ').sort((a, b) => b.length - a.length)[0]!);
+  const r = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) }).catch(() => null), a = r?.ok ? ((await r.json().catch(() => null)) as Answer | null) : null;
+  return !a || (a.kind === 'found' && a.results[0]!.id === video);
+}
 async function playSample(s: Sample) {
   fresh(); const me = run;
   self.hidden = true; prompt.hidden = false; replay.hidden = true; badge.textContent = 'Computer signer'; prompt.onended = null; prompt.src = `/signs/${s.name}.mp4`; prompt.pause();
@@ -317,22 +340,24 @@ async function playSample(s: Sample) {
   };
   try {
     const r = await listen(c.track, roll); if (me !== run) return; c.stop();
-    await answer({ text: r.text, how: 'live clip', confidence: r.confidence, note: r.note, left: r.left, segments: r.segments });
+    // What this clip asks is known. When the live reading leads somewhere else, the page says so and reads the clip again from the file, which goes wrong less often.
+    if (!asRead({ text: r.text, sample: s } as Asked) && !(await leadsTo(r.text, s)) && me === run) return void sendClip(s, 'misread', r.text); if (me !== run) return;
+    await answer({ text: r.text, how: 'live clip', sample: s, confidence: r.confidence, note: r.note, left: r.left, segments: r.segments });
   } catch (e) {
     if (me === run) { c.stop(); await sendClip(s, e instanceof LiveError ? e.reason : 'no_connection'); }
   }
 }
 /** No live place is free, so Sign-Speak reads the clip the way it reads a visitor's recording. An earlier reading of the same clip is one press away, and is used if this one fails. */
-async function sendClip(s: Sample, why: LiveFailure) {
-  const me = run, saved = () => { live?.cancel(); live?.result.catch(() => undefined); return answer({ text: s.saved, how: 'saved clip', savedOn: s.savedOn, why, segments: [] }); };
+async function sendClip(s: Sample, why: LiveFailure | 'misread', misread?: string) {
+  const me = run, saved = () => { live?.cancel(); live?.result.catch(() => undefined); return answer({ text: s.saved, how: 'saved clip', savedOn: s.savedOn, why, misread, segments: [] }); };
   replay.textContent = 'Sign that again'; prompt.onended = () => { replay.hidden = false; }; prompt.currentTime = 0; void prompt.play().catch(() => undefined);
   const signed = Promise.race([new Promise((r) => prompt.addEventListener('ended', r, { once: true })), new Promise((r) => setTimeout(r, 9000))]); // no answer before the question is over
-  if (why === 'live_closed' || why === 'too_many') { signingPanel('Playing the question'); await signed; if (me === run) await saved(); return; }
-  room.dataset.state = 'reading'; reading('Sign-Speak is reading this clip', `${WHY[why]} This way usually takes about 20 seconds.`, button('Use an earlier reading', 'quiet', () => void saved()));
+  if (why === 'live_closed' || why === 'too_many' || why === 'no_key') { signingPanel('Playing the question'); await signed; if (me === run) await saved(); return; }
+  room.dataset.state = 'reading'; reading('Sign-Speak is reading this clip', `${misread ? `The live reading got this clip wrong: “${misread}” So Sign-Speak reads the file instead.` : WHY[why]} This way usually takes about 20 seconds.`, button('Use an earlier reading', 'quiet', () => void saved()));
   try {
     const file = await (await fetch(`/signs/${s.name}.mp4`)).blob(); if (me !== run) return;
     live = readFile(file); const r = await live.result; if (me !== run) return;
-    await answer({ text: r.text, how: 'sent clip', confidence: r.confidence, segments: r.segments });
+    await answer({ text: r.text, how: 'sent clip', sample: s, misread, confidence: r.confidence, segments: r.segments });
   } catch { await signed; if (me === run) await saved(); }
 }
 $('samples').append(...(samples as Sample[]).map((s) => el('li', {}, el('button', { type: 'button', class: 'try', onclick: () => void playSample(s) }, el('video', { src: `/signs/${s.name}.mp4#t=1.2`, muted: true, playsinline: true, preload: 'metadata', 'aria-hidden': 'true' }), el('span', {}, s.label)))));
