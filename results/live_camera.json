@@ -1,0 +1,196 @@
+{
+ "what": "Live reading through the camera path, with a sample clip playing as the webcam. Computer signer, not a person. Commit 952a42d, Chrome engine (Edge), Dec 23, 2026.",
+ "right": 24,
+ "runs": 30,
+ "by_clip": {
+  "ask-free-help": "3 of 3",
+  "ask-w2": "13 of 17",
+  "ask-cannot-pay": "5 of 7",
+  "ask-relay-scam": "1 of 1",
+  "ask-uber": "1 of 1",
+  "ask-passport": "1 of 1"
+ },
+ "live_place_not_open": 1,
+ "readings": [
+  {
+   "clip": "ask-free-help",
+   "read": "Can I get free help with my taxes? Can I get free help with my taxes?",
+   "confidence": 1.0,
+   "right": true
+  },
+  {
+   "clip": "ask-free-help",
+   "read": "Can I get free help with my taxes?",
+   "confidence": 1.0,
+   "right": true
+  },
+  {
+   "clip": "ask-free-help",
+   "read": "Can I get free help with my taxes?",
+   "confidence": 1.0,
+   "right": true
+  },
+  {
+   "clip": "ask-relay-scam",
+   "read": "Someone called me on a video call and said I owe the IRS money. They were sure about it.",
+   "confidence": 0.39,
+   "right": true
+  },
+  {
+   "clip": "ask-w2",
+   "read": "I never got my two from my old school. What do I do?",
+   "confidence": 0.85,
+   "right": false
+  },
+  {
+   "clip": "ask-w2",
+   "read": "I'm a Vice President.",
+   "confidence": 0.62,
+   "right": false
+  },
+  {
+   "clip": "ask-w2",
+   "read": "I never got my W-2 from my old job. What do I do?",
+   "confidence": 0.87,
+   "right": true
+  },
+  {
+   "clip": "ask-w2",
+   "read": "I never received my grade from my homework. What did I do wrong?",
+   "confidence": 0.63,
+   "right": false
+  },
+  {
+   "clip": "ask-w2",
+   "read": "I never received my W-2 from my old job. What do I do?",
+   "confidence": 0.86,
+   "right": true
+  },
+  {
+   "clip": "ask-cannot-pay",
+   "read": "I can't pay my taxes all at once. What can I do?",
+   "confidence": 0.85,
+   "right": true
+  },
+  {
+   "clip": "ask-uber",
+   "read": "I drive for Uber on weekends. Do I pay taxes on that?",
+   "confidence": 0.92,
+   "right": true
+  },
+  {
+   "clip": "ask-passport",
+   "read": "How do I renew my passport?",
+   "confidence": 0.99,
+   "right": true
+  },
+  {
+   "clip": "ask-cannot-pay",
+   "read": "I can't pay my TDS all at once. What can I do?",
+   "confidence": 0.82,
+   "right": false
+  },
+  {
+   "clip": "ask-cannot-pay",
+   "read": "I can't pay my taxes all at once. What can I do?",
+   "confidence": 0.85,
+   "right": true
+  },
+  {
+   "clip": "ask-w2",
+   "read": "I never received my W-2 from my old job. What do I do?",
+   "confidence": 0.88,
+   "right": true
+  },
+  {
+   "clip": "ask-w2",
+   "read": "I never got my W-2 from my old job. What do I do?",
+   "confidence": 0.88,
+   "right": true
+  },
+  {
+   "clip": "ask-w2",
+   "read": "I never got my W-2 from my old job. What do I do?",
+   "confidence": 0.9,
+   "right": true
+  },
+  {
+   "clip": "ask-w2",
+   "read": "I've never received my W-2 forms from my old job. What should I do?",
+   "confidence": null,
+   "right": true
+  },
+  {
+   "clip": "ask-w2",
+   "read": "I never received my W-2 from my old job. What do I do?",
+   "confidence": 0.78,
+   "right": true
+  },
+  {
+   "clip": "ask-w2",
+   "read": "I never got my W-2 from my old job. What do I do?",
+   "confidence": 0.89,
+   "right": true
+  },
+  {
+   "clip": "ask-w2",
+   "read": "I'll do it.",
+   "confidence": 0.91,
+   "right": false
+  },
+  {
+   "clip": "ask-w2",
+   "read": "I never received my W-2 from my old job. What do I do?",
+   "confidence": 0.87,
+   "right": true
+  },
+  {
+   "clip": "ask-w2",
+   "read": "I never received my W-2 from my old job. What should I do?",
+   "confidence": 0.63,
+   "right": true
+  },
+  {
+   "clip": "ask-w2",
+   "read": "I never received my W-2 from my old job. What do I do?",
+   "confidence": 0.93,
+   "right": true
+  },
+  {
+   "clip": "ask-w2",
+   "read": "I never got my W-2 from work. What do I do?",
+   "confidence": 0.63,
+   "right": true
+  },
+  {
+   "clip": "ask-w2",
+   "read": "I never got my W-2 from my old job. What do I do?",
+   "confidence": 0.9,
+   "right": true
+  },
+  {
+   "clip": "ask-cannot-pay",
+   "read": "I can't pay my taxes all at once. What can I do?",
+   "confidence": 0.64,
+   "right": true
+  },
+  {
+   "clip": "ask-cannot-pay",
+   "read": "I can't pay my taxes all at once. What can I do?",
+   "confidence": 0.6,
+   "right": true
+  },
+  {
+   "clip": "ask-cannot-pay",
+   "read": "I can't pay my taxes all at once. What can I do?",
+   "confidence": 0.86,
+   "right": true
+  },
+  {
+   "clip": "ask-cannot-pay",
+   "read": "I can't wait to see what I'm doing.",
+   "confidence": 0.38,
+   "right": false
+  }
+ ]
+}

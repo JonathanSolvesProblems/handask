@@ -30,6 +30,7 @@ Checked by `python scripts/check_claims.py`, which fails when a number here or i
 | Questions with a signed answer that it refuses by mistake | 2 of 100 | same file |
 | Wrong first videos among the 50 questions a "surely the answer" rule was surest about | 2 of 50 | `results/sure_rule.json`, 5-fold cross-validation over 290 typed questions. This is why Handask asks instead of deciding |
 | Keyword search returns a video when none answers | 101 of 101 | `results/baseline.json`, run "faq, typed" |
+| Live readings that led to the right video or refusal | 24 of 30 | `results/live_camera.json`, sample clips playing as the webcam |
 | IRS pages compared with each question | 158 | `data/topics.json`, 120 from irs.gov/taxtopics and 38 others I chose, all read December 22, 2026 |
 | Of the 120 Tax Topics, with no signed video | 95 | same file, two labelers. 2 more are disputed between them. I labeled the other 38 pages myself |
 | Questions with no signed answer that the second refusal rule adds | 5 of 190 | `results/refusal_cv.json`. The rule was chosen on these questions, so this is not a test |

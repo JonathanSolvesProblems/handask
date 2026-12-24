@@ -103,6 +103,7 @@ All these scores leave out the list of 174 IRS questions that the site also uses
 
 - **No Deaf person has tried it yet.** The signed tests and the sample questions use Sign-Speak's computer signer, not a person. Real signing will be harder to read.
 - **It can misread signs and still be confident.** One clear test question came back with a different meaning at 0.99 confidence. That is why it always shows what it understood.
+- **Live reading slips more than I would like.** With a sample clip playing as the webcam, 24 of 30 live readings led to the right video or the right refusal. All 6 misses were on the missing W-2 and the "I can't pay" questions, which I repeated the most. Pressing "Sign it again" or fixing the words is the way out.
 - **It refuses too little.** For 42 of 140 IRS questions with no signed answer, the fitted rule still plays the closest video and asks if that is it. A second rule refuses when a page no video covers is much closer than the best video. I chose it on the same questions, where it stops 5 more wrong videos, so the table leaves it out.
 - **The videos are old.** 25 of the 71 were published in 2018 or earlier, and the newest is from June 2023. Tax law changed in 2025. Each video shows its date and says that rules may have changed.
 - **13 videos start at the beginning,** because they have no captions to take times from.

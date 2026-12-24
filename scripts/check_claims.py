@@ -20,6 +20,7 @@ new, now, pages, kwn = J('results/new_questions_frozen.json')['score'], J('resul
 has = lambda ks: sum(bool(k['answers']) and not k['disputed'] for k in ks)
 lib = J('data/library.json'); no_times = {p['v'] for p in lib['passages']} - {p['v'] for p in lib['passages'] if p['t'] is not None}; f = cv['formula_cross_validated']
 
+live = J('results/live_camera.json')
 facts = {
     'Signed IRS videos in the library': f"{len(videos)}",
     'Videos published in 2018 or earlier': f"{sum(v['published'] < '2019' for v in videos)}",
@@ -54,13 +55,14 @@ facts = {
     'The same questions, sent to another page': f"{links['wrong_page']} of {links['questions']}",
     'Off-topic questions that get a page they should not': f"{links['linked_for_nothing']} of {links['off_topic']}",
     'Keyword search returns a video when none answers': f"{kw['un_returns_something']} of {kw['unanswerable']}",
+    'Live readings that led to the right video or refusal': f"{sum(r['right'] for r in live['readings'])} of {len(live['readings'])}",
 }
 rows = {m[1].strip(): m[2].strip() for m in re.finditer(r'^\| ([^|]+) \| ([^|]+) \|', T('devpost/sources.md'), re.M)}
 for name, value in facts.items():
     if rows.get(name) != value: bad.append(f'sources.md says "{rows.get(name)}" for "{name}", the files say "{value}"')
 for name, value in re.findall(r'^\| ([^|]+) \| ([^|]+) \|', T('README.md').split('## Results')[1].split('## Limits')[0], re.M):
     if name.strip() not in {'Claim', '---'} and facts.get(name.strip()) != value.strip(): bad.append(f'README.md says "{value}" for "{name}", the files say "{facts.get(name.strip())}"')
-for text in (f"compares the question with {len(lib['passages'])} passages", f"which leaves {len(videos)} for Handask", f"compares the question with {len(topics)} IRS pages: the {len(tax)} Tax Topics, and {len(topics) - len(tax)} pages I added", f"Handask now refuses {now['refused']} of the {now['no_answer']}, with the same {now['first']} right", f"it stops {cv['and_the_only_written_rule']['refused_with_no_answer'] - f['refused_with_no_answer']} more wrong videos", f"It knows {len(J('data/notices.json')['pages'])} letters and forms by number", f"were written by AI from the scripts, and {sum(q['group'] in ('out-gov', 'out-other') for q in J('eval/dev_questions.json'))} of those {f['by_set']['dev'][1]} are not about tax", f"Of the 50 questions it was surest about, the first video was wrong for {sure['wrong']}.", f"For {sum(f['by_set'][k][1] - f['by_set'][k][0] for k in ('faq', 'ita'))} of {sum(f['by_set'][k][1] for k in ('faq', 'ita'))} IRS questions with no signed answer", f"{sum(bool(v.get('caution')) and not v.get('expired') for v in videos)} others carry a note"):
+for text in (f"{sum(r['right'] for r in live['readings'])} of {len(live['readings'])} live readings led to the right video or the right refusal", f"compares the question with {len(lib['passages'])} passages", f"which leaves {len(videos)} for Handask", f"compares the question with {len(topics)} IRS pages: the {len(tax)} Tax Topics, and {len(topics) - len(tax)} pages I added", f"Handask now refuses {now['refused']} of the {now['no_answer']}, with the same {now['first']} right", f"it stops {cv['and_the_only_written_rule']['refused_with_no_answer'] - f['refused_with_no_answer']} more wrong videos", f"It knows {len(J('data/notices.json')['pages'])} letters and forms by number", f"were written by AI from the scripts, and {sum(q['group'] in ('out-gov', 'out-other') for q in J('eval/dev_questions.json'))} of those {f['by_set']['dev'][1]} are not about tax", f"Of the 50 questions it was surest about, the first video was wrong for {sure['wrong']}.", f"For {sum(f['by_set'][k][1] - f['by_set'][k][0] for k in ('faq', 'ita'))} of {sum(f['by_set'][k][1] for k in ('faq', 'ita'))} IRS questions with no signed answer", f"{sum(bool(v.get('caution')) and not v.get('expired') for v in videos)} others carry a note"):
     if text not in T('README.md'): bad.append(f'README.md should say "{text}"')
 for name in rows.keys() - facts.keys() - {'Claim', '---'}: bad.append(f'sources.md has a row nothing checks: "{name}"')
 
