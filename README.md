@@ -6,6 +6,23 @@ You sign a tax question to your camera. Sign-Speak IRIS 5 reads it. Handask find
 
 Handask never writes an answer of its own.
 
+| You sign, and it shows what it reads | It plays the closest IRS video and asks | No signed video? It says so |
+|---|---|---|
+| ![A signer on the left asks about Uber income. The words read so far are under the picture.](docs/img/1-sign.jpg) | ![The IRS signer answers on the right, starting at 1:03, above the question: Closest video. Is this it?](docs/img/2-answer.jpg) | ![A passport question gets: No signed video answers this.](docs/img/3-no-video.jpg) |
+
+The person asking in these pictures is Sign-Speak's computer signer. In the first two it plays as the webcam, so the page calls it "You".
+
+## Try it in a minute
+
+You don't need a camera, and you don't need to sign.
+
+1. Under "No camera? Play a question", press the one about the video relay call. A computer signer asks it, and Sign-Speak reads it live.
+2. The IRS video about relay scams plays. If it isn't the right one, press "No, next video".
+3. Press the passport question. The IRS has no video for that, so Handask says so.
+4. Press "Ask another", then "Type it instead", and ask your own.
+
+If you do sign, press "Open my camera". It starts and stops by itself.
+
 ## How to run it
 
 You need Node 22.18 or later and a Sign-Speak API key. Python 3 is only needed for the claims check. If your computer has no `python` command, run `python3 scripts/check_claims.py` instead of `npm run claims`.
@@ -129,6 +146,7 @@ The scores in this second table leave out the list of 174 IRS questions that the
 - **It refuses too little.** For 42 of 140 IRS questions with no signed answer, the fitted rule still plays the closest video and asks if that is it. A second rule refuses when a page no video covers is much closer than the best video. I chose it on the same questions, where it stops 5 more wrong videos, so the table leaves it out.
 - **The videos are old.** 25 of the 71 were published in 2018 or earlier, and the newest is from June 2023. Tax law changed in 2025. Each video shows its date and says that rules may have changed.
 - **13 videos start at the beginning,** because they have no captions to take times from.
+- **Some strict browsers may only get the first minute of a video from YouTube.** I saw it in automated browsers, not in a normal Edge window. If a video has not started after 7 seconds, Handask says so and links to the same moment on YouTube.
 - **Two people can sign live at once.** That is Sign-Speak's default limit for one account. A third person gets the recorded way, which usually takes about half a minute.
 - **Tax only, for now.** The method works for any agency with signed videos and scripts, but only the IRS library is loaded.
 - **Not part of the IRS, and not tax advice.** Each video shows when it was published.

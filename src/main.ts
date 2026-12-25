@@ -84,18 +84,29 @@ function poster(v: Found) {
 /** Older IRS videos have captions in the picture. YouTube turns its own on for muted videos, right on top of them, and only the player can take them off again. */
 const YT = 'https://www.youtube-nocookie.com';
 addEventListener('message', (e) => {
-  const f = themFrame.querySelector<HTMLIFrameElement>('iframe[data-open-captions]'); if (!f || e.origin !== YT || e.source !== f.contentWindow) return;
+  const f = themFrame.querySelector('iframe'); if (!f || e.origin !== YT || e.source !== f.contentWindow) return;
   let m: { event?: string; info?: { playerState?: number } | null }; try { m = JSON.parse(String(e.data)); } catch { return; }
-  if (m.event !== 'onReady' && m.info?.playerState !== 1) return;
+  const state = m.info?.playerState; if (state !== undefined) { f.dataset.heard = '1'; watch(state === 3 || state === -1); }
+  if (!f.hasAttribute('data-open-captions') || (m.event !== 'onReady' && state !== 1)) return;
   for (const name of ['captions', 'cc']) f.contentWindow!.postMessage(JSON.stringify({ event: 'command', func: 'unloadModule', args: [name] }), YT);
-  if (m.info?.playerState === 1) setTimeout(() => f.removeAttribute('data-open-captions'), 1500); // after that, the viewer's own caption button is left alone
+  if (state === 1) setTimeout(() => f.removeAttribute('data-open-captions'), 1500); // after that, the viewer's own caption button is left alone
 });
 
+/** YouTube gives some strict browsers only the first minute of a video, and the rest stays black. When the picture has not moved for 7 seconds, say so and link to the same moment on YouTube. */
+let stuck = 0, elsewhere = '';
+function watch(waiting: boolean) {
+  if (!waiting) { clearTimeout(stuck); stuck = 0; document.getElementById('stuck')?.remove(); return; }
+  stuck ||= window.setTimeout(() => {
+    if (!themFrame.querySelector('iframe') || document.getElementById('stuck')) return;
+    themUnder.prepend(el('p', { class: 'caution', id: 'stuck', role: 'status' }, 'The video is not playing here. ', el('a', { href: elsewhere, target: '_blank', rel: 'noopener' }, 'Watch it on YouTube')));
+  }, 7000);
+}
+
 function play(v: Found, start: number) {
-  const q = new URLSearchParams({ start: String(Math.max(0, Math.floor(start))), autoplay: '1', mute: '1', playsinline: '1', rel: '0', ...(v.openCaptions ? { enablejsapi: '1', origin: location.origin } : { cc_load_policy: '1' }) });
+  const from = Math.max(0, Math.floor(start)), q = new URLSearchParams({ start: String(from), autoplay: '1', mute: '1', playsinline: '1', rel: '0', enablejsapi: '1', origin: location.origin, ...(v.openCaptions ? {} : { cc_load_policy: '1' }) });
   const f = el('iframe', { 'data-open-captions': Boolean(v.openCaptions), src: `${YT}/embed/${v.id}?${q}`, title: `${v.title}, IRS video in ASL`, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' });
-  themFrame.replaceChildren(f);
-  if (v.openCaptions) f.onload = () => { const hello = () => { if (f.isConnected && f.hasAttribute('data-open-captions')) { f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1 }), YT); setTimeout(hello, 400); } }; hello(); };
+  watch(false); elsewhere = `https://www.youtube.com/watch?v=${v.id}${from ? `&t=${from}s` : ''}`; themFrame.replaceChildren(f); watch(true);
+  f.onload = () => { const hello = () => { if (f.isConnected && (f.hasAttribute('data-open-captions') || !f.dataset.heard)) { f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1 }), YT); setTimeout(hello, 400); } }; hello(); };
 }
 
 const cautionOf = (v: Found) => (v.caution ? el('p', { class: 'caution' }, v.caution, v.now ? ' ' : null, v.now ? el('a', { href: v.now, target: '_blank', rel: 'noopener' }, 'What the IRS says now') : null) : null);
