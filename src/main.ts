@@ -329,9 +329,15 @@ async function leadsTo(text: string, { video, english }: Sample): Promise<boolea
 }
 async function playSample(s: Sample) {
   fresh(); const me = run;
-  self.hidden = true; prompt.hidden = false; replay.hidden = true; badge.textContent = 'Computer signer'; prompt.onended = null; prompt.src = `/signs/${s.name}.mp4`; prompt.pause();
-  signingPanel('Opening a live reading'); await new Promise<void>((r) => { if (prompt.readyState >= 2) r(); else prompt.onloadeddata = () => r(); }); if (me !== run) return;
-  const c = clipTrack(prompt); stopClip = c.stop;
+  self.hidden = true; prompt.hidden = false; replay.hidden = true; badge.textContent = 'Computer signer'; prompt.onended = null; prompt.src = `/signs/${s.name}.mp4`;
+  signingPanel('Opening a live reading');
+  // An iPhone may load a clip only once it plays, so it plays during the press and stops on its first picture. A clip that does not load is read from the file.
+  const loaded = await new Promise<boolean>((r) => { prompt.onloadeddata = () => r(true); prompt.onerror = () => r(false); setTimeout(() => r(prompt.readyState >= 2), 6000); void prompt.play().catch(() => undefined); });
+  prompt.onloadeddata = prompt.onerror = null; if (me !== run) return;
+  prompt.pause(); if (!loaded) return void sendClip(s, 'no_connection');
+  let c: ReturnType<typeof clipTrack>;
+  try { c = clipTrack(prompt); } catch { return void sendClip(s, 'no_connection'); } // a browser that cannot turn a clip into a live picture
+  stopClip = c.stop;
   const roll = () => {
     signingPanel('Reading the signing'); prompt.currentTime = 0;
     // The clips stop with the hands still up, so nothing tells Sign-Speak the question is over. The page does.
