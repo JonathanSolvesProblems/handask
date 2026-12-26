@@ -1,26 +1,159 @@
 {
- "what": "Each of the six sample questions pressed five times on the page, December 24, 2026, in Edge, with nothing else running. right: it ended at the video for that sample, or at the refusal for the passport question. read_again: the live reading led somewhere else, so the page said so and Sign-Speak read the clip from its file. Computer signer, not a person.",
+ "what": "Each of the six sample questions pressed five times on the page, December 26, 2026, in Edge, on a private preview, two at a time. right: it ended at the video for that sample, or at the refusal for the passport question. read_again: the live reading led somewhere else, so the page said so and Sign-Speak read the clip from its file. Computer signer, not a person.",
  "runs": 30,
  "right": 30,
- "read_again": 5,
+ "read_again": 0,
  "readings": [
   {
    "clip": "ask-tax-form",
    "read": "My old job never sent me my tax form. What do I do?",
    "read_again": false,
    "right": true,
-   "seconds": 10.5
+   "seconds": 15.8
   },
   {
    "clip": "ask-relay-call",
-   "read": "Someone called me on the video relay service and said I owe the IRS money. What should I do?",
+   "read": "Someone called me through video relay and said I owe the IRS money. What should I do?",
    "read_again": false,
    "right": true,
-   "seconds": 11.6
+   "seconds": 15.6
+  },
+  {
+   "clip": "ask-uber",
+   "read": "I drive for Uber on weekends.",
+   "read_again": false,
+   "right": true,
+   "seconds": 9.8
+  },
+  {
+   "clip": "ask-cannot-pay",
+   "read": "I can't pay my taxes all at once. What can I do?",
+   "read_again": false,
+   "right": true,
+   "seconds": 10.1
+  },
+  {
+   "clip": "ask-passport",
+   "read": "How do I renew my passport?",
+   "read_again": false,
+   "right": true,
+   "seconds": 8.0
   },
   {
    "clip": "ask-free-help",
    "read": "Can I get free help with my taxes?",
+   "read_again": false,
+   "right": true,
+   "seconds": 8.6
+  },
+  {
+   "clip": "ask-tax-form",
+   "read": "My old job never sent me my tax form. What should I do?",
+   "read_again": false,
+   "right": true,
+   "seconds": 10.6
+  },
+  {
+   "clip": "ask-relay-call",
+   "read": "Someone called me through video relay and said I owe the IRS money. What should I do?",
+   "read_again": false,
+   "right": true,
+   "seconds": 11.8
+  },
+  {
+   "clip": "ask-uber",
+   "read": "I drive for Uber on weekends.",
+   "read_again": false,
+   "right": true,
+   "seconds": 9.8
+  },
+  {
+   "clip": "ask-passport",
+   "read": "How do I recover my passport?",
+   "read_again": false,
+   "right": true,
+   "seconds": 8.4
+  },
+  {
+   "clip": "ask-cannot-pay",
+   "read": "I can't pay my taxes all at once. What can I do?",
+   "read_again": false,
+   "right": true,
+   "seconds": 10.0
+  },
+  {
+   "clip": "ask-tax-form",
+   "read": "My old job never sent me my tax form. What should I do?",
+   "read_again": false,
+   "right": true,
+   "seconds": 10.4
+  },
+  {
+   "clip": "ask-free-help",
+   "read": "Can I get free help with my taxes?",
+   "read_again": false,
+   "right": true,
+   "seconds": 8.2
+  },
+  {
+   "clip": "ask-uber",
+   "read": "I drive for Uber on weekends.",
+   "read_again": false,
+   "right": true,
+   "seconds": 9.7
+  },
+  {
+   "clip": "ask-relay-call",
+   "read": "Someone called me on video relay (VRS) and said I owe the IRS money. What should I do?",
+   "read_again": false,
+   "right": true,
+   "seconds": 11.8
+  },
+  {
+   "clip": "ask-passport",
+   "read": "How do I renew my passport?",
+   "read_again": false,
+   "right": true,
+   "seconds": 9.1
+  },
+  {
+   "clip": "ask-cannot-pay",
+   "read": "I can't pay my taxes all at once. What can I do?",
+   "read_again": false,
+   "right": true,
+   "seconds": 10.3
+  },
+  {
+   "clip": "ask-tax-form",
+   "read": "My old job never sent me my tax form. What should I do?",
+   "read_again": false,
+   "right": true,
+   "seconds": 10.6
+  },
+  {
+   "clip": "ask-free-help",
+   "read": "Can I get free help with my taxes?",
+   "read_again": false,
+   "right": true,
+   "seconds": 8.2
+  },
+  {
+   "clip": "ask-uber",
+   "read": "I drive for Uber on weekends.",
+   "read_again": false,
+   "right": true,
+   "seconds": 10.1
+  },
+  {
+   "clip": "ask-relay-call",
+   "read": "Someone called me on video relay and said I owe the IRS money. What should I do?",
+   "read_again": false,
+   "right": true,
+   "seconds": 11.7
+  },
+  {
+   "clip": "ask-passport",
+   "read": "How do I renew my passport?",
    "read_again": false,
    "right": true,
    "seconds": 8.0
@@ -30,194 +163,56 @@
    "read": "I can't pay my taxes all at once. What can I do?",
    "read_again": false,
    "right": true,
-   "seconds": 9.6
-  },
-  {
-   "clip": "ask-uber",
-   "read": "I drive for Uber.",
-   "read_again": false,
-   "right": true,
-   "seconds": 9.5
+   "seconds": 9.9
   },
   {
    "clip": "ask-tax-form",
    "read": "My old job never sent me my tax form. What should I do?",
    "read_again": false,
    "right": true,
-   "seconds": 9.6
-  },
-  {
-   "clip": "ask-relay-call",
-   "read": "Someone called me on a video relay service (VRS) call and said I owe the IRS money. What should I do?",
-   "read_again": false,
-   "right": true,
-   "seconds": 10.4
-  },
-  {
-   "clip": "ask-cannot-pay",
-   "read": "I can't pay my taxes all at once. What can I do?",
-   "read_again": false,
-   "right": true,
-   "seconds": 8.9
+   "seconds": 15.6
   },
   {
    "clip": "ask-free-help",
-   "read": "Can I get free help with my taxes?",
+   "read": "Can I get free help with him?",
    "read_again": false,
    "right": true,
-   "seconds": 6.9
-  },
-  {
-   "clip": "ask-uber",
-   "read": "I'm strong for Uber on weekends.",
-   "read_again": false,
-   "right": true,
-   "seconds": 9.1
-  },
-  {
-   "clip": "ask-relay-call",
-   "read": "Someone called me on video relay and said I owe the IRS money. What should I do?",
-   "read_again": false,
-   "right": true,
-   "seconds": 11.3
-  },
-  {
-   "clip": "ask-tax-form",
-   "read": "My old job never sends me my tax forms. What do I do?",
-   "read_again": false,
-   "right": true,
-   "seconds": 9.8
-  },
-  {
-   "clip": "ask-free-help",
-   "read": "Can I get free help with my taxes?",
-   "read_again": false,
-   "right": true,
-   "seconds": 8.2
-  },
-  {
-   "clip": "ask-cannot-pay",
-   "read": "I can't pay my taxes all at once. What can I do?",
-   "read_again": false,
-   "right": true,
-   "seconds": 9.9
-  },
-  {
-   "clip": "ask-uber",
-   "read": "I drive for Uber.",
-   "read_again": false,
-   "right": true,
-   "seconds": 9.2
-  },
-  {
-   "clip": "ask-relay-call",
-   "read": "Someone called me through video relay and said I owe the IRS money. What should I do?",
-   "read_again": false,
-   "right": true,
-   "seconds": 11.4
-  },
-  {
-   "clip": "ask-free-help",
-   "read": "Can I get free help with my taxes?",
-   "read_again": false,
-   "right": true,
-   "seconds": 7.1
-  },
-  {
-   "clip": "ask-tax-form",
-   "read": "My old job never sent me my tax form. What do I do?",
-   "read_again": false,
-   "right": true,
-   "seconds": 10.5
+   "seconds": 11.6
   },
   {
    "clip": "ask-uber",
    "read": "I drive for Uber on weekends.",
    "read_again": false,
    "right": true,
-   "seconds": 8.9
+   "seconds": 10.7
+  },
+  {
+   "clip": "ask-relay-call",
+   "read": "Someone called me through video relay and said I owe the IRS money. What should I do?",
+   "read_again": false,
+   "right": true,
+   "seconds": 14.3
+  },
+  {
+   "clip": "ask-passport",
+   "read": "How do I renew my passport?",
+   "read_again": false,
+   "right": true,
+   "seconds": 9.0
   },
   {
    "clip": "ask-cannot-pay",
    "read": "I can't pay my taxes all at once. What can I do?",
    "read_again": false,
    "right": true,
-   "seconds": 9.9
-  },
-  {
-   "clip": "ask-relay-call",
-   "read": "Someone called me on a video relay call and said I owe the IRS money. What should I do?",
-   "read_again": false,
-   "right": true,
-   "seconds": 12.1
-  },
-  {
-   "clip": "ask-tax-form",
-   "read": "My old job never sent me my tax form. What do I do?",
-   "read_again": false,
-   "right": true,
-   "seconds": 10.5
+   "seconds": 10.8
   },
   {
    "clip": "ask-free-help",
    "read": "Can I get free help with my taxes?",
    "read_again": false,
    "right": true,
-   "seconds": 8.2
-  },
-  {
-   "clip": "ask-cannot-pay",
-   "read": "I can't pay my taxes all at once. What can I do?",
-   "read_again": false,
-   "right": true,
-   "seconds": 9.6
-  },
-  {
-   "clip": "ask-uber",
-   "read": "I drive for Uber on weekends. Do I have to pay taxes on that?",
-   "live_reading_before_it": "I'm strong for Uber.",
-   "read_again": true,
-   "right": true,
-   "seconds": 22.0
-  },
-  {
-   "clip": "ask-passport",
-   "read": "How do I renew my passport?",
-   "live_reading_before_it": "How do I approach?",
-   "read_again": true,
-   "right": true,
-   "seconds": 16.4
-  },
-  {
-   "clip": "ask-passport",
-   "read": "How do I renew my passport?",
-   "live_reading_before_it": "How do I do it?",
-   "read_again": true,
-   "right": true,
-   "seconds": 20.9
-  },
-  {
-   "clip": "ask-passport",
-   "read": "How do I apply for my passport?",
-   "read_again": false,
-   "right": true,
-   "seconds": 7.6
-  },
-  {
-   "clip": "ask-passport",
-   "read": "How do I renew my passport?",
-   "live_reading_before_it": "How do I wait?",
-   "read_again": true,
-   "right": true,
-   "seconds": 19.4
-  },
-  {
-   "clip": "ask-passport",
-   "read": "How do I renew my passport?",
-   "live_reading_before_it": "How do I feel?",
-   "read_again": true,
-   "right": true,
-   "seconds": 19.3
+   "seconds": 7.9
   }
  ]
 }

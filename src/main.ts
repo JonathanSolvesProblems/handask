@@ -6,7 +6,7 @@ import gap from '../data/gap.json';
 import { canRecord, clipTrack, LiveError, readFile, READ_MS, readSigning, RECORD_MS, recordSigning, UNSURE, type LiveCall, type LiveFailure, type Reading, type Segment } from './live.ts';
 import { looksDark, loose, monthYear } from './wording.ts';
 
-interface Found { id: string; title: string; signer: string | null; seconds: number; start: number | null; page: string; published: string; caution?: string; now?: string; openCaptions?: boolean }
+interface Found { says?: string; id: string; title: string; signer: string | null; seconds: number; start: number | null; page: string; published: string; caution?: string; now?: string; openCaptions?: boolean }
 interface Written { text: string; page: string; from: string; how: 'same' | 'named' | 'nearest' }
 interface Answer { kind: 'found' | 'none'; results: Found[]; written: Written | null; maybe?: string; which?: 'letter'; after?: Written }
 /** video: the one that answers this sample, or null when none does. */
@@ -113,6 +113,7 @@ const cautionOf = (v: Found) => (v.caution ? el('p', { class: 'caution' }, v.cau
 function facts(v: Found, start: number | null, caution = cautionOf(v)): HTMLElement {
   return el('div', { class: 'facts' },
     el('p', { class: 'title', tabindex: '-1' }, v.title),
+    v.says ? el('p', { class: 'says' }, `This part says: “${v.says}”`) : null, // why this video, when its title does not say
     el('p', { class: 'note' }, `${signerLine(v)}, ${monthYear(v.published)}. Rules may have changed since. ${start ? `Starts at ${clock(start)} of ${clock(v.seconds)}` : `Starts at the beginning, ${clock(v.seconds)} long`}. `, el('a', { href: v.page, target: '_blank', rel: 'noopener' }, 'Read it on IRS.gov')),
     caution,
     start ? button('Play from the beginning', 'quiet', () => { play(v, 0); }) : null);
@@ -177,7 +178,7 @@ function rightWords(asked: Asked, a: Answer) {
   const mine = asked.how === 'camera' || asked.how === 'recording', title = mine ? 'Is this what you signed?' : 'Is this what the clip asks?', sample = asked.sample;
   floor('them', 'answer'); hush(); announce(`${title} ${asked.text}`);
   themFrame.replaceChildren(el('div', { class: 'gap' }, el('h2', { tabindex: '-1' }, title), el('p', { class: 'theirs' }, asked.text),
-    el('div', { class: 'row' }, button(mine ? 'No, sign it again' : 'No, read it again', 'go', () => { if (mine || !sample) void openCamera(); else void playSample(sample); }), button('Yes', 'quiet', () => none({ ...asked, checked: true }, a))),
+    el('div', { class: 'row' }, button('Yes', 'go', () => none({ ...asked, checked: true }, a)), button(mine ? 'No, sign it again' : 'No, read it again', 'quiet', () => { if (mine || !sample) void openCamera(); else void playSample(sample); })),
     el('p', { class: 'note' }, 'Handask found no signed video for these words. If they are wrong, there may still be one.')));
   themUnder.replaceChildren(); land();
 }

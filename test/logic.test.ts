@@ -199,3 +199,9 @@ test('everyday ways to ask about paying in parts lead to the payment plan video'
 test('crypto has no signed video, so the IRS page about digital assets comes up', async () => { const a = await match('CRYPTO MONEY, IRS TELL MUST?'); assert.equal(a.kind, 'none'); assert.match(a.written!.page, /digital-asset/); });
 test('a misspelled subject that the IRS only wrote about still gets the other spelling offered', async () => { for (const [typed, meant] of [['studnet loan intrest', 'student loan interest'], ['chld tax credt', 'child tax credit']]) assert.equal((await match(typed!)).maybe, meant); });
 test('a question about a new address still plays the video about it', async () => assert.equal((await match('How do I notify the IRS my address has changed?', { known: false })).results[0]?.id, 'wOwlx__5HsM'));
+test('the page quotes the IRS script word for word, at the moment where the video starts', async () => {
+  const { quote } = await import('../lib/match.ts'), script = JSON.parse(readFileSync('data/library.json', 'utf8')) as { passages: { text: string }[] }, plain = (s: string) => s.replace(/\s+/g, '').toLowerCase(), all = plain(script.passages.map((p) => p.text).join(' '));
+  const a = await match('I moved, how do I change my address?'), r = await quote(a.text, a.results[0]!); assert.match(r.says!, /if you move|change of address form/); assert.ok(r.start);
+  for (const [, , s] of JSON.parse(readFileSync('data/sentences.json', 'utf8')) as [string, number, string][]) assert.ok(all.includes(plain(s)), s);
+  assert.equal((await quote(a.text, { ...r, start: null, says: undefined })).says, undefined);
+});

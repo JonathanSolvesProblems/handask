@@ -4,8 +4,8 @@ import { embedQuestion, isWord } from './embed.ts';
 import { codes, fakeMessage, hideNumbers, misread, missingCount, respell, sameCode, seizure, stateRefund, stateTax, unsaid, vagueLetter, vocabulary, type Vocabulary } from './words.ts';
 
 export interface Video { id: string; title: string; signer: string | null; seconds: number; page: string; reviewed: string; published: string; caution?: string; now?: string; expired?: boolean; forInterpreters?: boolean; openCaptions?: boolean }
-/** unnamed: the question names a letter or form by number, and this video never mentions it. */
-export interface Found extends Video { start: number | null; score: number; unsaid: string[]; missing: number; unnamed: boolean }
+/** unnamed: the question names a letter or form by number, and this video never mentions it. says: the sentence of the IRS script, at the moment where the video starts, that is closest to the question. */
+export interface Found extends Video { says?: string; start: number | null; score: number; unsaid: string[]; missing: number; unnamed: boolean }
 /** same: the IRS answers this question. named: the page about the letter or form in the question. nearest: only the closest page. */
 export interface Written { text: string; page: string; from: string; how: 'same' | 'named' | 'nearest' }
 /** which: the question is about a letter and does not say which one, so the page asks for its number. after: the closest IRS page, for when the person says none of the videos is it. */
@@ -39,10 +39,10 @@ const STATE_REFUND: Record<'income' | 'taken', Written> = {
 const SEIZURE: Record<'levy' | 'lien', Written> = {
   levy: { text: 'What is a levy?', page: 'https://www.irs.gov/businesses/small-businesses-self-employed/what-is-a-levy', from: 'IRS', how: 'named' },
   lien: { text: 'Understanding a federal tax lien', page: 'https://www.irs.gov/businesses/small-businesses-self-employed/understanding-a-federal-tax-lien', from: 'IRS', how: 'named' } };
-/** Signers often start a sentence a moment before its caption, so playback begins a little early. */
-const LEAD_SECONDS = 2;
+/** Signers often start a sentence a moment before its caption, so playback begins a little early. A passage in the first seconds plays from the beginning. */
+export const startOf = (t: number | null | undefined) => (t != null && t - 2 >= 8 ? Math.floor(t - 2) : null);
 
-interface Index { rows: [number, 'p' | 'w', number | null][]; dims: number; vecs: Float32Array; videos: Video[]; words: Vocabulary; rules: Rules; written: (Omit<Written, 'how'> & { videos: string[] | null })[]; writtenVecs: Float32Array; named: Set<string>[]; notices: Record<string, string>; topics: { title: string; page: string; videos: string[] | null; passages: string[]; ways: string[] }[]; topicVecs: Float32Array }
+interface Index { sentences: [string, number, string][]; sentenceVecs: Float32Array; rows: [number, 'p' | 'w', number | null][]; dims: number; vecs: Float32Array; videos: Video[]; words: Vocabulary; rules: Rules; written: (Omit<Written, 'how'> & { videos: string[] | null })[]; writtenVecs: Float32Array; named: Set<string>[]; notices: Record<string, string>; topics: { title: string; page: string; videos: string[] | null; passages: string[]; ways: string[] }[]; topicVecs: Float32Array }
 let index: Index | null = null;
 function load(): Index {
   if (index) return index;
@@ -55,7 +55,7 @@ function load(): Index {
   const texts = videos.map((v, i) => [v.title, ...passages.filter((p) => p.v === i).map((p) => p.text), ...(ways[v.id] ?? [])].join(' ')), { topics } = JSON.parse(fs.readFileSync(at('topics.json'), 'utf8')) as Pick<Index, 'topics'>, topicVecs = floats('topics.f32');
   if (topicVecs.length !== topics.reduce((n, t) => n + 1 + t.passages.length + t.ways.length, 0) * dims) throw new Error('topic files do not match');
   const { pages: notices } = JSON.parse(fs.readFileSync(at('notices.json'), 'utf8')) as { pages: Record<string, string> };
-  return (index = { rows, dims, vecs, videos, words: vocabulary(texts), rules, written, writtenVecs, named: texts.map((t) => new Set(codes(t))), notices, topics, topicVecs });
+  return (index = { rows, dims, vecs, videos, words: vocabulary(texts), rules, written, writtenVecs, named: texts.map((t) => new Set(codes(t))), notices, topics, topicVecs, sentences: JSON.parse(fs.readFileSync(at('sentences.json'), 'utf8')) as Index['sentences'], sentenceVecs: floats('sentences.f32') });
 }
 
 /** IRIS 5 sometimes reads the fingerspelled "IRS" as the name "Iris". In this library it is never a person. */
@@ -68,7 +68,7 @@ export async function rank(text: string): Promise<Found[]> {
     const s = dot(q, vecs, i, dims);
     if (kind === 'w') { if (s > w[v]!) w[v] = s; } else if (s > p[v]!) { p[v] = s; start[v] = t; }
   });
-  return videos.map((v, i) => { const t = start[i]; return { ...v, score: (p[i]! + w[i]!) / 2 - (v.forInterpreters ? training : 0), start: t != null && t - LEAD_SECONDS >= 8 ? Math.floor(t - LEAD_SECONDS) : null, unsaid: unsaid(text, i, words), missing: missingCount(text, i, words), unnamed: asked.length > 0 && !asked.some((c) => [...named[i]!].some((n) => sameCode(c, n))) }; }).filter((v) => !v.expired).sort((a, b) => b.score - a.score);
+  return videos.map((v, i) => { const t = start[i]; return { ...v, score: (p[i]! + w[i]!) / 2 - (v.forInterpreters ? training : 0), start: startOf(t), unsaid: unsaid(text, i, words), missing: missingCount(text, i, words), unnamed: asked.length > 0 && !asked.some((c) => [...named[i]!].some((n) => sameCode(c, n))) }; }).filter((v) => !v.expired).sort((a, b) => b.score - a.score);
 }
 
 const dot = (a: ArrayLike<number>, b: Float32Array, row: number, dims: number) => { let s = 0; for (let d = 0, o = row * dims; d < dims; d++) s += a[d]! * b[o + d]!; return s; };
@@ -121,6 +121,13 @@ export function decide(text: string, found: Found[], near: Near, same: Same | nu
     return { text, kind: 'found', results, written: written ?? near.beside(results[0]!.id, results[0]!.score) };
   } // when a written page is close too, it is shown next to the video
   return { text, kind: 'none', results: ranked.slice(0, 3).filter((r) => r.score >= NEAR_SCORE && !r.unnamed), written: written ?? near.page };
+}
+
+/** A title does not always say why a video was picked: the one called "Getting married?" explains how to give the IRS a new address. So the page quotes the sentence that matched. It is copied from the script the IRS published, never written here. */
+export async function quote(text: string, r: Found): Promise<Found> {
+  const { sentences, sentenceVecs, dims } = load(), q = await embedQuestion(text); let best = -1, says: string | undefined;
+  sentences.forEach(([id, start, s], i) => { if (id !== r.id || start !== r.start) return; const near = dot(q, sentenceVecs, i, dims); if (near > best) { best = near; says = s; } });
+  return says ? { ...r, says } : r;
 }
 
 /** known: false leaves out the IRS's written questions. The scores in results/ are made that way, because those are the test questions. */
