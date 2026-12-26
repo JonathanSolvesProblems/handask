@@ -148,7 +148,7 @@ function show(a: Answer, asked: Asked, at = 0) {
 let listOpen = false;
 function none(asked: Asked, a: Answer, tried = false) { // tried: videos were offered, and the person said none of them was it
   if (a.which === 'letter') return whichLetter(asked, a);
-  if (!tried && !a.maybe && !asked.checked && asked.how !== 'typed' && asked.how !== 'saved clip' && !asRead(asked) && asked.sample?.video !== null && (!a.written || (asked.confidence ?? 1) < UNSURE)) return rightWords(asked, a);
+  if (!tried && !a.maybe && !asked.checked && asked.how !== 'typed' && asked.how !== 'saved clip' && !asRead(asked) && asked.sample?.video !== null) return rightWords(asked, a);
   const says = tried ? 'None of these videos answered you' : 'No signed video answers this'; floor('them', 'answer');
   const status = el('p', { class: 'note', role: 'status', tabindex: '-1' }), listed = a.written && gap.questions.some((q) => q.text === a.written!.text);
   const add = button('Add my question', 'go', () => {
@@ -194,7 +194,7 @@ function whichLetter(asked: Asked, a: Answer) {
 }
 
 /* ---------- what was understood ---------- */
-const WHY: Record<LiveFailure | 'misread', string> = { misread: 'The live reading got this clip wrong.', busy: 'Both live places were taken just now.', live_closed: 'Live reading has reached its limit for today.', too_many: 'Too many live readings from this network just now.', no_connection: 'The live reading did not open.', dropped: 'The live connection dropped.', no_key: 'This copy of Handask has no Sign-Speak key.', nothing_seen: 'The live reading did not come through.', not_read: 'The recording could not be read.' };
+const WHY: Record<LiveFailure | 'misread', string> = { misread: 'The live reading got this clip wrong.', busy: 'Both live places were taken just now.', live_closed: 'Live reading has reached its limit for today.', too_many: 'Too many live readings from this network just now.', too_many_today: 'This network has used its live readings for today.', no_connection: 'The live reading did not open.', dropped: 'The live connection dropped.', no_key: 'This copy of Handask has no Sign-Speak key.', nothing_seen: 'The live reading did not come through.', not_read: 'The recording could not be read.' };
 function understood(asked: Asked) {
   const how = { camera: 'Read live from your camera.', recording: 'Read from your recording.', 'live clip': 'Read live from this clip, just now.', 'sent clip': asked.misread ? `Read by Sign-Speak from the file, just now. The live reading before it was wrong: “${asked.misread}”` : 'Read by Sign-Speak from this clip, just now.', 'saved clip': `${WHY[asked.why ?? 'no_connection']} This is the reading saved on ${asked.savedOn}.`, typed: '' }[asked.how];
   youUnder.replaceChildren(
@@ -288,6 +288,7 @@ function notRead(e: unknown) {
   const wasDark = !$('dark').hidden; freeze(); self.hidden = true; prompt.hidden = false; badge.textContent = 'Computer signer';
   if (why === 'nothing_seen') { showClip('again', 'Computer signer'); return trouble(wasDark ? 'Handask did not see any signing, and the picture was dark. Turn on a light in front of you, then try again.' : 'Handask did not see any signing. Move back so your hands and face are in the picture.', again); }
   if (file) return trouble('Sign-Speak could not read your recording, and Handask sent it twice. You do not have to sign it again.', () => void resend(file), '', 'Send it again', button('Sign it again', 'quiet', again));
+  if (why === 'too_many_today') return trouble('This network has used its live readings for today. You can type your question, or play one below.', null);
   if (why === 'live_closed' || why === 'no_key') return trouble(why === 'no_key' ? 'This copy of Handask has no Sign-Speak key, so it cannot read signing. You can type your question, or play one below.' : 'Live reading has reached its limit for today. You can type your question, or play one below.', null);
   trouble(why === 'busy' ? 'Two people are signing right now. Please try again in a minute.' : why === 'too_many' ? 'Too many tries from this network. Wait a few minutes, or type your question.' : why === 'not_read' ? 'Your recording could not be read just now. Try again, or type your question.' : why === 'dropped' ? 'The live connection dropped. Please try again.' : 'The live connection did not open. Some networks block it.', again);
 }
@@ -296,7 +297,7 @@ const consent = $<HTMLDialogElement>('consent');
 let agreed = false;
 function openConsent() {
   if (agreed) return void openCamera();
-  consent.showModal();
+  consent.showModal(); $('consent-h').focus(); // otherwise the first link has the keyboard, and Enter would leave the page
 }
 $('consent-yes').onclick = () => { agreed = true; consent.close(); void openCamera(); };
 $('consent-no').onclick = () => consent.close();
@@ -369,7 +370,7 @@ async function sendClip(s: Sample, why: LiveFailure | 'misread', misread?: strin
   const me = run, saved = () => { live?.cancel(); live?.result.catch(() => undefined); return answer({ text: s.saved, how: 'saved clip', savedOn: s.savedOn, why, misread, segments: [] }); };
   replay.textContent = 'Sign that again'; prompt.onended = () => { replay.hidden = false; }; prompt.currentTime = 0; void prompt.play().catch(() => undefined);
   const signed = Promise.race([new Promise((r) => prompt.addEventListener('ended', r, { once: true })), new Promise((r) => setTimeout(r, 9000))]); // no answer before the question is over
-  if (why === 'live_closed' || why === 'too_many' || why === 'no_key') { signingPanel('Playing the question'); await signed; if (me === run) await saved(); return; }
+  if (why === 'live_closed' || why === 'too_many' || why === 'too_many_today' || why === 'no_key') { signingPanel('Playing the question'); await signed; if (me === run) await saved(); return; }
   room.dataset.state = 'reading'; reading('Sign-Speak is reading this clip', `${misread ? `The live reading got this clip wrong: “${misread}” So Sign-Speak reads the file instead.` : WHY[why]} This way usually takes about 20 seconds.`, button('Use an earlier reading', 'quiet', () => void saved()));
   try {
     const file = await (await fetch(`/signs/${s.name}.mp4`)).blob(); if (me !== run) return;

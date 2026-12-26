@@ -192,3 +192,10 @@ test('a dark room is told apart from dark clothes in a lit one', () => {
   const frame = (dim: number, bright: number, share: number) => Array.from({ length: 768 }, (_, i) => { const x = i < 768 * share ? bright : dim; return [x, x, x, 255]; }).flat();
   assert.equal(looksDark(frame(22, 60, 0.3)), true); assert.equal(looksDark(frame(25, 130, 0.06)), false); assert.equal(looksDark(frame(180, 220, 0.2)), false); assert.equal(looksDark([]), false);
 });
+test('everyday ways to ask about paying in parts lead to the payment plan video', async () => {
+  for (const q of ['How do I pay my taxes in installments?', 'Can I break up what I owe into smaller payments?', 'TAX OWE, PAY PIECE PIECE CAN?']) assert.equal((await match(q)).results[0]?.id, 'AI-8QWh5WfM', q);
+  assert.equal((await match("I can't pay my taxes all at once. What can I do?")).results[0]?.id, 'f1Uh4vgHTno');
+});
+test('crypto has no signed video, so the IRS page about digital assets comes up', async () => { const a = await match('CRYPTO MONEY, IRS TELL MUST?'); assert.equal(a.kind, 'none'); assert.match(a.written!.page, /digital-asset/); });
+test('a misspelled subject that the IRS only wrote about still gets the other spelling offered', async () => { for (const [typed, meant] of [['studnet loan intrest', 'student loan interest'], ['chld tax credt', 'child tax credit']]) assert.equal((await match(typed!)).maybe, meant); });
+test('a question about a new address still plays the video about it', async () => assert.equal((await match('How do I notify the IRS my address has changed?', { known: false })).results[0]?.id, 'wOwlx__5HsM'));

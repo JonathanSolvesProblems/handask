@@ -1,9 +1,11 @@
-// Checks anyone can run against the live site: node scripts/check-live.mjs https://<address>
+// Checks anyone can run against the live site: node scripts/check-live.mjs "https://<address>"
+// A private link works too, with everything after its question mark. The link sets a cookie, and the checks send that cookie back.
 import fs from 'node:fs';
 // A private preview sits behind a login. VERCEL_BYPASS holds the pass that lets this script in.
-const pass = process.env.VERCEL_BYPASS, real = globalThis.fetch;
-if (pass) globalThis.fetch = (u, o = {}) => real(u, String(u).startsWith(base) ? { ...o, headers: { ...o.headers, 'x-vercel-protection-bypass': pass } } : o);
-const base = (process.argv[2] ?? 'http://localhost:5199').replace(/\/$/, ''), out = []; let bad = 0;
+const link = new URL(process.argv[2] ?? 'http://localhost:5199'), base = link.origin, pass = process.env.VERCEL_BYPASS, real = globalThis.fetch, out = []; let bad = 0;
+const cookie = link.search ? (await real(link, { redirect: 'manual' })).headers.getSetCookie().map((c) => c.split(';')[0]).join('; ') : '';
+const extra = { ...(pass && { 'x-vercel-protection-bypass': pass }), ...(cookie && { cookie }) };
+if (pass || cookie) globalThis.fetch = (u, o = {}) => real(u, new URL(u).origin === base ? { ...o, headers: { ...o.headers, ...extra } } : o);
 const post = (p, b) => fetch(base + p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
 const check = async (name, f) => { const t = Date.now(); let ok = false, note = ''; try { const r = await f(); ok = r === true || r?.ok === true; note = r?.note ?? ''; } catch (e) { note = String(e.message ?? e); } if (!ok) bad++; out.push({ name, ok, note, ms: Date.now() - t }); console.log(ok ? 'ok  ' : 'FAIL', name, note, `${Date.now() - t} ms`); };
 const ask = async (text) => { const r = await post('/api/ask', { text }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };

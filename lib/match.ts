@@ -23,7 +23,7 @@ export const SAME_QUESTION = 0.9;
 export const CLEARLY_CLOSER = 0.05;
 /** Below this, no written topic is linked. The line was chosen on 160 questions written for this, where it links the right page for 97 of 120, another one for 8, and one for 2 of the 40 that no page answers (results/topic_links.json). */
 export const LINK_TOPIC = 0.87;
-/** When the closest page is about something no video covers, and it is closer than the best video by this much, the video would be wrong. "How much is the child tax credit?" then links the page instead of playing the one about day camp. On the 290 labeled questions this stops 5 more wrong videos and no right one. */
+/** When the closest page is about something no video covers, and it is closer than the best video by this much, the video would be wrong. "How much is the child tax credit?" then links the page instead of playing the one about day camp. On the 290 labeled questions this stops 4 more wrong videos and no right one. */
 export const ONLY_WRITTEN = 0.025;
 export const features = (r: Found[], near: Near) => ({ score: r[0]!.score, other_topic: near.other(r[0]!.id), missing_words: Math.min(r[0]!.missing, 5) });
 export function answerable(r: Found[], near: Near): boolean { const f = features(r, near), k = load().rules.refuse; return f.score >= NEAR_SCORE && k.start + k.score * f.score + k.other_topic * f.other_topic + k.missing_words * f.missing_words >= 0; }
@@ -128,6 +128,6 @@ export async function match(raw: string, { known = true } = {}): Promise<Answer>
   const text = tidy(raw), bare = hideNumbers(text).replaceAll('[number removed]', ' '), look = async (t: string): Promise<Answer> => { const near = await nearestTopics(t), d = decide(t, await rank(t), near, known ? await sameQuestion(t) : null); return d.kind === 'found' && !d.written && near.page ? { ...d, after: near.page } : d; }, a = { ...(await look(bare.trim() ? bare : text)), text }; // a Social Security number says nothing about the question
   // A word may be misspelled. The page offers the other spelling and never swaps it by itself. When a video plays anyway, the offer only comes if the other spelling fits a video better.
   const heard = misread(bare), other = respell(heard ?? bare, load().words, isWord) ?? heard; if (!other) return a;
-  const b = await look(other); const helps = heard ? b.kind === 'found' && b.results[0]!.id !== (a.kind === 'found' ? a.results[0]!.id : '') : fakeMessage(other) && !fakeMessage(bare) ? true : b.kind === 'found' ? a.kind === 'none' || (b.results[0]!.id !== a.results[0]!.id && b.results[0]!.score > a.results[0]!.score) : a.kind === 'found' && Boolean(b.written); // "studnet loan intrest" played the mortgage video, and spelled right it has its own page
+  const b = await look(other); const helps = heard ? b.kind === 'found' && b.results[0]!.id !== (a.kind === 'found' ? a.results[0]!.id : '') : fakeMessage(other) && !fakeMessage(bare) ? true : b.kind === 'found' ? a.kind === 'none' || (b.results[0]!.id !== a.results[0]!.id && b.results[0]!.score > a.results[0]!.score) : Boolean(b.written) && (a.kind === 'found' || b.written!.page !== a.written?.page); // "studnet loan intrest" found nothing, and spelled right it has its own page
   return helps ? { ...a, maybe: other } : a;
 }

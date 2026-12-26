@@ -6,7 +6,7 @@ export interface Segment { id: string; text: string }
 /** note: 'unfinished' when the final sentence never came and these are the words from while the person signed, 'cut' when the time ran out before they stopped, 'dropped' when the connection broke and these are the words that had come through. left: words that were left out because Sign-Speak was not sure of them. The page says so. */
 export interface Reading { text: string; confidence: number | null; segments: Segment[]; ms: number; note?: 'unfinished' | 'cut' | 'dropped'; left?: string }
 export interface LiveEvents { onReady?: () => void; onWaiting?: () => void; onSigning?: (on: boolean) => void; onWords?: (text: string) => void }
-export type LiveFailure = 'live_closed' | 'busy' | 'too_many' | 'no_connection' | 'dropped' | 'no_key' | 'nothing_seen' | 'not_read';
+export type LiveFailure = 'live_closed' | 'busy' | 'too_many' | 'too_many_today' | 'no_connection' | 'dropped' | 'no_key' | 'nothing_seen' | 'not_read';
 /** file: the recording that could not be read, so it can be sent again. It stays in the browser. */
 export class LiveError extends Error { reason: LiveFailure; file?: Blob; constructor(reason: LiveFailure) { super(reason); this.reason = reason; } }
 
@@ -14,7 +14,7 @@ const post = async (body: object): Promise<Record<string, unknown>> => {
   const r = await fetch('/api/live', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
   if (!r) throw new LiveError('no_connection');
   const j = (await r.json().catch(() => ({}))) as Record<string, unknown>;
-  if (!r.ok) throw new LiveError(j.error === 'live_closed' || j.error === 'too_many' || j.error === 'busy' || j.error === 'no_key' ? j.error : 'no_connection');
+  if (!r.ok) throw new LiveError(j.error === 'live_closed' || j.error === 'too_many' || j.error === 'too_many_today' || j.error === 'busy' || j.error === 'no_key' ? j.error : 'no_connection');
   return j;
 };
 

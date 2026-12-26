@@ -166,7 +166,9 @@
    ],
    "ways": [
     "How can I get a copy of last year's taxes?",
-    "OLD TAX PAPER MINE, COPY HOW?"
+    "OLD TAX PAPER MINE, COPY HOW?",
+    "I need a tax transcript",
+    "How do I get my tax transcript?"
    ]
   },
   {
@@ -2199,7 +2201,8 @@
    "ways": [
     "How much is the child tax credit?",
     "Do I get money for having kids?",
-    "I had a baby this year, what can I claim?"
+    "I had a baby this year, what can I claim?",
+    "I had a baby"
    ]
   },
   {
@@ -2275,7 +2278,8 @@
    "ways": [
     "Do I have to file taxes?",
     "I did not work this year, do I need to file?",
-    "How much can I earn before I must file?"
+    "How much can I earn before I must file?",
+    "How much money do I need to make before I have to file taxes?"
    ]
   },
   {
@@ -2290,7 +2294,8 @@
    "ways": [
     "I have not filed taxes in years",
     "I forgot to file last year",
-    "How do I file an old tax return?"
+    "How do I file an old tax return?",
+    "I missed the tax deadline, what do I do?"
    ]
   },
   {
@@ -2378,7 +2383,9 @@
    ],
    "ways": [
     "Do I pay tax on crypto?",
-    "I sold bitcoin, do I report it?"
+    "I sold bitcoin, do I report it?",
+    "How do I report crypto to the IRS?",
+    "Do I have to tell the IRS about my cryptocurrency?"
    ]
   },
   {
@@ -2635,7 +2642,8 @@
    ],
    "ways": [
     "Why did I get a 1099-K from PayPal or Venmo?",
-    "Do I report money from selling things online?"
+    "Do I report money from selling things online?",
+    "I sell things on Etsy or eBay, do I pay tax?"
    ]
   },
   {
@@ -2723,7 +2731,8 @@
     "Are my disability benefits taxed?",
     "Is SSI or SSDI taxable?",
     "Can I deduct the interpreter I pay for so I can work?",
-    "What can a Deaf person deduct on their taxes?"
+    "What can a Deaf person deduct on their taxes?",
+    "Is workers' compensation taxable?"
    ]
   },
   {
@@ -2738,7 +2747,9 @@
     "Can I deduct my hearing aids?",
     "Can I deduct a videophone or a flashing doorbell?",
     "Is a cochlear implant tax deductible?",
-    "Which medical costs can I deduct?"
+    "Which medical costs can I deduct?",
+    "Can I deduct my service dog?",
+    "VIDEOPHONE COST, TAX SUBTRACT CAN?"
    ]
   }
  ]

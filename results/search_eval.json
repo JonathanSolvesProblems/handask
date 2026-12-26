@@ -1,5 +1,5 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-26",
  "sources": [
   "https://www.irs.gov/faqs",
   "https://www.irs.gov/help/ita"
@@ -174,15 +174,15 @@
      "outcome": "no video answers it, refused",
      "results": [
       [
+       "AI-8QWh5WfM",
+       0.885
+      ],
+      [
        "i6JWKxnoWR8",
        0.88
       ],
       [
        "f1Uh4vgHTno",
-       0.874
-      ],
-      [
-       "cMYuiPjkaT0",
        0.874
       ]
      ]
@@ -771,8 +771,8 @@
        0.88
       ],
       [
-       "JRTW5gXnyg8",
-       0.869
+       "AI-8QWh5WfM",
+       0.87
       ]
      ]
     },
@@ -1740,7 +1740,7 @@
        0.821
       ],
       [
-       "hVb-nlii6ho",
+       "f1Uh4vgHTno",
        0.821
       ]
      ]
@@ -3269,7 +3269,7 @@
    "top3": 11,
    "refused_wrongly": 5,
    "unanswerable": 39,
-   "refused": 30,
+   "refused": 29,
    "not_read": 0,
    "rows": [
     {
@@ -3609,8 +3609,8 @@
        0.866
       ],
       [
-       "yU501EkNmTo",
-       0.857
+       "f1Uh4vgHTno",
+       0.862
       ]
      ]
     },
@@ -3628,16 +3628,20 @@
        0.851
       ],
       [
-       "lcCWObnwMJI",
-       0.849
+       "f1Uh4vgHTno",
+       0.851
       ]
      ]
     },
     {
      "id": "ita21",
      "text": "Life is a process. I get taxed.",
-     "outcome": "no video answers it, refused",
+     "outcome": "no video answers it, shown",
      "results": [
+      [
+       "f1Uh4vgHTno",
+       0.87
+      ],
       [
        "byptBf2ve78",
        0.869
@@ -3645,10 +3649,6 @@
       [
        "LnWdvyujiUs",
        0.867
-      ],
-      [
-       "ndhqb8KbY3k",
-       0.863
       ]
      ]
     },
@@ -4236,8 +4236,8 @@
        0.892
       ],
       [
-       "ndhqb8KbY3k",
-       0.891
+       "f1Uh4vgHTno",
+       0.892
       ]
      ]
     },
@@ -4270,12 +4270,12 @@
        0.889
       ],
       [
-       "LnWdvyujiUs",
-       0.874
+       "f1Uh4vgHTno",
+       0.875
       ],
       [
-       "f1Uh4vgHTno",
-       0.872
+       "LnWdvyujiUs",
+       0.874
       ]
      ]
     },
@@ -4327,7 +4327,7 @@
    "top3": 12,
    "refused_wrongly": 4,
    "unanswerable": 39,
-   "refused": 31,
+   "refused": 30,
    "not_read": 0,
    "rows": [
     {
@@ -4694,8 +4694,12 @@
     {
      "id": "ita21",
      "text": "Life is a process. I get taxed.",
-     "outcome": "no video answers it, refused",
+     "outcome": "no video answers it, shown",
      "results": [
+      [
+       "f1Uh4vgHTno",
+       0.87
+      ],
       [
        "byptBf2ve78",
        0.869
@@ -4703,10 +4707,6 @@
       [
        "LnWdvyujiUs",
        0.867
-      ],
-      [
-       "ndhqb8KbY3k",
-       0.863
       ]
      ]
     },
@@ -5294,8 +5294,8 @@
        0.892
       ],
       [
-       "ndhqb8KbY3k",
-       0.891
+       "f1Uh4vgHTno",
+       0.892
       ]
      ]
     },
@@ -5328,12 +5328,12 @@
        0.889
       ],
       [
-       "LnWdvyujiUs",
-       0.874
+       "f1Uh4vgHTno",
+       0.875
       ],
       [
-       "f1Uh4vgHTno",
-       0.872
+       "LnWdvyujiUs",
+       0.874
       ]
      ]
     },
@@ -5370,8 +5370,8 @@
        0.877
       ],
       [
-       "yLjisqkknHA",
-       0.87
+       "f1Uh4vgHTno",
+       0.872
       ]
      ]
     }

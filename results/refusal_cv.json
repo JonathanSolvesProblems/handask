@@ -21,13 +21,13 @@
   }
  },
  "formula_cross_validated": {
-  "refused_with_no_answer": 140,
+  "refused_with_no_answer": 141,
   "no_answer": 190,
   "refused_with_answer": 2,
   "has_answer": 100,
   "by_set": {
    "dev": [
-    42,
+    43,
     50
    ],
    "faq": [
@@ -61,10 +61,10 @@
   }
  },
  "formula": {
-  "start": -29.76,
-  "score": 73.9822,
-  "other_topic": -38.1925,
-  "missing_words": -0.6839
+  "start": -30.213,
+  "score": 74.2628,
+  "other_topic": -37.9784,
+  "missing_words": -0.6765
  },
  "rule": "refuse when the formula is below 0"
 }

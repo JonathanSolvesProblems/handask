@@ -6,8 +6,8 @@ import { failure, json, readJson } from '../lib/http.ts';
 import { open, seal } from '../lib/ticket.ts';
 
 export const config = { maxDuration: 90 };
-/** Several people often share one address, so this is more than one person needs. A usual question takes about 10 seconds, so one address using all of these still leaves the others most of the day. */
-const CALLS_PER_DAY = 40;
+/** A whole office can share one address, so these are far more than one person needs. The signing time everybody shares has its own daily limit in lib/limits.ts. */
+const CALLS_PER_TEN_MINUTES = 40, CALLS_PER_DAY = 200;
 
 export async function GET(): Promise<Response> {
   try { return json({ ...(await liveAllowance()), maxCallSeconds: MAX_CALL_SECONDS }); } catch (e) { return failure(e); }
@@ -25,7 +25,8 @@ export async function POST(request: Request): Promise<Response> {
       waitUntil(new Promise<void>((r) => setTimeout(r, MAX_CALL_SECONDS * 1000)).then(() => endLiveCall(callId)).catch(() => undefined));
       return json({ sdp: answer, end: seal(callId, 10 * 60_000) });
     }
-    if (tooMany(request, 'live', 20, 10 * 60_000) || tooMany(request, 'live-day', CALLS_PER_DAY, 86_400_000)) return json({ error: 'too_many' }, 429);
+    if (tooMany(request, 'live', CALLS_PER_TEN_MINUTES, 10 * 60_000)) return json({ error: 'too_many' }, 429);
+    if (tooMany(request, 'live-day', CALLS_PER_DAY, 86_400_000)) return json({ error: 'too_many_today' }, 429); // waiting a few minutes does not help here, so the page must not say that
     if (!(await liveAllowance()).open) return json({ error: 'live_closed' }, 503);
     const s = await mintLiveSecret(body.clip !== true);
     return json({ ticket: seal(s.client_secret.value), ice: s.ice_servers, maxCallSeconds: MAX_CALL_SECONDS });
