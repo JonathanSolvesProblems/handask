@@ -1,6 +1,6 @@
 {
- "base": "https://handask-o98xbbibl-jonathansolvesproblems-projects.vercel.app",
- "date": "2026-12-26T19:35:56.729Z",
+ "base": "https://handask-kii4faf7p-jonathansolvesproblems-projects.vercel.app",
+ "date": "2026-12-27T19:08:18.530Z",
  "passed": 13,
  "of": 13,
  "checks": [
@@ -8,79 +8,79 @@
    "name": "the page opens",
    "ok": true,
    "note": "",
-   "ms": 219
+   "ms": 321
   },
   {
    "name": "a relay scam question brings up the relay scam video",
    "ok": true,
    "note": "found: Tax scams via video relay service",
-   "ms": 119
+   "ms": 1231
   },
   {
    "name": "a missing W-2 question brings up the W-2 video",
    "ok": true,
    "note": "found",
-   "ms": 115
+   "ms": 117
   },
   {
    "name": "a question the IRS answers only in English is refused, with the IRS link",
    "ok": true,
    "note": "https://www.irs.gov/help/ita/can-i-deduct-my-moving-expenses",
-   "ms": 97
+   "ms": 94
   },
   {
    "name": "the expired 2021 video is never an answer",
    "ok": true,
    "note": "found",
-   "ms": 99
+   "ms": 95
   },
   {
    "name": "a passport question is refused",
    "ok": true,
    "note": "none",
-   "ms": 235
+   "ms": 140
   },
   {
    "name": "pizza is refused",
    "ok": true,
    "note": "none",
-   "ms": 91
+   "ms": 99
   },
   {
    "name": "every video it offers is a real, playable YouTube video",
    "ok": true,
    "note": "IRSvideosASL, IRSvideosASL, IRSvideosASL",
-   "ms": 283
+   "ms": 353
   },
   {
    "name": "an empty question is turned away",
    "ok": true,
    "note": "",
-   "ms": 61
+   "ms": 99
   },
   {
    "name": "a made-up ticket cannot open a call",
    "ok": true,
    "note": "",
-   "ms": 98
+   "ms": 365
   },
   {
    "name": "the page never contains the secret key",
    "ok": true,
    "note": "",
-   "ms": 170
+   "ms": 207
   },
   {
    "name": "a recorded question is read by IRIS 5",
    "ok": true,
    "note": "My old job never sent me my tax form. What should I do?",
-   "ms": 16457
+   "ms": 16385
   },
   {
    "name": "live reading says whether it is open",
    "ok": true,
-   "note": "open true, 2214 s left today",
-   "ms": 117
+   "note": "open true, 2284 s left today",
+   "ms": 153
   }
  ]
 }
