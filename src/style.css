@@ -67,6 +67,7 @@ h1 span { display: inline-block; }
 .dark { position: absolute; inset: 12px 14px auto; background: var(--lamp); color: var(--lamp-ink); border-radius: 10px; padding: 5px 13px; line-height: 1.3; }
 .dark[hidden] { display: none; }
 .again { position: absolute; right: 12px; bottom: 9px; }
+@media (min-width: 861px) and (max-width: 1240px) { .room[data-floor="them"] .again { bottom: 48px; } } /* the narrow frame has no room for both labels in one line */
 .them iframe { display: block; width: 100%; height: 100%; border: 0; }
 .still { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
 .still img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.14); }
