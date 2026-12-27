@@ -92,20 +92,20 @@ addEventListener('message', (e) => {
   if (state === 1) setTimeout(() => f.removeAttribute('data-open-captions'), 1500); // after that, the viewer's own caption button is left alone
 });
 
-/** YouTube gives some strict browsers only the first minute of a video, and the rest stays black. When the picture has not moved for 7 seconds, say so and link to the same moment on YouTube. */
-let stuck = 0, elsewhere = '';
+/** YouTube gives some strict browsers only the first minute of a video, and the rest stays black. When the picture has not moved for 7 seconds, say so, offer to load it again, and link to the same moment on YouTube. */
+let stuck = 0, elsewhere = '', again = () => {};
 function watch(waiting: boolean) {
   if (!waiting) { clearTimeout(stuck); stuck = 0; document.getElementById('stuck')?.remove(); return; }
   stuck ||= window.setTimeout(() => {
     if (!themFrame.querySelector('iframe') || document.getElementById('stuck')) return;
-    themUnder.prepend(el('p', { class: 'caution', id: 'stuck', role: 'status' }, 'The video is not playing here. ', el('a', { href: elsewhere, target: '_blank', rel: 'noopener' }, 'Watch it on YouTube')));
+    themUnder.prepend(el('p', { class: 'caution', id: 'stuck', role: 'status' }, 'The video is not playing here. ', el('a', { href: elsewhere, target: '_blank', rel: 'noopener' }, 'Watch it on YouTube'), ' ', button('Try again', 'quiet', () => { again(); land(); })));
   }, 7000);
 }
 
 function play(v: Found, start: number) {
   const from = Math.max(0, Math.floor(start)), q = new URLSearchParams({ start: String(from), autoplay: '1', mute: '1', playsinline: '1', rel: '0', enablejsapi: '1', origin: location.origin, ...(v.openCaptions ? {} : { cc_load_policy: '1' }) });
   const f = el('iframe', { 'data-open-captions': Boolean(v.openCaptions), src: `${YT}/embed/${v.id}?${q}`, title: `${v.title}, IRS video in ASL`, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' });
-  watch(false); elsewhere = `https://www.youtube.com/watch?v=${v.id}${from ? `&t=${from}s` : ''}`; themFrame.replaceChildren(f); watch(true);
+  watch(false); again = () => play(v, start); elsewhere = `https://www.youtube.com/watch?v=${v.id}${from ? `&t=${from}s` : ''}`; themFrame.replaceChildren(f); watch(true);
   f.onload = () => { const hello = () => { if (f.isConnected && (f.hasAttribute('data-open-captions') || !f.dataset.heard)) { f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1 }), YT); setTimeout(hello, 400); } }; hello(); };
 }
 
