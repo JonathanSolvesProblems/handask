@@ -164,3 +164,4 @@ Sign-Speak keeps the video it reads. Its [terms](https://www.sign-speak.com/lega
 | `lib/` | `match.ts` finds the closest videos or refuses. `signspeak.ts` is the only file that talks to Sign-Speak |
 | `data/` | The video library, the search index, and the questions with no signed answer |
 | `eval/`, `results/` | The test questions, the answer keys, and every score |
+| `public/` | The computer signer clips, and the wall and the ledge: scans of painted plaster and oak from [Poly Haven](https://polyhaven.com) (CC0) |
