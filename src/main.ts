@@ -314,7 +314,9 @@ $('consent-no').onclick = () => consent.close();
 async function openCamera() {
   fresh(); const me = run; signingPanel('Opening your camera');
   try { camera = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 }, facingMode: 'user' }, audio: false }); }
-  catch { return trouble('Your camera did not open. Allow it in the browser, or play a question below.', () => void openCamera()); }
+  catch (e) { // a video relay app or Zoom can hold the camera, and then allowing it in the browser changes nothing
+    const why = (e as DOMException).name; return trouble(why === 'NotReadableError' || why === 'AbortError' ? 'Your camera did not open. Another app may be using it, like Zoom or a video relay app. Turn the camera off there, then try again.' : why === 'NotFoundError' ? 'No camera was found on this device. You can type your question, or play one below.' : 'Your camera did not open. Allow it in the browser, or play a question below.', () => void openCamera());
+  }
   if (me !== run) { camera?.getTracks().forEach((t) => t.stop()); return; }
   prompt.pause(); prompt.hidden = true; replay.hidden = true; self.hidden = false; self.srcObject = camera; badge.textContent = 'You'; void self.play(); watchLight(me);
   signingPanel('Connecting. Wait for the light');
