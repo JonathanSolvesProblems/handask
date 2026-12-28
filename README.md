@@ -14,7 +14,7 @@ The person asking in these pictures is Sign-Speak's computer signer. In the firs
 
 ## Try it in a minute
 
-You don't need a camera, and you don't need to sign.
+https://handask.vercel.app, no account needed. You don't need a camera, and you don't need to sign.
 
 1. Under "No camera? Play a question", press the one about the video relay call. A computer signer asks it, and Sign-Speak reads it live.
 2. The IRS video about relay scams plays. If it isn't the right one, press "No, next video".
