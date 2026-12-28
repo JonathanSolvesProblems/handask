@@ -49,6 +49,8 @@ The quotes and studies in the README section "What Deaf people have already said
 
 Notes on videos about what has changed link to the IRS page they come from (`now` in `data/videos.json`, all read December 22, 2026). Three facts in them have other sources: the Federal Relay Service [ended on February 13, 2022](https://www.section508.gov/tools/glossary/), AIM [closed on December 15, 2017](https://en.wikipedia.org/wiki/AIM_(software)), and I looked for email reminders on the [IRS tax calendar page](https://www.irs.gov/taxcalendar) and found none.
 
+The offer to meet an ASL interpreter at an IRS office comes from the IRS's own manual, [section 21.3.4.2.3.5.4](https://www.irs.gov/irm/part21/irm_21-003-004r): the IRS pays, and it takes at least three weeks. The same manual and the [local office page](https://www.irs.gov/help/contact-your-local-irs-office) give the booking number, 844-545-5640. The number for tax questions, 800-829-1040, is in the IRS relay video. All read December 28, 2026. I have not booked one, so I can't say how it goes in practice.
+
 A recording is refused when its written length runs 0.9 seconds or more past its last frame, and read at 0.7 or less: `results/recording_length.json`, 14 files.
 
 Two more notes come from the IRS: a deduction for some tips from 2025 through 2028, and a limit on gambling losses for tax years after 2025 ([IRS video script](https://www.irs.gov/newsroom/understanding-the-working-families-tax-cuts-individual-tax-provisions-youtube-video-text-script), read December 22, 2026).

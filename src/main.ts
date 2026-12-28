@@ -145,6 +145,14 @@ function show(a: Answer, asked: Asked, at = 0) {
   land();
 }
 
+/** An English page is the wall this person came here to get past. The IRS also has people: its offices bring an ASL interpreter, and one of its videos signs how to call by relay. Facts from the IRS manual 21.3.4.2.3.5.4 and irs.gov, in devpost/sources.md. */
+function inPerson() {
+  const how = byId.get('CFoRU7NH-o0')!;
+  return el('div', { class: 'others person' }, el('h3', {}, 'Ask a person at the IRS, with an ASL interpreter'),
+    el('p', {}, 'You can meet at an IRS office with an ASL interpreter. The IRS pays. To book, call ', el('b', {}, '844-545-5640'), ' by relay and ask for one, at least three weeks ahead. Ask if they can help with your question. For tax questions by phone, call ', el('b', {}, '800-829-1040'), '.'),
+    el('div', { class: 'row' }, button('How to call by relay, in ASL', 'go', () => { hush(); const at = 27; play(how, at); themUnder.replaceChildren(facts(how, at), inPerson()); announce(`${how.title}. Signed video playing.`); land(); }),
+      el('a', { class: 'link', href: 'https://www.irs.gov/help/contact-your-local-irs-office', target: '_blank', rel: 'noopener' }, 'Find an IRS office')));
+}
 /** Questions can only be added where there is storage for them. */
 let listOpen = false;
 function none(asked: Asked, a: Answer, tried = false) { // tried: videos were offered, and the person said none of them was it
@@ -168,7 +176,7 @@ function none(asked: Asked, a: Answer, tried = false) { // tried: videos were of
   themFrame.replaceChildren(el('div', { class: 'gap' }, el('h2', { tabindex: '-1' }, says), el('p', { class: 'theirs' }, asked.text),
     a.written ? el('p', {}, { same: 'The IRS answers a question like this in English:', named: 'The IRS explains it in English:', nearest: 'This is the closest page the IRS has, in English:' }[a.written.how]) : el('p', {}, 'Handask only plays videos that exist. It does not write an answer of its own.'), a.written ? wrote(a.written) : '',
     listed ? el('p', { class: 'note' }, 'It is on the list below of questions that still need a signed answer.') : listOpen && !asked.how.endsWith('clip') ? offer : '')); // a sample is nobody's own question
-  themUnder.replaceChildren(a.results.length ? el('div', { class: 'others' }, el('h3', {}, 'The nearest topics'), el('ul', { class: 'cards' }, ...a.results.map((o) => card(o, () => show({ ...a, kind: 'found' }, asked, a.results.indexOf(o)))))) : ''); land();
+  themUnder.replaceChildren((a.written || tried) && !a.written?.page.includes('state-government') ? inPerson() : '', a.results.length ? el('div', { class: 'others' }, el('h3', {}, 'The nearest topics'), el('ul', { class: 'cards' }, ...a.results.map((o) => card(o, () => show({ ...a, kind: 'found' }, asked, a.results.indexOf(o)))))) : ''); land();
 }
 
 /** What a sample asks is known, so words that came back right need no check. */
