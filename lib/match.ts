@@ -52,7 +52,14 @@ export function fromTheTop(text: string, v: { title: string; seconds: number }, 
 }
 /** The videos do not say whether the IRS brings an interpreter to an office, but one says how to ask for one. The IRS page about its offices has the number to book. */
 const HELP_VIDEO = 'RYQmG46ZBtM', HELP_START = 127, OFFICE: Written = { text: 'Contact your local IRS office', page: 'https://www.irs.gov/help/contact-your-local-irs-office', from: 'IRS', how: 'named' };
-export const wantsInterpreter = (text: string) => /\binterpreters?\b/i.test(text) && !interprets(text) && !/\b(deduct\w*|write off|costs?|fees?|expenses?|scams?|vrs|relay|call(s|ed|ing)?|wages|hire[ds]?|income|earn\w*|paid|1099\w*|w-?2|self-?employ\w*|freelance\w*|contractors?|business|become|state)\b/i.test(text);
+export const wantsInterpreter = (text: string) => /\binterpreters?\b|\binterpret for (me|us)\b/i.test(text) && !interprets(text) && !/\b(deduct\w*|write off|costs?|fees?|expenses?|scams?|vrs|relay|call(s|ed|ing)?|wages|hire[ds]?|income|earn\w*|paid|1099\w*|w-?2|self-?employ\w*|freelance\w*|contractors?|business|become|state|says?|said|told|owe|arrest\w*)\b/i.test(text);
+
+/** Three videos are for Deaf people: help with a disability, calling by relay, and scams by relay. Words like "deaf", "interpreter" and "videophone" bring them close to any question, even "my interpreter income was $5000". So a question about money leaves them out, unless it is also about reaching the IRS, getting help, or a caller who may be a fake. */
+const FOR_ACCESS = [HELP_VIDEO, 'CFoRU7NH-o0', 'LHYB-g-pTTc'];
+const MONEY = /\b(deduct\w*|credits?|taxable|taxed|pay (any |more |the )?tax(es)?|incomes?|1099\w*|earn\w*|wages|salary|paid|become|dependents?|write off|accounts?)\b/i;
+export const aboutAccess = (text: string) => !MONEY.test(text) || wantsInterpreter(text) || /\b(call(s|ed|er|ing)?|phone[ds]?|contact\w*|reach|talk\w*|speak\w*|chat|ask|meet\w*|visit\w*|go to|offices?|appointments?|help\w*|accommodat\w*|accessib\w*|braille|large print|screen reader|vrs|relay|tty|in (asl|sign( language)?)|sign (with|to|for) me|scam\w*|fake\w*|trick\w*|fraud\w*|real|legit|threat\w*|arrest\w*|pretend\w*|sa(id|ys?|ying)|told)\b/i.test(text);
+/** Greetings are not tax questions, and "What is your name?" is close to the video about changing yours. */
+const smallTalk = (text: string) => /^\W*(hi|hello|hey|what( is|['’]s) your name|who are you|how are you|nice to meet you|thank(s| you)|good (morning|afternoon|evening))\b[^a-z]*$/i.test(text);
 
 interface Index { sentences: [string, number, string][]; sentenceVecs: Float32Array; rows: [number, 'p' | 'w', number | null][]; dims: number; vecs: Float32Array; videos: Video[]; words: Vocabulary; rules: Rules; written: (Omit<Written, 'how'> & { videos: string[] | null })[]; writtenVecs: Float32Array; named: Set<string>[]; notices: Record<string, string>; topics: { title: string; page: string; videos: string[] | null; passages: string[]; ways: string[] }[]; topicVecs: Float32Array }
 let index: Index | null = null;
@@ -74,13 +81,13 @@ function load(): Index {
 export const tidy = (text: string) => text.replace(/\s+/g, ' ').trim().replace(/\b(?:The |the )?Iris\b(?:['’]s)?/g, (m) => (m.toLowerCase().startsWith('the ') ? m.slice(0, 4) : 'the ') + 'IRS').replace(/^the IRS/, 'The IRS');
 
 export async function rank(text: string): Promise<Found[]> {
-  const { rows, dims, vecs, videos, words, named } = load(), q = await embedQuestion(text), asked = codes(text), training = interprets(text) ? 0 : FOR_INTERPRETERS;
+  const { rows, dims, vecs, videos, words, named } = load(), q = await embedQuestion(text), asked = codes(text), training = interprets(text) ? 0 : FOR_INTERPRETERS, access = aboutAccess(text);
   const p = new Float32Array(videos.length).fill(-1), w = new Float32Array(videos.length).fill(-1), start: (number | null)[] = videos.map(() => null);
   rows.forEach(([v, kind, t], i) => {
     const s = dot(q, vecs, i, dims);
     if (kind === 'w') { if (s > w[v]!) w[v] = s; } else if (s > p[v]!) { p[v] = s; start[v] = t; }
   });
-  return videos.map((v, i) => { const t = start[i], from = startOf(t); return { ...v, score: (p[i]! + w[i]!) / 2 - (v.forInterpreters ? training : 0), start: fromTheTop(text, v, from) ? null : from, unsaid: unsaid(text, i, words), missing: missingCount(text, i, words), unnamed: asked.length > 0 && !asked.some((c) => [...named[i]!].some((n) => sameCode(c, n))) }; }).filter((v) => !v.expired).sort((a, b) => b.score - a.score);
+  return videos.map((v, i) => { const t = start[i], from = startOf(t); return { ...v, score: (p[i]! + w[i]!) / 2 - (v.forInterpreters ? training : 0), start: fromTheTop(text, v, from) ? null : from, unsaid: unsaid(text, i, words), missing: missingCount(text, i, words), unnamed: asked.length > 0 && !asked.some((c) => [...named[i]!].some((n) => sameCode(c, n))) }; }).filter((v) => !v.expired && (access || !FOR_ACCESS.includes(v.id))).sort((a, b) => b.score - a.score);
 }
 
 const dot = (a: ArrayLike<number>, b: Float32Array, row: number, dims: number) => { let s = 0; for (let d = 0, o = row * dims; d < dims; d++) s += a[d]! * b[o + d]!; return s; };
@@ -113,6 +120,7 @@ async function sameQuestion(text: string): Promise<Same | null> {
 
 /** The closest videos, best first, or none. It never claims to be sure: the page asks "Is this it?" and offers the next one. */
 export function decide(text: string, found: Found[], near: Near, same: Same | null = null): Answer {
+  if (smallTalk(text)) return { text, kind: 'none', results: [], written: null };
   // "I got a CP14 notice" is close to every video about letters. A video that names another letter frightens, so one that names this letter goes first, or none plays.
   const inTitle = (r: Found) => codes(r.title).some((n) => codes(text).some((c) => sameCode(c, n))), about = found.slice(0, 3).filter((r) => !r.unnamed).sort((a, b) => Number(inTitle(b)) - Number(inTitle(a))), ranked = about.length ? [...about, ...found.filter((r) => !about.includes(r))] : [...found];
 

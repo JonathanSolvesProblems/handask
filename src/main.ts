@@ -403,7 +403,7 @@ async function sendClip(s: Sample, why: LiveFailure | 'misread', misread?: strin
     await answer({ text: r.text, how: 'sent clip', sample: s, misread, confidence: r.confidence, segments: r.segments });
   } catch { await signed; if (me === run) await saved(); }
 }
-$('samples').append(...(samples as Sample[]).map((s) => el('li', {}, el('button', { type: 'button', class: 'try', onclick: () => void playSample(s) }, el('video', { src: `/signs/${s.name}.mp4#t=1.2`, muted: true, playsinline: true, preload: 'metadata', 'aria-hidden': 'true' }), el('span', {}, s.label)))));
+$('samples').append(...(samples as Sample[]).map((s) => el('li', {}, el('button', { type: 'button', class: 'try', onclick: () => void playSample(s) }, el('img', { src: `/signs/${s.name}.webp`, alt: '', width: 400, height: 400 }), el('span', {}, s.label)))));
 
 /* ---------- library and list ---------- */
 const list = $('videos'), filter = $<HTMLInputElement>('filter');

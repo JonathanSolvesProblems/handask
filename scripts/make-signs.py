@@ -43,6 +43,7 @@ def one(n):
     if g['status'] != 'completed': return n, {'error': g['status']}
     urllib.request.urlretrieve(g['output']['url'], f'public/signs/{n}.fast.mp4')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'public/signs/{n}.fast.mp4', '-an', '-vf', f'setpts=PTS/{SPEED}', '-r', '40', '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', f'public/signs/{n}.mp4'], check=True)
+    if n.startswith('ask-'): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '1.2', '-i', f'public/signs/{n}.mp4', '-frames:v', '1', '-vf', 'crop=ih:ih,scale=400:400', '-c:v', 'libwebp', '-quality', '80', f'public/signs/{n}.webp'], check=True)  # the picture on its button
     os.remove(f'public/signs/{n}.fast.mp4'); return n, {'english': text, 'avatar': who, 'made': time.strftime('%Y-%m-%d'), **read(n)}
 def read(n):
     data = open(f'public/signs/{n}.mp4', 'rb').read()

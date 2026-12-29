@@ -71,3 +71,10 @@ test('asking for an interpreter plays the part that says how to ask for one', as
   for (const q of ['I am a freelance interpreter. Do I pay self-employment tax?', 'Do I send a 1099 to my interpreter?', 'My interpreter income was $5000, how do I report it?', 'State tax office interpreter?']) assert.doesNotMatch((await match(q)).written?.page ?? '', /contact-your-local/, q);
   assert.doesNotMatch((await match('Can I deduct interpreter fees?')).written?.page ?? '', /contact-your-local/);
 });
+test('being deaf does not decide which video plays', async () => {
+  const access = /disabilities|relay/i;
+  for (const q of ['My interpreter income was $5000, how do I report it?', 'Is there a credit for being deaf?', 'I have an ABLE account. Is it taxable?', 'My videophone is it deductible?', 'I teach ASL on Zoom and make $300 a month. Do I pay taxes?', 'I am deaf and retired. Do I get a bigger standard deduction?']) { const a = await match(q); assert.ok(a.kind === 'none' || !access.test(a.results[0]!.title), q); }
+  for (const [q, title] of [['Someone on VRS said he is from the IRS', 'Tax scams via video relay service'], ["I'm deaf. Can I call the IRS through a video interpreter?", 'For deaf users of relay services'], ['Can my wife interpret for me at the IRS?', 'IRS tax help for people with disabilities'], ['DEAF ME IRS CONTACT HOW', 'For deaf users of relay services']] as const) assert.equal((await match(q)).results[0]!.title, title, q);
+  for (const q of ['Is there a credit for being deaf?', 'I have an ABLE account. Is it taxable?']) assert.match((await match(q)).written?.page ?? '', /p907/, q);
+  for (const q of ['What is your name?', 'Hello', 'Thank you']) assert.equal((await match(q)).kind, 'none', q);
+});

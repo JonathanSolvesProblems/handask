@@ -111,7 +111,7 @@ button:disabled { opacity: 0.6; cursor: progress; }
 .card { width: 100%; text-align: left; background: none; border: 0; color: inherit; padding: 0; display: grid; gap: 7px; align-content: start; position: relative; line-height: 1.3; }
 .thumb { display: block; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--well); }
 .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.card:hover .thumb, .try:hover video { box-shadow: 0 0 0 4px var(--lamp); }
+.card:hover .thumb, .try:hover img { box-shadow: 0 0 0 4px var(--lamp); }
 .name { font-size: 0.94rem; }
 .len { position: absolute; right: 8px; top: 8px; background: var(--well); font-size: 0.76rem; border-radius: 8px; padding: 1px 8px; }
 
@@ -145,7 +145,7 @@ main > section { scroll-margin-top: 20px; }
 .tries { margin-top: 34px; }
 #samples { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 14px; }
 .try { width: 100%; background: none; border: 0; color: inherit; padding: 0; text-align: left; display: grid; gap: 8px; align-content: start; line-height: 1.3; font-size: 0.94rem; }
-.try video { pointer-events: none; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; display: block; background: var(--wall-deep); }
+.try img { pointer-events: none; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 16px; display: block; background: var(--wall-deep); }
 .library, .unsigned, .privacy { margin-top: 84px; }
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 20px; }
 .head label { font-size: 0.94rem; display: grid; gap: 4px; width: min(100%, 300px); }

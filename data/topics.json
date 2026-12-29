@@ -2732,7 +2732,9 @@
     "Is SSI or SSDI taxable?",
     "Can I deduct the interpreter I pay for so I can work?",
     "What can a Deaf person deduct on their taxes?",
-    "Is workers' compensation taxable?"
+    "Is workers' compensation taxable?",
+    "Is there a tax credit for being deaf or disabled?",
+    "Is my ABLE account taxed?"
    ]
   },
   {
@@ -2746,6 +2748,7 @@
    "ways": [
     "Can I deduct my hearing aids?",
     "Can I deduct a videophone or a flashing doorbell?",
+    "Is my videophone tax deductible?",
     "Is a cochlear implant tax deductible?",
     "Which medical costs can I deduct?",
     "Can I deduct my service dog?",

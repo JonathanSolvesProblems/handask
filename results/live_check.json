@@ -1,6 +1,6 @@
 {
  "base": "https://handask.vercel.app",
- "date": "2026-12-29T18:37:12.502Z",
+ "date": "2026-12-29T18:39:22.113Z",
  "passed": 13,
  "of": 13,
  "checks": [
@@ -8,25 +8,25 @@
    "name": "the page opens",
    "ok": true,
    "note": "",
-   "ms": 368
+   "ms": 377
   },
   {
    "name": "a relay scam question brings up the relay scam video",
    "ok": true,
    "note": "found: Tax scams via video relay service",
-   "ms": 1322
+   "ms": 1380
   },
   {
    "name": "a missing W-2 question brings up the W-2 video",
    "ok": true,
    "note": "found",
-   "ms": 141
+   "ms": 154
   },
   {
    "name": "a question the IRS answers only in English is refused, with the IRS link",
    "ok": true,
    "note": "https://www.irs.gov/help/ita/can-i-deduct-my-moving-expenses",
-   "ms": 120
+   "ms": 84
   },
   {
    "name": "the expired 2021 video is never an answer",
@@ -38,49 +38,49 @@
    "name": "a passport question is refused",
    "ok": true,
    "note": "none",
-   "ms": 198
+   "ms": 165
   },
   {
    "name": "pizza is refused",
    "ok": true,
    "note": "none",
-   "ms": 103
+   "ms": 227
   },
   {
    "name": "every video it offers is a real, playable YouTube video",
    "ok": true,
    "note": "IRSvideosASL, IRSvideosASL, IRSvideosASL",
-   "ms": 373
+   "ms": 276
   },
   {
    "name": "an empty question is turned away",
    "ok": true,
    "note": "",
-   "ms": 85
+   "ms": 58
   },
   {
    "name": "a made-up ticket cannot open a call",
    "ok": true,
    "note": "",
-   "ms": 194
+   "ms": 224
   },
   {
    "name": "the page never contains the secret key",
    "ok": true,
    "note": "",
-   "ms": 130
+   "ms": 133
   },
   {
    "name": "a recorded question is read by IRIS 5",
    "ok": true,
    "note": "My old job never sent me my tax form. What do I do?",
-   "ms": 17907
+   "ms": 17967
   },
   {
    "name": "live reading says whether it is open",
    "ok": true,
-   "note": "open true, 1500 s left today",
-   "ms": 178
+   "note": "open true, 1494 s left today",
+   "ms": 179
   }
  ]
 }
