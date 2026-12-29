@@ -4,7 +4,7 @@
 2. README.md, index.html and devpost/*.md may not contain a retired or untrue claim.
 Run: python scripts/check_claims.py
 """
-import glob, json, re, sys
+import glob, hashlib, json, re, sys
 
 J = lambda p: json.load(open(p, encoding='utf-8'))
 T = lambda p: open(p, encoding='utf-8').read()
@@ -85,6 +85,7 @@ signs = J('data/signs.json')
 for p in glob.glob('public/signs/*.mp4'):
     n = re.split(r'[\\/]', p)[-1][:-4]
     if not signs.get(n, {}).get('read_back') or signs[n].get('used') is False: bad.append(f'{n}.mp4 is shipped without a good read-back')
+    elif signs[n].get('sha256') != hashlib.sha256(open(p, 'rb').read()).hexdigest(): bad.append(f'{n}.mp4 changed after it was read back, run python scripts/make-signs.py --read')
 
 BANNED = {
     r'\bAI agent\b|\bagentic\b|\bour agent\b': 'nothing here is an agent',

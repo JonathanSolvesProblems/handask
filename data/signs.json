@@ -18,16 +18,20 @@
  "none": {
   "english": "I did not find a video in ASL that answers that question.",
   "avatar": "v2-subject-1",
-  "read_back": "I didn't find the video in ASL to answer that question.",
-  "confidence": 0.9822096255030356,
-  "made": "2026-12-22"
+  "read_back": "I didn't find a video in ASL to answer that question.",
+  "confidence": 0.9892126359498256,
+  "made": "2026-12-22",
+  "read_on": "2026-12-29",
+  "sha256": "2f442d39e469932813b6f7e8f968bbb6b5b824162b2a942484f57df207f70229"
  },
  "again": {
   "english": "Sorry, I did not understand. Please sign your question again.",
   "avatar": "v2-subject-1",
-  "read_back": "Sorry, I don't understand. Please repeat your question.",
-  "confidence": 0.9407818463322536,
-  "made": "2026-12-22"
+  "read_back": "Sorry, I don't understand. Please ask your question again.",
+  "confidence": 0.9752916623124874,
+  "made": "2026-12-22",
+  "read_on": "2026-12-29",
+  "sha256": "67630ff9a02ac1bd21010d457f6e4dbdadbaea2c3ffa43537ebdabe56ec209b4"
  },
  "ask-relay-scam": {
   "english": "Someone called me on video relay and said I owe the IRS money. Is it real?",
@@ -49,29 +53,37 @@
   "english": "I can't pay my taxes all at once. What can I do?",
   "avatar": "v2-subject-2",
   "read_back": "I can't pay my taxes all at once. What can I do?",
-  "confidence": 0.8829927365028868,
-  "made": "2026-12-22"
+  "confidence": 0.9663213328633924,
+  "made": "2026-12-22",
+  "read_on": "2026-12-29",
+  "sha256": "d66c22aaffe8941515c7483422e563a3933fb9bae3f6caef07d3ed028a940ccc"
  },
  "ask-uber": {
   "english": "I drive for Uber on weekends. Do I pay tax on that?",
   "avatar": "v2-subject-3",
-  "read_back": "I drive for Uber on weekends. Do I have to pay taxes on that?",
-  "confidence": 0.9724565510684255,
-  "made": "2026-12-22"
+  "read_back": "I drive for Uber on weekends. Do I pay taxes on that?",
+  "confidence": 0.995955717982297,
+  "made": "2026-12-22",
+  "read_on": "2026-12-29",
+  "sha256": "5f07c13fdc92ecac4921357a13ee5ffd9566c22f109ef72be0193b3578adbbab"
  },
  "ask-free-help": {
   "english": "Can I get free help with my taxes?",
   "avatar": "v2-subject-2",
-  "read_back": "Can I get free help with my taxes?",
-  "confidence": 0.996354124804197,
-  "made": "2026-12-22"
+  "read_back": "Can I get free help with my tax return?",
+  "confidence": 0.991877640687688,
+  "made": "2026-12-22",
+  "read_on": "2026-12-29",
+  "sha256": "5a20eccf344a921f675e9c12de891fb066873602e3aa36df55cedc6d865a1901"
  },
  "ask-passport": {
   "english": "How do I renew my passport?",
   "avatar": "v2-subject-3",
   "read_back": "How do I renew my passport?",
-  "confidence": 0.989451244942686,
-  "made": "2026-12-22"
+  "confidence": 0.9880631809107098,
+  "made": "2026-12-22",
+  "read_on": "2026-12-29",
+  "sha256": "56eff98fc7645175ba01a5a1833f07cb03ac9335e55ba7d9dfe617781084021c"
  },
  "consent-a": {
   "english": "The camera will record you. A company will keep the video. Do you agree?",
@@ -98,17 +110,21 @@
   "used": false
  },
  "ask-relay-call": {
-  "english": "Someone called me through VRS. They said I owe the IRS money. Is it a scam?",
+  "english": "Someone called me through VRS. They said I owe the IRS money. What should I do?",
   "avatar": "v2-subject-1",
-  "read_back": "Someone called me through VRS and said I owe the IRS money.",
-  "confidence": 0.9974,
-  "made": "2026-12-29"
+  "read_back": "Someone called me through VRS. They said I owe the IRS money. What should I do?",
+  "confidence": 0.9645477298458274,
+  "made": "2026-12-29",
+  "read_on": "2026-12-29",
+  "sha256": "f8cce62d6908480dbb13ddbeef73e5d9b572eb82e0a34da84bcb6e2099630e70"
  },
  "ask-tax-form": {
   "english": "My old job never sent me my tax form. What do I do?",
   "avatar": "v2-subject-2",
   "read_back": "My old job never sent me my tax form. What should I do?",
-  "confidence": 0.88,
-  "made": "2026-12-24"
+  "confidence": 0.8762275477889514,
+  "made": "2026-12-24",
+  "read_on": "2026-12-29",
+  "sha256": "54d6b875f52034b24a58de274670965fa26e6e994521060b9834205947e77837"
  }
 }

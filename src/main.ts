@@ -285,7 +285,7 @@ function reach() { youUnder.querySelector('.stop')?.scrollIntoView({ behavior: c
 /** Nobody is turned away because two others are signing. This takes longer than a live reading, so the page says how long. */
 function record(stream: MediaStream, why: LiveFailure): Promise<Reading> {
   const me = run, left = el('b', {}); floor('you', 'ready'); cue('Sign now');
-  const until = Date.now() + RECORD_MS, tick = () => { const s = Math.max(0, Math.ceil((until - Date.now()) / 1000)); left.textContent = `${s} second${s === 1 ? '' : 's'} left`; }; tick(); clearInterval(ticking); ticking = setInterval(tick, 250);
+  const until = Date.now() + RECORD_MS, tick = () => { const s = Math.max(0, Math.ceil((until - Date.now()) / 1000)); left.textContent = `${s} second${s === 1 ? '' : 's'} left`; if (me === run && room.dataset.state === 'ready' && until - Date.now() < RECORD_MS - 5000) cue('Finished? Press the button'); }; tick(); clearInterval(ticking); ticking = setInterval(tick, 250);
   youUnder.replaceChildren(el('p', { class: 'heard' }, 'Sign your question now'), el('p', { class: 'note' }, `${why === 'busy' ? 'Both live places are taken' : why === 'dropped' ? 'The live connection dropped' : 'The live connection did not open'}, so this is a recording. Press the button when you are done.`), el('p', { class: 'note' }, left),
     el('div', { class: 'row' }, button('I am finished', 'go stop', () => live?.done()), button('Cancel', 'quiet', idle))); reach(); keep('.stop'); announce('Recording. Sign your question.');
   live = recordSigning(stream, () => { if (me !== run) return; freeze(); room.dataset.state = 'reading'; reading(); });
@@ -306,6 +306,7 @@ async function resend(file: Blob) {
 function notRead(e: unknown) {
   clearInterval(ticking); const why = e instanceof LiveError ? e.reason : 'no_connection', file = e instanceof LiveError ? e.file : undefined, again = () => void openCamera();
   const wasDark = !$('dark').hidden; freeze(); left('place');
+  if (why === 'too_many_today' || why === 'live_closed' || why === 'no_key') { place.querySelector('p')!.textContent = why === 'no_key' ? 'No camera on this copy' : 'No more live readings today'; $('open').hidden = true; } // pressing it again would only fail again
   if (why === 'nothing_seen') { showClip('again'); return trouble(wasDark ? 'Handask did not see any signing, and the picture was dark. Turn on a light in front of you, then try again.' : 'Handask did not see any signing. Move back so your hands and face are in the picture.', again); }
   if (file) return trouble('Sign-Speak could not read your recording, and Handask sent it twice. You do not have to sign it again.', () => void resend(file), '', 'Send it again', button('Sign it again', 'quiet', again));
   if (why === 'too_many_today') return trouble('This network has used its live readings for today. You can type your question, or play one below.', null);
