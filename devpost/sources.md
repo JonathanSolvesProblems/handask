@@ -38,7 +38,7 @@ Checked by `python scripts/check_claims.py`, which fails when a number here or i
 | IRS pages compared with each question | 158 | `data/topics.json`, 120 from irs.gov/taxtopics and 38 others I chose, all read December 22, 2026 |
 | Of the 120 Tax Topics, with no signed video | 95 | same file, two labelers. 2 more are disputed between them. I labeled the other 38 pages myself |
 | Questions with no signed answer that the second refusal rule adds | 4 of 190 | `results/refusal_cv.json`. The rule was chosen on these questions, so this is not a test |
-| IRS letters and forms known by number | 432 | `data/notices.json`, from the IRS sitemap. 5071C and CP5071F were added by hand, because the page for CP5071 covers them |
+| IRS letters and forms known by number | 440 | `data/notices.json`, from the IRS sitemap, and 8 "About Form 1099" pages added by hand. 5071C and CP5071F were added by hand, because the page for CP5071 covers them |
 | Questions about a written IRS topic that get the right page | 97 of 120 | `results/topic_links.json`. One question per topic, written by an AI that saw only the titles and first lines (`eval/topic_questions.json`). The line for showing a link was chosen on these questions |
 | The same questions, sent to another page | 8 of 120 | same file. The other 15 get no link |
 | Off-topic questions that get a page they should not | 2 of 40 | same file |

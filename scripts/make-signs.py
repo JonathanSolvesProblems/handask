@@ -1,5 +1,5 @@
 """Make the page's signed clips with Sign-Speak's avatar, then read each one back with iris.5.glance as a check.
-Each clip is slowed to 0.85 of its speed first, because a Deaf tester said the signer goes too fast. The file that ships is the one that is read back.
+Each clip is slowed to 0.85 of its speed first, because the signer goes too fast at full speed. The file that ships is the one that is read back.
 Usage: python scripts/make-signs.py [name ...]   Writes public/signs/*.mp4 and data/signs.json. Needs ffmpeg.
        python scripts/make-signs.py --read       Reads the clips that are already there again, and changes none of them."""
 import base64, hashlib, json, os, subprocess, sys, time, urllib.request, urllib.error

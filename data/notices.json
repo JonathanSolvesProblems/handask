@@ -433,6 +433,14 @@
   "LT73": "https://www.irs.gov/individuals/understanding-your-lt73-notice",
   "LT75": "https://www.irs.gov/individuals/understanding-your-lt75-notice",
   "5071C": "https://www.irs.gov/individuals/understanding-your-cp5071-series-notice",
-  "CP5071F": "https://www.irs.gov/individuals/understanding-your-cp5071-series-notice"
+  "CP5071F": "https://www.irs.gov/individuals/understanding-your-cp5071-series-notice",
+  "1099G": "https://www.irs.gov/forms-pubs/about-form-1099-g",
+  "1099MISC": "https://www.irs.gov/forms-pubs/about-form-1099-misc",
+  "1099NEC": "https://www.irs.gov/forms-pubs/about-form-1099-nec",
+  "1099INT": "https://www.irs.gov/forms-pubs/about-form-1099-int",
+  "1099DIV": "https://www.irs.gov/forms-pubs/about-form-1099-div",
+  "1099R": "https://www.irs.gov/forms-pubs/about-form-1099-r",
+  "1099B": "https://www.irs.gov/forms-pubs/about-form-1099-b",
+  "1099C": "https://www.irs.gov/forms-pubs/about-form-1099-c"
  }
 }

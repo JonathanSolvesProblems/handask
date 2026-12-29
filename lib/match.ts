@@ -60,8 +60,11 @@ const FOR_ACCESS = [HELP_VIDEO, 'CFoRU7NH-o0', 'LHYB-g-pTTc'];
 const MONEY = /\b(deduct\w*|credits?(?! cards?)|taxable|taxed|pay (any |more |the )?tax(es)?|incomes?|1099\w*|earn\w*|wages|salary|become|dependents?|write off|able accounts?)\b/i;
 const REACH = /\b(call(s|ed|er|ing)?|contact\w*|reach|talk(ing)? to|speak\w* (to|with)|chat|meet\w*|visit\w*|offices?|appointments?|accommodat\w*|accessib\w*|braille|large print|screen reader|vrs|relay|tty|in (asl|sign( language)?)|sign (with|to|for) me|(get|free|tax|any|need|irs) help|help (for|in|me|us)|scam\w*|fake\w*|trick\w*|fraud\w*|(is|are) (it|this|that|he|she|they) real|for real|legit|threat\w*|arrest\w*|pretend\w*|gift cards?|credit cards?|bank account|(says?|said|claims?|claimed) (he|she|they|to be)|(wants?|asked|asks) (me|for|my)|told me)\b/i;
 export const aboutAccess = (text: string) => !MONEY.test(text) || wantsInterpreter(text) || REACH.test(text);
-/** Somebody who wants a bank number, a card or a gift card may be a scammer, so a warning always plays: the one about relay calls when the question says so, the one about phone calls otherwise. */
-const wantsYourMoney = (text: string) => /\b(wants?|asked|asks|asking|demands?|told me to (send|give|buy|pay))\b.*\b(bank|credit cards?|debit cards?|gift cards?|social security number|ssn|passwords?)\b/i.test(text) && /\b(man|woman|guy|lady|someone|somebody|person|callers?|he|she|they|interpreter|agent)\b/i.test(text) && !/\b(refund|direct deposit|prepare[rd]?|accountant|cpa)\b/i.test(text);
+/** Somebody who wants a bank number, a card or a gift card may be a scammer, so a warning always plays: the one about relay calls when the question says so, the one about phone calls otherwise. A refund is what such a caller often promises, so the word only turns the warning off when nobody got in touch. */
+const CONTACT = /\b(someone|somebody|man|woman|guy|lady|person|callers?|call(s|ed|ing)?|(video ?)?phones?d?|vp|vrs|relay|interpreter|agent)\b/i;
+const wantsYourMoney = (text: string) => /\b(wants?|needs?|asked|asks|asking|demands?|(told me|said|says) to (send|give|buy|pay)|give (my|them|him|her|me)|verify)\b.*\b(bank|cards?|social security number|ssn|passwords?)\b/i.test(text) && (/\b(prepare[rd]?|accountant|cpa|(can|do|should|how) i (call|phone))\b/i.test(text) ? false : CONTACT.test(text) || (/\b(he|she|they)\b/i.test(text) && !/\b(refund|direct deposit)\b/i.test(text)));
+/** "I made a mistake on my taxes" is about a return that was already sent, so the video about amending one goes before the one with tips to avoid mistakes. */
+const AMENDING = '7nQNjO3NSXg', madeMistake = (text: string) => /\b(made|did|found|have|fix\w*|correct\w*|my)\b.*\b(mistakes?|errors?)\b|\b(mistakes?|errors?)\b.*\b(fix\w*|correct\w*|already|filed|sent)\b/i.test(text) && !/\b(avoid\w*|prevent\w*|irs (made|mistake|error)|letter|notice|cp ?\d+)\b/i.test(text);
 /** Greetings are not tax questions, and "What is your name?" is close to the video about changing yours. */
 const smallTalk = (text: string) => /^\W*(hi|hello|hey|what( is|['’]s) your name|who are you|how are you|nice to meet you|thank(s| you)|good (morning|afternoon|evening))\b[^a-z]*$/i.test(text);
 
@@ -114,7 +117,7 @@ const ANY_LETTER: Written = { text: 'Understanding your IRS notice or letter', p
 /** The IRS's own page about a letter or form the question names by number. */
 function noticePage(text: string): Written | null {
   const c = codes(text).flatMap((x) => [x, `CP${x}`]).find((x) => load().notices[x]); if (!c) return /\b(letter|notice)s?\b/i.test(text) ? ANY_LETTER : null;
-  const page = load().notices[c]!; return { text: `Understanding your ${/^1099/.test(c) ? `Form 1099-${c.slice(4)}` : /^(CP|LT|LP)/.test(c) ? `${c} notice` : `letter ${c}`}`, page, from: 'IRS', how: 'named' };
+  const page = load().notices[c]!; if (page.includes('/about-form-')) return { text: `About Form 1099-${c.slice(4)}`, page, from: 'IRS', how: 'named' }; return { text: `Understanding your ${/^1099/.test(c) ? `Form 1099-${c.slice(4)}` : /^(CP|LT|LP)/.test(c) ? `${c} notice` : `letter ${c}`}`, page, from: 'IRS', how: 'named' };
 }
 async function sameQuestion(text: string): Promise<Same | null> {
   const { written, writtenVecs, dims } = load(), q = await embedQuestion(text); let best = SAME_QUESTION, at = -1;
@@ -127,6 +130,7 @@ export function decide(text: string, found: Found[], near: Near, same: Same | nu
   if (smallTalk(text)) return { text, kind: 'none', results: [], written: null };
   // "I got a CP14 notice" is close to every video about letters. A video that names another letter frightens, so one that names this letter goes first, or none plays.
   const inTitle = (r: Found) => codes(r.title).some((n) => codes(text).some((c) => sameCode(c, n))), about = found.slice(0, 3).filter((r) => !r.unnamed).sort((a, b) => Number(inTitle(b)) - Number(inTitle(a))), ranked = about.length ? [...about, ...found.filter((r) => !about.includes(r))] : [...found];
+  if (madeMistake(text) && ranked.slice(0, 3).some((r) => r.id === AMENDING)) ranked.sort((x, y) => Number(y.id === AMENDING) - Number(x.id === AMENDING));
 
   const known = same && same.score - ranked[0]!.score >= CLEARLY_CLOSER ? same.videos : null, unsigned = same?.videos?.length === 0 && same.score >= ranked[0]!.score && ranked[0]!.missing > 0, written: Written | null = same && same.score >= near.top ? { text: same.text, page: same.page, from: same.from, how: 'same' } : noticePage(text); // when a whole page is closer than the one written question, the page is linked instead
   if (known?.length) { const yes = ranked.filter((r) => known.includes(r.id)); return { text, kind: 'found', results: [...yes, ...ranked.filter((r) => !yes.includes(r))].slice(0, 3), written }; }
@@ -152,7 +156,7 @@ export function decide(text: string, found: Found[], near: Near, same: Same | nu
 /** A title does not always say why a video was picked: the one called "Getting married?" explains how to give the IRS a new address. So the page quotes the sentence that matched. It is copied from the script the IRS published, never written here. */
 export async function quote(text: string, r: Found): Promise<Found> {
   const { sentences, sentenceVecs, dims } = load(), q = await embedQuestion(text); let best = -1, says: string | undefined;
-  sentences.forEach(([id, start, s], i) => { if (id !== r.id || start !== r.start || (id === HELP_VIDEO && start === HELP_START && wantsInterpreter(text) && !/interpreter/.test(s))) return; const near = dot(q, sentenceVecs, i, dims); if (near > best) { best = near; says = s; } });
+  sentences.forEach(([id, start, s], i) => { if (id !== r.id || start !== r.start || /may choose not to file/i.test(s) /* on its own it reads like permission */ || (id === HELP_VIDEO && start === HELP_START && wantsInterpreter(text) && !/interpreter/.test(s))) return; const near = dot(q, sentenceVecs, i, dims); if (near > best) { best = near; says = s; } });
   if (says && /^(and )?(finally|lastly),? (please )?(don['’]t|do not|never)\b/i.test(says)) return { ...r, start: null }; // a last warning, not the answer: "Finally, don't amend your return just because of math errors"
   return says ? { ...r, says } : r;
 }

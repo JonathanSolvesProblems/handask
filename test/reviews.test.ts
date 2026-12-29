@@ -90,3 +90,17 @@ test('rules for Deaf-access videos, interpreters and start times hold on ordinar
   assert.equal((await match('I am getting a new address, how do I tell the IRS?')).results[0]!.start, 153);
   for (const q of ['Is my phone tax deductible?', 'Is my home phone deductible?']) assert.doesNotMatch((await match(q)).written?.page ?? '', /p502/, q);
 });
+test('a caller who promises a refund still brings up the scam warning', async () => {
+  const first = async (q: string) => { const a = await match(q); return a.kind === 'found' ? a.results[0]!.title : 'none'; };
+  for (const q of ['Someone called and said I have a refund. They want my bank account number.', 'Someone called about refund, asks my bank number', 'The man on video phone wants my bank account for refund', 'I got a call. They said I have a refund. Give my card number.']) assert.match(await first(q), /IRS phone scams|Tax scams via video relay/, q);
+  for (const q of ['The IRS asked for my bank account for my refund', 'How do I give my bank account for direct deposit?', 'Can I pay with a credit card?', 'I need a new social security card', 'Do they need my bank account for my refund?']) assert.doesNotMatch(await first(q), /scam/i, q);
+});
+test('state and local taxes, mistakes, 1099 forms and unfiled years', async () => {
+  const { quote } = await import('../lib/match.ts');
+  for (const q of ['How do I pay taxes in California?', 'Do I need to pay taxes in Texas state?', 'How do I pay property tax?', 'Sales tax how pay?']) assert.match((await match(q)).written?.page ?? '', /state-government-websites/, q);
+  for (const q of ['Can I deduct property tax?', 'Can I deduct sales tax?']) assert.doesNotMatch((await match(q)).written?.page ?? '', /state-government-websites/, q);
+  for (const q of ['I made a mistake on my taxes', 'MISTAKE TAX FIX HOW']) assert.equal((await match(q)).results[0]!.title, 'Amending a return', q);
+  assert.notEqual((await match('How do I avoid mistakes on my taxes?')).results[0]?.title, 'Amending a return');
+  for (const [q, page] of [['I got a 1099-G', 'about-form-1099-g'], ['What do I do with 1099-MISC?', 'about-form-1099-misc'], ['I got a 1099-DIV', 'about-form-1099-div'], ['What is a 1099-K?', 'form-1099-k']] as const) assert.ok((await match(q)).written?.page.endsWith(page), q);
+  for (const q of ["I didn't file taxes for 3 years. What happens?", "What happens if I don't file my taxes?"]) { const a = await match(q); if (a.kind === 'found') assert.doesNotMatch((await quote(q, a.results[0]!)).says ?? '', /choose not to file/, q); }
+});

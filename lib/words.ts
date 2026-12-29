@@ -39,6 +39,7 @@ export function codes(text: string): string[] {
   const t = text.replace(/\$\s?\d[\d,.]*\s?[kKmM]?\b/g, ' '), out = new Set<string>();
   const add = (s: string) => { const c = s.replace(/[^A-Za-z0-9]/g, '').toUpperCase(); if (!/^\d+(ST|ND|RD|TH|AM|PM|S)$/.test(c) && (!/^\d+K$/.test(c) || /^(401|1099)K$/.test(c))) out.add(c); }; // "100th" and "50k" are not forms
   for (const m of t.matchAll(/\b(?:CP|LT|LP|SS|W)[- ]?\d{1,5}(?:-?[A-Z]{1,2})?\b/gi)) add(m[0]);
+  for (const m of t.matchAll(/\b1099[- ]?(?:MISC|NEC|INT|DIV)\b/gi)) add(m[0]);
   for (const m of t.matchAll(/(?<![\w-])\d{3,4}(?:-?[A-Z]{1,2}\b|\([a-z]\))/gi)) add(m[0]);
   for (const m of t.matchAll(/\b(?:letter|notice)\s+(?:number |no\.? ?)?((?:19|20)\d\d)\b/gi)) if (YEAR_LIKE.has(m[1]!)) add(m[1]!);
   for (const m of t.matchAll(/\b(?:form|letter|notice|publication|pub\.?)\s+(?!(?:19|20)\d\d\b)(\d{2,5}(?:-?[A-Z]{1,2})?)\b/gi)) add(m[1]!);
@@ -59,7 +60,7 @@ export const fakeMessage = (text: string): boolean => (/\b(e-?mail(s|ed|ing)?|te
 
 const STATES = 'alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming';
 /** "Where is my state refund?" and "California state taxes" are not for the IRS. Deducting state tax on a federal return is, and so are a state refund as income and one the IRS takes for a debt. */
-export const stateTax = (text: string): boolean => new RegExp(`\\b(state|${STATES})('s)?( state)?( income)? (tax(es)?|refund|return)\\b`, 'i').test(text) && !/\b(deduct\w*|salt|itemi[sz]\w*|federal|write off|claim|taxable|taxed|as income|includ\w*|report\w*|1099\S*|take|takes|took|taken|keep|kept|offset|seiz\w*)\b|\brefund\b.*\bincome\b/i.test(text);
+export const stateTax = (text: string): boolean => (new RegExp(`\\b(state|${STATES})('s)?( state)?( income)? (tax(es)?|refund|return)\\b|\\btax(es)?( (in|to|for))( the)?( state( of)?)? (${STATES})\\b|\\b(property|sales|local|city|county) tax(es)?\\b(?! (offices?|help))`, 'i').test(text)) && !/\b(deduct\w*|salt|itemi[sz]\w*|federal|write off|claim|taxable|taxed|as income|includ\w*|report\w*|1099\S*|take|takes|took|taken|keep|kept|offset|seiz\w*)\b|\brefund\b.*\bincome\b/i.test(text);
 
 /** A state refund does matter to the IRS in two cases: as income on the federal return, and when it goes to a debt. No signed video covers either. */
 export const stateRefund = (text: string): 'income' | 'taken' | null => (!new RegExp(`\\b(state|${STATES})\\b[^.?!]*\\brefund\\b`, 'i').test(text) ? null : /\b(taxable|taxed|income|includ\w*|report\w*|1099\S*)\b/i.test(text) ? 'income' : /\b(take|takes|took|taken|keep|kept|offset|seiz\w*)\b/i.test(text) ? 'taken' : null);
