@@ -42,7 +42,7 @@ npm run typecheck
 npm run claims                               # recomputes the numbers in the results tables, and the ones listed in the script, from the files
 node scripts/eval.mjs                        # scores the search again, about 10 seconds
 node scripts/baseline.mjs                    # keyword search on the same questions
-node scripts/check-live.mjs "<site address>" # 13 checks against a running site, keep the quotes
+node scripts/check-live.mjs "<site address>" # 13 checks against a running site, keep the quotes. All 403? Vercel is checking for bots, wait 10 minutes
 ```
 
 ## Why
@@ -153,7 +153,7 @@ The scores in this second table leave out the list of 174 IRS questions that the
 
 - **Two Deaf people have tried it, in one call.** All the signed scores above use Sign-Speak's computer signer, not a person. Real signing can be harder to read.
 - **It can misread signs and still be confident.** By my count, at least 8 of the 56 test questions signed by the computer signer came back with a different meaning at 0.99 confidence or more. That is why it always shows what it understood.
-- **Live reading slips more than I would like.** With a sample clip playing as the webcam, 28 of 36 live readings led to the right video or the right refusal. That was on December 23 and 24, with the earlier clips. Of the 8 misses, 7 were on the missing W-2 and the "I can't pay" questions, which I repeated the most. The fingerspelled "W-2" came back as "two", so that sample now asks about a "tax form" instead. Your own W-2 can still be misread. Pressing "Sign again" or fixing the words is the way out.
+- **Live reading slips more than I would like.** With a sample clip playing as the webcam, 28 of 36 live readings led to the right video or the right refusal. That was on December 23 and 24, with the earlier clips. Of the 8 misses, 7 were on the missing W-2 and the "I can't pay" questions, which I repeated the most. The fingerspelled "W-2" came back as "two", so that sample now asks about a "tax form" instead. Your own W-2 can still be misread. On December 29 I ran the six current clips the same way on the public page. All 6 live readings led to the right place. One call did not open the first time, so the page now tries a second one before it falls back to a recording. Pressing "Sign again" or fixing the words is the way out.
 - **The sample buttons get a second chance that you don't.** The page knows what each sample asks. When the live reading leads somewhere else, it says so and Sign-Speak reads the clip again from its file. On December 29, after I slowed the clips and had the relay question signed again, I pressed the six samples three times each on the public page. 18 of 18 ended at the right video or refusal, 1 of them after the clip was read again. With the earlier clips it was 30 of 30, twice.
 - **It refuses too little.** For 42 of 140 IRS questions with no signed answer, the fitted rule still plays the closest video and asks if that is it. A second rule refuses when a page no video covers is much closer than the best video. I chose it on the same questions, where it stops 4 more wrong videos, so the table leaves it out.
 - **The videos are old.** 25 of the 71 were published in 2018 or earlier, and the newest is from June 2023. Tax law changed in 2025. Each video shows its date and says that rules may have changed.

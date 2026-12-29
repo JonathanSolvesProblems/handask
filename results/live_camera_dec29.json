@@ -1,0 +1,51 @@
+{
+ "what": "The six current sample clips as the webcam, on the public page, December 29, 2026. Computer signer, not a person. Once each, one after another. The first one did not open a live call and went to a recording, which I did not follow to the end. After that the page got a second try for a call that does not open, and that clip was run again.",
+ "live_readings": 6,
+ "right": 6,
+ "live_call_not_open": 1,
+ "runs": 7,
+ "readings": [
+  {
+   "clip": "ask-cannot-pay",
+   "opened_live": false,
+   "read": null,
+   "led_to": null
+  },
+  {
+   "clip": "ask-free-help",
+   "opened_live": true,
+   "read": "Can I get free help with my taxes? Can I get free help with my taxes?",
+   "led_to": "Free help preparing your tax return"
+  },
+  {
+   "clip": "ask-passport",
+   "opened_live": true,
+   "read": "How do I recover my passport?",
+   "led_to": "no signed video"
+  },
+  {
+   "clip": "ask-relay-call",
+   "opened_live": true,
+   "read": "Someone called me and said I owe the IRS money. What should I do? Someone called me through the U. S. , they said I owe the IRS money. What should I do?",
+   "led_to": "Tax scams via video relay service"
+  },
+  {
+   "clip": "ask-tax-form",
+   "opened_live": true,
+   "read": "My old job never sent me my tax form. What do I do?",
+   "led_to": "Missing W-2"
+  },
+  {
+   "clip": "ask-uber",
+   "opened_live": true,
+   "read": "I drive for Uber on weekends. Do I pay taxes on that? I drive for Uber on weekends. Do I pay taxes on that?",
+   "led_to": "Your taxes in the sharing economy"
+  },
+  {
+   "clip": "ask-cannot-pay",
+   "opened_live": true,
+   "read": "I can't pay my TDS all at once. What can I do? I can't pay my TDS all at once. What can I do?",
+   "led_to": "Here’s what to do if you owe taxes, but can’t pay"
+  }
+ ]
+}

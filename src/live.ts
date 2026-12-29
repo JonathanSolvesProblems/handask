@@ -45,6 +45,8 @@ export function sharpFromTheStart(sdp: string): string {
 const SETTLE_MS = 1100;
 /** Someone still signing after this long is asked for no more: the final sentence is requested. It leaves time to arrive before the server hangs up at 60 seconds. */
 export const READ_MS = 38_000;
+/** Calls opened in 3.6 seconds or less in 10 of 10 tries, counting everything before it. One that has not opened this long after the answer is given up, and the page tries a new one. */
+const OPEN_MS = 6000;
 /** A call can lose its connection for a moment and get it back. After this long it counts as dropped. */
 const DROP_MS = 5000;
 /** The final sentence usually lands a bit over a second after the signing stops. Past this, go on with what there is. */
@@ -110,7 +112,7 @@ export function readSigning(track: MediaStreamTrack, ev: LiveEvents = {}, { clip
     const a = await post({ ticket: s.ticket, sdp: pc.localDescription!.sdp }); end = a.end as string;
     if (closed) { void post({ end }).catch(() => undefined); return; }
     await pc.setRemoteDescription({ type: 'answer', sdp: sharpFromTheStart(a.sdp as string) });
-    timers.push(setTimeout(() => { if (dc.readyState !== 'open') fail(new LiveError('no_connection')); }, 12_000));
+    timers.push(setTimeout(() => { if (dc.readyState !== 'open') fail(new LiveError('no_connection')); }, OPEN_MS));
   })().catch(fail);
 
   return { result, start: () => send('slr.start'), done, cancel: () => { if (!closed) { close(); reject(new LiveError('nothing_seen')); } } };

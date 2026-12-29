@@ -268,13 +268,15 @@ function listen(track: MediaStreamTrack, onReady?: () => void): Promise<Reading>
   /** How to stop, but only after 3 seconds of signing, and again after a pause, so nobody is cut off between two sentences. */
   const hint = () => { soon ??= setTimeout(() => { if (me === run && room.dataset.state === 'signing') cue('Finished? Hands down'); }, 3000); };
   if (Date.now() < takenUntil) return Promise.reject(new LiveError('busy'));
-  live = readSigning(track, {
-    onReady: () => { if (me !== run) return; floor('you', 'ready'); if (camera) { panelCamera('Sign your question', ''); cue('Sign now'); } onReady?.(); },
+  let ready = false;
+  const open = () => (live = readSigning(track, {
+    onReady: () => { ready = true; if (me !== run) return; floor('you', 'ready'); if (camera) { panelCamera('Sign your question', ''); cue('Sign now'); } onReady?.(); },
     onWaiting: () => { if (me === run && !clip) signingPanel('Waiting for a free place. Keep your hands down for now'); },
     onSigning: (on) => { if (me !== run) return; room.dataset.state = on ? 'signing' : 'reading'; status = on ? 'Reading your signing' : 'One moment'; if (camera) { panelCamera(status, words); if (!on) { clearTimeout(soon); soon = undefined; cue(''); } else if (told) hint(); } },
     onWords: (t) => { if (me !== run) return; words = t; if (camera) { panelCamera(status, t); picture = snapshot() || picture; if (t) told = true; if (told && room.dataset.state === 'signing') hint(); } else signingPanel('Reading the signing', t); },
-  }, { clip, waitMs: clip ? 1500 : 3000 });
-  return live.result.catch((e: unknown) => { if (e instanceof LiveError && e.reason === 'busy') takenUntil = Date.now() + 60_000; throw e; });
+  }, { clip, waitMs: clip ? 1500 : 3000 })).result;
+  // Now and then a call never opens and the next one does, so there is one more try before a recording.
+  return open().catch((e: unknown) => { if (me === run && !ready && e instanceof LiveError && e.reason === 'no_connection') { if (!clip) signingPanel('Still getting ready. Do not sign yet'); return open(); } throw e; }).catch((e: unknown) => { if (e instanceof LiveError && e.reason === 'busy') takenUntil = Date.now() + 60_000; throw e; });
 }
 function panelCamera(status: string, words: string) {
   const had = youUnder.querySelector<HTMLElement>('.heard.live');
