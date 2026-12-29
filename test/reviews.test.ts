@@ -111,3 +111,9 @@ test('a refund that has to be found, a missed deadline, and short questions that
   assert.match((await match('Someone called and said to check my refund. They want my bank account number.')).results[0]!.title, /scam/i);
   assert.match((await match('ITIN renew')).written!.page, /tc857/); assert.match((await match('bitcoin tax')).written!.page, /digital-assets/); assert.match((await match('CP9999')).written!.page, /understanding-your-irs-notice/);
 });
+
+test('how long a refund takes, and an employer who keeps the W-2', async () => {
+  for (const q of ['How long does a refund take', 'MONEY BACK WHEN', 'When do I get my refund?']) assert.equal((await match(q)).results[0]?.title, 'When will i get my refund?', q);
+  assert.equal((await match('How long do I have to claim an old refund?')).results[0]?.title, 'Refund: Claim it or lose it');
+  for (const q of ['My employer refuses to give me my W-2', 'My boss never sent my W2']) { const a = await match(q); assert.equal(a.kind, 'found', q); assert.equal(a.results[0]?.title, 'Missing W-2', q); }
+});
