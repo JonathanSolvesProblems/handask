@@ -264,13 +264,13 @@ function signingPanel(status: string, words = '', cancel = Boolean(camera)) {
 /** Both live places were taken a moment ago, so the next question does not queue for them again. */
 let takenUntil = 0;
 function listen(track: MediaStreamTrack, onReady?: () => void): Promise<Reading> {
-  const clip = !camera, me = run; let words = '', status = 'Reading your signing';
+  const clip = !camera, me = run; let words = '', status = 'Reading your signing', since = 0;
   if (Date.now() < takenUntil) return Promise.reject(new LiveError('busy'));
   live = readSigning(track, {
     onReady: () => { if (me !== run) return; floor('you', 'ready'); if (camera) { panelCamera('Sign your question', ''); cue('Sign now'); } onReady?.(); },
     onWaiting: () => { if (me === run && !clip) signingPanel('Waiting for a free place. Keep your hands down for now'); },
     onSigning: (on) => { if (me !== run) return; room.dataset.state = on ? 'signing' : 'reading'; status = on ? 'Reading your signing' : 'One moment'; if (camera) { panelCamera(status, words); if (!on) cue(''); } },
-    onWords: (t) => { if (me !== run) return; words = t; if (camera) { panelCamera(status, t); picture = snapshot() || picture; if (status !== 'One moment') cue('Finished? Hands down'); } else signingPanel('Reading the signing', t); },
+    onWords: (t) => { if (me !== run) return; words = t; if (camera) { panelCamera(status, t); picture = snapshot() || picture; since ||= Date.now(); if (status !== 'One moment' && Date.now() - since > 3000) cue('Finished? Hands down'); } else signingPanel('Reading the signing', t); },
   }, { clip, waitMs: clip ? 1500 : 3000 });
   return live.result.catch((e: unknown) => { if (e instanceof LiveError && e.reason === 'busy') takenUntil = Date.now() + 60_000; throw e; });
 }

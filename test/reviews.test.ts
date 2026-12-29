@@ -55,3 +55,15 @@ test('numbers that name a person never reach the list, and amounts and years do'
   for (const q of ['I made $25,000 and $1,200,000', 'In 2022, 2023, 2024 I got 1040, 1099', 'I have one or two kids', 'My zip is 90210']) assert.equal(hideNumbers(q), q);
 });
 test('the closest IRS page is kept for somebody who says none of the videos is it', async () => assert.match((await match("I can't pay my taxes all at once. What can I do?")).after!.page, /irs\.gov/));
+test('a video that is about the question starts at the beginning, not at its last tip', async () => {
+  const { fromTheTop, quote } = await import('../lib/match.ts');
+  const shown = async (q: string) => { const a = await match(q); return quote(q, a.results[0]!); };
+  const amend = await shown('I made a mistake on my taxes, how do I fix it?'); assert.equal(amend.title, 'Amending a return'); assert.equal(amend.start, null); assert.equal(amend.says, undefined);
+  assert.equal((await shown('Someone called me through VRS. They said I owe the IRS money. What should I do?')).start, null);
+  const uber = await shown('I drive for Uber on weekends. Do I pay tax on that?'); assert.equal(uber.start, 63); assert.ok(uber.says);
+  assert.equal(fromTheTop('Do I pay tax on tips?', { title: 'Taxable and nontaxable income', seconds: 174 }, 86), false);
+});
+test('asking for an interpreter plays the video that says how to ask for one', async () => {
+  for (const q of ['Can I bring an interpreter to IRS office?', 'INTERPRETER IRS OFFICE HAVE']) { const a = await match(q); assert.equal(a.results[0]!.title, 'IRS tax help for people with disabilities', q); assert.match(a.written!.page, /contact-your-local-irs-office/); }
+  assert.doesNotMatch((await match('Can I deduct interpreter fees?')).written?.page ?? '', /contact-your-local/);
+});

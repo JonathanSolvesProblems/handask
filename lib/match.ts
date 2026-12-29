@@ -42,6 +42,18 @@ const SEIZURE: Record<'levy' | 'lien', Written> = {
 /** Signers often start a sentence a moment before its caption, so playback begins a little early. A passage in the first seconds plays from the beginning. */
 export const startOf = (t: number | null | undefined) => (t != null && t - 2 >= 8 ? Math.floor(t - 2) : null);
 
+/** Words that every tax video shares say nothing about what a video is for. */
+const COMMON = new Set('tax taxes irs owe pay paying payment income federal return returns your with what when here want need have about does this that from they how the for and can you did get why who are not'.split(' '));
+const stems = (t: string) => new Set(t.toLowerCase().replace(/\bvrs\b/g, 'relay').split(/[^a-z]+/).filter((w) => w.length > 2 && !COMMON.has(w)).map((w) => w.replace(/(ings?|s)$/, '')));
+/** When the title already names what the person asked about, the whole video is the answer, so it does not start past a third of the way. */
+export function fromTheTop(text: string, v: { title: string; seconds: number }, start: number | null): boolean {
+  if (start === null) return false;
+  const title = stems(v.title); return start > v.seconds / 3 && [...stems(text)].some((w) => title.has(w));
+}
+/** The videos do not say whether the IRS brings an interpreter to an office, but one says how to ask for one. The IRS page about its offices has the number to book. */
+const HELP_VIDEO = 'RYQmG46ZBtM', OFFICE: Written = { text: 'Contact your local IRS office', page: 'https://www.irs.gov/help/contact-your-local-irs-office', from: 'IRS', how: 'named' };
+export const wantsInterpreter = (text: string) => /\binterpreters?\b/i.test(text) && !interprets(text) && !/\b(deduct\w*|write off|costs?|fees?|expenses?|scams?|vrs|relay|call(s|ed|ing)?|wages|hire[ds]?)\b/i.test(text);
+
 interface Index { sentences: [string, number, string][]; sentenceVecs: Float32Array; rows: [number, 'p' | 'w', number | null][]; dims: number; vecs: Float32Array; videos: Video[]; words: Vocabulary; rules: Rules; written: (Omit<Written, 'how'> & { videos: string[] | null })[]; writtenVecs: Float32Array; named: Set<string>[]; notices: Record<string, string>; topics: { title: string; page: string; videos: string[] | null; passages: string[]; ways: string[] }[]; topicVecs: Float32Array }
 let index: Index | null = null;
 function load(): Index {
@@ -68,7 +80,7 @@ export async function rank(text: string): Promise<Found[]> {
     const s = dot(q, vecs, i, dims);
     if (kind === 'w') { if (s > w[v]!) w[v] = s; } else if (s > p[v]!) { p[v] = s; start[v] = t; }
   });
-  return videos.map((v, i) => { const t = start[i]; return { ...v, score: (p[i]! + w[i]!) / 2 - (v.forInterpreters ? training : 0), start: startOf(t), unsaid: unsaid(text, i, words), missing: missingCount(text, i, words), unnamed: asked.length > 0 && !asked.some((c) => [...named[i]!].some((n) => sameCode(c, n))) }; }).filter((v) => !v.expired).sort((a, b) => b.score - a.score);
+  return videos.map((v, i) => { const t = start[i], from = startOf(t); return { ...v, score: (p[i]! + w[i]!) / 2 - (v.forInterpreters ? training : 0), start: fromTheTop(text, v, from) ? null : from, unsaid: unsaid(text, i, words), missing: missingCount(text, i, words), unnamed: asked.length > 0 && !asked.some((c) => [...named[i]!].some((n) => sameCode(c, n))) }; }).filter((v) => !v.expired).sort((a, b) => b.score - a.score);
 }
 
 const dot = (a: ArrayLike<number>, b: Float32Array, row: number, dims: number) => { let s = 0; for (let d = 0, o = row * dims; d < dims; d++) s += a[d]! * b[o + d]!; return s; };
@@ -110,6 +122,7 @@ export function decide(text: string, found: Found[], near: Near, same: Same | nu
   if (/\b(letter|notice)s?\b/i.test(text) && /\b(can['’]?t|cannot|unable to|not able to) (afford|pay)\b/i.test(text) && !codes(text).length) ranked.sort((x, y) => Number(codes(x.title).length > 0) - Number(codes(y.title).length > 0));
   // "I got an email that my refund is ready" is near every video about refunds, and playing one would back up the scammer.
   if (fakeMessage(text)) { const warn = ranked.filter((r) => FAKE_MESSAGES.includes(r.id)); if (warn.length) return { text, kind: 'found', results: [...warn, ...ranked.filter((r) => !warn.includes(r))].slice(0, 3), written: written?.how === 'same' ? null : written }; }
+  if (wantsInterpreter(text)) { const help = ranked.filter((r) => r.id === HELP_VIDEO); if (help.length) return { text, kind: 'found', results: [...help, ...ranked.filter((r) => r.id !== HELP_VIDEO)].slice(0, 3), written: OFFICE }; }
   const refund = stateRefund(text); if (refund) return { text, kind: 'none', results: [], written: STATE_REFUND[refund] };
   const taken = seizure(text); if (taken) return { text, kind: 'none', results: [], written: SEIZURE[taken] };
   if (stateTax(text)) return { text, kind: 'none', results: [], written: written?.how === 'same' && /\bstate\b/i.test(written.text) ? written : STATE_TAX };
@@ -127,6 +140,7 @@ export function decide(text: string, found: Found[], near: Near, same: Same | nu
 export async function quote(text: string, r: Found): Promise<Found> {
   const { sentences, sentenceVecs, dims } = load(), q = await embedQuestion(text); let best = -1, says: string | undefined;
   sentences.forEach(([id, start, s], i) => { if (id !== r.id || start !== r.start) return; const near = dot(q, sentenceVecs, i, dims); if (near > best) { best = near; says = s; } });
+  if (says && /^(and )?(finally|lastly)\b/i.test(says)) return { ...r, start: null }; // the last tip of a video, not its answer: "Finally, don't amend your return just because of math errors"
   return says ? { ...r, says } : r;
 }
 
