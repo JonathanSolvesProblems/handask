@@ -29,6 +29,7 @@
 
     <main>
       <h1>Ask a tax question in ASL. <span>Get answers in ASL.</span></h1>
+      <p class="lead">Real people sign the answers, in 71 IRS videos.</p>
 
       <section id="ask" class="room" data-floor="you" data-state="idle" aria-label="Ask a question">
         <div class="side you">
@@ -55,7 +56,7 @@
       <section class="tries" aria-labelledby="tries-h">
         <h2 id="tries-h">No camera? Play a question</h2>
         <div data-asl="tries"></div>
-        <p class="note"><span id="tries-who">A computer signer asks these</span>, and Sign-Speak reads them. If you play one, you agree to their <a href="https://www.sign-speak.com/legal/customer" target="_blank" rel="noopener">user agreement</a> and <a href="https://www.sign-speak.com/legal/privacy" target="_blank" rel="noopener">privacy policy</a>. The people who answer are real.</p>
+        <p class="note"><span id="tries-who">A computer signer asks these</span>, and Sign-Speak reads them. If you play one, you agree to their <a href="https://www.sign-speak.com/legal/customer" target="_blank" rel="noopener">user agreement</a> and <a href="https://www.sign-speak.com/legal/privacy" target="_blank" rel="noopener">privacy policy</a>. Real people sign the answers.</p>
         <ul id="samples"></ul>
       </section>
 
@@ -99,10 +100,12 @@
     <dialog id="consent" aria-labelledby="consent-h">
       <h2 id="consent-h" tabindex="-1">Before the camera opens</h2>
       <div id="notice"></div>
-      <p>Your video goes to a company, Sign-Speak. They read the ASL. They keep the video. Their terms let them share it and use it to train their software. Handask does not keep it.</p>
-      <p>Do not sign your Social Security number or bank details. You must be 18 or older.</p>
+      <div class="terms">
       <p>If you press Yes, you agree to Sign-Speak’s <a href="https://www.sign-speak.com/legal/customer" target="_blank" rel="noopener">user agreement</a> and <a href="https://www.sign-speak.com/legal/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
+      <p>Your video goes to a company, Sign-Speak. They read the ASL. They keep the video. Their terms let them share it and use it to train their software. Handask does not keep it.</p>
+      <p>Do not sign your Social Security number or bank details. You must be 18 or older. If you do not want this, type your question.</p>
       <p class="note">The ASL is a short version by a computer signer, and it can be wrong. The English is the exact notice.</p>
+      </div>
       <div class="row last">
         <button type="button" class="go" id="consent-yes">Yes, open my camera</button>
         <button type="button" class="quiet" id="consent-no">No, go back</button>

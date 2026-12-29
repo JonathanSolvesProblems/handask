@@ -5,15 +5,15 @@
    "english": "First, open your camera."
   },
   {
-   "at": 2.45,
+   "at": 2.95,
    "english": "Then ask your question in ASL."
   },
   {
-   "at": 5.55,
+   "at": 6.55,
    "english": "I will show you a video in ASL."
   },
   {
-   "at": 9.1,
+   "at": 10.6,
    "english": "Please check if the video is right."
   }
  ],
@@ -23,8 +23,12 @@
    "english": "You don't have a camera?"
   },
   {
-   "at": 1.92,
+   "at": 2.98,
    "english": "Then choose a question from the list below."
+  },
+  {
+   "at": 6.95,
+   "english": "If you watch one, you agree with the company's rules."
   }
  ],
  "library": [
@@ -33,7 +37,7 @@
    "english": "The IRS made all of these videos."
   },
   {
-   "at": 3.42,
+   "at": 3.92,
    "english": "Some of the videos are old."
   }
  ],
@@ -41,65 +45,77 @@
   {
    "at": 0.0,
    "english": "Nobody has answered these questions in ASL yet."
+  },
+  {
+   "at": 4.95,
+   "english": "If your question is not here, you can add it."
   }
  ],
  "notice": [
   {
    "at": 0.0,
-   "english": "The company will keep your video."
+   "english": "The company will read your ASL and keep the video."
   },
   {
-   "at": 2.55,
+   "at": 4.55,
    "english": "The company can share your video with other people."
   },
   {
-   "at": 6.7,
+   "at": 9.2,
    "english": "The company can use your video to teach their computer."
   },
   {
-   "at": 11.15,
+   "at": 14.15,
    "english": "This website does not keep your video."
   },
   {
-   "at": 14.88,
+   "at": 18.38,
    "english": "Don't sign your Social Security number."
   },
   {
-   "at": 18.07,
+   "at": 22.07,
    "english": "Don't share your bank account number."
   },
   {
-   "at": 21.38,
+   "at": 25.88,
    "english": "Only adults can use the camera."
   },
   {
-   "at": 24.3,
+   "at": 29.3,
    "english": "If you press yes, you agree with the company's rules."
   },
   {
-   "at": 28.53,
+   "at": 34.02,
    "english": "If you don't want that, you can type your question."
   }
  ],
  "privacy": [
   {
    "at": 0.0,
-   "english": "The company will keep your video."
+   "english": "The company will read your ASL and keep the video."
   },
   {
-   "at": 2.55,
+   "at": 4.55,
    "english": "The company can share your video with other people."
   },
   {
-   "at": 6.7,
+   "at": 9.2,
+   "english": "The company can use your video to teach their computer."
+  },
+  {
+   "at": 14.15,
+   "english": "You can type your question instead."
+  },
+  {
+   "at": 17.72,
    "english": "This website does not keep your video."
   },
   {
-   "at": 10.43,
+   "at": 21.95,
    "english": "This website can make mistakes."
   },
   {
-   "at": 13.62,
+   "at": 25.65,
    "english": "Please check if the video is right."
   }
  ],
@@ -109,12 +125,36 @@
    "english": "You can meet with a person at an IRS office."
   },
   {
-   "at": 3.9,
+   "at": 4.4,
    "english": "You need to make an appointment."
   },
   {
-   "at": 6.35,
+   "at": 7.35,
+   "english": "You need to call three weeks before."
+  },
+  {
+   "at": 10.4,
    "english": "The IRS will pay for the interpreter."
+  }
+ ],
+ "match": [
+  {
+   "at": 0.0,
+   "english": "Does this video answer your question?"
+  },
+  {
+   "at": 3.6,
+   "english": "If not, watch the next video."
+  }
+ ],
+ "letter": [
+  {
+   "at": 0.0,
+   "english": "Which letter did you get?"
+  },
+  {
+   "at": 2.92,
+   "english": "Please type the number that is on your letter."
   }
  ]
 }

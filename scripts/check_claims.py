@@ -83,6 +83,8 @@ if any(v.get('expired') for v in videos if v['id'] in {i for q in J('data/writte
 # Every clip on the page must have been read back, and none that was read wrongly may be shipped.
 signs = J('data/signs.json')
 for p in glob.glob('public/signs/*.mp4'):
+    if re.search(rb'com\.apple|\xa9xyz|location|\+\d\d\.\d{3,}', open(p, 'rb').read()): bad.append(f'{p} holds the place it was filmed')
+for p in glob.glob('public/signs/*.mp4'):
     n = re.split(r'[\\/]', p)[-1][:-4]
     if not signs.get(n, {}).get('read_back') or signs[n].get('used') is False: bad.append(f'{n}.mp4 is shipped without a good read-back')
     elif signs[n].get('sha256') != hashlib.sha256(open(p, 'rb').read()).hexdigest(): bad.append(f'{n}.mp4 changed after it was read back, run python scripts/make-signs.py --read')

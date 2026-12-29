@@ -6,7 +6,7 @@ Usage: python scripts/make-signs.py [name ...]   Writes public/signs/*.mp4 and d
 import base64, hashlib, json, os, subprocess, sys, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 KEY = os.environ.get('SIGNSPEAK_API_KEY') or [l.split('=', 1)[1].strip() for l in open('.env', encoding='utf-8') if l.startswith('SIGNSPEAK_API_KEY=')][0]
-B = 'https://api.sign-speak.com/v1'; WALL, SPEED, REST = '#3A5A7E', 0.85, 0.4
+B = 'https://api.sign-speak.com/v1'; WALL, SPEED, REST = '#3A5A7E', 0.85, 0.9
 APP, ASKER, ASKER2 = 'v2-subject-1', 'v2-subject-2', 'v2-subject-3'
 CLIPS = {
  'consent-a': (APP, 'The camera will record you. A company will keep the video. Do you agree?'),
@@ -26,12 +26,14 @@ CLIPS = {
 # The page's own text in ASL. Long sentences came back wrong, and so did "tax" (as "sex") and "18", so these are short and say it another way. The English on the page is the exact text.
 PAGE = {
  'how': ['First, open your camera.', 'Then ask your question in ASL.', 'I will show you a video in ASL.', 'Please check if the video is right.'],
- 'tries': ["You don't have a camera?", 'Then choose a question from the list below.'],
+ 'tries': ["You don't have a camera?", 'Then choose a question from the list below.', "If you watch one, you agree with the company's rules."],
  'library': ['The IRS made all of these videos.', 'Some of the videos are old.'],
- 'unsigned': ['Nobody has answered these questions in ASL yet.'],
- 'notice': ['The company will keep your video.', 'The company can share your video with other people.', 'The company can use your video to teach their computer.', 'This website does not keep your video.', "Don't sign your Social Security number.", "Don't share your bank account number.", 'Only adults can use the camera.', "If you press yes, you agree with the company's rules.", "If you don't want that, you can type your question."],
- 'privacy': ['The company will keep your video.', 'The company can share your video with other people.', 'This website does not keep your video.', 'This website can make mistakes.', 'Please check if the video is right.'],
- 'person': ['You can meet with a person at an IRS office.', 'You need to make an appointment.', 'The IRS will pay for the interpreter.'],
+ 'unsigned': ['Nobody has answered these questions in ASL yet.', 'If your question is not here, you can add it.'],
+ 'notice': ['The company will read your ASL and keep the video.', 'The company can share your video with other people.', 'The company can use your video to teach their computer.', 'This website does not keep your video.', "Don't sign your Social Security number.", "Don't share your bank account number.", 'Only adults can use the camera.', "If you press yes, you agree with the company's rules.", "If you don't want that, you can type your question."],
+ 'privacy': ['The company will read your ASL and keep the video.', 'The company can share your video with other people.', 'The company can use your video to teach their computer.', 'You can type your question instead.', 'This website does not keep your video.', 'This website can make mistakes.', 'Please check if the video is right.'],
+ 'person': ['You can meet with a person at an IRS office.', 'You need to make an appointment.', 'You need to call three weeks before.', 'The IRS will pay for the interpreter.'],
+ 'match': ['Does this video answer your question?', 'If not, watch the next video.'],
+ 'letter': ['Which letter did you get?', 'Please type the number that is on your letter.'],
 }
 def call(m, p, body=None):
     r = urllib.request.Request(B + p, method=m, data=json.dumps(body).encode() if body else None, headers={'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'})

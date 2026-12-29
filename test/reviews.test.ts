@@ -37,7 +37,7 @@ test('a copy without a key says so, instead of blaming the recording', async () 
 });
 
 const letters = Object.keys((JSON.parse(readFileSync('data/notices.json', 'utf8')) as { pages: object }).pages);
-test('none of the 432 letters and forms, whole or cut short, plays a video about another one', async () => {
+test('none of the 440 letters and forms, whole or cut short, plays a video about another one', async () => {
   for (const c of [...letters, 'CP20', 'CP200', 'CP32']) { const a = await match(/^\d/.test(c) ? `I got letter ${c}` : `I got a ${c} notice`), other = a.kind === 'found' ? codes(a.results[0]!.title) : []; assert.ok(!other.length || other.some((n) => sameCode(c, n)), `${c} plays ${a.results[0]?.title}`); }
   assert.match((await match('I got letter 2000')).results[0]!.title, /CP2000/); assert.deepEqual(letters.map((c) => c.replace(/^CP/, '')).filter((c) => /^(19|20)\d\d$/.test(c)).sort(), [...YEAR_LIKE].sort());
 });
@@ -103,4 +103,11 @@ test('state and local taxes, mistakes, 1099 forms and unfiled years', async () =
   assert.notEqual((await match('How do I avoid mistakes on my taxes?')).results[0]?.title, 'Amending a return');
   for (const [q, page] of [['I got a 1099-G', 'about-form-1099-g'], ['What do I do with 1099-MISC?', 'about-form-1099-misc'], ['I got a 1099-DIV', 'about-form-1099-div'], ['What is a 1099-K?', 'form-1099-k']] as const) assert.ok((await match(q)).written?.page.endsWith(page), q);
   for (const q of ["I didn't file taxes for 3 years. What happens?", "What happens if I don't file my taxes?"]) { const a = await match(q); if (a.kind === 'found') assert.doesNotMatch((await quote(q, a.results[0]!)).says ?? '', /choose not to file/, q); }
+});
+
+test('a refund that has to be found, a missed deadline, and short questions that name one page', async () => {
+  for (const q of ['How do I check where my refund is?', 'Where is my refund?', 'refund status']) assert.equal((await match(q)).results[0]?.title, 'Where’s my tax refund?', q);
+  assert.equal((await match('What if I miss April 15 deadline?')).results[0]?.title, 'Extension of time to file');
+  assert.match((await match('Someone called and said to check my refund. They want my bank account number.')).results[0]!.title, /scam/i);
+  assert.match((await match('ITIN renew')).written!.page, /tc857/); assert.match((await match('bitcoin tax')).written!.page, /digital-assets/); assert.match((await match('CP9999')).written!.page, /understanding-your-irs-notice/);
 });

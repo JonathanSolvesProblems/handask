@@ -65,6 +65,12 @@ const CONTACT = /\b(someone|somebody|man|woman|guy|lady|person|callers?|call(s|e
 const wantsYourMoney = (text: string) => /\b(wants?|needs?|asked|asks|asking|demands?|(told me|said|says) to (send|give|buy|pay)|give (my|them|him|her|me)|verify)\b.*\b(bank|cards?|social security number|ssn|passwords?)\b/i.test(text) && (/\b(prepare[rd]?|accountant|cpa|(can|do|should|how) i (call|phone))\b/i.test(text) ? false : CONTACT.test(text) || (/\b(he|she|they)\b/i.test(text) && !/\b(refund|direct deposit)\b/i.test(text)));
 /** "I made a mistake on my taxes" is about a return that was already sent, so the video about amending one goes before the one with tips to avoid mistakes. */
 const AMENDING = '7nQNjO3NSXg', madeMistake = (text: string) => /\b(made|did|found|have|fix\w*|correct\w*|my)\b.*\b(mistakes?|errors?)\b|\b(mistakes?|errors?)\b.*\b(fix\w*|correct\w*|already|filed|sent)\b/i.test(text) && !/\b(avoid\w*|prevent\w*|irs (made|mistake|error)|letter|notice|cp ?\d+)\b/i.test(text);
+/** "How do I check where my refund is?" asks for one video by name, whatever else is close. The same for a deadline that has passed, where the closest video would otherwise be about not being able to pay. */
+const ASKED_BY_NAME: [string, RegExp][] = [['tMZ5T5ILq1o', /\b(where|check\w*|track\w*|status|find|look up)\b.*\brefunds?\b|\brefunds?\b.*\b(where|status|track\w*)\b/i], ['ndhqb8KbY3k', /\bmiss(ed|ing)?\b.*\b(deadline|due date|april 1\d)\b/i]];
+/** Words that name one IRS page, for when a short question is not close enough to any page as a whole: "bitcoin tax", "ITIN renew". */
+const BY_WORD: [RegExp, Written][] = [
+  [/\bitins?\b/i, { text: 'Individual taxpayer identification number (ITIN)', page: 'https://www.irs.gov/taxtopics/tc857', from: 'IRS Tax Topic', how: 'nearest' }],
+  [/\b(bitcoins?|crypto\w*|ethereum|nfts?|stablecoins?|digital assets?)\b/i, { text: 'Digital assets', page: 'https://www.irs.gov/filing/digital-assets', from: 'IRS', how: 'nearest' }]];
 /** Greetings are not tax questions, and "What is your name?" is close to the video about changing yours. */
 const smallTalk = (text: string) => /^\W*(hi|hello|hey|what( is|['’]s) your name|who are you|how are you|nice to meet you|thank(s| you)|good (morning|afternoon|evening))\b[^a-z]*$/i.test(text);
 
@@ -116,7 +122,7 @@ export async function nearestTopics(text: string): Promise<Near> {
 const ANY_LETTER: Written = { text: 'Understanding your IRS notice or letter', page: 'https://www.irs.gov/individuals/understanding-your-irs-notice-or-letter', from: 'IRS', how: 'named' };
 /** The IRS's own page about a letter or form the question names by number. */
 function noticePage(text: string): Written | null {
-  const c = codes(text).flatMap((x) => [x, `CP${x}`]).find((x) => load().notices[x]); if (!c) return /\b(letter|notice)s?\b/i.test(text) ? ANY_LETTER : null;
+  const c = codes(text).flatMap((x) => [x, `CP${x}`]).find((x) => load().notices[x]); if (!c) return /\b(letter|notice)s?\b|\b(cp|lt|ltr|lp) ?\d{2,4}\w?\b/i.test(text) ? ANY_LETTER : null;
   const page = load().notices[c]!; if (page.includes('/about-form-')) return { text: `About Form 1099-${c.slice(4)}`, page, from: 'IRS', how: 'named' }; return { text: `Understanding your ${/^1099/.test(c) ? `Form 1099-${c.slice(4)}` : /^(CP|LT|LP)/.test(c) ? `${c} notice` : `letter ${c}`}`, page, from: 'IRS', how: 'named' };
 }
 async function sameQuestion(text: string): Promise<Same | null> {
@@ -131,6 +137,8 @@ export function decide(text: string, found: Found[], near: Near, same: Same | nu
   // "I got a CP14 notice" is close to every video about letters. A video that names another letter frightens, so one that names this letter goes first, or none plays.
   const inTitle = (r: Found) => codes(r.title).some((n) => codes(text).some((c) => sameCode(c, n))), about = found.slice(0, 3).filter((r) => !r.unnamed).sort((a, b) => Number(inTitle(b)) - Number(inTitle(a))), ranked = about.length ? [...about, ...found.filter((r) => !about.includes(r))] : [...found];
   if (madeMistake(text) && ranked.slice(0, 3).some((r) => r.id === AMENDING)) ranked.sort((x, y) => Number(y.id === AMENDING) - Number(x.id === AMENDING));
+
+  for (const [id, asks] of ASKED_BY_NAME) if (asks.test(text) && ranked.slice(0, 3).some((r) => r.id === id)) ranked.sort((x, y) => Number(y.id === id) - Number(x.id === id));
 
   const known = same && same.score - ranked[0]!.score >= CLEARLY_CLOSER ? same.videos : null, unsigned = same?.videos?.length === 0 && same.score >= ranked[0]!.score && ranked[0]!.missing > 0, written: Written | null = same && same.score >= near.top ? { text: same.text, page: same.page, from: same.from, how: 'same' } : noticePage(text); // when a whole page is closer than the one written question, the page is linked instead
   if (known?.length) { const yes = ranked.filter((r) => known.includes(r.id)); return { text, kind: 'found', results: [...yes, ...ranked.filter((r) => !yes.includes(r))].slice(0, 3), written }; }
@@ -150,7 +158,7 @@ export function decide(text: string, found: Found[], near: Near, same: Same | nu
     const three = ranked.slice(0, 3), first = three[0]!, better = three.find((r) => near.signed.includes(r.id) && first.score - r.score <= CLOSE_CALL && r.missing < first.missing), results = better ? [better, ...three.filter((r) => r !== better)] : three;
     return { text, kind: 'found', results, written: written ?? near.beside(results[0]!.id, results[0]!.score) };
   } // when a written page is close too, it is shown next to the video
-  return { text, kind: 'none', results: ranked.slice(0, 3).filter((r) => r.score >= NEAR_SCORE && !r.unnamed), written: written ?? near.page };
+  return { text, kind: 'none', results: ranked.slice(0, 3).filter((r) => r.score >= NEAR_SCORE && !r.unnamed), written: written ?? near.page ?? BY_WORD.find(([w]) => w.test(text))?.[1] ?? null };
 }
 
 /** A title does not always say why a video was picked: the one called "Getting married?" explains how to give the IRS a new address. So the page quotes the sentence that matched. It is copied from the script the IRS published, never written here. */
