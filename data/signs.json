@@ -126,5 +126,221 @@
   "made": "2026-12-24",
   "read_on": "2026-12-29",
   "sha256": "54d6b875f52034b24a58de274670965fa26e6e994521060b9834205947e77837"
+ },
+ "page-how": {
+  "english": "First, open your camera. Then ask your question in ASL. I will show you a video in ASL. Please check if the video is right.",
+  "avatar": "v2-subject-1",
+  "made": "2026-12-29",
+  "lines": [
+   {
+    "at": 0.0,
+    "english": "First, open your camera.",
+    "read_back": "First, open your camera."
+   },
+   {
+    "at": 2.45,
+    "english": "Then ask your question in ASL.",
+    "read_back": "Then ask your question in ASL."
+   },
+   {
+    "at": 5.55,
+    "english": "I will show you a video in ASL.",
+    "read_back": "I'll show you a video in ASL."
+   },
+   {
+    "at": 9.1,
+    "english": "Please check if the video is right.",
+    "read_back": "Please check if the video is correct."
+   }
+  ],
+  "read_back": "First, open your camera. Then ask your question in ASL. I'll show you a video in ASL. Please check that the video is correct.",
+  "confidence": 0.9807008992558682,
+  "read_on": "2026-12-29",
+  "sha256": "c9bb1483d4358fca9ed642a96b524ed78a65748d18194b4481e027e62b7a4102"
+ },
+ "page-tries": {
+  "english": "You don't have a camera? Then choose a question from the list below.",
+  "avatar": "v2-subject-1",
+  "made": "2026-12-29",
+  "lines": [
+   {
+    "at": 0.0,
+    "english": "You don't have a camera?",
+    "read_back": "You don't have one camera."
+   },
+   {
+    "at": 1.92,
+    "english": "Then choose a question from the list below.",
+    "read_back": "Then choose one from the list below."
+   }
+  ],
+  "read_back": "If you don't have a camera, select one from the list below.",
+  "confidence": 0.9389213977662872,
+  "read_on": "2026-12-29",
+  "sha256": "0d4e31182c1849374107f7314a48ccbdd03bde24e87ed98c6c3cbd92f5722a36"
+ },
+ "page-library": {
+  "english": "The IRS made all of these videos. Some of the videos are old.",
+  "avatar": "v2-subject-1",
+  "made": "2026-12-29",
+  "lines": [
+   {
+    "at": 0.0,
+    "english": "The IRS made all of these videos.",
+    "read_back": "The IRS makes all of these videos."
+   },
+   {
+    "at": 3.42,
+    "english": "Some of the videos are old.",
+    "read_back": "Some of the videos are old."
+   }
+  ],
+  "read_back": "The IRS makes all of these videos. Some of the videos are old.",
+  "confidence": 0.9840634859207196,
+  "read_on": "2026-12-29",
+  "sha256": "b181513b87034627f72a6b34a15271f85a5f106575196a51469d248ebb6b87f6"
+ },
+ "page-unsigned": {
+  "english": "Nobody has answered these questions in ASL yet.",
+  "avatar": "v2-subject-1",
+  "made": "2026-12-29",
+  "lines": [
+   {
+    "at": 0.0,
+    "english": "Nobody has answered these questions in ASL yet.",
+    "read_back": "Nobody has answered those questions in ASL yet."
+   }
+  ],
+  "read_back": "Nobody has answered those questions in ASL yet.",
+  "confidence": 0.998254916713328,
+  "read_on": "2026-12-29",
+  "sha256": "7869770ba1c1f2ea77409f0186cf54baa857dc9651ac72b5cb0e815ecf26f693"
+ },
+ "page-notice": {
+  "english": "The company will keep your video. The company can share your video with other people. The company can use your video to teach their computer. This website does not keep your video. Don't sign your Social Security number. Don't share your bank account number. Only adults can use the camera. If you press yes, you agree with the company's rules. If you don't want that, you can type your question.",
+  "avatar": "v2-subject-1",
+  "made": "2026-12-29",
+  "lines": [
+   {
+    "at": 0.0,
+    "english": "The company will keep your video.",
+    "read_back": "The company will keep your video."
+   },
+   {
+    "at": 2.55,
+    "english": "The company can share your video with other people.",
+    "read_back": "The company can share your videos with other people."
+   },
+   {
+    "at": 6.7,
+    "english": "The company can use your video to teach their computer.",
+    "read_back": "The company can use your video to teach their computers."
+   },
+   {
+    "at": 11.15,
+    "english": "This website does not keep your video.",
+    "read_back": "This website doesn't keep your videos."
+   },
+   {
+    "at": 14.88,
+    "english": "Don't sign your Social Security number.",
+    "read_back": "Don't sign your Social Security number."
+   },
+   {
+    "at": 18.07,
+    "english": "Don't share your bank account number.",
+    "read_back": "Don't share your bank account number."
+   },
+   {
+    "at": 21.38,
+    "english": "Only adults can use the camera.",
+    "read_back": "Only adults can use cameras."
+   },
+   {
+    "at": 24.3,
+    "english": "If you press yes, you agree with the company's rules.",
+    "read_back": "If you agree with the company's rules, you can proceed."
+   },
+   {
+    "at": 28.53,
+    "english": "If you don't want that, you can type your question.",
+    "read_back": "If you don't want that, you can type your question."
+   }
+  ],
+  "read_back": "The company will keep your videos. The company can share your videos with other people. The company can use your videos. Don't sign your Social Security number. Don't share your bank account number. Only adults can use the camera. If you press \"yes,\" you agree to the company's rules. If you don't want that, you can type your question.",
+  "confidence": 0.9690668537427584,
+  "read_on": "2026-12-29",
+  "sha256": "68a70632ed1ec613dcb0e2ff7eac2e469e7fa5b53d5d079bf097a1b213b5cfc1"
+ },
+ "page-privacy": {
+  "english": "The company will keep your video. The company can share your video with other people. This website does not keep your video. This website can make mistakes. Please check if the video is right.",
+  "avatar": "v2-subject-1",
+  "made": "2026-12-29",
+  "lines": [
+   {
+    "at": 0.0,
+    "english": "The company will keep your video.",
+    "read_back": "The company will keep your video."
+   },
+   {
+    "at": 2.55,
+    "english": "The company can share your video with other people.",
+    "read_back": "The company can share your videos with other people."
+   },
+   {
+    "at": 6.7,
+    "english": "This website does not keep your video.",
+    "read_back": "This website doesn't keep your videos."
+   },
+   {
+    "at": 10.43,
+    "english": "This website can make mistakes.",
+    "read_back": "This website can make mistakes."
+   },
+   {
+    "at": 13.62,
+    "english": "Please check if the video is right.",
+    "read_back": "Please check if the video is correct."
+   }
+  ],
+  "read_back": "The company will keep your videos. The company can share your videos with other people. This website doesn't keep your videos. This website can make mistakes, so please check that the video is correct.",
+  "confidence": 0.9952443077450228,
+  "read_on": "2026-12-29",
+  "sha256": "ab8e03d4e265ad295172b3d3f04a095e58232f07e1ddb19f09cbdf212a0bf469"
+ },
+ "page-person": {
+  "english": "You can meet with a person at an IRS office. You need to make an appointment. The IRS will pay for the interpreter.",
+  "avatar": "v2-subject-1",
+  "made": "2026-12-29",
+  "lines": [
+   {
+    "at": 0.0,
+    "english": "You can meet with a person at an IRS office.",
+    "read_back": "You can meet with someone in the IRS office."
+   },
+   {
+    "at": 3.9,
+    "english": "You need to make an appointment.",
+    "read_back": "You need to make an appointment."
+   },
+   {
+    "at": 6.35,
+    "english": "The IRS will pay for the interpreter.",
+    "read_back": "IRS will pay for an interpreter."
+   }
+  ],
+  "read_back": "You can meet with a person in a U.S. office. You need to make an appointment. The IRS will pay for an interpreter.",
+  "confidence": 0.9839247670090346,
+  "read_on": "2026-12-29",
+  "sha256": "0e7fbf518cb89b0d9b4e592b18537b665e538b33dd212802f87f483fff7ecb35"
+ },
+ "understand": {
+  "english": "Did I understand your question?",
+  "avatar": "v2-subject-1",
+  "made": "2026-12-29",
+  "read_back": "Did I understand your question?",
+  "confidence": 0.9930781313992272,
+  "read_on": "2026-12-29",
+  "sha256": "9765820bec1e32341d1f0a59a1e5e5c1e83b479ef13ddba136d5d7d8b7b1646d"
  }
 }

@@ -1,0 +1,120 @@
+{
+ "how": [
+  {
+   "at": 0.0,
+   "english": "First, open your camera."
+  },
+  {
+   "at": 2.45,
+   "english": "Then ask your question in ASL."
+  },
+  {
+   "at": 5.55,
+   "english": "I will show you a video in ASL."
+  },
+  {
+   "at": 9.1,
+   "english": "Please check if the video is right."
+  }
+ ],
+ "tries": [
+  {
+   "at": 0.0,
+   "english": "You don't have a camera?"
+  },
+  {
+   "at": 1.92,
+   "english": "Then choose a question from the list below."
+  }
+ ],
+ "library": [
+  {
+   "at": 0.0,
+   "english": "The IRS made all of these videos."
+  },
+  {
+   "at": 3.42,
+   "english": "Some of the videos are old."
+  }
+ ],
+ "unsigned": [
+  {
+   "at": 0.0,
+   "english": "Nobody has answered these questions in ASL yet."
+  }
+ ],
+ "notice": [
+  {
+   "at": 0.0,
+   "english": "The company will keep your video."
+  },
+  {
+   "at": 2.55,
+   "english": "The company can share your video with other people."
+  },
+  {
+   "at": 6.7,
+   "english": "The company can use your video to teach their computer."
+  },
+  {
+   "at": 11.15,
+   "english": "This website does not keep your video."
+  },
+  {
+   "at": 14.88,
+   "english": "Don't sign your Social Security number."
+  },
+  {
+   "at": 18.07,
+   "english": "Don't share your bank account number."
+  },
+  {
+   "at": 21.38,
+   "english": "Only adults can use the camera."
+  },
+  {
+   "at": 24.3,
+   "english": "If you press yes, you agree with the company's rules."
+  },
+  {
+   "at": 28.53,
+   "english": "If you don't want that, you can type your question."
+  }
+ ],
+ "privacy": [
+  {
+   "at": 0.0,
+   "english": "The company will keep your video."
+  },
+  {
+   "at": 2.55,
+   "english": "The company can share your video with other people."
+  },
+  {
+   "at": 6.7,
+   "english": "This website does not keep your video."
+  },
+  {
+   "at": 10.43,
+   "english": "This website can make mistakes."
+  },
+  {
+   "at": 13.62,
+   "english": "Please check if the video is right."
+  }
+ ],
+ "person": [
+  {
+   "at": 0.0,
+   "english": "You can meet with a person at an IRS office."
+  },
+  {
+   "at": 3.9,
+   "english": "You need to make an appointment."
+  },
+  {
+   "at": 6.35,
+   "english": "The IRS will pay for the interpreter."
+  }
+ ]
+}

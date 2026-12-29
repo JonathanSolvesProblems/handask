@@ -3,6 +3,8 @@ import '@fontsource/andika/latin-700.css';
 import library from '../data/videos.json';
 import samples from '../data/samples.json';
 import gap from '../data/gap.json';
+import pageAsl from '../data/page_asl.json';
+import people from '../data/people.json';
 import { canRecord, clipTrack, LiveError, readFile, READ_MS, readSigning, RECORD_MS, recordSigning, UNSURE, type LiveCall, type LiveFailure, type Reading, type Segment } from './live.ts';
 import { looksDark, loose, monthYear } from './wording.ts';
 
@@ -29,7 +31,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<Record
   n.append(...kids.filter((k): k is Node | string => Boolean(k)));
   return n;
 }
-const button = (text: string, cls: string, onclick: () => void) => el('button', { type: 'button', class: cls, onclick }, text);
+const button = (text: string, cls: string, onclick: (e?: Event) => void) => el('button', { type: 'button', class: cls, onclick }, text);
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const still = (id: string, n = 'hq2') => `https://i.ytimg.com/vi/${id}/${n}.jpg`;
 
@@ -47,19 +49,36 @@ function announce(t: string) { say.textContent = t; }
 /** One person signs at a time, so the computer signer stops when a video plays. */
 function hush() { prompt.pause(); replay.hidden = true; }
 
+/** Who signs a clip. Clips from a real person are listed in data/people.json, and every other one is the computer signer. */
+const signedBy = (clip: string) => (people as Record<string, string>)[clip.split('/').pop()!.replace('.mp4', '')] ?? 'Computer signer';
 /** Who stands on the left: nobody yet (your own place, with the button that opens the camera), the computer signer, you on camera, or the last picture of you. */
 function left(who: 'place' | 'signer' | 'camera' | 'picture') {
   if (who !== 'signer') prompt.pause(); prompt.hidden = who !== 'signer'; self.hidden = who !== 'camera'; shot.hidden = who !== 'picture'; place.hidden = who !== 'place'; place.classList.remove('spare'); $('open').hidden = false; place.querySelector('p')!.textContent = 'Sign your question here';
-  replay.hidden = true; badge.textContent = who === 'signer' ? 'Computer signer' : who === 'place' ? '' : 'You'; if (who !== 'camera') cue('');
+  replay.hidden = true; badge.textContent = who === 'signer' ? signedBy(prompt.src) : who === 'place' ? '' : 'You'; if (who !== 'camera') cue('');
 }
 /** People watch their own hands while they sign, not the text below. So the picture itself says when to wait, when to sign and how to stop. */
 function cue(text: string) { $('cue').textContent = text; }
 
 function showClip(name: string) {
-  left('signer');
-  prompt.src = `/signs/${name}.mp4`; prompt.currentTime = 0; prompt.onended = () => { replay.hidden = false; };
+  prompt.src = `/signs/${name}.mp4`; left('signer'); prompt.currentTime = 0; prompt.onended = () => { replay.hidden = false; };
   if (calm.matches) { replay.textContent = 'Play the signing'; replay.hidden = false; } else { replay.textContent = 'Sign that again'; void prompt.play().catch((e: unknown) => { if ((e as DOMException).name !== 'NotAllowedError') return; replay.textContent = 'Play the signing'; replay.hidden = false; }); } // pausing also rejects play(), and that is not a refusal
 }
+/** The page's own text in ASL: a short version, with the English of each sentence under it while it is signed. Only one of these plays at a time, and none while an answer does. */
+type Section = keyof typeof pageAsl;
+const signing = new Set<HTMLVideoElement>();
+function quietAsl() { signing.forEach((v) => v.pause()); }
+function aslPanel(name: Section, auto = true) {
+  const lines = pageAsl[name], line = el('p', { class: 'line' }, lines[0]!.english), v = el('video', { src: `/signs/page-${name}.mp4`, playsinline: true, muted: true, preload: 'auto', 'aria-label': 'This text in ASL, by a computer signer' });
+  v.muted = true; signing.add(v); // the attribute alone does not mute a video made by a script, and then it may not start
+  const go = button('Play', 'quiet', () => { if (!v.paused) return v.pause(); quietAsl(); hush(); if (v.ended) v.currentTime = 0; void v.play().catch(() => undefined); });
+  const label = () => { go.textContent = v.ended ? 'Play again' : v.paused ? 'Play' : 'Pause'; }; v.onplay = v.onpause = v.onended = label;
+  v.ontimeupdate = () => { line.textContent = [...lines].reverse().find((l) => v.currentTime >= l.at - 0.05)!.english; };
+  v.onerror = () => { line.textContent = 'The signing did not load. The English is on the page.'; go.hidden = true; };
+  if (auto && !calm.matches) { quietAsl(); hush(); void v.play().catch(() => undefined); }
+  return el('div', { class: 'asl' }, v, el('div', {}, line, el('div', { class: 'row' }, go)));
+}
+const aslButton = (name: Section, text = 'See this in ASL', beside: Child = '') => { const box = el('div', { class: 'asl-box' }, beside, button(text, 'quiet', (e?: Event) => { const p = aslPanel(name); if (beside) { (e?.currentTarget as HTMLElement).remove(); box.append(p); } else box.replaceChildren(p); p.querySelector('button')!.focus({ preventScroll: true }); })); return box; };
+for (const box of document.querySelectorAll<HTMLElement>('[data-asl]')) box.replaceWith(aslButton(box.dataset.asl as Section));
 replay.onclick = () => { replay.hidden = true; prompt.currentTime = 0; void prompt.play(); };
 
 function stopAll() {
@@ -71,7 +90,7 @@ const WAIT = 'The answer will play here.';
 function waiting(text: string) { const p = themFrame.querySelector('.wait p'); if (p) p.textContent = text; }
 /** A new question: the old answer stops, so two people never sign at once, and the person asking is in view. */
 function fresh() {
-  stopAll(); floor('you', 'connecting'); themFrame.replaceChildren(el('div', { class: 'gap wait' }, el('p', {}, WAIT), el('span', { class: 'dots', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')))); themUnder.replaceChildren();
+  stopAll(); quietAsl(); floor('you', 'connecting'); themFrame.replaceChildren(el('div', { class: 'gap wait' }, el('p', {}, WAIT), el('span', { class: 'dots', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')))); themUnder.replaceChildren();
   requestAnimationFrame(() => $('you-frame').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'nearest' })); // on a phone the two sides swap places first
 }
 
@@ -80,7 +99,7 @@ function keep(sel = 'button') { if (document.activeElement === document.body || 
 
 function idle(pressed?: Event) {
   stopAll(); floor('you', 'idle'); announce(''); left('place');
-  youUnder.replaceChildren(el('div', { class: 'row' }, button('Type it instead', 'quiet', () => typing())));
+  youUnder.replaceChildren(aslButton('how', 'How it works, in ASL', button('Type it instead', 'quiet', () => typing())));
   poster(byId.get(FEATURED)!); if (pressed) $('open').focus();
 }
 
@@ -114,6 +133,7 @@ function watch(waiting: boolean) {
 }
 
 function play(v: Found, start: number) {
+  quietAsl();
   const from = Math.max(0, Math.floor(start)), q = new URLSearchParams({ start: String(from), autoplay: '1', mute: '1', playsinline: '1', rel: '0', enablejsapi: '1', origin: location.origin, ...(v.openCaptions ? {} : { cc_load_policy: '1' }) });
   const f = el('iframe', { 'data-open-captions': Boolean(v.openCaptions), src: `${YT}/embed/${v.id}?${q}`, title: `${v.title}, IRS video in ASL`, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' });
   watch(false); again = () => play(v, start); elsewhere = `https://www.youtube.com/watch?v=${v.id}${from ? `&t=${from}s` : ''}`; themFrame.replaceChildren(f); watch(true);
@@ -162,7 +182,7 @@ function inPerson() {
   return el('div', { class: 'others person' }, el('h3', {}, 'Ask a person at the IRS, with an ASL interpreter'),
     el('p', {}, 'You can meet at an IRS office with an ASL interpreter. The IRS pays. To book, call ', el('b', {}, '844-545-5640'), ' by relay and ask for one, at least three weeks ahead. Ask if they can help with your question. For tax questions by phone, call ', el('b', {}, '800-829-1040'), '.'),
     el('div', { class: 'row' }, button('How to call by relay, in ASL', 'go', () => { hush(); const at = 27; play(how, at); themUnder.replaceChildren(facts(how, at), inPerson()); announce(`${how.title}. Signed video playing.`); land(); }),
-      el('a', { class: 'link', href: 'https://www.irs.gov/help/contact-your-local-irs-office', target: '_blank', rel: 'noopener' }, 'Find an IRS office')));
+      el('a', { class: 'link', href: 'https://www.irs.gov/help/contact-your-local-irs-office', target: '_blank', rel: 'noopener' }, 'Find an IRS office')), aslButton('person'));
 }
 /** Questions can only be added where there is storage for them. */
 let listOpen = false;
@@ -195,7 +215,7 @@ const asRead = ({ sample: s, text }: Asked) => Boolean(s && [s.english, s.saved]
 /** A misread question also finds nothing. Saying that no video exists would then be wrong, so the words are checked first. */
 function rightWords(asked: Asked, a: Answer) {
   const mine = asked.how === 'camera' || asked.how === 'recording', title = mine ? 'Is this what you signed?' : 'Is this what the clip asks?', sample = asked.sample;
-  floor('them', 'answer'); hush(); announce(`${title} ${asked.text}`);
+  floor('them', 'answer'); if (mine) showClip('understand'); else hush(); announce(`${title} ${asked.text}`);
   themFrame.replaceChildren(el('div', { class: 'gap' }, el('h2', { tabindex: '-1' }, title), el('p', { class: 'theirs' }, asked.text),
     el('div', { class: 'row' }, button('Yes', 'go', () => none({ ...asked, checked: true }, a)), button(mine ? 'No, sign it again' : 'No, read it again', 'quiet', () => { if (mine || !sample) void openCamera(); else void playSample(sample); })),
     el('p', { class: 'note' }, 'Handask found no signed video for these words. If they are wrong, there may still be one.')));
@@ -322,11 +342,12 @@ const consent = $<HTMLDialogElement>('consent');
 let agreed = false;
 function openConsent() {
   if (agreed) return void openCamera();
-  consent.showModal(); $('consent-h').focus(); // otherwise the first link has the keyboard, and Enter would leave the page
+  quietAsl(); $('notice').replaceChildren(aslPanel('notice')); consent.showModal(); $('consent-h').focus(); // otherwise the first link has the keyboard, and Enter would leave the page
 }
 $('open').onclick = openConsent;
 $('consent-yes').onclick = () => { agreed = true; consent.close(); void openCamera(); };
 $('consent-no').onclick = () => consent.close();
+consent.onclose = quietAsl;
 
 async function openCamera() {
   fresh(); const me = run; signingPanel('Opening your camera');
@@ -370,7 +391,7 @@ async function leadsTo(text: string, { video, english }: Sample): Promise<boolea
 }
 async function playSample(s: Sample) {
   fresh(); const me = run;
-  left('signer'); prompt.onended = null; prompt.src = `/signs/${s.name}.mp4`;
+  prompt.onended = null; prompt.src = `/signs/${s.name}.mp4`; left('signer');
   signingPanel('Opening a live reading');
   // An iPhone may load a clip only once it plays, so it plays during the press and stops on its first picture. A clip that does not load is read from the file.
   const loaded = await new Promise<boolean>((r) => { prompt.onloadeddata = () => r(true); prompt.onerror = () => r(false); setTimeout(() => r(prompt.readyState >= 2), 6000); void prompt.play().catch(() => undefined); });
@@ -407,6 +428,7 @@ async function sendClip(s: Sample, why: LiveFailure | 'misread', misread?: strin
     await answer({ text: r.text, how: 'sent clip', sample: s, misread, confidence: r.confidence, segments: r.segments });
   } catch { await signed; if (me === run) await saved(); }
 }
+const real = [...new Set((samples as Sample[]).map((s) => (people as Record<string, string>)[s.name]))]; if (real.length === 1 && real[0]) $('tries-who').textContent = `${real[0]} signs these`;
 $('samples').append(...(samples as Sample[]).map((s) => el('li', {}, el('button', { type: 'button', class: 'try', onclick: () => void playSample(s) }, el('img', { src: `/signs/${s.name}.webp`, alt: '', width: 400, height: 400 }), el('span', {}, s.label)))));
 
 /* ---------- library and list ---------- */

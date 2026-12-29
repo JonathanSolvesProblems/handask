@@ -87,6 +87,13 @@ for p in glob.glob('public/signs/*.mp4'):
     if not signs.get(n, {}).get('read_back') or signs[n].get('used') is False: bad.append(f'{n}.mp4 is shipped without a good read-back')
     elif signs[n].get('sha256') != hashlib.sha256(open(p, 'rb').read()).hexdigest(): bad.append(f'{n}.mp4 changed after it was read back, run python scripts/make-signs.py --read')
 
+# The page shows the English of each sentence while it is signed, so both files must hold the same sentences, and each one must have been read back.
+page_asl = J('data/page_asl.json')
+for name, lines in page_asl.items():
+    made = signs.get('page-' + name, {}).get('lines', [])
+    if [(x['at'], x['english']) for x in made] != [(x['at'], x['english']) for x in lines] or not all(x.get('read_back') for x in made): bad.append(f'the page text "{name}" is not the one that was signed and read back')
+if any(re.search(r'\btax', x['english'], re.I) for lines in page_asl.values() for x in lines): bad.append('the page text uses the sign for tax, which came back wrong')
+
 BANNED = {
     r'\bAI agent\b|\bagentic\b|\bour agent\b': 'nothing here is an agent',
     r'\bthe first (?!three|two)[^.|]{0,40}\b(sign|ASL|Deaf)': 'being first cannot be shown',

@@ -54,7 +54,8 @@
 
       <section class="tries" aria-labelledby="tries-h">
         <h2 id="tries-h">No camera? Play a question</h2>
-        <p class="note">A computer signer asks these, and Sign-Speak reads them. If you play one, you agree to their <a href="https://www.sign-speak.com/legal/customer" target="_blank" rel="noopener">user agreement</a> and <a href="https://www.sign-speak.com/legal/privacy" target="_blank" rel="noopener">privacy policy</a>. The people who answer are real.</p>
+        <div data-asl="tries"></div>
+        <p class="note"><span id="tries-who">A computer signer asks these</span>, and Sign-Speak reads them. If you play one, you agree to their <a href="https://www.sign-speak.com/legal/customer" target="_blank" rel="noopener">user agreement</a> and <a href="https://www.sign-speak.com/legal/privacy" target="_blank" rel="noopener">privacy policy</a>. The people who answer are real.</p>
         <ul id="samples"></ul>
       </section>
 
@@ -63,12 +64,14 @@
           <h2 id="library-h">Every signed video</h2>
           <label>Find a topic <input id="filter" type="search" autocomplete="off" placeholder="refund, scam, letter" /></label>
         </div>
+        <div data-asl="library"></div>
         <ul id="videos"></ul>
         <p id="videos-none" class="note" hidden>No title has that word. Try signing the question instead.</p>
       </section>
 
       <section id="unsigned" class="unsigned" aria-labelledby="unsigned-h">
         <h2 id="unsigned-h">Asked, and not signed yet</h2>
+        <div data-asl="unsigned"></div>
         <p id="gap-line"></p>
         <p class="note">When Handask finds no answer, a person can add their question here too. Handask does not send the list to anyone. Any agency can read it here.</p>
         <ol id="asks"></ol>
@@ -76,12 +79,13 @@
 
       <section id="privacy" class="privacy" aria-labelledby="privacy-h">
         <h2 id="privacy-h">Your video and privacy</h2>
+        <div data-asl="privacy"></div>
         <dl>
           <div><dt>Who sees your video</dt><dd>Sign-Speak, the company whose software reads the ASL. It goes from your browser to them. When both live places are taken, or the live connection does not open, your browser records the question and sends it through the Handask server, which passes it on and does not keep it.</dd></div>
           <div><dt>What they may do with it</dt><dd>Keep it, share it, and use it to train their software. That is in their terms. If you do not want this, type your question. To use the camera, you agree to their <a href="https://www.sign-speak.com/legal/customer" target="_blank" rel="noopener">user agreement</a> and <a href="https://www.sign-speak.com/legal/privacy" target="_blank" rel="noopener">privacy policy</a>.</dd></div>
           <div><dt>What Handask keeps</dt><dd>Nothing, unless you press the button that adds your question to the public list. Then it keeps the English text only.</dd></div>
           <div><dt>What Handask gets wrong</dt><dd>It can misread signs and sound sure about it. It can also pick the wrong video. That is why it shows what it understood, asks if the video is right, and offers the next one.</dd></div>
-          <div><dt>Who signs the prompts</dt><dd>A computer signer made by Sign-Speak. Some of its signs are wrong, and a person should sign them instead. It never signs an answer.</dd></div>
+          <div><dt>Who signs the page</dt><dd>A computer signer made by Sign-Speak. It signs a short version of the text, and some of its signs can be wrong, so the English is the exact text. A person should sign it instead. It never signs an answer.</dd></div>
           <div><dt>Tax advice</dt><dd>Handask only finds videos. The IRS made them. Some are old, so each one shows when it was published, and there is a link to the IRS page. Handask is not part of the IRS.</dd></div>
           <div><dt>The answer videos</dt><dd>They play from YouTube, so YouTube can see that you opened them.</dd></div>
         </dl>
@@ -94,11 +98,12 @@
 
     <dialog id="consent" aria-labelledby="consent-h">
       <h2 id="consent-h" tabindex="-1">Before the camera opens</h2>
+      <div id="notice"></div>
       <p>Your video goes to a company, Sign-Speak. They read the ASL. They keep the video. Their terms let them share it and use it to train their software. Handask does not keep it.</p>
       <p>Do not sign your Social Security number or bank details. You must be 18 or older.</p>
       <p>If you press Yes, you agree to Sign-Speak’s <a href="https://www.sign-speak.com/legal/customer" target="_blank" rel="noopener">user agreement</a> and <a href="https://www.sign-speak.com/legal/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
-      <p class="note">This notice is in English only. The computer signer got it wrong when it was tested, and this has to be right.</p>
-      <div class="row">
+      <p class="note">The ASL is a short version by a computer signer, and it can be wrong. The English is the exact notice.</p>
+      <div class="row last">
         <button type="button" class="go" id="consent-yes">Yes, open my camera</button>
         <button type="button" class="quiet" id="consent-no">No, go back</button>
       </div>
