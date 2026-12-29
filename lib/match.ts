@@ -42,22 +42,26 @@ const SEIZURE: Record<'levy' | 'lien', Written> = {
 /** Signers often start a sentence a moment before its caption, so playback begins a little early. A passage in the first seconds plays from the beginning. */
 export const startOf = (t: number | null | undefined) => (t != null && t - 2 >= 8 ? Math.floor(t - 2) : null);
 
-/** Words that say nothing about what a video is for. "I am getting a new address" is not about "Getting married?". */
-const COMMON = new Set('tax taxes irs owe pay paying payment income federal return returns your with what when here want need have about does this that from they how the for and can you did get why who are not get getting got business businesses small letter letters number numbers help file filing filed time first things right claim service services video change changed changes using use'.split(' '));
-const stems = (t: string) => new Set(t.toLowerCase().replace(/\bvrs\b/g, 'relay').split(/[^a-z]+/).filter((w) => w.length > 2 && !COMMON.has(w)).map((w) => w.replace(/(ings?|s)$/, '')));
+/** Words that say nothing about what a video is for, and words that only do together with another one. "I am getting a new address" is not about "Getting married?", but "first time filing" is about "First time filing a tax return?". */
+const COMMON = new Set('tax taxes irs owe pay paying payment income federal return returns your with what when here want need have about does this that from they how the for and can you did why who are not small use using'.split(' '));
+const stem = (w: string) => w.replace(/(ings?|ed|es|e|s)$/, ''), WEAK = new Set('get getting got business letter number help file filed time first thing right claim service video change'.split(' ').map(stem));
+const stems = (t: string) => new Set(t.toLowerCase().replace(/\bvrs\b/g, 'relay').split(/[^a-z]+/).filter((w) => w.length > 2 && !COMMON.has(w)).map(stem));
 /** When the title already names what the person asked about, the whole video is the answer, so it does not start past a third of the way. */
 export function fromTheTop(text: string, v: { title: string; seconds: number }, start: number | null): boolean {
   if (start === null) return false;
-  const title = stems(v.title); return start > v.seconds / 3 && [...stems(text)].some((w) => title.has(w));
+  const title = stems(v.title); return start > v.seconds / 3 && [...stems(text)].reduce((n, w) => n + (title.has(w) ? (WEAK.has(w) ? 1 : 2) : 0), 0) >= 2;
 }
 /** The videos do not say whether the IRS brings an interpreter to an office, but one says how to ask for one. The IRS page about its offices has the number to book. */
-const HELP_VIDEO = 'RYQmG46ZBtM', HELP_START = 127, OFFICE: Written = { text: 'Contact your local IRS office', page: 'https://www.irs.gov/help/contact-your-local-irs-office', from: 'IRS', how: 'named' };
-export const wantsInterpreter = (text: string) => /\binterpreters?\b|\binterpret for (me|us)\b/i.test(text) && !interprets(text) && !/\b(deduct\w*|write off|costs?|fees?|expenses?|scams?|vrs|relay|call(s|ed|ing)?|wages|hire[ds]?|income|earn\w*|paid|1099\w*|w-?2|self-?employ\w*|freelance\w*|contractors?|business|become|state|says?|said|told|owe|arrest\w*)\b/i.test(text);
+const HELP_VIDEO = 'RYQmG46ZBtM', HELP_START = 142, OFFICE: Written = { text: 'Contact your local IRS office', page: 'https://www.irs.gov/help/contact-your-local-irs-office', from: 'IRS', how: 'named' };
+export const wantsInterpreter = (text: string) => /\binterpreters?\b|\binterpret for (me|us)\b/i.test(text) && !interprets(text) && !/\b(deduct\w*|write off|costs?|fees?|expenses?|scams?|vrs|relay|call(s|ed|ing)?|wages|hire[ds]?|income|earn\w*|1099\w*|w-?2|self-?employ\w*|freelance\w*|contractors?|become|arrest\w*)\b|\binterpreters? (who |that )?(says?|said|told|asks?|asked|wants?)\b|\b(paid|pay|paying) (my|an|for an) interpreter|\bstate (tax\w*|income|returns?|refund)\b/i.test(text);
 
 /** Three videos are for Deaf people: help with a disability, calling by relay, and scams by relay. Words like "deaf", "interpreter" and "videophone" bring them close to any question, even "my interpreter income was $5000". So a question about money leaves them out, unless it is also about reaching the IRS, getting help, or a caller who may be a fake. */
 const FOR_ACCESS = [HELP_VIDEO, 'CFoRU7NH-o0', 'LHYB-g-pTTc'];
-const MONEY = /\b(deduct\w*|credits?|taxable|taxed|pay (any |more |the )?tax(es)?|incomes?|1099\w*|earn\w*|wages|salary|paid|become|dependents?|write off|accounts?)\b/i;
-export const aboutAccess = (text: string) => !MONEY.test(text) || wantsInterpreter(text) || /\b(call(s|ed|er|ing)?|phone[ds]?|contact\w*|reach|talk\w*|speak\w*|chat|ask|meet\w*|visit\w*|go to|offices?|appointments?|help\w*|accommodat\w*|accessib\w*|braille|large print|screen reader|vrs|relay|tty|in (asl|sign( language)?)|sign (with|to|for) me|scam\w*|fake\w*|trick\w*|fraud\w*|real|legit|threat\w*|arrest\w*|pretend\w*|sa(id|ys?|ying)|told)\b/i.test(text);
+const MONEY = /\b(deduct\w*|credits?(?! cards?)|taxable|taxed|pay (any |more |the )?tax(es)?|incomes?|1099\w*|earn\w*|wages|salary|become|dependents?|write off|able accounts?)\b/i;
+const REACH = /\b(call(s|ed|er|ing)?|contact\w*|reach|talk(ing)? to|speak\w* (to|with)|chat|meet\w*|visit\w*|offices?|appointments?|accommodat\w*|accessib\w*|braille|large print|screen reader|vrs|relay|tty|in (asl|sign( language)?)|sign (with|to|for) me|(get|free|tax|any|need|irs) help|help (for|in|me|us)|scam\w*|fake\w*|trick\w*|fraud\w*|(is|are) (it|this|that|he|she|they) real|for real|legit|threat\w*|arrest\w*|pretend\w*|gift cards?|credit cards?|bank account|(says?|said|claims?|claimed) (he|she|they|to be)|(wants?|asked|asks) (me|for|my)|told me)\b/i;
+export const aboutAccess = (text: string) => !MONEY.test(text) || wantsInterpreter(text) || REACH.test(text);
+/** Somebody who wants a bank number, a card or a gift card may be a scammer, so a warning always plays: the one about relay calls when the question says so, the one about phone calls otherwise. */
+const wantsYourMoney = (text: string) => /\b(wants?|asked|asks|asking|demands?|told me to (send|give|buy|pay))\b.*\b(bank|credit cards?|debit cards?|gift cards?|social security number|ssn|passwords?)\b/i.test(text) && /\b(man|woman|guy|lady|someone|somebody|person|callers?|he|she|they|interpreter|agent)\b/i.test(text) && !/\b(refund|direct deposit|prepare[rd]?|accountant|cpa)\b/i.test(text);
 /** Greetings are not tax questions, and "What is your name?" is close to the video about changing yours. */
 const smallTalk = (text: string) => /^\W*(hi|hello|hey|what( is|['’]s) your name|who are you|how are you|nice to meet you|thank(s| you)|good (morning|afternoon|evening))\b[^a-z]*$/i.test(text);
 
@@ -130,6 +134,7 @@ export function decide(text: string, found: Found[], near: Near, same: Same | nu
   if (/\b(letter|notice)s?\b/i.test(text) && /\b(can['’]?t|cannot|unable to|not able to) (afford|pay)\b/i.test(text) && !codes(text).length) ranked.sort((x, y) => Number(codes(x.title).length > 0) - Number(codes(y.title).length > 0));
   // "I got an email that my refund is ready" is near every video about refunds, and playing one would back up the scammer.
   if (fakeMessage(text)) { const warn = ranked.filter((r) => FAKE_MESSAGES.includes(r.id)); if (warn.length) return { text, kind: 'found', results: [...warn, ...ranked.filter((r) => !warn.includes(r))].slice(0, 3), written: written?.how === 'same' ? null : written }; }
+  if (wantsYourMoney(text)) { const id = /\b(video ?phones?|vp|vrs|relay|interpreter)\b/i.test(text) ? 'LHYB-g-pTTc' : 'v2DyeW1-5Dg', warn = ranked.filter((r) => r.id === id); if (warn.length) return { text, kind: 'found', results: [...warn, ...ranked.filter((r) => r.id !== id)].slice(0, 3), written: null }; }
   if (wantsInterpreter(text)) { const help = ranked.filter((r) => r.id === HELP_VIDEO); if (help.length) return { text, kind: 'found', results: [{ ...help[0]!, start: HELP_START }, ...ranked.filter((r) => r.id !== HELP_VIDEO)].slice(0, 3), written: OFFICE }; }
   const refund = stateRefund(text); if (refund) return { text, kind: 'none', results: [], written: STATE_REFUND[refund] };
   const taken = seizure(text); if (taken) return { text, kind: 'none', results: [], written: SEIZURE[taken] };

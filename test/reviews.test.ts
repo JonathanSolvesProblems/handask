@@ -78,3 +78,15 @@ test('being deaf does not decide which video plays', async () => {
   for (const q of ['Is there a credit for being deaf?', 'I have an ABLE account. Is it taxable?']) assert.match((await match(q)).written?.page ?? '', /p907/, q);
   for (const q of ['What is your name?', 'Hello', 'Thank you']) assert.equal((await match(q)).kind, 'none', q);
 });
+test('rules for Deaf-access videos, interpreters and start times hold on ordinary wording', async () => {
+  const scam = 'Tax scams via video relay service', help = 'IRS tax help for people with disabilities', first = async (q: string) => { const a = await match(q); return a.kind === 'found' ? a.results[0]!.title : 'none'; };
+  for (const q of ['Someone on my videophone asked for my bank account', 'My interpreter says I owe taxes. Is that right?']) assert.equal(await first(q), scam, q);
+  for (const q of ['A man on my videophone wants my bank account number', 'IRS man on my videophone wants gift cards']) assert.equal(await first(q), scam, q);
+  for (const q of ['Someone called and wants my social security number', 'He told me to buy gift cards for the IRS']) assert.equal(await first(q), 'IRS phone scams', q);
+  assert.doesNotMatch(await first('The IRS asked for my bank account for my refund'), /scam/i);
+  for (const q of ['The IRS office said no interpreter. What do I do?', 'I got a letter that says I owe. Can I get an interpreter?', 'Is the interpreter paid by the IRS?', 'I need an interpreter to discuss my business taxes', 'I am blind. How do I see my IRS account?']) assert.equal(await first(q), help, q);
+  for (const q of ['Do I need to pay taxes on my real estate income if I am deaf?', 'Can the IRS interpreter help with my wages?', 'My interpreter income was $5000, how do I report it?']) assert.ok(![scam, help].includes(await first(q)), q);
+  for (const q of ["I'm closing my business, what about taxes?", 'First time filing and I might owe, what then?']) assert.equal((await match(q)).results[0]!.start, null, q);
+  assert.equal((await match('I am getting a new address, how do I tell the IRS?')).results[0]!.start, 153);
+  for (const q of ['Is my phone tax deductible?', 'Is my home phone deductible?']) assert.doesNotMatch((await match(q)).written?.page ?? '', /p502/, q);
+});
