@@ -45,7 +45,7 @@ Checked by `python scripts/check_claims.py`, which fails when a number here or i
 
 The FAQ, assistant and practice scores leave out the list of written IRS questions that the site also uses, because those are the test questions. The 150 new questions were run with the list, as a visitor gets the site. Without it the same frozen search scores 58 of 68 and 47 of 77 (`results/new_questions_no_list.json`).
 
-The quotes and studies in the README section "What Deaf people have already said" were opened at their links on December 24, 2026. For Palmer and others I read the abstract, not the full paper.
+The quotes and studies in the README section "What other Deaf people have said" were opened at their links on December 24, 2026. For Palmer and others I read the abstract, not the full paper.
 
 Notes on videos about what has changed link to the IRS page they come from (`now` in `data/videos.json`, all read December 22, 2026). Three facts in them have other sources: the Federal Relay Service [ended on February 13, 2022](https://www.section508.gov/tools/glossary/), AIM [closed on December 15, 2017](https://en.wikipedia.org/wiki/AIM_(software)), and I looked for email reminders on the [IRS tax calendar page](https://www.irs.gov/taxcalendar) and found none.
 

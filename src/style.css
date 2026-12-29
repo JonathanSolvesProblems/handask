@@ -173,10 +173,10 @@ dialog p { margin-top: 10px; }
   .room[data-floor="them"] .them { order: -1; }
   /* While a video plays, what Handask understood stands right above it. The person asking has nothing left to show, so that frame goes. */
   .room[data-floor="them"]:has(.them iframe) .them { order: 0; }
-  .room[data-floor="them"]:has(.them iframe) .you .frame:not(:has(.place:not([hidden]))) { display: none; }
+  .room[data-floor="them"]:has(.them iframe) .you .frame:not(:has(.place:not([hidden], .spare))) { display: none; }
   /* A video from the library answers nobody yet, so the place with the camera button stays, under the video. */
-  .room[data-floor="them"]:has(.them iframe):has(.place:not([hidden])) .them { order: -1; }
-  .room[data-floor="them"]:has(.them iframe) .you .frame:has(.place:not([hidden])) { aspect-ratio: auto; margin-top: 8px; }
+  .room[data-floor="them"]:has(.them iframe):has(.place:not([hidden], .spare)) .them { order: -1; }
+  .room[data-floor="them"]:has(.them iframe) .you .frame:has(.place:not([hidden], .spare)) { aspect-ratio: auto; margin-top: 8px; }
   .room[data-floor="them"]:has(.them iframe) .you .under { padding-top: 0; }
   .room[data-floor="them"]:has(.them iframe) .you .under::before { display: none; }
   /* Stacked, each frame gets its own dark line and the wall runs behind the whole room. */

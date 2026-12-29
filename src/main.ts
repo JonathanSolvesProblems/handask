@@ -49,7 +49,7 @@ function hush() { prompt.pause(); replay.hidden = true; }
 
 /** Who stands on the left: nobody yet (your own place, with the button that opens the camera), the computer signer, you on camera, or the last picture of you. */
 function left(who: 'place' | 'signer' | 'camera' | 'picture') {
-  if (who !== 'signer') prompt.pause(); prompt.hidden = who !== 'signer'; self.hidden = who !== 'camera'; shot.hidden = who !== 'picture'; place.hidden = who !== 'place';
+  if (who !== 'signer') prompt.pause(); prompt.hidden = who !== 'signer'; self.hidden = who !== 'camera'; shot.hidden = who !== 'picture'; place.hidden = who !== 'place'; place.classList.remove('spare'); $('open').hidden = false; place.querySelector('p')!.textContent = 'Sign your question here';
   replay.hidden = true; badge.textContent = who === 'signer' ? 'Computer signer' : who === 'place' ? '' : 'You'; if (who !== 'camera') cue('');
 }
 /** People watch their own hands while they sign, not the text below. So the picture itself says when to wait, when to sign and how to stop. */
@@ -243,7 +243,7 @@ function typing(had = '') {
 }
 
 async function answer(asked: Asked) {
-  const me = ++run; clearInterval(ticking); room.dataset.state = 'reading'; understood(asked); waiting('Finding the closest IRS video');
+  place.classList.add('spare'); const me = ++run; clearInterval(ticking); room.dataset.state = 'reading'; understood(asked); waiting('Finding the closest IRS video');
   try {
     const r = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: asked.text }) });
     if (!r.ok) throw new Error(); const a = (await r.json()) as Answer & { text: string }; if (me !== run) return;
@@ -264,13 +264,13 @@ function signingPanel(status: string, words = '', cancel = Boolean(camera)) {
 /** Both live places were taken a moment ago, so the next question does not queue for them again. */
 let takenUntil = 0;
 function listen(track: MediaStreamTrack, onReady?: () => void): Promise<Reading> {
-  const clip = !camera, me = run; let words = '', status = 'Reading your signing', since = 0;
+  const clip = !camera, me = run; let words = '', status = 'Reading your signing', told = false;
   if (Date.now() < takenUntil) return Promise.reject(new LiveError('busy'));
   live = readSigning(track, {
     onReady: () => { if (me !== run) return; floor('you', 'ready'); if (camera) { panelCamera('Sign your question', ''); cue('Sign now'); } onReady?.(); },
     onWaiting: () => { if (me === run && !clip) signingPanel('Waiting for a free place. Keep your hands down for now'); },
-    onSigning: (on) => { if (me !== run) return; room.dataset.state = on ? 'signing' : 'reading'; status = on ? 'Reading your signing' : 'One moment'; if (camera) { panelCamera(status, words); if (!on) cue(''); } },
-    onWords: (t) => { if (me !== run) return; words = t; if (camera) { panelCamera(status, t); picture = snapshot() || picture; since ||= Date.now(); if (status !== 'One moment' && Date.now() - since > 3000) cue('Finished? Hands down'); } else signingPanel('Reading the signing', t); },
+    onSigning: (on) => { if (me !== run) return; room.dataset.state = on ? 'signing' : 'reading'; status = on ? 'Reading your signing' : 'One moment'; if (camera) { panelCamera(status, words); if (!on) cue(''); else if (told) cue('Finished? Hands down'); } },
+    onWords: (t) => { if (me !== run) return; words = t; if (camera) { panelCamera(status, t); picture = snapshot() || picture; if (t && !told) { told = true; setTimeout(() => { if (me === run && room.dataset.state === 'signing') cue('Finished? Hands down'); }, 3000); } } else signingPanel('Reading the signing', t); },
   }, { clip, waitMs: clip ? 1500 : 3000 });
   return live.result.catch((e: unknown) => { if (e instanceof LiveError && e.reason === 'busy') takenUntil = Date.now() + 60_000; throw e; });
 }

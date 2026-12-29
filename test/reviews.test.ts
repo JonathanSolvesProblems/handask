@@ -61,9 +61,13 @@ test('a video that is about the question starts at the beginning, not at its las
   const amend = await shown('I made a mistake on my taxes, how do I fix it?'); assert.equal(amend.title, 'Amending a return'); assert.equal(amend.start, null); assert.equal(amend.says, undefined);
   assert.equal((await shown('Someone called me through VRS. They said I owe the IRS money. What should I do?')).start, null);
   const uber = await shown('I drive for Uber on weekends. Do I pay tax on that?'); assert.equal(uber.start, 63); assert.ok(uber.says);
+  const moved = await shown('I am getting a new address, how do I tell the IRS?'); assert.equal(moved.title, 'Getting married?'); assert.equal(moved.start, 153); assert.ok(moved.says); // one plain word shared with a title does not move it
   assert.equal(fromTheTop('Do I pay tax on tips?', { title: 'Taxable and nontaxable income', seconds: 174 }, 86), false);
 });
-test('asking for an interpreter plays the video that says how to ask for one', async () => {
-  for (const q of ['Can I bring an interpreter to IRS office?', 'INTERPRETER IRS OFFICE HAVE']) { const a = await match(q); assert.equal(a.results[0]!.title, 'IRS tax help for people with disabilities', q); assert.match(a.written!.page, /contact-your-local-irs-office/); }
+test('asking for an interpreter plays the part that says how to ask for one', async () => {
+  const { quote } = await import('../lib/match.ts');
+  for (const q of ['Can I bring an interpreter to IRS office?', 'INTERPRETER IRS OFFICE HAVE']) { const a = await match(q); assert.equal(a.results[0]!.title, 'IRS tax help for people with disabilities', q); assert.match(a.written!.page, /contact-your-local-irs-office/); assert.match((await quote(q, a.results[0]!)).says ?? '', /sign language interpreter/, q); }
+  assert.equal((await match('Do I have to pay for the interpreter at the IRS?')).results[0]!.title, 'IRS tax help for people with disabilities');
+  for (const q of ['I am a freelance interpreter. Do I pay self-employment tax?', 'Do I send a 1099 to my interpreter?', 'My interpreter income was $5000, how do I report it?', 'State tax office interpreter?']) assert.doesNotMatch((await match(q)).written?.page ?? '', /contact-your-local/, q);
   assert.doesNotMatch((await match('Can I deduct interpreter fees?')).written?.page ?? '', /contact-your-local/);
 });
