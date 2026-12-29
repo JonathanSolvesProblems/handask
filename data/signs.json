@@ -1,11 +1,4 @@
 {
- "hello": {
-  "english": "Hello. Sign your question. I will find a video that answers it.",
-  "avatar": "v2-subject-1",
-  "read_back": "Hello, sign your question and I'll find a video that answers it.",
-  "confidence": 0.9835081630922626,
-  "made": "2026-12-22"
- },
  "consent": {
   "english": "Your video goes to a company named Sign-Speak. They keep it. Is that okay with you?",
   "avatar": "v2-subject-1",
@@ -105,11 +98,11 @@
   "used": false
  },
  "ask-relay-call": {
-  "english": "Someone called me on video relay and said I owe the IRS money. What should I do?",
-  "avatar": "v2-subject-2",
-  "read_back": "Someone called me through video relay and said I owe the IRS money. What should I do?",
-  "confidence": 0.96,
-  "made": "2026-12-24"
+  "english": "Someone called me through VRS. They said I owe the IRS money. Is it a scam?",
+  "avatar": "v2-subject-1",
+  "read_back": "Someone called me through VRS and said I owe the IRS money.",
+  "confidence": 0.9974,
+  "made": "2026-12-29"
  },
  "ask-tax-form": {
   "english": "My old job never sent me my tax form. What do I do?",

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Ask in ASL. A real person signs the answer.",
+  "description": "Ask a tax question in ASL. Get answers in ASL.",
   "engines": {
     "node": ">=22.18"
   },

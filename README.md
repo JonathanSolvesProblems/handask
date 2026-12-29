@@ -1,6 +1,6 @@
 # Handask
 
-**Ask in ASL. A real person signs the answer.**
+**Ask a tax question in ASL. Get answers in ASL.**
 
 You sign a tax question to your camera. Sign-Speak IRIS 5 reads it. Handask finds the IRS video that comes closest, already signed in ASL by a real person, plays it from the part that matched when the video has captions to find it by, and asks: is this it? If not, you press once and the next one plays. When it can tell that no signed video answers the question, it says so and links to the closest IRS page in English, when there is one. It can't always tell, which is why it asks.
 
@@ -19,9 +19,7 @@ https://handask.vercel.app, no account needed. You don't need a camera, and you 
 1. Under "No camera? Play a question", press the one about the video relay call. A computer signer asks it, and Sign-Speak reads it live.
 2. The IRS video about relay scams plays. If it isn't the right one, press "No, next video".
 3. Press the passport question. The IRS has no video for that, so Handask says so.
-4. Press "Ask another", then "Type it instead", and ask your own.
-
-If you do sign, press "Open my camera". It starts and stops by itself.
+4. Press "Open my camera" and sign your own question. The picture tells you when to wait, when to sign and how to stop. If you don't sign, press "Type it instead".
 
 ## How to run it
 
@@ -55,9 +53,23 @@ People have not found them either. Half of the 71 have 2,355 views or fewer, aft
 
 So the question should be signed too.
 
-## What Deaf people have already said
+## What a Deaf tester changed
 
-I am hearing, and no Deaf person has tried Handask yet. This is what Deaf people have said in public or told researchers, and what I did with it. None of them has seen Handask.
+I am hearing. On December 29 a Deaf ASL tutor tried Handask on a video call, with questions of their own, and asked a Deaf friend about the headline. Both of the questions they signed to their own camera were read right in the end. The second took three tries. It's one person, so it says what to fix, not how well it works.
+
+| What happened | What I changed |
+|---|---|
+| They thought the page was about school, because of the green wall | The wall is blue, and the headline says "tax question" |
+| They looked for the camera button for almost a minute after trying a sample | "Open my camera" is the first thing on the page, and it's there after every answer |
+| They started signing before the camera was ready, and it kept listening while a hand rested on their chin | The picture itself says "Wait", "Sign now" and "Finished? Hands down" |
+| The computer signer got some words wrong and signed too fast. They would hire a person | It no longer opens the page, the relay question is worded and signed again, and it signs slower. A person signing those questions is next |
+| A sample that was read right still showed a warning | The warning is gone when the words are right |
+| Their friend suggested another headline | It's the one above |
+| The refusal for moving expenses had the next steps they would need | Kept |
+
+## What other Deaf people have said
+
+This is what Deaf people have said in public or told researchers, and what I did with it. None of them has seen Handask.
 
 | What they said | What Handask does |
 |---|---|
@@ -139,9 +151,9 @@ The scores in this second table leave out the list of 174 IRS questions that the
 
 ## Limits
 
-- **No Deaf person has tried it yet.** The signed tests and the sample questions use Sign-Speak's computer signer, not a person. Real signing will be harder to read.
+- **One Deaf person has tried it, once.** All the signed scores above use Sign-Speak's computer signer, not a person. Real signing can be harder to read.
 - **It can misread signs and still be confident.** By my count, at least 8 of the 56 test questions signed by the computer signer came back with a different meaning at 0.99 confidence or more. That is why it always shows what it understood.
-- **Live reading slips more than I would like.** With a sample clip playing as the webcam, 28 of 36 live readings led to the right video or the right refusal. Of the 8 misses, 7 were on the missing W-2 and the "I can't pay" questions, which I repeated the most. The fingerspelled "W-2" came back as "two", so that sample now asks about a "tax form" instead. Your own W-2 can still be misread. Pressing "Sign it again" or fixing the words is the way out.
+- **Live reading slips more than I would like.** With a sample clip playing as the webcam, 28 of 36 live readings led to the right video or the right refusal. Of the 8 misses, 7 were on the missing W-2 and the "I can't pay" questions, which I repeated the most. The fingerspelled "W-2" came back as "two", so that sample now asks about a "tax form" instead. Your own W-2 can still be misread. Pressing "Sign again" or fixing the words is the way out.
 - **The sample buttons get a second chance that you don't.** The page knows what each sample asks. When the live reading leads somewhere else, it says so and Sign-Speak reads the clip again from its file. On December 26 I pressed the six samples five times each, and 30 of 30 ended at the right video or refusal, 0 of them after the clip was read again. One more round later that day was 6 of 6, with one second reading. Two days earlier it was also 30 of 30, but 5 needed it.
 - **It refuses too little.** For 42 of 140 IRS questions with no signed answer, the fitted rule still plays the closest video and asks if that is it. A second rule refuses when a page no video covers is much closer than the best video. I chose it on the same questions, where it stops 4 more wrong videos, so the table leaves it out.
 - **The videos are old.** 25 of the 71 were published in 2018 or earlier, and the newest is from June 2023. Tax law changed in 2025. Each video shows its date and says that rules may have changed.
@@ -164,4 +176,4 @@ Sign-Speak keeps the video it reads. Its [terms](https://www.sign-speak.com/lega
 | `lib/` | `match.ts` finds the closest videos or refuses. `signspeak.ts` is the only file that talks to Sign-Speak |
 | `data/` | The video library, the search index, and the questions with no signed answer |
 | `eval/`, `results/` | The test questions, the answer keys, and every score |
-| `public/` | The computer signer clips, and the wall and the ledge: scans of painted plaster and oak from [Poly Haven](https://polyhaven.com) (CC0) |
+| `public/` | The computer signer clips, and the wall: a scan of painted plaster from [Poly Haven](https://polyhaven.com) (CC0), recolored |

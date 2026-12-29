@@ -1,14 +1,15 @@
 /*
   Handask. Look avoided: white page, blue gradient, a purple cartoon hand, one centred "ask anything" box.
-  The page is a painted room with two people facing each other: plaster wall above, darker paint below, an oak ledge between.
-  - The wall is a mid green because signers are filmed on plain walls that stand clear of every skin tone.
-  - The signer stands behind the ledge and the IRS screen sits on it, so both share one baseline, because two people signing keep each other at eye level.
+  The page is a painted studio with two people facing each other: a plain wall above, darker paint below.
+  - The wall is a mid blue because signers are filmed on plain blue walls that stand clear of every skin tone. It was green with an oak ledge until a Deaf tester said it looked like a school.
+  - The left side is the visitor's own place. The camera button is in it, because the same tester could not find it below.
+  - Both frames share one baseline, because two people signing keep each other at eye level.
   - Lamp yellow is used only for whose turn it is, because Deaf homes use the lights to get attention.
   - Text is Andika, a face drawn for new readers, because English is a second language for many signers.
 */
 :root {
-  --wall: #3e6a5c; --wall-deep: #2b4f44; --low: #26483d; --line: #47705f; --well: #1b352c; --ink: #f6faf5; --soft: #d6e6dc; --lamp: #ffd66b; --lamp-ink: #20362e; --bad: #ffc9b8;
-  --r: 22px; --gap: 26px; --page: 1240px; --fh: clamp(240px, 33vw, 430px); --ledge: 16px;
+  --wall: #3a5a7e; --wall-deep: #2a4463; --low: #213854; --line: #46668a; --well: #142538; --ink: #f7f9fc; --soft: #d5e0ec; --lamp: #ffd66b; --lamp-ink: #172a40; --bad: #ffc9b8;
+  --r: 22px; --gap: 26px; --page: 1240px; --fh: clamp(240px, 33vw, 430px); --ledge: 6px;
   color-scheme: dark; font-family: Andika, "Segoe UI", sans-serif; font-size: 18px; line-height: 1.5;
 }
 * { box-sizing: border-box; margin: 0; }
@@ -40,10 +41,9 @@ h1 span { display: inline-block; }
 /* ---------- the room ---------- */
 .room { position: relative; isolation: isolate; display: grid; grid-template-columns: 5fr 7fr; gap: var(--gap); align-items: start; scroll-margin-top: 16px; transition: grid-template-columns 0.55s cubic-bezier(0.3, 0.8, 0.3, 1); }
 .room[data-floor="them"] { grid-template-columns: 3.6fr 8.4fr; }
-/* The upper wall hangs up from the ledge, past the top of the page, so the heading stands on it too. */
+/* The upper wall runs up from the baseline, past the top of the page, so the heading stands on it too. */
 .room::after { content: ""; position: absolute; z-index: -2; pointer-events: none; left: calc(50% - 50vw); width: 100vw; top: -1400px; height: calc(1400px + var(--fh) + var(--ledge));
-  background: linear-gradient(rgb(255 240 205 / 0.35), transparent 2px) 0 100% / 100% var(--ledge) no-repeat, url(/ledge.webp) 50% 100% / 1024px var(--ledge) repeat-x, url(/wall.webp) 50% 100% / 1100px; box-shadow: 0 10px 26px rgb(6 20 14 / 0.55); }
-.room::after { clip-path: inset(0 0 -60px 0); }
+  background: linear-gradient(var(--well), var(--well)) 0 100% / 100% var(--ledge) no-repeat, url(/wall.webp) 50% 100% / 1100px; }
 /* The lamp: a pool of light on the wall, on the side whose turn it is. */
 .room::before { content: ""; position: absolute; z-index: -1; pointer-events: none; width: 92%; height: calc(var(--fh) + 330px); top: -330px; left: -24%; background: radial-gradient(60% 62% at 50% 62%, rgb(255 214 107 / 0.5), rgb(255 214 107 / 0.16) 55%, transparent); mix-blend-mode: soft-light; transition: transform 0.7s cubic-bezier(0.3, 0.8, 0.3, 1); }
 .room[data-floor="them"]::before { transform: translateX(56%); }
@@ -56,14 +56,24 @@ h1 span { display: inline-block; }
 /* While the computer signer asks, the lamp falls on the signer too, so the wall in the clip and the wall around it match. */
 .room[data-floor="you"]:has(#prompt:not([hidden]))::before { z-index: 2; }
 .room[data-floor="you"]:has(#prompt:not([hidden])) .them { z-index: 3; }
-.them .frame { border-radius: var(--r) var(--r) 6px 6px; box-shadow: 0 18px 44px rgb(8 26 19 / 0.5), 0 0 0 1px rgb(8 26 19 / 0.35); }
+.them .frame { border-radius: var(--r) var(--r) 6px 6px; box-shadow: 0 18px 44px rgb(8 18 32 / 0.45), 0 0 0 1px rgb(8 18 32 / 0.35); }
 .clip { display: block; width: 100%; height: 100%; object-fit: cover; }
 .self { transform: scaleX(-1); }
 .stop, #you-frame { scroll-margin: 20px; }
 .you .frame:has(.self:not([hidden])) { background: var(--well); }
-.room[data-state="ready"] .you .frame, .room[data-state="signing"] .you .frame, .room[data-floor="them"] .them .frame { box-shadow: 0 0 0 5px var(--lamp), 0 26px 60px rgb(10 30 22 / 0.35); }
+.room[data-state="ready"] .you .frame, .room[data-state="signing"] .you .frame, .room[data-floor="them"] .them .frame { box-shadow: 0 0 0 5px var(--lamp), 0 26px 60px rgb(10 22 38 / 0.35); }
 .badge { position: absolute; left: 14px; bottom: 12px; background: var(--well); color: var(--ink); font-size: 0.8rem; padding: 3px 11px; border-radius: 99px; }
-.badge:empty { display: none; }
+.badge:empty, .cue:empty { display: none; }
+.you .frame:has(.place:not([hidden])) { background: var(--well); }
+.place { height: 100%; display: grid; gap: 16px; align-content: center; justify-items: center; text-align: center; padding: 18px; }
+.place p { font-size: clamp(1.25rem, 2.1vw, 1.7rem); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.place .go { min-height: 58px; padding: 12px 28px; font-size: 1.15rem; }
+/* The picture is dimmed until Sign-Speak is ready, and the lamp comes on when it is. */
+.self { transition: filter 0.3s; }
+.room[data-state="connecting"] .self { filter: brightness(0.45); }
+.cue { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); background: var(--lamp); color: var(--lamp-ink); font-weight: 700; font-size: clamp(1.1rem, 1.9vw, 1.5rem); line-height: 1.2; padding: 8px 20px; border-radius: 14px; white-space: nowrap; }
+.room[data-state="connecting"] .cue { background: var(--well); color: var(--ink); top: 50%; bottom: auto; transform: translate(-50%, -50%); }
+.frame:has(.cue:not(:empty)) .badge { display: none; }
 .dark { position: absolute; inset: 12px 14px auto; background: var(--lamp); color: var(--lamp-ink); border-radius: 10px; padding: 5px 13px; line-height: 1.3; }
 .dark[hidden] { display: none; }
 .again { position: absolute; right: 12px; bottom: 9px; }
@@ -74,7 +84,7 @@ h1 span { display: inline-block; }
 .play { position: absolute; left: 22px; bottom: 22px; width: 62px; height: 62px; border-radius: 50%; background: var(--lamp); }
 .play::after { content: ""; position: absolute; left: 25px; top: 19px; border-left: 19px solid var(--lamp-ink); border-block: 12px solid transparent; }
 .still:hover .play { transform: scale(1.06); }
-.under { position: relative; padding-top: calc(var(--ledge) + 16px); min-height: 112px; } /* above the shadow of the frame */
+.under { position: relative; padding-top: calc(var(--ledge) + 20px); min-height: 112px; } /* above the shadow of the frame */
 .title { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
 .facts { display: grid; gap: 4px; justify-items: start; }
 .says { max-width: 60ch; }
@@ -153,8 +163,8 @@ main > section { scroll-margin-top: 20px; }
 .privacy dd { margin: 0; color: var(--soft); }
 footer { margin-top: 76px; padding: 26px 0 40px; border-top: 2px solid var(--line); font-size: 0.94rem; color: var(--soft); }
 
-dialog { margin: auto; border: 0; border-radius: var(--r); background: var(--wall); color: var(--ink); width: min(94vw, 560px); padding: 26px; box-shadow: 0 0 0 5px var(--lamp), 0 40px 90px rgb(5 20 14 / 0.6); }
-dialog::backdrop { background: rgb(18 38 31 / 0.82); }
+dialog { margin: auto; border: 0; border-radius: var(--r); background: var(--wall); color: var(--ink); width: min(94vw, 560px); padding: 26px; box-shadow: 0 0 0 5px var(--lamp), 0 40px 90px rgb(5 14 26 / 0.6); }
+dialog::backdrop { background: rgb(14 28 46 / 0.84); }
 dialog p { margin-top: 10px; }
 
 @media (max-width: 860px) {
@@ -166,10 +176,10 @@ dialog p { margin-top: 10px; }
   .room[data-floor="them"]:has(.them iframe) .you .frame { display: none; }
   .room[data-floor="them"]:has(.them iframe) .you .under { padding-top: 0; }
   .room[data-floor="them"]:has(.them iframe) .you .under::before { display: none; }
-  /* Stacked, each frame gets its own ledge and the wall runs behind the whole room. */
+  /* Stacked, each frame gets its own dark line and the wall runs behind the whole room. */
   .room::after { height: calc(1400px + 100% + 24px); background: url(/wall.webp) 50% 100% / 900px; }
   .room::before { width: 100vw; left: calc(50% - 50vw); }
-  .under::before { content: ""; position: absolute; top: 0; left: -50vw; right: -50vw; height: var(--ledge); background: linear-gradient(rgb(255 240 205 / 0.35), transparent 2px), url(/ledge.webp) 50% 0 / 1024px var(--ledge) repeat-x; box-shadow: 0 8px 18px rgb(6 20 14 / 0.4); }
+  .under::before { content: ""; position: absolute; top: 0; left: -50vw; right: -50vw; height: var(--ledge); background: var(--well); }
   .room[data-floor="them"]::before { transform: none; }
   .room[data-floor="them"]:has(.them iframe)::before { display: none; } /* the small text stands here now, and needs the plain wall behind it */
   .frame { height: auto; aspect-ratio: 4 / 3; }

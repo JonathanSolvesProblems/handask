@@ -27,7 +27,7 @@ const webm = (ms: number) => { const scale = [0x2a, 0xd7, 0xb1, 0x83, 0x0f, 0x42
 /** The page's own clip, with its clock slowed down so that the same few bytes last for hours. */
 const slowed = () => { const b = new Uint8Array(readFileSync('public/signs/ask-free-help.mp4')), d = new DataView(b.buffer); for (let i = 0; i < b.length - 24; i++) if (String.fromCharCode(...b.subarray(i, i + 4)) === 'mdhd') d.setUint32(i + 4 + 12, 1); return b; };
 test('a small file that holds hours of video is refused before it reaches Sign-Speak', async () => {
-  assert.equal(videoSeconds(webm(20_000)), 20); assert.equal(videoSeconds(webm(14_000_000)), 14_000); assert.ok(videoSeconds(slowed())! > 1000); assert.equal(videoSeconds(new Uint8Array(readFileSync('public/signs/ask-free-help.mp4')))!.toFixed(1), '2.5'); assert.equal(videoSeconds(new Uint8Array(50)), null);
+  assert.equal(videoSeconds(webm(20_000)), 20); assert.equal(videoSeconds(webm(14_000_000)), 14_000); assert.ok(videoSeconds(slowed())! > 1000); assert.equal(videoSeconds(new Uint8Array(readFileSync('public/signs/ask-free-help.mp4')))!.toFixed(1), '3.0'); assert.equal(videoSeconds(new Uint8Array(50)), null);
   const { POST } = await import('../api/recording.ts'), real = globalThis.fetch; let sent = 0; globalThis.fetch = (async () => { sent++; return Response.json({}); }) as typeof fetch;
   try { for (const b of [webm(14_000_000), slowed()]) assert.equal((await POST(new Request('http://x/api/recording', { method: 'POST', body: b as BodyInit }))).status, 413); assert.equal(sent, 0); } finally { globalThis.fetch = real; }
 });

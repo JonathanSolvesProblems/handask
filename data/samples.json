@@ -1,10 +1,10 @@
 [
  {
   "name": "ask-relay-call",
-  "label": "Someone called me on video relay and said I owe the IRS money. What should I do?",
-  "english": "Someone called me on video relay and said I owe the IRS money. What should I do?",
-  "saved": "Someone called me through video relay and said I owe the IRS money. What should I do?",
-  "savedOn": "December 24, 2026",
+  "label": "Someone called me through VRS. They said I owe the IRS money. Is it a scam?",
+  "english": "Someone called me through VRS. They said I owe the IRS money. Is it a scam?",
+  "saved": "Someone called me through VRS and said I owe the IRS money.",
+  "savedOn": "December 29, 2026",
   "video": "LHYB-g-pTTc"
  },
  {

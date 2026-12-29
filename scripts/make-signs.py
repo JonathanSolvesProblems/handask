@@ -3,17 +3,16 @@ Usage: python scripts/make-signs.py [name ...]   Writes public/signs/*.mp4 and d
 import json, os, sys, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 KEY = os.environ.get('SIGNSPEAK_API_KEY') or [l.split('=', 1)[1].strip() for l in open('.env', encoding='utf-8') if l.startswith('SIGNSPEAK_API_KEY=')][0]
-B = 'https://api.sign-speak.com/v1'; WALL = '#3E6A5C'
+B = 'https://api.sign-speak.com/v1'; WALL = '#3A5A7E'
 APP, ASKER, ASKER2 = 'v2-subject-1', 'v2-subject-2', 'v2-subject-3'
 CLIPS = {
- 'hello': (APP, 'Hello. Sign your question. I will find a video that answers it.'),
  'consent-a': (APP, 'The camera will record you. A company will keep the video. Do you agree?'),
  'consent-b': (APP, 'If you use the camera, a company keeps your video. Is that okay?'),
  'consent-c': (APP, 'A company will get your video and keep it. Do you want to continue?'),
  'choose': (APP, 'Which video is closer to your question?'),
  'none': (APP, 'I did not find a video in ASL that answers that question.'),
  'again': (APP, 'Sorry, I did not understand. Please sign your question again.'),
- 'ask-relay-call': (ASKER, 'Someone called me on video relay and said I owe the IRS money. What should I do?'),
+ 'ask-relay-call': (APP, 'Someone called me through VRS. They said I owe the IRS money. Is it a scam?'),
  'ask-tax-form': (ASKER, 'My old job never sent me my tax form. What do I do?'),
  'ask-cannot-pay': (ASKER, "I can't pay my taxes all at once. What can I do?"),
  'ask-uber': (ASKER2, 'I drive for Uber on weekends. Do I pay tax on that?'),

@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Handask: ask a tax question in ASL, a real person signs the answer</title>
+    <title>Handask: ask a tax question in ASL, get answers in ASL</title>
     <meta name="description" content="Sign a tax question to your camera. Handask finds the IRS video that comes closest, signed in ASL by a real person, and plays it." />
-    <meta name="theme-color" content="#3E6A5C" />
+    <meta name="theme-color" content="#3A5A7E" />
     <meta property="og:title" content="Handask" />
-    <meta property="og:description" content="Ask in ASL. A real person signs the answer." />
+    <meta property="og:description" content="Ask a tax question in ASL. Get answers in ASL." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://handask.vercel.app/" />
     <meta property="og:image" content="https://handask.vercel.app/share.jpg" />
-    <meta property="og:image:alt" content="A computer signer asks a question on the left. On the right, a signer at the IRS answers in ASL." />
+    <meta property="og:image:alt" content="On the left, a place to sign your question. On the right, a signer at the IRS answers in ASL." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/src/style.css" />
@@ -28,13 +28,16 @@
     </header>
 
     <main>
-      <h1>Ask a tax question in ASL. <span>A real person signs the answer.</span></h1>
+      <h1>Ask a tax question in ASL. <span>Get answers in ASL.</span></h1>
 
       <section id="ask" class="room" data-floor="you" data-state="idle" aria-label="Ask a question">
         <div class="side you">
           <div class="frame" id="you-frame">
-            <video id="prompt" class="clip" playsinline muted preload="auto"></video>
+            <video id="prompt" class="clip" playsinline muted preload="auto" hidden></video>
             <video id="self" class="clip self" playsinline muted hidden></video>
+            <img id="shot" class="clip self" alt="You, while you signed" hidden />
+            <div class="place" id="place"><p>Sign your question here</p><button type="button" class="go" id="open">Open my camera</button></div>
+            <p class="cue" id="cue" aria-hidden="true"></p>
             <p class="dark" id="dark" role="status" hidden>It looks dark. A light in front of you helps Sign-Speak see your hands.</p>
             <p class="badge" id="you-badge"></p>
             <button type="button" class="again" id="replay" hidden>Sign that again</button>
@@ -78,7 +81,7 @@
           <div><dt>What they may do with it</dt><dd>Keep it, share it, and use it to train their software. That is in their terms. If you do not want this, type your question. To use the camera, you agree to their <a href="https://www.sign-speak.com/legal/customer" target="_blank" rel="noopener">user agreement</a> and <a href="https://www.sign-speak.com/legal/privacy" target="_blank" rel="noopener">privacy policy</a>.</dd></div>
           <div><dt>What Handask keeps</dt><dd>Nothing, unless you press the button that adds your question to the public list. Then it keeps the English text only.</dd></div>
           <div><dt>What Handask gets wrong</dt><dd>It can misread signs and sound sure about it. It can also pick the wrong video. That is why it shows what it understood, asks if the video is right, and offers the next one.</dd></div>
-          <div><dt>Who signs the prompts</dt><dd>A computer signer made by Sign-Speak. No Deaf person has checked those clips yet.</dd></div>
+          <div><dt>Who signs the prompts</dt><dd>A computer signer made by Sign-Speak. A Deaf tester told me some of its signs are wrong and that a person should sign them instead. Until then it signs slower, and it never signs an answer.</dd></div>
           <div><dt>Tax advice</dt><dd>Handask only finds videos. The IRS made them. Some are old, so each one shows when it was published, and there is a link to the IRS page. Handask is not part of the IRS.</dd></div>
           <div><dt>The answer videos</dt><dd>They play from YouTube, so YouTube can see that you opened them.</dd></div>
         </dl>
