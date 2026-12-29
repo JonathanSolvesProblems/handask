@@ -56,9 +56,12 @@ function stopAll() {
   run++; clearInterval(ticking); live?.cancel(); live?.result.catch(() => undefined); live = null; stopClip?.(); stopClip = null;
   camera?.getTracks().forEach((t) => t.stop()); camera = null; self.srcObject = null; $('dark').hidden = true;
 }
+const WAIT = 'The answer will play here.';
+/** What the empty answer side says while something is being worked on. The dots move while the room is reading or searching. */
+function waiting(text: string) { const p = themFrame.querySelector('.wait p'); if (p) p.textContent = text; }
 /** A new question: the old answer stops, so two people never sign at once, and the person asking is in view. */
 function fresh() {
-  stopAll(); floor('you', 'connecting'); themFrame.replaceChildren(el('div', { class: 'gap wait' }, el('p', {}, 'The answer will play here.'))); themUnder.replaceChildren();
+  stopAll(); floor('you', 'connecting'); themFrame.replaceChildren(el('div', { class: 'gap wait' }, el('p', {}, WAIT), el('span', { class: 'dots', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')))); themUnder.replaceChildren();
   requestAnimationFrame(() => $('you-frame').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'nearest' })); // on a phone the two sides swap places first
 }
 
@@ -166,7 +169,7 @@ function none(asked: Asked, a: Answer, tried = false) { // tried: videos were of
       .then((r) => { if (!r.ok) throw new Error(); offer.replaceChildren(status); status.textContent = 'Thank you. It will be in the list below after a person has read it.'; status.focus(); })
       .catch(() => { add.disabled = false; status.textContent = 'That did not save. Please try again.'; });
   });
-  const offer = el('div', { class: 'offer' }, el('p', {}, 'Want this one signed? Add your question to a public list of questions that still need a signed answer. Only these English words are saved, and a person reads them first. Leave out names and numbers.'), add, status);
+  const offer = el('div', { class: 'offer' }, el('p', {}, `${a.written || tried ? 'Want this one signed? Add your question' : 'Is this about US federal taxes? Then you can add it'} to a public list of questions that still need a signed answer. Only these English words are saved, and a person reads them first. Leave out names and numbers.`), add, status);
   if (a.maybe) { // "No video answers this" would be untrue for a misspelled word
     const other = a.maybe; themUnder.replaceChildren(); hush(); announce(`Did you mean: ${other}?`); // the signer says "I did not find a video", which is not known yet
     themFrame.replaceChildren(el('div', { class: 'gap' }, el('h2', { tabindex: '-1' }, 'Did you mean this?'), button(other, 'go', () => { fresh(); void answer({ text: other, how: 'typed', segments: [] }); }), el('p', { class: 'note' }, `Handask found no signed video for “${asked.text}”.`), a.written ? el('p', {}, 'If you did mean that, this is the closest page the IRS has, in English:') : '', a.written ? wrote(a.written) : ''));
@@ -174,7 +177,7 @@ function none(asked: Asked, a: Answer, tried = false) { // tried: videos were of
   }
   showClip('none', 'Computer signer'); announce(`${says}.`);
   themFrame.replaceChildren(el('div', { class: 'gap' }, el('h2', { tabindex: '-1' }, says), el('p', { class: 'theirs' }, asked.text),
-    a.written ? el('p', {}, { same: 'The IRS answers a question like this in English:', named: 'The IRS explains it in English:', nearest: 'This is the closest page the IRS has, in English:' }[a.written.how]) : el('p', {}, 'Handask only plays videos that exist. It does not write an answer of its own.'), a.written ? wrote(a.written) : '',
+    a.written ? el('p', {}, { same: 'The IRS answers a question like this in English:', named: 'The IRS explains it in English:', nearest: 'This is the closest page the IRS has, in English:' }[a.written.how]) : el('p', {}, 'Handask only plays IRS videos about US federal taxes. It does not write an answer of its own.'), a.written ? wrote(a.written) : '',
     listed ? el('p', { class: 'note' }, 'It is on the list below of questions that still need a signed answer.') : listOpen && !asked.how.endsWith('clip') ? offer : '')); // a sample is nobody's own question
   themUnder.replaceChildren((a.written || tried) && !a.written?.page.includes('state-government') ? inPerson() : '', a.results.length ? el('div', { class: 'others' }, el('h3', {}, 'The nearest topics'), el('ul', { class: 'cards' }, ...a.results.map((o) => card(o, () => show({ ...a, kind: 'found' }, asked, a.results.indexOf(o)))))) : ''); land();
 }
@@ -232,7 +235,7 @@ function typing(had = '') {
 }
 
 async function answer(asked: Asked) {
-  const me = ++run; clearInterval(ticking); room.dataset.state = 'reading'; understood(asked);
+  const me = ++run; clearInterval(ticking); room.dataset.state = 'reading'; understood(asked); waiting('Finding the closest IRS video');
   try {
     const r = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: asked.text }) });
     if (!r.ok) throw new Error(); const a = (await r.json()) as Answer & { text: string }; if (me !== run) return;
@@ -242,7 +245,7 @@ async function answer(asked: Asked) {
 }
 
 function trouble(text: string, retry: (() => void) | null, had = '', label = 'Try again', other: Node | null = null) {
-  announce(text); room.dataset.state = 'idle';
+  announce(text); room.dataset.state = 'idle'; waiting(WAIT);
   youUnder.replaceChildren(el('p', { class: 'heard' }, text), el('div', { class: 'row' }, retry ? button(label, 'go', retry) : '', ...(other ? [other] : []), button(retry ? 'Type it instead' : 'Type your question', retry ? 'quiet' : 'go', () => typing(had)), button('Go back', 'quiet', idle)));
 }
 

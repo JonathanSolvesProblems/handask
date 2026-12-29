@@ -120,6 +120,12 @@ button:disabled { opacity: 0.6; cursor: progress; }
 .person b { white-space: nowrap; }
 .person .row { margin-top: 0; align-items: center; gap: 6px 18px; }
 .wait { color: var(--soft); }
+.dots { display: none; gap: 9px; }
+.room[data-state="reading"] .dots { display: flex; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--lamp); animation: dot 1.2s ease-in-out infinite; }
+.dots i:nth-child(2) { animation-delay: 0.16s; }
+.dots i:nth-child(3) { animation-delay: 0.32s; }
+@keyframes dot { 0%, 60%, 100% { opacity: 0.35; transform: none; } 30% { opacity: 1; transform: translateY(-7px); } }
 .meant { margin-bottom: 8px; }
 .meant .link { font-weight: 700; padding: 0; }
 .theirs { font-size: 1.15rem; border-left: 4px solid var(--soft); padding-left: 14px; }
@@ -175,7 +181,7 @@ dialog p { margin-top: 10px; }
   .unsigned { grid-template-columns: 1fr; } #asks, .more { grid-column: 1; grid-row: auto; }
 }
 @media (max-width: 480px) { #samples { grid-template-columns: repeat(2, minmax(0, 1fr)); } #asks li { display: grid; gap: 2px; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { .dots i { animation: none; } *, *::before, *::after { transition: none !important; } html { scroll-behavior: auto; } }
 
 /* Short screens and 200% zoom: the whole signer has to fit, hands and face. */
 @media (max-height: 520px) {
