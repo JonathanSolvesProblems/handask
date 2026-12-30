@@ -55,7 +55,7 @@ So the question should be signed too.
 
 ## What two Deaf people changed
 
-I am hearing. On December 29 I paid a Deaf ASL tutor for a video call to try Handask with me, and a Deaf friend of hers joined at the end. They signed to their own camera. The tutor's first question came back the way she signed it. "Can I deduct my moving expenses?", which I gave them, took three tries. The friend's question was read as "What is considered tax deductible?", and Handask asked if those were the right words. They signed again instead of answering. The tutor then asked about SSI and tax income, and the IRS video about Social Security played. Two more readings were not tax questions, and one of those played a video about relay. It was one call, so it says what to fix, not how well it works.
+I am hearing. On December 29 I paid a Deaf ASL tutor for a video call to try Handask with me, and a second Deaf person joined at the end. They signed to their own camera. The tutor's first question came back the way she signed it. "Can I deduct my moving expenses?", which I gave them, took three tries. The second person's question was read as "What is considered tax deductible?", and Handask asked if those were the right words. They signed again instead of answering. The tutor then asked about SSI and tax income, and the IRS video about Social Security played. Two more readings were not tax questions, and one of those played a video about relay. It was one call, so it says what to fix, not how well it works.
 
 | What happened | What I changed |
 |---|---|
@@ -64,7 +64,7 @@ I am hearing. On December 29 I paid a Deaf ASL tutor for a video call to try Han
 | Signing started before the camera was ready, and it kept listening after the signing was over | The picture itself says "Wait", "Sign now" and "Finished? Hands down" |
 | The computer signer got some words wrong and signed too fast. The advice: hire a person | It no longer opens the page, the relay question is worded and signed again, and it signs slower. A person signing those questions is next |
 | A sample that was read right still showed a warning | The warning is gone when the words are right |
-| The friend suggested another headline | It's the one above |
+| The second person suggested another headline | It's the one above |
 | Asked if the page's English should be in ASL, the tutor said both should be there | Each part of the page has a short ASL version next to the English, and the notice before the camera signs itself. The computer signer does it for now, one sentence at a time, and Sign-Speak read each sentence back first |
 | The refusal for moving expenses had the next steps they needed | Kept |
 
