@@ -117,3 +117,8 @@ test('how long a refund takes, and an employer who keeps the W-2', async () => {
   assert.equal((await match('How long do I have to claim an old refund?')).results[0]?.title, 'Refund: Claim it or lose it');
   for (const q of ['My employer refuses to give me my W-2', 'My boss never sent my W2']) { const a = await match(q); assert.equal(a.kind, 'found', q); assert.equal(a.results[0]?.title, 'Missing W-2', q); }
 });
+
+test('what filing late costs links the penalty, and does not play the video about more time', async () => {
+  for (const q of ['What happens if I file late?', 'I filed my taxes late, will I get in trouble?', 'What if I file my taxes late?', 'Is there a fee for filing late?']) { const a = await match(q); assert.equal(a.kind, 'none', q); assert.match(a.written!.page, /irs\.gov\/.*(penalt|tc65)/, q); }
+  for (const q of ['Can I get more time to file?', 'How do I file an extension?']) { const a = await match(q); assert.equal(a.kind, 'found', q); assert.match(a.results[0]!.title, /extension/i, q); }
+});

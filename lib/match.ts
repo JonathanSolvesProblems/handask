@@ -73,6 +73,9 @@ const ASKED_BY_NAME: [string, RegExp][] = [['LstwbSg2eaY', /^(?!.*\b(claim\w*|ol
 const BY_WORD: [RegExp, Written][] = [
   [/\bitins?\b/i, { text: 'Individual taxpayer identification number (ITIN)', page: 'https://www.irs.gov/taxtopics/tc857', from: 'IRS Tax Topic', how: 'nearest' }],
   [/\b(bitcoins?|crypto\w*|ethereum|nfts?|stablecoins?|digital assets?)\b/i, { text: 'Digital assets', page: 'https://www.irs.gov/filing/digital-assets', from: 'IRS', how: 'nearest' }]];
+/** What filing late costs. The closest video says that getting more time is easy, which is the wrong thing to hear after the deadline. */
+const filedLate = (text: string) => /\b(filed?|filing)\b.*\blate\b|\blate\b.*\b(filed?|filing)\b/i.test(text) && /\b(what happens|what if|penalt\w*|fees?|fined?|fines|charged?|trouble|filed)\b/i.test(text) && !/\b(refund\w*|extension|more time)\b/i.test(text);
+const LATE_PENALTY: Written = { text: 'Failure to file penalty', page: 'https://www.irs.gov/payments/failure-to-file-penalty', from: 'IRS', how: 'nearest' };
 /** Greetings are not tax questions, and "What is your name?" is close to the video about changing yours. */
 const smallTalk = (text: string) => /^\W*(hi|hello|hey|what( is|['’]s) your name|who are you|how are you|nice to meet you|thank(s| you)|good (morning|afternoon|evening))\b[^a-z]*$/i.test(text);
 
@@ -152,6 +155,7 @@ export function decide(text: string, found: Found[], near: Near, same: Same | nu
   if (wantsInterpreter(text)) { const help = ranked.filter((r) => r.id === HELP_VIDEO); if (help.length) return { text, kind: 'found', results: [{ ...help[0]!, start: HELP_START }, ...ranked.filter((r) => r.id !== HELP_VIDEO)].slice(0, 3), written: OFFICE }; }
   if (ranked[0]!.id === 'p2bQ1zNGo0A' && NO_W2.test(text)) return { text, kind: 'found', results: ranked.slice(0, 3), written };
   const refund = stateRefund(text); if (refund) return { text, kind: 'none', results: [], written: STATE_REFUND[refund] };
+  if (filedLate(text)) return { text, kind: 'none', results: ranked.slice(0, 3).filter((r) => r.score >= NEAR_SCORE && !r.unnamed), written: written?.how === 'same' ? written : LATE_PENALTY };
   const taken = seizure(text); if (taken) return { text, kind: 'none', results: [], written: SEIZURE[taken] };
   if (stateTax(text)) return { text, kind: 'none', results: [], written: written?.how === 'same' && /\bstate\b/i.test(written.text) ? written : STATE_TAX };
   if (vagueLetter(text)) return { text, kind: 'none', results: ranked.filter((r) => (/\b(ow(e|ed|ing)|bill|balance|debt)\b/i.test(text) ? /letter|owe/i : /letter|audit/i).test(r.title)).slice(0, 3), written, which: 'letter' };
