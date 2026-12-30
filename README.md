@@ -55,7 +55,7 @@ So the question should be signed too.
 
 ## What two Deaf people changed
 
-I am hearing. On December 29 a Deaf ASL tutor tried Handask with me on a video call, and a Deaf friend of hers joined at the end. They signed to their own camera. The tutor's first question came back the way she signed it. "Can I deduct my moving expenses?", which I gave them, took three tries. The friend's question was read as "What is considered tax deductible?", and Handask checked the words with them before saying no. The tutor then asked about SSI and tax income, and the IRS video about Social Security played. Two more readings were not tax questions, and one of those played a video about relay. It was one call, so it says what to fix, not how well it works.
+I am hearing. On December 29 I paid a Deaf ASL tutor for a video call to try Handask with me, and a Deaf friend of hers joined at the end. They signed to their own camera. The tutor's first question came back the way she signed it. "Can I deduct my moving expenses?", which I gave them, took three tries. The friend's question was read as "What is considered tax deductible?", and Handask checked the words with them before saying no. The tutor then asked about SSI and tax income, and the IRS video about Social Security played. Two more readings were not tax questions, and one of those played a video about relay. It was one call, so it says what to fix, not how well it works.
 
 | What happened | What I changed |
 |---|---|
