@@ -1,7 +1,7 @@
 /*
   Handask. Look avoided: white page, blue gradient, a purple cartoon hand, one centred "ask anything" box.
-  The page is a painted studio with two people facing each other: a plain wall above, darker paint below.
-  - The wall is a mid blue because signers are filmed on plain blue walls that stand clear of every skin tone. A green wall with an oak ledge looked like a school.
+  The page is a filming studio with two people facing each other: a smooth backdrop that fades into a darker floor.
+  - The wall is a mid blue because signers are filmed on plain blue walls that stand clear of every skin tone. A Deaf tester read the first one, green with an oak ledge, as a school. Blue alone did not fix it: brush marks and a line under the frames still looked like a board, so there are none.
   - The left side is the visitor's own place. The camera button is in it, because it is hard to find anywhere lower.
   - Both frames share one baseline, because two people signing keep each other at eye level.
   - Lamp yellow is used only for whose turn it is, because Deaf homes use the lights to get attention.
@@ -9,13 +9,13 @@
 */
 :root {
   --wall: #3a5a7e; --wall-deep: #2a4463; --low: #213854; --line: #46668a; --well: #142538; --ink: #f7f9fc; --soft: #d5e0ec; --lamp: #ffd66b; --lamp-ink: #172a40; --bad: #ffc9b8;
-  --r: 22px; --gap: 26px; --page: 1240px; --fh: clamp(240px, 33vw, 430px); --ledge: 6px;
+  --r: 22px; --gap: 26px; --page: 1240px; --fh: clamp(240px, 33vw, 430px);
   color-scheme: dark; font-family: Andika, "Segoe UI", sans-serif; font-size: 18px; line-height: 1.5;
 }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
 html { overflow-x: hidden; background: var(--low); scroll-behavior: smooth; }
-body { color: var(--ink); background: var(--low) url(/wall-low.webp) 50% 0 / 1100px; min-height: 100vh; overflow-x: clip; }
+body { color: var(--ink); background: var(--low); min-height: 100vh; overflow-x: clip; }
 a { color: inherit; text-underline-offset: 0.2em; }
 ul, ol { list-style: none; padding: 0; }
 h1, h2, h3 { line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
@@ -42,10 +42,9 @@ h1 span { display: inline-block; }
 .room { position: relative; isolation: isolate; display: grid; grid-template-columns: 5fr 7fr; gap: var(--gap); align-items: start; scroll-margin-top: 16px; transition: grid-template-columns 0.55s cubic-bezier(0.3, 0.8, 0.3, 1); }
 .room[data-floor="them"] { grid-template-columns: 3.6fr 8.4fr; }
 /* The upper wall runs up from the baseline, past the top of the page, so the heading stands on it too. */
-.room::after { content: ""; position: absolute; z-index: -2; pointer-events: none; left: calc(50% - 50vw); width: 100vw; top: -1400px; height: calc(1400px + var(--fh) + var(--ledge));
-  background: linear-gradient(var(--well), var(--well)) 0 100% / 100% var(--ledge) no-repeat, url(/wall.webp) 50% 100% / 1100px; }
+.room::after { content: ""; position: absolute; z-index: -2; pointer-events: none; left: calc(50% - 50vw); width: 100vw; top: -1400px; height: calc(1400px + var(--fh) + 190px); background: linear-gradient(0deg, transparent, var(--wall) 190px); }
 /* The lamp: a pool of light on the wall, on the side whose turn it is. */
-.room::before { content: ""; position: absolute; z-index: -1; pointer-events: none; width: 92%; height: calc(var(--fh) + 330px); top: -330px; left: -24%; background: radial-gradient(60% 62% at 50% 62%, rgb(255 214 107 / 0.5), rgb(255 214 107 / 0.16) 55%, transparent); mix-blend-mode: soft-light; transition: transform 0.7s cubic-bezier(0.3, 0.8, 0.3, 1); }
+.room::before { content: ""; position: absolute; z-index: -1; pointer-events: none; width: 92%; --lamp-r: calc((var(--fh) + 330px) * 0.62); height: calc(2 * var(--lamp-r)); top: -330px; left: -24%; background: radial-gradient(60% var(--lamp-r) at 50% 50%, rgb(255 214 107 / 0.4), rgb(255 214 107 / 0.13) 55%, transparent); mix-blend-mode: soft-light; transition: transform 0.7s cubic-bezier(0.3, 0.8, 0.3, 1); }
 .room[data-floor="them"]::before { transform: translateX(56%); }
 .side { position: relative; z-index: 1; min-width: 0; } /* above the lamp light, also when the phone layout swaps the sides */
 .frame { position: relative; border-radius: var(--r); overflow: hidden; background: var(--well); height: var(--fh); }
@@ -56,7 +55,7 @@ h1 span { display: inline-block; }
 /* While the computer signer asks, the lamp falls on the signer too, so the wall in the clip and the wall around it match. */
 .room[data-floor="you"]:has(#prompt:not([hidden]))::before { z-index: 2; }
 .room[data-floor="you"]:has(#prompt:not([hidden])) .them { z-index: 3; }
-.them .frame { border-radius: var(--r) var(--r) 6px 6px; box-shadow: 0 18px 44px rgb(8 18 32 / 0.45), 0 0 0 1px rgb(8 18 32 / 0.35); }
+.them .frame { box-shadow: 0 18px 44px rgb(8 18 32 / 0.45), 0 0 0 1px rgb(8 18 32 / 0.35); }
 .clip { display: block; width: 100%; height: 100%; object-fit: cover; }
 .self { transform: scaleX(-1); }
 .stop, #you-frame { scroll-margin: 20px; }
@@ -84,7 +83,7 @@ h1 span { display: inline-block; }
 .play { position: absolute; left: 22px; bottom: 22px; width: 62px; height: 62px; border-radius: 50%; background: var(--lamp); }
 .play::after { content: ""; position: absolute; left: 25px; top: 19px; border-left: 19px solid var(--lamp-ink); border-block: 12px solid transparent; }
 .still:hover .play { transform: scale(1.06); }
-.under { position: relative; padding-top: calc(var(--ledge) + 20px); min-height: 112px; } /* above the shadow of the frame */
+.under { position: relative; padding-top: 26px; min-height: 112px; } /* above the shadow of the frame */
 .title { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
 .facts { display: grid; gap: 4px; justify-items: start; }
 .says { max-width: 60ch; }
@@ -201,11 +200,9 @@ dialog p { margin-top: 10px; }
   .room[data-floor="them"]:has(.them iframe):has(.place:not([hidden], .spare)) .them { order: -1; }
   .room[data-floor="them"]:has(.them iframe) .you .frame:has(.place:not([hidden], .spare)) { aspect-ratio: auto; margin-top: 8px; }
   .room[data-floor="them"]:has(.them iframe) .you .under { padding-top: 0; }
-  .room[data-floor="them"]:has(.them iframe) .you .under::before { display: none; }
-  /* Stacked, each frame gets its own dark line and the wall runs behind the whole room. */
-  .room::after { height: calc(1400px + 100% + 24px); background: url(/wall.webp) 50% 100% / 900px; }
+  /* Stacked, the wall runs behind the whole room. */
+  .room::after { height: calc(1400px + 100% + 120px); }
   .room::before { width: 100vw; left: calc(50% - 50vw); }
-  .under::before { content: ""; position: absolute; top: 0; left: -50vw; right: -50vw; height: var(--ledge); background: var(--well); }
   .room[data-floor="them"]::before { transform: none; }
   .room[data-floor="them"]:has(.them iframe)::before { display: none; } /* the small text stands here now, and needs the plain wall behind it */
   .frame { height: auto; aspect-ratio: 4 / 3; }

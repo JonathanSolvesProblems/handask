@@ -59,7 +59,7 @@ I am hearing. On December 29 a Deaf ASL tutor tried Handask with me on a video c
 
 | What happened | What I changed |
 |---|---|
-| The page looked like it was about school, because of the green wall | The wall is blue, and the headline says "tax question" |
+| The page looked like it was about school, because of the green wall | The wall is blue and smooth, with nothing on it that looks like a board, and the headline says "tax question" |
 | After a sample, it took almost a minute to look for the camera button | "Open my camera" is the first thing on the page, and it's there after every answer |
 | Signing started before the camera was ready, and it kept listening after the signing was over | The picture itself says "Wait", "Sign now" and "Finished? Hands down" |
 | The computer signer got some words wrong and signed too fast. The advice: hire a person | It no longer opens the page, the relay question is worded and signed again, and it signs slower. A person signing those questions is next |
@@ -178,4 +178,4 @@ Sign-Speak keeps the video it reads. Its [terms](https://www.sign-speak.com/lega
 | `lib/` | `match.ts` finds the closest videos or refuses. `signspeak.ts` is the only file that talks to Sign-Speak |
 | `data/` | The video library, the search index, and the questions with no signed answer |
 | `eval/`, `results/` | The test questions, the answer keys, and every score |
-| `public/` | The computer signer clips, and the wall: a scan of painted plaster from [Poly Haven](https://polyhaven.com) (CC0), recolored |
+| `public/` | The computer signer clips |
