@@ -1,96 +1,120 @@
 {
- "what": "Each of the six sample questions pressed three times on the public page, December 29, 2026, in Edge, two at a time, after the clips were slowed down and the relay question was signed again. right: it ended at the video for that sample, or at the refusal for the passport question. read_again: the live reading led somewhere else, so the page said so and Sign-Speak read the clip from its file. how: live, or file when no live place was open. Computer signer, not a person.",
+ "what": "Each of the six sample questions pressed three times on the public page, December 31, 2026, in Edge, two at a time, with the clips Alena filmed. right: it ended at the video for that sample, or at the refusal for the passport question. read_again: the live reading led somewhere else, so the page said so and Sign-Speak read the clip from its file. how: live, or file when no live place was open or the clip was read again. A Deaf ASL tutor signs, not the computer signer.",
  "runs": 18,
  "right": 18,
- "read_again": 1,
+ "read_again": 2,
  "readings": [
   {
    "clip": "ask-relay-call",
-   "read": "Someone called me through VRS. They said I owe the IRS money. What should I do?",
+   "read": "Someone called me and told me that I owed the IRS money.",
    "how": "live",
    "read_again": false,
    "right": true,
-   "seconds": 15.1
+   "seconds": 20.7
   },
   {
    "clip": "ask-cannot-pay",
-   "read": "I can't pay my taxes all at once. What can I do?",
-   "how": "live",
-   "read_again": false,
+   "read": "I owe tax money, but I can't pay it.",
+   "how": "file",
+   "read_again": true,
    "right": true,
-   "seconds": 12.5
+   "seconds": 33.2
   },
   {
    "clip": "ask-free-help",
-   "read": "Can I get free help with my tax return?",
+   "read": "Can I get free help with taxes?",
    "how": "file",
    "read_again": false,
    "right": true,
-   "seconds": 28.3
+   "seconds": 31.7
   },
   {
    "clip": "ask-relay-call",
-   "read": "Someone called me through VRS. They said I owe the IRS money. What should I do?",
+   "read": "Someone called me and told me I owe the IRS money. What should I do?",
    "how": "file",
    "read_again": false,
    "right": true,
-   "seconds": 35.4
+   "seconds": 41.4
   },
   {
    "clip": "ask-cannot-pay",
-   "read": "I can't pay my taxes all at once. What can I do?",
+   "read": "I owe taxes, but I can't pay them.",
    "how": "live",
    "read_again": false,
    "right": true,
-   "seconds": 10.7
+   "seconds": 13.7
   },
   {
    "clip": "ask-free-help",
-   "read": "Can I get free help with my tasks?",
+   "read": "Can I get free help with taxes?",
    "how": "live",
    "read_again": false,
    "right": true,
-   "seconds": 8.6
+   "seconds": 9.7
   },
   {
    "clip": "ask-relay-call",
-   "read": "Someone called me through a new VRS provider and told me that I owe the IRS money. What should I do?",
+   "read": "Someone called me and told me that I owe the IRS money.",
    "how": "live",
    "read_again": false,
    "right": true,
-   "seconds": 11.7
+   "seconds": 14.3
   },
   {
    "clip": "ask-cannot-pay",
-   "read": "I can't pay my taxes all at once. What can I do?",
+   "read": "I owe tax money, but I can't pay it.",
+   "how": "file",
+   "read_again": true,
+   "right": true,
+   "seconds": 32.7
+  },
+  {
+   "clip": "ask-free-help",
+   "read": "Can I get free help with taxes?",
    "how": "live",
    "read_again": false,
    "right": true,
    "seconds": 11.2
   },
   {
-   "clip": "ask-free-help",
-   "read": "Can I get free help with my taxes?",
-   "how": "live",
-   "read_again": false,
-   "right": true,
-   "seconds": 8.4
-  },
-  {
    "clip": "ask-tax-form",
-   "read": "My old job never sent me my tax form. What should I do?",
+   "read": "My old job still hasn't given me my tax form. What should I do?",
    "how": "live",
    "read_again": false,
    "right": true,
-   "seconds": 14.9
+   "seconds": 19.8
   },
   {
    "clip": "ask-uber",
-   "read": "I drive for Uber on weekends.",
+   "read": "I'm driving for Uber on weekends. Do I have to pay taxes on that?",
    "how": "live",
    "read_again": false,
    "right": true,
-   "seconds": 11.0
+   "seconds": 14.2
+  },
+  {
+   "clip": "ask-passport",
+   "read": "How do I renew my passport?",
+   "how": "file",
+   "read_again": false,
+   "right": true,
+   "seconds": 32.8
+  },
+  {
+   "clip": "ask-tax-form",
+   "read": "My old job hasn't sent me a tax form yet. What should I do?",
+   "how": "file",
+   "read_again": false,
+   "right": true,
+   "seconds": 40.9
+  },
+  {
+   "clip": "ask-uber",
+   "read": "I'm driving for Uber on weekends. Do I pay taxes on that?",
+   "how": "file",
+   "read_again": false,
+   "right": true,
+   "seconds": 39.5
   },
   {
    "clip": "ask-passport",
@@ -98,23 +122,23 @@
    "how": "live",
    "read_again": false,
    "right": true,
-   "seconds": 9.3
+   "seconds": 9.6
   },
   {
    "clip": "ask-tax-form",
-   "read": "My old job never sent me my tax form. What should I do?",
-   "how": "file",
+   "read": "My old job hasn't sent me a tax form yet. What should I do?",
+   "how": "live",
    "read_again": false,
    "right": true,
-   "seconds": 33.4
+   "seconds": 12.2
   },
   {
    "clip": "ask-uber",
-   "read": "I drive for Uber on weekends. Do I pay taxes on that?",
-   "how": "file",
+   "read": "I'm driving for Uber on weekends. Do I pay taxes on that?",
+   "how": "live",
    "read_again": false,
    "right": true,
-   "seconds": 32.1
+   "seconds": 12.7
   },
   {
    "clip": "ask-passport",
@@ -122,31 +146,7 @@
    "how": "live",
    "read_again": false,
    "right": true,
-   "seconds": 8.6
-  },
-  {
-   "clip": "ask-tax-form",
-   "read": "My old job never sent me my tax form. What should I do?",
-   "how": "live",
-   "read_again": false,
-   "right": true,
-   "seconds": 11.3
-  },
-  {
-   "clip": "ask-uber",
-   "read": "I drive for Uber on weekends.",
-   "how": "live",
-   "read_again": false,
-   "right": true,
-   "seconds": 10.8
-  },
-  {
-   "clip": "ask-passport",
-   "read": "How do I renew my passport?",
-   "how": "file",
-   "read_again": true,
-   "right": true,
-   "seconds": 20.9
+   "seconds": 10.1
   }
  ]
 }
