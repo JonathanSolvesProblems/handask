@@ -126,6 +126,8 @@ test('what filing late costs links the penalty, and does not play the video abou
 test('a fake IRS caller, on a tie, plays the warning about relay calls first', async () => {
   // How Sign-Speak read a Deaf signer's own clip on December 31. Both warnings scored 0.910.
   assert.equal((await match('Someone called me and told me I owe the IRS money. What should I do?')).results[0]!.title, 'Tax scams via video relay service');
+  // On a tie too, a question that says it was a phone keeps the warning about phones.
+  assert.equal((await match('Someone called my home phone and told me I owe the IRS money')).results[0]!.title, 'IRS phone scams');
   // Not a tie: the one about phones stays first.
   assert.equal((await match("A man called saying I'll be arrested unless I pay today. Real?")).results[0]!.title, 'IRS phone scams');
 });

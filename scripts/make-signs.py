@@ -79,7 +79,9 @@ if __name__ == '__main__':
     out = json.load(open(P, encoding='utf-8')) if os.path.exists(P) else {}
     if sys.argv[1:] == ['--read']: names, job = sorted(f[:-4] for f in os.listdir('public/signs') if f.endswith('.mp4')), lambda n: (n, {**out[n], **read(n)})
     elif sys.argv[1:2] == ['--page']: names, job = sys.argv[2:] or list(PAGE), page
-    else: names, job = sys.argv[1:] or list(CLIPS), one
+    else:
+        people = json.load(open('data/people.json', encoding='utf-8')); names, job = sys.argv[1:] or [n for n in CLIPS if n not in people], one
+        if real := [n for n in names if n in people]: sys.exit(f"{', '.join(real)}: a real person signs this clip. Take the name out of data/people.json first if the computer signer should replace it.")
     with ThreadPoolExecutor(6) as ex:
         for n, r in ex.map(job, names): out[n] = r; print(n, '|', r.get('english'), '\n    ->', r.get('read_back') or r.get('error'), r.get('confidence') and round(r['confidence'], 2), flush=True); [print('      ', x['english'], '->', x['read_back'], flush=True) for x in r.get('lines', [])]
     json.dump(out, open(P, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)

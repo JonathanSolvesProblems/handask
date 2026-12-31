@@ -396,11 +396,11 @@ function freeze() {
 }
 
 /* ---------- sample questions ---------- */
-/** True when these words lead to the video for this sample. For the one no video answers, any wrong reading leads nowhere too, so there its longest word has to be in it. When the search cannot say, the reading stands. */
-async function leadsTo(text: string, { video, english }: Sample): Promise<boolean> {
+/** True when these words lead to the video for this sample. For the one no video answers, any wrong reading leads nowhere too, so there its longest word has to be in it. When the search cannot say, it returns nothing: the reading is kept, but not called right. */
+async function leadsTo(text: string, { video, english }: Sample): Promise<boolean | undefined> {
   if (video === null) return loose(text).includes(loose(english).split(' ').sort((a, b) => b.length - a.length)[0]!);
   const r = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) }).catch(() => null), a = r?.ok ? ((await r.json().catch(() => null)) as Answer | null) : null;
-  return !a || (a.kind === 'found' && a.results[0]!.id === video);
+  return a ? a.kind === 'found' && a.results[0]!.id === video : undefined;
 }
 async function playSample(s: Sample) {
   fresh(); const me = run;
@@ -422,7 +422,7 @@ async function playSample(s: Sample) {
   try {
     const r = await listen(c.track, roll); if (me !== run) return; c.stop();
     // What this clip asks is known. When the live reading leads somewhere else, the page says so and reads the clip again from the file, which goes wrong less often.
-    const right = asRead({ text: r.text, sample: s } as Asked) || (await leadsTo(r.text, s)); if (me !== run) return; if (!right) return void sendClip(s, 'misread', r.text);
+    const right = asRead({ text: r.text, sample: s } as Asked) || (await leadsTo(r.text, s)); if (me !== run) return; if (right === false) return void sendClip(s, 'misread', r.text);
     await answer({ text: r.text, how: 'live clip', sample: s, right, confidence: r.confidence, note: r.note, left: r.left, segments: r.segments });
   } catch (e) {
     if (me === run) { c.stop(); await sendClip(s, e instanceof LiveError ? e.reason : 'no_connection'); }

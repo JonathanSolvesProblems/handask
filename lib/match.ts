@@ -147,7 +147,7 @@ export function decide(text: string, found: Found[], near: Near, same: Same | nu
   for (const [id, asks] of ASKED_BY_NAME) if (asks.test(text) && ranked.slice(0, 3).some((r) => r.id === id)) ranked.sort((x, y) => Number(y.id === id) - Number(x.id === id));
 
   // Two videos warn about fake IRS callers: one about phones, one about relay. The people who sign here take their calls through relay, so on a tie that one goes first.
-  if (ranked[0]!.id === PHONE_SCAM && /\bcall(s|ed|er|ing)?\b/i.test(text)) { const relay = ranked.slice(0, 3).find((r) => r.id === RELAY_SCAM); if (relay && ranked[0]!.score - relay.score < 0.005) ranked.splice(0, ranked.length, relay, ...ranked.filter((r) => r !== relay)); }
+  if (ranked[0]!.id === PHONE_SCAM && /\bcall(s|ed|er|ing)?\b/i.test(text) && !/\b((tele|cell|smart|home )?phones?|cell|landline|voice ?mails?)\b/i.test(text.replace(/video ?phones?/gi, ''))) { const relay = ranked.slice(0, 3).find((r) => r.id === RELAY_SCAM); if (relay && ranked[0]!.score - relay.score < 0.005) ranked.splice(0, ranked.length, relay, ...ranked.filter((r) => r !== relay)); }
 
   const known = same && same.score - ranked[0]!.score >= CLEARLY_CLOSER ? same.videos : null, unsigned = same?.videos?.length === 0 && same.score >= ranked[0]!.score && ranked[0]!.missing > 0, written: Written | null = same && same.score >= near.top ? { text: same.text, page: same.page, from: same.from, how: 'same' } : noticePage(text); // when a whole page is closer than the one written question, the page is linked instead
   if (known?.length) { const yes = ranked.filter((r) => known.includes(r.id)); return { text, kind: 'found', results: [...yes, ...ranked.filter((r) => !yes.includes(r))].slice(0, 3), written }; }
