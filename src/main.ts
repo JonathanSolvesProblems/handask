@@ -12,7 +12,7 @@ interface Found { says?: string; id: string; title: string; signer: string | nul
 interface Written { text: string; page: string; from: string; how: 'same' | 'named' | 'nearest' }
 interface Answer { kind: 'found' | 'none'; results: Found[]; written: Written | null; maybe?: string; which?: 'letter'; after?: Written }
 /** video: the one that answers this sample, or null when none does. */
-interface Sample { name: string; label: string; english: string; saved: string; savedOn: string; video: string | null }
+interface Sample { name: string; label: string; english: string; saved: string; savedOn: string; video: string | null; also?: string[] }
 interface Asked { text: string; how: 'camera' | 'recording' | 'live clip' | 'sent clip' | 'saved clip' | 'typed'; savedOn?: string; why?: LiveFailure | 'misread'; misread?: string; confidence?: number | null; note?: Reading['note']; left?: string; segments: Segment[]; sample?: Sample; right?: boolean; checked?: boolean }
 type State = 'idle' | 'connecting' | 'ready' | 'signing' | 'reading' | 'answer';
 
@@ -101,7 +101,7 @@ const WAIT = 'The answer will play here.';
 function waiting(text: string) { const p = themFrame.querySelector('.wait p'); if (p) p.textContent = text; }
 /** A new question: the old answer stops, so two people never sign at once, and the person asking is in view. */
 function fresh() {
-  stopAll(); quietAsl(); floor('you', 'connecting'); themFrame.replaceChildren(el('div', { class: 'gap wait' }, el('p', {}, WAIT), el('span', { class: 'dots', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')))); themUnder.replaceChildren();
+  stopAll(); quietAsl(); floor('you', 'connecting'); if (!prompt.hidden) left('place'); themFrame.replaceChildren(el('div', { class: 'gap wait' }, el('p', {}, WAIT), el('span', { class: 'dots', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')))); themUnder.replaceChildren();
   requestAnimationFrame(() => $('you-frame').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'nearest' })); // on a phone the two sides swap places first
 }
 
@@ -247,9 +247,9 @@ function whichLetter(asked: Asked, a: Answer) {
 /* ---------- what was understood ---------- */
 /** The daily limit starts again at midnight UTC, shown on the visitor's own clock. */
 const BACK = `It opens again at ${new Date(Math.ceil(Date.now() / 864e5) * 864e5).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}.`;
-const WHY: Record<LiveFailure | 'misread', string> = { misread: 'The live reading got this clip wrong.', busy: 'Both live places were taken just now.', live_closed: `Live reading has reached its limit for today. ${BACK}`, too_many: 'Too many live readings from this network just now.', too_many_today: 'This network has used its live readings for today.', no_connection: 'The live reading did not open.', dropped: 'The live connection dropped.', no_key: 'This copy of Handask has no Sign-Speak key.', nothing_seen: 'The live reading did not come through.', not_read: 'The recording could not be read.' };
+const WHY: Record<LiveFailure | 'misread', string> = { misread: 'The live reading did not lead to the answer for this clip.', busy: 'Both live places were taken just now.', live_closed: `Live reading has reached its limit for today. ${BACK}`, too_many: 'Too many live readings from this network just now.', too_many_today: 'This network has used its live readings for today.', no_connection: 'The live reading did not open.', dropped: 'The live connection dropped.', no_key: 'This copy of Handask has no Sign-Speak key.', nothing_seen: 'The live reading did not come through.', not_read: 'The recording could not be read.' };
 function understood(asked: Asked) {
-  const how = { camera: 'Read live from your camera.', recording: 'Read from your recording.', 'live clip': 'Read live from this clip, just now.', 'sent clip': asked.misread ? `Read by Sign-Speak from the file, just now. The live reading before it was wrong: “${asked.misread}”` : 'Read by Sign-Speak from this clip, just now.', 'saved clip': `${WHY[asked.why ?? 'no_connection']} This is the reading saved on ${asked.savedOn}.`, typed: '' }[asked.how];
+  const how = { camera: 'Read live from your camera.', recording: 'Read from your recording.', 'live clip': 'Read live from this clip, just now.', 'sent clip': asked.misread ? `Read by Sign-Speak from the file, just now. The live reading before it did not lead to the answer: “${asked.misread}”` : 'Read by Sign-Speak from this clip, just now.', 'saved clip': `${WHY[asked.why ?? 'no_connection']} This is the reading saved on ${asked.savedOn}.`, typed: '' }[asked.how];
   youUnder.replaceChildren(
     el('p', { class: 'heard-h' }, asked.how === 'typed' ? 'You asked' : 'Handask understood'), el('p', { class: 'heard' }, asked.text), how ? el('p', { class: 'note' }, how) : '',
     asked.left ? el('p', { class: 'caution' }, `Left out, because Sign-Speak was not sure of it: “${asked.left}”`) : '',
@@ -396,11 +396,11 @@ function freeze() {
 }
 
 /* ---------- sample questions ---------- */
-/** True when these words lead to the video for this sample. For the one no video answers, any wrong reading leads nowhere too, so there its longest word has to be in it. When the search cannot say, it returns nothing: the reading is kept, but not called right. */
-async function leadsTo(text: string, { video, english }: Sample): Promise<boolean | undefined> {
+/** True when these words lead to the video for this sample, or to another one that answers it too. For the one no video answers, any wrong reading leads nowhere too, so there its longest word has to be in it. When the search cannot say, it returns nothing: the reading is kept, but not called right. */
+async function leadsTo(text: string, { video, also = [], english }: Sample): Promise<boolean | undefined> {
   if (video === null) return loose(text).includes(loose(english).split(' ').sort((a, b) => b.length - a.length)[0]!);
   const r = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) }).catch(() => null), a = r?.ok ? ((await r.json().catch(() => null)) as Answer | null) : null;
-  return a ? a.kind === 'found' && a.results[0]!.id === video : undefined;
+  return a ? a.kind === 'found' && [video, ...also].includes(a.results[0]!.id) : undefined;
 }
 async function playSample(s: Sample) {
   fresh(); const me = run;
@@ -434,7 +434,7 @@ async function sendClip(s: Sample, why: LiveFailure | 'misread', misread?: strin
   replay.textContent = 'Sign that again'; prompt.onended = () => { replay.hidden = false; }; prompt.currentTime = 0; void prompt.play().catch(() => undefined);
   const signed = Promise.race([new Promise((r) => prompt.addEventListener('ended', r, { once: true })), new Promise((r) => setTimeout(r, 9000))]); // no answer before the question is over
   if (why === 'live_closed' || why === 'too_many' || why === 'too_many_today' || why === 'no_key') { signingPanel('Playing the question'); await signed; if (me === run) await saved(); return; }
-  room.dataset.state = 'reading'; reading('Sign-Speak is reading this clip', `${misread ? `The live reading got this clip wrong: “${misread}” So Sign-Speak reads the file instead.` : WHY[why]} This way usually takes about 20 seconds.`, button('Use an earlier reading', 'quiet', () => void saved()));
+  room.dataset.state = 'reading'; reading('Sign-Speak is reading this clip', `${misread ? `The live reading did not lead to the answer for this clip: “${misread}” So Sign-Speak reads the file too.` : WHY[why]} This way usually takes about 20 seconds.`, button('Use an earlier reading', 'quiet', () => void saved()));
   try {
     const file = await (await fetch(`/signs/${s.name}.mp4`)).blob(); if (me !== run) return;
     live = readFile(file); const r = await live.result, right = await leadsTo(r.text, s); if (me !== run) return;

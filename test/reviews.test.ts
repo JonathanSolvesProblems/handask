@@ -131,3 +131,8 @@ test('a fake IRS caller, on a tie, plays the warning about relay calls first', a
   // Not a tie: the one about phones stays first.
   assert.equal((await match("A man called saying I'll be arrested unless I pay today. Real?")).results[0]!.title, 'IRS phone scams');
 });
+test('"When are my taxes due?" gets the April deadline, and other due dates keep their own answers', async () => {
+  const { wantsDueDate } = await import('../lib/match.ts'), usual = await match('What is the deadline to file my taxes?');
+  for (const q of ['When are my taxes due?', 'When is my tax return due?', 'TAX DUE WHEN', 'When do I have to file my taxes?', 'What is the due date for my tax return?']) { const a = await match(q); assert.equal(a.text, q); assert.equal(a.results[0]!.id, usual.results[0]!.id, q); assert.equal(a.written?.page, usual.written?.page, q); }
+  for (const q of ['When are quarterly taxes due?', 'When are estimated taxes due?', 'When is my refund due?', 'When are my state taxes due?', 'What if my taxes are due and I cannot pay?', 'When do I file my taxes if I live abroad?']) assert.equal(wantsDueDate(q), false, q);
+});
