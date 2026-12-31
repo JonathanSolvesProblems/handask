@@ -2,6 +2,8 @@
 
 **Ask a tax question in ASL. Get answers in ASL.**
 
+[Try it](https://handask.vercel.app) · [Watch the demo, 3 minutes](https://www.youtube.com/watch?v=m9ol3Wd790Q) · [The 1-minute version](https://www.youtube.com/shorts/Al7N6yVkR6E) · [Read the blog post](https://jonathanandrei.com/blog/handask-ask-irs-tax-question-in-asl-iris-5/)
+
 You sign a tax question to your camera. Sign-Speak IRIS 5 reads it. Handask finds the IRS video that comes closest, already signed in ASL by a real person, skips to the part that matched when it can, and asks: is this it? If not, you press once and the next one plays. When it can tell that no signed video answers the question, it says so and links to the closest IRS page in English, when there is one. It can't always tell, which is why it asks.
 
 Handask never writes an answer of its own. Next to 25 of the videos it shows a short note I wrote on what has changed or what the video leaves out, with a link to the IRS where I found one.

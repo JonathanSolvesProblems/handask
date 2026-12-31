@@ -1,6 +1,6 @@
 {
  "base": "https://handask.vercel.app",
- "date": "2026-12-31T17:37:51.493Z",
+ "date": "2026-12-31T18:18:03.043Z",
  "passed": 13,
  "of": 13,
  "checks": [
@@ -8,79 +8,79 @@
    "name": "the page opens",
    "ok": true,
    "note": "",
-   "ms": 371
+   "ms": 266
   },
   {
    "name": "a relay scam question brings up the relay scam video",
    "ok": true,
    "note": "found: Tax scams via video relay service",
-   "ms": 169
+   "ms": 1260
   },
   {
    "name": "a missing W-2 question brings up the W-2 video",
    "ok": true,
    "note": "found",
-   "ms": 113
+   "ms": 128
   },
   {
    "name": "a question the IRS answers only in English is refused, with the IRS link",
    "ok": true,
    "note": "https://www.irs.gov/help/ita/can-i-deduct-my-moving-expenses",
-   "ms": 124
+   "ms": 156
   },
   {
    "name": "the expired 2021 video is never an answer",
    "ok": true,
    "note": "found",
-   "ms": 129
+   "ms": 178
   },
   {
    "name": "a passport question is refused",
    "ok": true,
    "note": "none",
-   "ms": 152
+   "ms": 147
   },
   {
    "name": "pizza is refused",
    "ok": true,
    "note": "none",
-   "ms": 104
+   "ms": 111
   },
   {
    "name": "every video it offers is a real, playable YouTube video",
    "ok": true,
    "note": "IRSvideosASL, IRSvideosASL, IRSvideosASL",
-   "ms": 341
+   "ms": 290
   },
   {
    "name": "an empty question is turned away",
    "ok": true,
    "note": "",
-   "ms": 74
+   "ms": 67
   },
   {
    "name": "a made-up ticket cannot open a call",
    "ok": true,
    "note": "",
-   "ms": 166
+   "ms": 163
   },
   {
    "name": "the page never contains the secret key",
    "ok": true,
    "note": "",
-   "ms": 79
+   "ms": 111
   },
   {
    "name": "a recorded question is read by IRIS 5",
    "ok": true,
-   "note": "My old job still hasn't sent me my tax form. What should I do?",
-   "ms": 21255
+   "note": "My old job hasn't sent me a tax form yet. What should I do?",
+   "ms": 21608
   },
   {
    "name": "live reading says whether it is open",
    "ok": true,
-   "note": "open true, 1670 s left today",
-   "ms": 170
+   "note": "open true, 1601 s left today",
+   "ms": 333
   }
  ]
 }
