@@ -2,7 +2,7 @@
 
 **Ask a tax question in ASL. Get answers in ASL.**
 
-[Try it](https://handask.vercel.app) · [Watch the demo, 3 minutes](https://www.youtube.com/watch?v=m9ol3Wd790Q) · [The 1-minute version](https://www.youtube.com/shorts/Al7N6yVkR6E) · [Read the blog post](https://jonathanandrei.com/blog/handask-ask-irs-tax-question-in-asl-iris-5/)
+[Try it](https://handask.vercel.app) · [Watch the demo, 3 minutes](https://www.youtube.com/watch?v=m9ol3Wd790Q) · [The 1-minute version](https://www.youtube.com/shorts/Al7N6yVkR6E) · [Read the blog post](https://jonathansolvesproblems.com/blog/handask-ask-irs-tax-question-in-asl-iris-5/)
 
 You sign a tax question to your camera. Sign-Speak IRIS 5 reads it. Handask finds the IRS video that comes closest, already signed in ASL by a real person, skips to the part that matched when it can, and asks: is this it? If not, you press once and the next one plays. When it can tell that no signed video answers the question, it says so and links to the closest IRS page in English, when there is one. It can't always tell, which is why it asks.
 
@@ -127,7 +127,7 @@ This is what Deaf people have said in public or told researchers, and what I did
 
 Signed questions are harder. The only set I have both ways is 56 questions from the IRS's online tax assistant, signed by the computer signer and read by IRIS 5. 16 have a signed answer: 13 right first when typed, 10 when signed. 39 have none: it refused 34 when typed and 29 when signed. The labelers disagreed on the last one.
 
-That run is kept in `results/new_questions_frozen.json`. It showed me which common pages were missing, so I added more. Handask now refuses 57 of the 77 and gets 59 of the 68 right, but those questions are no longer unseen.
+That run is kept in `results/new_questions_frozen.json`. It showed me which common pages were missing, so I added more. Handask now refuses 57 of the 77 and gets 60 of the 68 right, but those questions are no longer unseen.
 
 **The earlier tests.** These 174 questions are the ones the IRS publishes in its FAQ and its online tax assistant. Another 120 practice questions, 50 of them with no signed answer, were written by AI from the scripts, and 20 of those 50 are not about tax at all. They were used to build the search and are reported apart. Two labelers, who were AI agents and not people, marked which signed video answers each IRS question, without seeing any results. The full list of sources is in [devpost/sources.md](devpost/sources.md).
 

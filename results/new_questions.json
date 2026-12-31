@@ -1,4 +1,4 @@
-{"score":{"questions":150,"disputed":5,"has_answer":68,"first":59,"top3":61,"refused_wrongly":5,"no_answer":77,"refused":57},
+{"score":{"questions":150,"disputed":5,"has_answer":68,"first":60,"top3":61,"refused_wrongly":5,"no_answer":77,"refused":57},
 "rows":[
 {"id":1,"plays":true,"videos":["tMZ5T5ILq1o","LstwbSg2eaY","byptBf2ve78"],"page":null},
 {"id":2,"plays":true,"videos":["LstwbSg2eaY","tMZ5T5ILq1o","UuOMnw4w3aU"],"page":null},
@@ -98,7 +98,7 @@
 {"id":96,"plays":false,"videos":["2N8uqag9kcI"],"page":null},
 {"id":97,"plays":true,"videos":["lcCWObnwMJI","oN5G-J_DVnM","1goXXX6GIqg"],"page":null},
 {"id":98,"plays":true,"videos":["byptBf2ve78","bVfRAUYKusg","P3uqyCO0P_8"],"page":null},
-{"id":99,"plays":true,"videos":["ndhqb8KbY3k","JRTW5gXnyg8","cMYuiPjkaT0"],"page":"https://www.irs.gov/taxtopics/tc301"},
+{"id":99,"plays":true,"videos":["cMYuiPjkaT0","ndhqb8KbY3k","f1Uh4vgHTno"],"page":"https://www.irs.gov/taxtopics/tc301"},
 {"id":100,"plays":true,"videos":["ndhqb8KbY3k","ls1TvywJgps","f1Uh4vgHTno"],"page":null},
 {"id":101,"plays":true,"videos":["CFoRU7NH-o0","RYQmG46ZBtM","FoXltBZhZQo"],"page":null},
 {"id":102,"plays":true,"videos":["RYQmG46ZBtM","LHYB-g-pTTc","CFoRU7NH-o0"],"page":"https://www.irs.gov/help/contact-your-local-irs-office"},

@@ -133,6 +133,11 @@ test('a fake IRS caller, on a tie, plays the warning about relay calls first', a
 });
 test('"When are my taxes due?" gets the April deadline, and other due dates keep their own answers', async () => {
   const { wantsDueDate } = await import('../lib/match.ts'), usual = await match('What is the deadline to file my taxes?');
-  for (const q of ['When are my taxes due?', 'When is my tax return due?', 'TAX DUE WHEN', 'When do I have to file my taxes?', 'What is the due date for my tax return?']) { const a = await match(q); assert.equal(a.text, q); assert.equal(a.results[0]!.id, usual.results[0]!.id, q); assert.equal(a.written?.page, usual.written?.page, q); }
-  for (const q of ['When are quarterly taxes due?', 'When are estimated taxes due?', 'When is my refund due?', 'When are my state taxes due?', 'What if my taxes are due and I cannot pay?', 'When do I file my taxes if I live abroad?']) assert.equal(wantsDueDate(q), false, q);
+  for (const q of ['When are my taxes due?', 'When is my tax return due?', 'TAX DUE WHEN', 'When do I have to file my taxes?', 'What is the due date for my tax return?', 'When is the tax deadline?', 'TAX DEADLINE WHEN', 'What is the last day to file taxes?', 'PAY TAX WHEN', 'When do I pay my taxes?']) { const a = await match(q); assert.equal(a.text, q); assert.equal(a.results[0]!.id, usual.results[0]!.id, q); assert.equal(a.written?.page, usual.written?.page, q); }
+  for (const q of ['When are quarterly taxes due?', 'When are estimated taxes due?', 'When is my refund due?', 'When are my state taxes due?', 'What if my taxes are due and I cannot pay?', 'When do I file my taxes if I live abroad?', 'I missed the tax deadline', 'What is the deadline for estimated taxes?', 'When is the state tax deadline?']) assert.equal(wantsDueDate(q), false, q);
+});
+test('a flood or a house fire gets the IRS page about disaster losses, and being fired from a job does not', async () => {
+  const page = 'https://www.irs.gov/taxtopics/tc515';
+  for (const q of ['A flood damaged my home. Can I deduct it?', 'My house burned in a house fire. Is that a tax loss?']) assert.equal((await match(q)).written?.page, page, q);
+  assert.notEqual((await match('My boss fired me. Do I still pay taxes?')).written?.page, page);
 });

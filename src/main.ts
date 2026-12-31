@@ -255,7 +255,7 @@ function understood(asked: Asked) {
     el('p', { class: 'heard-h' }, asked.how === 'typed' ? 'You asked' : 'Handask understood'), el('p', { class: 'heard' }, asked.text), how ? el('p', { class: 'note' }, how) : '',
     asked.left ? el('p', { class: 'caution' }, `Left out, because Sign-Speak was not sure of it: “${asked.left}”`) : '',
     !asRead(asked) && (asked.note || (asked.confidence ?? 1) < UNSURE) ? el('p', { class: 'caution' }, asked.note === 'dropped' ? 'The live connection dropped. These are the words that came through before that. Check them, or sign it again.' : asked.note === 'unfinished' ? 'The final reading did not come, so these are the words from while you signed. Check them, or sign it again.' : asked.note === 'cut' ? `Live reading stops after ${READ_MS / 1000} seconds, so the end may be missing. Check it, or sign it again.` : 'Is this what you signed? If not, sign it again.') : '',
-    el('div', { class: 'row' }, button(asked.how === 'camera' || asked.how === 'recording' ? 'Sign again' : 'Open my camera', 'go', openConsent), asked.how === 'typed' ? button('Type another', 'quiet', () => typing()) : button('That is wrong', 'quiet', () => fix(asked))));
+    el('div', { class: 'row' }, button(asked.how === 'camera' || asked.how === 'recording' ? 'Sign again' : 'Open my camera', asked.how === 'typed' ? 'go twin' : 'go', openConsent), asked.how === 'typed' ? button('Type another', 'quiet', () => typing()) : button('That is wrong', 'quiet', () => fix(asked))));
 }
 
 function fix(asked: Asked) {
@@ -365,6 +365,8 @@ function openConsent() {
   quietAsl(); $('notice').replaceChildren(aslPanel('notice')); consent.showModal(); $('consent-h').focus(); // otherwise the first link has the keyboard, and Enter would leave the page
 }
 $('open').onclick = openConsent;
+// It only takes you there. The agreement stands above the clips, so nothing is sent before it could be read.
+$('peek').onclick = (e) => { e.preventDefault(); $('tries-h').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' }); $('samples').querySelector<HTMLElement>('button')?.focus({ preventScroll: true }); };
 $('consent-yes').onclick = () => { agreed = true; consent.close(); void openCamera(); };
 $('consent-no').onclick = () => consent.close();
 consent.onclose = quietAsl;
