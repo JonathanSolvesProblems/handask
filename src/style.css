@@ -52,9 +52,11 @@ h1 span { display: inline-block; }
 /* The computer signer was drawn on this wall colour. Fading the edges of the clip leaves the person standing in the room. */
 #prompt { position: absolute; inset: auto 0 0; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 14%); mask-composite: intersect; }
 .room[data-floor="them"] #prompt { height: auto; aspect-ratio: 628 / 512; max-height: 100%; } /* a narrow frame: the signer steps back instead of losing an arm */
+/* A real person filmed with a phone: the whole picture, upright, with its own edges. */
+#prompt.real, .room[data-floor="them"] #prompt.real { inset: 0 auto 0 50%; transform: translateX(-50%); width: auto; height: 100%; max-width: 100%; aspect-ratio: auto; object-fit: contain; mask-image: none; border-radius: var(--r); }
 /* While the computer signer asks, the lamp falls on the signer too, so the wall in the clip and the wall around it match. */
-.room[data-floor="you"]:has(#prompt:not([hidden]))::before { z-index: 2; }
-.room[data-floor="you"]:has(#prompt:not([hidden])) .them { z-index: 3; }
+.room[data-floor="you"]:has(#prompt:not([hidden], .real))::before { z-index: 2; }
+.room[data-floor="you"]:has(#prompt:not([hidden], .real)) .them { z-index: 3; }
 .them .frame { box-shadow: 0 18px 44px rgb(8 18 32 / 0.45), 0 0 0 1px rgb(8 18 32 / 0.35); }
 .clip { display: block; width: 100%; height: 100%; object-fit: cover; }
 .self { transform: scaleX(-1); }

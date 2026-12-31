@@ -60,6 +60,7 @@ const FOR_ACCESS = [HELP_VIDEO, 'CFoRU7NH-o0', 'LHYB-g-pTTc'];
 const MONEY = /\b(deduct\w*|credits?(?! cards?)|taxable|taxed|pay (any |more |the )?tax(es)?|incomes?|1099\w*|earn\w*|wages|salary|become|dependents?|write off|able accounts?)\b/i;
 const REACH = /\b(call(s|ed|er|ing)?|contact\w*|reach|talk(ing)? to|speak\w* (to|with)|chat|meet\w*|visit\w*|offices?|appointments?|accommodat\w*|accessib\w*|braille|large print|screen reader|vrs|relay|tty|in (asl|sign( language)?)|sign (with|to|for) me|(get|free|tax|any|need|irs) help|help (for|in|me|us)|scam\w*|fake\w*|trick\w*|fraud\w*|(is|are) (it|this|that|he|she|they) real|for real|legit|threat\w*|arrest\w*|pretend\w*|gift cards?|credit cards?|bank account|(says?|said|claims?|claimed) (he|she|they|to be)|(wants?|asked|asks) (me|for|my)|told me)\b/i;
 export const aboutAccess = (text: string) => !MONEY.test(text) || wantsInterpreter(text) || REACH.test(text);
+const PHONE_SCAM = 'v2DyeW1-5Dg', RELAY_SCAM = 'LHYB-g-pTTc';
 /** Somebody who wants a bank number, a card or a gift card may be a scammer, so a warning always plays: the one about relay calls when the question says so, the one about phone calls otherwise. A refund is what such a caller often promises, so the word only turns the warning off when nobody got in touch. */
 const CONTACT = /\b(someone|somebody|man|woman|guy|lady|person|callers?|call(s|ed|ing)?|(video ?)?phones?d?|vp|vrs|relay|interpreter|agent)\b/i;
 const wantsYourMoney = (text: string) => /\b(wants?|needs?|asked|asks|asking|demands?|(told me|said|says) to (send|give|buy|pay)|give (my|them|him|her|me)|verify)\b.*\b(bank|cards?|social security number|ssn|passwords?)\b/i.test(text) && (/\b(prepare[rd]?|accountant|cpa|(can|do|should|how) i (call|phone))\b/i.test(text) ? false : CONTACT.test(text) || (/\b(he|she|they)\b/i.test(text) && !/\b(refund|direct deposit)\b/i.test(text)));
@@ -145,13 +146,16 @@ export function decide(text: string, found: Found[], near: Near, same: Same | nu
 
   for (const [id, asks] of ASKED_BY_NAME) if (asks.test(text) && ranked.slice(0, 3).some((r) => r.id === id)) ranked.sort((x, y) => Number(y.id === id) - Number(x.id === id));
 
+  // Two videos warn about fake IRS callers: one about phones, one about relay. The people who sign here take their calls through relay, so on a tie that one goes first.
+  if (ranked[0]!.id === PHONE_SCAM && /\bcall(s|ed|er|ing)?\b/i.test(text)) { const relay = ranked.slice(0, 3).find((r) => r.id === RELAY_SCAM); if (relay && ranked[0]!.score - relay.score < 0.005) ranked.splice(0, ranked.length, relay, ...ranked.filter((r) => r !== relay)); }
+
   const known = same && same.score - ranked[0]!.score >= CLEARLY_CLOSER ? same.videos : null, unsigned = same?.videos?.length === 0 && same.score >= ranked[0]!.score && ranked[0]!.missing > 0, written: Written | null = same && same.score >= near.top ? { text: same.text, page: same.page, from: same.from, how: 'same' } : noticePage(text); // when a whole page is closer than the one written question, the page is linked instead
   if (known?.length) { const yes = ranked.filter((r) => known.includes(r.id)); return { text, kind: 'found', results: [...yes, ...ranked.filter((r) => !yes.includes(r))].slice(0, 3), written }; }
   // A letter that did not say its number, from somebody who cannot pay: the videos about one numbered letter go last.
   if (/\b(letter|notice)s?\b/i.test(text) && /\b(can['’]?t|cannot|unable to|not able to) (afford|pay)\b/i.test(text) && !codes(text).length) ranked.sort((x, y) => Number(codes(x.title).length > 0) - Number(codes(y.title).length > 0));
   // "I got an email that my refund is ready" is near every video about refunds, and playing one would back up the scammer.
   if (fakeMessage(text)) { const warn = ranked.filter((r) => FAKE_MESSAGES.includes(r.id)); if (warn.length) return { text, kind: 'found', results: [...warn, ...ranked.filter((r) => !warn.includes(r))].slice(0, 3), written: written?.how === 'same' ? null : written }; }
-  if (wantsYourMoney(text)) { const id = /\b(video ?phones?|vp|vrs|relay|interpreter)\b/i.test(text) ? 'LHYB-g-pTTc' : 'v2DyeW1-5Dg', warn = ranked.filter((r) => r.id === id); if (warn.length) return { text, kind: 'found', results: [...warn, ...ranked.filter((r) => r.id !== id)].slice(0, 3), written: null }; }
+  if (wantsYourMoney(text)) { const id = /\b(video ?phones?|vp|vrs|relay|interpreter)\b/i.test(text) ? RELAY_SCAM : PHONE_SCAM, warn = ranked.filter((r) => r.id === id); if (warn.length) return { text, kind: 'found', results: [...warn, ...ranked.filter((r) => r.id !== id)].slice(0, 3), written: null }; }
   if (wantsInterpreter(text)) { const help = ranked.filter((r) => r.id === HELP_VIDEO); if (help.length) return { text, kind: 'found', results: [{ ...help[0]!, start: HELP_START }, ...ranked.filter((r) => r.id !== HELP_VIDEO)].slice(0, 3), written: OFFICE }; }
   if (ranked[0]!.id === 'p2bQ1zNGo0A' && NO_W2.test(text)) return { text, kind: 'found', results: ranked.slice(0, 3), written };
   const refund = stateRefund(text); if (refund) return { text, kind: 'none', results: [], written: STATE_REFUND[refund] };

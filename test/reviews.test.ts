@@ -122,3 +122,10 @@ test('what filing late costs links the penalty, and does not play the video abou
   for (const q of ['What happens if I file late?', 'I filed my taxes late, will I get in trouble?', 'What if I file my taxes late?', 'Is there a fee for filing late?']) { const a = await match(q); assert.equal(a.kind, 'none', q); assert.match(a.written!.page, /irs\.gov\/.*(penalt|tc65)/, q); }
   for (const q of ['Can I get more time to file?', 'How do I file an extension?']) { const a = await match(q); assert.equal(a.kind, 'found', q); assert.match(a.results[0]!.title, /extension/i, q); }
 });
+
+test('a fake IRS caller, on a tie, plays the warning about relay calls first', async () => {
+  // How Sign-Speak read a Deaf signer's own clip on December 31. Both warnings scored 0.910.
+  assert.equal((await match('Someone called me and told me I owe the IRS money. What should I do?')).results[0]!.title, 'Tax scams via video relay service');
+  // Not a tie: the one about phones stays first.
+  assert.equal((await match("A man called saying I'll be arrested unless I pay today. Real?")).results[0]!.title, 'IRS phone scams');
+});

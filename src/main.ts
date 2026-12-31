@@ -13,7 +13,7 @@ interface Written { text: string; page: string; from: string; how: 'same' | 'nam
 interface Answer { kind: 'found' | 'none'; results: Found[]; written: Written | null; maybe?: string; which?: 'letter'; after?: Written }
 /** video: the one that answers this sample, or null when none does. */
 interface Sample { name: string; label: string; english: string; saved: string; savedOn: string; video: string | null }
-interface Asked { text: string; how: 'camera' | 'recording' | 'live clip' | 'sent clip' | 'saved clip' | 'typed'; savedOn?: string; why?: LiveFailure | 'misread'; misread?: string; confidence?: number | null; note?: Reading['note']; left?: string; segments: Segment[]; sample?: Sample; checked?: boolean }
+interface Asked { text: string; how: 'camera' | 'recording' | 'live clip' | 'sent clip' | 'saved clip' | 'typed'; savedOn?: string; why?: LiveFailure | 'misread'; misread?: string; confidence?: number | null; note?: Reading['note']; left?: string; segments: Segment[]; sample?: Sample; right?: boolean; checked?: boolean }
 type State = 'idle' | 'connecting' | 'ready' | 'signing' | 'reading' | 'answer';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -51,12 +51,12 @@ function pauseAnswer() { themFrame.querySelector('iframe')?.contentWindow?.postM
 /** One person signs at a time, so the computer signer stops when a video plays. */
 function hush() { prompt.pause(); replay.hidden = true; }
 
-/** Who signs a clip. Clips from a real person are listed in data/people.json, and every other one is the computer signer. */
-const signedBy = (clip: string) => (people as Record<string, string>)[clip.split('/').pop()!.replace('.mp4', '')] ?? 'Computer signer';
+/** Who signs a clip, when it is a real person. Those are listed in data/people.json, and every other clip is the computer signer. */
+const person = (clip: string) => (people as Record<string, string>)[clip.split('/').pop()!.replace('.mp4', '')];
 /** Who stands on the left: nobody yet (your own place, with the button that opens the camera), the computer signer, you on camera, or the last picture of you. */
 function left(who: 'place' | 'signer' | 'camera' | 'picture') {
-  if (who !== 'signer') prompt.pause(); prompt.hidden = who !== 'signer'; self.hidden = who !== 'camera'; shot.hidden = who !== 'picture'; place.hidden = who !== 'place'; place.classList.remove('spare'); $('open').hidden = false; place.querySelector('p')!.textContent = 'Sign your question here';
-  replay.hidden = true; badge.textContent = who === 'signer' ? signedBy(prompt.src) : who === 'place' ? '' : 'You'; if (who !== 'camera') cue('');
+  if (who !== 'signer') prompt.pause(); prompt.hidden = who !== 'signer'; prompt.classList.toggle('real', Boolean(person(prompt.src))); self.hidden = who !== 'camera'; shot.hidden = who !== 'picture'; place.hidden = who !== 'place'; place.classList.remove('spare'); $('open').hidden = false; place.querySelector('p')!.textContent = 'Sign your question here';
+  replay.hidden = true; badge.textContent = who === 'signer' ? (person(prompt.src) ?? 'Computer signer') : who === 'place' ? '' : 'You'; if (who !== 'camera') cue('');
 }
 /** People watch their own hands while they sign, not the text below. So the picture itself says when to wait, when to sign and how to stop. */
 function cue(text: string) { $('cue').textContent = text; }
@@ -219,8 +219,8 @@ function none(asked: Asked, a: Answer, tried = false) { // tried: videos were of
   themUnder.replaceChildren((a.written || tried) && !a.written?.page.includes('state-government') ? inPerson() : '', a.results.length ? el('div', { class: 'others' }, el('h3', {}, 'The nearest topics'), el('ul', { class: 'cards' }, ...a.results.map((o) => card(o, () => show({ ...a, kind: 'found' }, asked, a.results.indexOf(o)))))) : ''); land();
 }
 
-/** What a sample asks is known, so words that came back right need no check. */
-const asRead = ({ sample: s, text }: Asked) => Boolean(s && [s.english, s.saved].some((t) => loose(t) === loose(text)));
+/** What a sample asks is known, so words that came back right need no check. A real person signs it a little differently from its English, so words that lead to its video count as right too. */
+const asRead = ({ sample: s, text, right }: Asked) => right || Boolean(s && [s.english, s.saved].some((t) => loose(t) === loose(text)));
 /** A misread question also finds nothing. Saying that no video exists would then be wrong, so the words are checked first. */
 function rightWords(asked: Asked, a: Answer) {
   const mine = asked.how === 'camera' || asked.how === 'recording', title = mine ? 'Is this what you signed?' : 'Is this what the clip asks?', sample = asked.sample;
@@ -413,15 +413,15 @@ async function playSample(s: Sample) {
   stopClip = c.stop;
   const roll = () => {
     signingPanel('Reading the signing'); prompt.currentTime = 0;
-    // The clips stop with the hands still up, so nothing tells Sign-Speak the question is over. The page does.
-    prompt.onended = () => setTimeout(() => { if (me === run) live?.done(); }, 300);
+    // The clips stop with the hands still up, so nothing tells Sign-Speak the question is over. The page does, a moment later, because the reading runs behind the picture.
+    prompt.onended = () => setTimeout(() => { if (me === run) live?.done(); }, 1500);
     room.dataset.state = 'signing'; live?.start(); void prompt.play().catch(() => undefined);
   };
   try {
     const r = await listen(c.track, roll); if (me !== run) return; c.stop();
     // What this clip asks is known. When the live reading leads somewhere else, the page says so and reads the clip again from the file, which goes wrong less often.
-    if (!asRead({ text: r.text, sample: s } as Asked) && !(await leadsTo(r.text, s)) && me === run) return void sendClip(s, 'misread', r.text); if (me !== run) return;
-    await answer({ text: r.text, how: 'live clip', sample: s, confidence: r.confidence, note: r.note, left: r.left, segments: r.segments });
+    const right = asRead({ text: r.text, sample: s } as Asked) || (await leadsTo(r.text, s)); if (me !== run) return; if (!right) return void sendClip(s, 'misread', r.text);
+    await answer({ text: r.text, how: 'live clip', sample: s, right, confidence: r.confidence, note: r.note, left: r.left, segments: r.segments });
   } catch (e) {
     if (me === run) { c.stop(); await sendClip(s, e instanceof LiveError ? e.reason : 'no_connection'); }
   }
@@ -435,11 +435,11 @@ async function sendClip(s: Sample, why: LiveFailure | 'misread', misread?: strin
   room.dataset.state = 'reading'; reading('Sign-Speak is reading this clip', `${misread ? `The live reading got this clip wrong: “${misread}” So Sign-Speak reads the file instead.` : WHY[why]} This way usually takes about 20 seconds.`, button('Use an earlier reading', 'quiet', () => void saved()));
   try {
     const file = await (await fetch(`/signs/${s.name}.mp4`)).blob(); if (me !== run) return;
-    live = readFile(file); const r = await live.result; if (me !== run) return;
-    await answer({ text: r.text, how: 'sent clip', sample: s, misread, confidence: r.confidence, segments: r.segments });
+    live = readFile(file); const r = await live.result, right = await leadsTo(r.text, s); if (me !== run) return;
+    await answer({ text: r.text, how: 'sent clip', sample: s, right, misread, confidence: r.confidence, segments: r.segments });
   } catch { await signed; if (me === run) await saved(); }
 }
-const real = [...new Set((samples as Sample[]).map((s) => (people as Record<string, string>)[s.name]))]; if (real.some(Boolean)) $('tries-who').textContent = `${real.map((r) => r ?? 'a computer signer').join(' and ').replace(/^a/, 'A')} ${real.length > 1 ? 'sign' : 'signs'} these`;
+const real = [...new Set((samples as Sample[]).map((s) => (people as Record<string, string>)[s.name]))]; if (real.length > 1) $('tries-who').textContent = `${real.map((r) => r ?? 'a computer signer').join(' and ').replace(/^a/, 'A')} ${real.length > 1 ? 'sign' : 'signs'} these`;
 $('samples').append(...(samples as Sample[]).map((s) => el('li', {}, el('button', { type: 'button', class: 'try', onclick: () => void playSample(s) }, el('img', { src: `/signs/${s.name}.webp`, alt: '', width: 400, height: 400 }), el('span', {}, s.label)))));
 
 /* ---------- library and list ---------- */

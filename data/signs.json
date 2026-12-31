@@ -51,39 +51,39 @@
  },
  "ask-cannot-pay": {
   "english": "I can't pay my taxes all at once. What can I do?",
-  "avatar": "v2-subject-2",
-  "read_back": "I can't pay my taxes all at once. What can I do?",
-  "confidence": 0.9663213328633924,
-  "made": "2026-12-22",
-  "read_on": "2026-12-29",
-  "sha256": "d66c22aaffe8941515c7483422e563a3933fb9bae3f6caef07d3ed028a940ccc"
+  "signer": "Alena",
+  "made": "2026-12-31",
+  "read_back": "I owe money in taxes, and I can't pay it.",
+  "confidence": 0.8875069644351478,
+  "read_on": "2026-12-31",
+  "sha256": "b9abd30b57822cb1ecf0e51caad22c46a3442e224cd3713c841971658c1ec7c3"
  },
  "ask-uber": {
   "english": "I drive for Uber on weekends. Do I pay tax on that?",
-  "avatar": "v2-subject-3",
-  "read_back": "I drive for Uber on weekends. Do I pay taxes on that?",
-  "confidence": 0.995955717982297,
-  "made": "2026-12-22",
-  "read_on": "2026-12-29",
-  "sha256": "5f07c13fdc92ecac4921357a13ee5ffd9566c22f109ef72be0193b3578adbbab"
+  "signer": "Alena",
+  "made": "2026-12-31",
+  "read_back": "I'm driving for Uber on weekends. Do I pay taxes on that?",
+  "confidence": 0.9916439323606504,
+  "read_on": "2026-12-31",
+  "sha256": "64a86d8e0bc491d25654c1833337e6c84061f70cabb8787aff0a4078ebc2e491"
  },
  "ask-free-help": {
   "english": "Can I get free help with my taxes?",
-  "avatar": "v2-subject-2",
-  "read_back": "Can I get free help with my tax return?",
-  "confidence": 0.991877640687688,
-  "made": "2026-12-22",
-  "read_on": "2026-12-29",
-  "sha256": "5a20eccf344a921f675e9c12de891fb066873602e3aa36df55cedc6d865a1901"
+  "signer": "Alena",
+  "made": "2026-12-31",
+  "read_back": "Can I get free help with taxes?",
+  "confidence": 0.9995410133235254,
+  "read_on": "2026-12-31",
+  "sha256": "209d5bc76b1ed439a79da7b6d984ac41fbeeb523039e3595d011a2087680b9f1"
  },
  "ask-passport": {
   "english": "How do I renew my passport?",
-  "avatar": "v2-subject-3",
+  "signer": "Alena",
+  "made": "2026-12-31",
   "read_back": "How do I renew my passport?",
-  "confidence": 0.9880631809107098,
-  "made": "2026-12-22",
-  "read_on": "2026-12-29",
-  "sha256": "56eff98fc7645175ba01a5a1833f07cb03ac9335e55ba7d9dfe617781084021c"
+  "confidence": 0.9905813485460802,
+  "read_on": "2026-12-31",
+  "sha256": "9f48d6e0bb0659fa05ae0e3620c7418c5fbd16b61a592684f06e4f5521803144"
  },
  "consent-a": {
   "english": "The camera will record you. A company will keep the video. Do you agree?",
@@ -111,21 +111,21 @@
  },
  "ask-relay-call": {
   "english": "Someone called me through VRS. They said I owe the IRS money. What should I do?",
-  "avatar": "v2-subject-1",
-  "read_back": "Someone called me through VRS. They said I owe the IRS money. What should I do?",
-  "confidence": 0.9645477298458274,
-  "made": "2026-12-29",
-  "read_on": "2026-12-29",
-  "sha256": "f8cce62d6908480dbb13ddbeef73e5d9b572eb82e0a34da84bcb6e2099630e70"
+  "signer": "Alena",
+  "made": "2026-12-31",
+  "read_back": "Someone called me and told me I owe the IRS money. What should I do?",
+  "confidence": 0.9282719765751154,
+  "read_on": "2026-12-31",
+  "sha256": "270f67f593ba74ce2673e9f94fae2d9222071655650d7673cd48cbad959badc9"
  },
  "ask-tax-form": {
   "english": "My old job never sent me my tax form. What do I do?",
-  "avatar": "v2-subject-2",
-  "read_back": "My old job never sent me my tax form. What should I do?",
-  "confidence": 0.8762275477889514,
-  "made": "2026-12-24",
-  "read_on": "2026-12-29",
-  "sha256": "54d6b875f52034b24a58de274670965fa26e6e994521060b9834205947e77837"
+  "signer": "Alena",
+  "made": "2026-12-31",
+  "read_back": "My old job hasn't sent me a tax form yet. What should I do?",
+  "confidence": 0.8116201978405961,
+  "read_on": "2026-12-31",
+  "sha256": "949bcbe05f0015214078893827cb2f6674c7b9ea9660eee0a1651f9722abdb1b"
  },
  "page-how": {
   "english": "First, open your camera. Then ask your question in ASL. I will show you a video in ASL. Please check if the video is right.",

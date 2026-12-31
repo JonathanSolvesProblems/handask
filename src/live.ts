@@ -165,8 +165,10 @@ export function recordSigning(stream: MediaStream, onSent?: () => void): LiveCal
 
 /** Feed a recorded clip through the same live path a camera uses. */
 export function clipTrack(video: HTMLVideoElement): { track: MediaStreamTrack; stop(): void } {
-  const c = document.createElement('canvas'); c.width = 640; c.height = Math.round((640 * video.videoHeight) / video.videoWidth) || 455;
-  const g = c.getContext('2d')!; const draw = () => g.drawImage(video, 0, 0, c.width, c.height); draw();
+  const c = document.createElement('canvas'); c.width = 640; c.height = 522;
+  // The live reading lost the second half of a question when an upright phone picture was sent as it is. So it is sent standing in a wide one, the shape of a webcam.
+  const w = Math.min(640, Math.round((522 * video.videoWidth) / video.videoHeight) || 640), g = c.getContext('2d')!; g.fillStyle = '#3a5a7e'; g.fillRect(0, 0, 640, 522);
+  const draw = () => g.drawImage(video, (640 - w) / 2, 0, w, 522); draw();
   const iv = setInterval(draw, 33), track = c.captureStream(30).getVideoTracks()[0]!;
   return { track, stop: () => { clearInterval(iv); track.stop(); } };
 }

@@ -16,7 +16,7 @@ The person asking in these pictures is Sign-Speak's computer signer. In the firs
 
 https://handask.vercel.app, no account needed. You don't need a camera, and you don't need to sign.
 
-1. Under "No camera? Play a question", press the one about the video relay call. A computer signer asks it, and Sign-Speak reads it live.
+1. Under "No camera? Play a question", press the one about the video relay call. Alena, a Deaf ASL tutor, signs it, and Sign-Speak reads it live.
 2. The IRS video about relay scams plays. If it isn't the right one, press "No, next video".
 3. Press the passport question. The IRS has no video for that, so Handask says so.
 4. Press "Open my camera" and sign your own question. The picture tells you when to wait, when to sign and how to stop. If you don't sign, press "Type it instead".
@@ -62,7 +62,7 @@ I am hearing. On December 29 I paid a Deaf ASL tutor for a video call to try Han
 | The page looked like it was about school, because of the green wall | The wall is blue and smooth, with nothing on it that looks like a board, and the headline says "tax question" |
 | After a sample, it took almost a minute to look for the camera button | "Open my camera" is the first thing on the page, and it's there after every answer |
 | Signing started before the camera was ready, and it kept listening after the signing was over | The picture itself says "Wait", "Sign now" and "Finished? Hands down" |
-| The computer signer got some words wrong and signed too fast. The advice: hire a person | It no longer opens the page, the relay question is worded and signed again, and it signs slower. A person signing those questions is next |
+| The computer signer got some words wrong and signed too fast. The advice: hire a person | It no longer opens the page, and it signs slower. Then the tutor, Alena, filmed all six sample questions herself, in her own ASL, as paid work. Her clips replaced the computer signer's |
 | A sample that was read right still showed a warning | The warning is gone when the words are right |
 | The second person suggested another headline | It's the one above |
 | Asked if the page's English should be in ASL, the tutor said both should be there | Each part of the page has a short ASL version next to the English, and the notice before the camera signs itself. The computer signer does it for now, one sentence at a time, and Sign-Speak read each sentence back first |
@@ -100,7 +100,7 @@ This is what Deaf people have said in public or told researchers, and what I did
 |---|---|
 | Realtime sign recognition (`iris.5.glance`, `iris.5.glimpse`) | Reads the signed question |
 | Sign activity detection | Knows when the person starts and stops signing, so there is no button to hold |
-| Sign generation (avatars) | Asks the sample questions, and signs a short version of the page's own text, the camera notice included. It never signs an answer |
+| Sign generation (avatars) | Signs a short version of the page's own text, the camera notice included. It never signs an answer. It also signed the 56 test questions, and the sample questions until Alena filmed them |
 | Sign translation (upload) | Reads a recorded question, or a sample question, when no live place is free, usually in about half a minute. Also read back every avatar clip before it was used. Clips whose meaning came back wrong were dropped or made again |
 | Feedback | Sends a person's correction for a misread sentence |
 | Usage | Counts how much of my daily limit is used, from Sign-Speak's own meter |
@@ -178,8 +178,8 @@ Sign-Speak keeps the video it reads. Its [terms](https://www.sign-speak.com/lega
 | `lib/` | `match.ts` finds the closest videos or refuses. `signspeak.ts` is the only file that talks to Sign-Speak |
 | `data/` | The video library, the search index, and the questions with no signed answer |
 | `eval/`, `results/` | The test questions, the answer keys, and every score |
-| `public/` | The computer signer clips |
+| `public/` | Alena's six sample questions, and the computer signer's clips of the page's text |
 
 ## License
 
-The code is under the [MIT license](LICENSE). The IRS videos and pages are the IRS's own work and play from its YouTube channel. The computer signer clips in `public/signs/` come from Sign-Speak, so its terms apply to them.
+The code is under the [MIT license](LICENSE). The IRS videos and pages are the IRS's own work and play from its YouTube channel. In `public/signs/`, the six `ask-` clips are Alena's. She filmed them for Handask, and the license does not cover them, so please don't reuse them. The other clips there come from Sign-Speak, so its terms apply to them.
