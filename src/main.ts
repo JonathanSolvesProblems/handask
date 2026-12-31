@@ -58,8 +58,9 @@ function left(who: 'place' | 'signer' | 'camera' | 'picture') {
   if (who !== 'signer') prompt.pause(); prompt.hidden = who !== 'signer'; prompt.classList.toggle('real', Boolean(person(prompt.src))); self.hidden = who !== 'camera'; shot.hidden = who !== 'picture'; place.hidden = who !== 'place'; place.classList.remove('spare'); $('open').hidden = false; place.querySelector('p')!.textContent = 'Sign your question here';
   replay.hidden = true; badge.textContent = who === 'signer' ? (person(prompt.src) ?? 'Computer signer') : who === 'place' ? '' : 'You'; if (who !== 'camera') cue('');
 }
-// These two clips stop in the middle of a sign, and a sign held still beside the answer can be misread. Once the live reading is over (1.5 seconds after the clip), they rest on their first picture.
-prompt.addEventListener('ended', () => { const clip = prompt.src; if (/ask-(uber|cannot-pay)\.mp4$/.test(clip)) setTimeout(() => { if (prompt.ended && prompt.src === clip) prompt.currentTime = 0; }, 1700); });
+// These clips stop in the middle of a sign, and a sign held still beside the answer can be misread. Once the live reading is over (1.5 seconds after the clip), they rest on a calmer picture, given here in seconds. The relay clip also waits on it, because it opens on a raised finger.
+const REST: Record<string, number> = { 'ask-uber': 0, 'ask-cannot-pay': 0, 'ask-relay-call': 3.07 }, restOf = (clip: string) => REST[clip.split('/').pop()!.replace('.mp4', '')];
+prompt.addEventListener('ended', () => { const clip = prompt.src, at = restOf(clip); if (at !== undefined) setTimeout(() => { if (prompt.ended && prompt.src === clip) prompt.currentTime = at; }, 1700); });
 /** People watch their own hands while they sign, not the text below. So the picture itself says when to wait, when to sign and how to stop. */
 function cue(text: string) { $('cue').textContent = text; }
 
@@ -409,7 +410,7 @@ async function playSample(s: Sample) {
   // An iPhone may load a clip only once it plays, so it plays during the press and stops on its first picture. A clip that does not load is read from the file.
   const loaded = await new Promise<boolean>((r) => { prompt.onloadeddata = () => r(true); prompt.onerror = () => r(false); setTimeout(() => r(prompt.readyState >= 2), 6000); void prompt.play().catch(() => undefined); });
   prompt.onloadeddata = prompt.onerror = null; if (me !== run) return;
-  prompt.pause(); if (!loaded) return void sendClip(s, 'no_connection');
+  prompt.pause(); if (!loaded) return void sendClip(s, 'no_connection'); if (restOf(prompt.src)) prompt.currentTime = restOf(prompt.src)!;
   let c: ReturnType<typeof clipTrack>;
   try { c = clipTrack(prompt); } catch { return void sendClip(s, 'no_connection'); } // a browser that cannot turn a clip into a live picture
   stopClip = c.stop;
