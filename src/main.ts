@@ -5,7 +5,7 @@ import samples from '../data/samples.json';
 import gap from '../data/gap.json';
 import pageAsl from '../data/page_asl.json';
 import people from '../data/people.json';
-import { canRecord, clipTrack, LiveError, readFile, READ_MS, readSigning, RECORD_MS, recordSigning, UNSURE, type LiveCall, type LiveFailure, type Reading, type Segment } from './live.ts';
+import { canRecord, clipTrack, LiveError, readFile, READ_MS, readSigning, RECORD_MS, recordSigning, UNSURE, warm, type LiveCall, type LiveFailure, type Reading, type Segment } from './live.ts';
 import { looksDark, loose, monthYear } from './wording.ts';
 
 interface Found { says?: string; id: string; title: string; signer: string | null; seconds: number; start: number | null; page: string; published: string; caution?: string; now?: string; openCaptions?: boolean }
@@ -58,7 +58,7 @@ function left(who: 'place' | 'signer' | 'camera' | 'picture') {
   if (who !== 'signer') prompt.pause(); prompt.hidden = who !== 'signer'; prompt.classList.toggle('real', Boolean(person(prompt.src))); self.hidden = who !== 'camera'; shot.hidden = who !== 'picture'; place.hidden = who !== 'place'; place.classList.remove('spare'); $('open').hidden = false; place.querySelector('p')!.textContent = 'Sign your question here';
   replay.hidden = true; badge.textContent = who === 'signer' ? (person(prompt.src) ?? 'Computer signer') : who === 'place' ? '' : 'You'; if (who !== 'camera') cue('');
 }
-// These clips stop in the middle of a sign, and a sign held still beside the answer can be misread. Once the live reading is over (1.5 seconds after the clip), they rest on a calmer picture, given here in seconds. The relay clip also waits on it, because it opens on a raised finger.
+// These clips stop in the middle of a sign, and a sign held still beside the answer can be misread. So a moment later they rest on a calmer picture, given here in seconds.
 const REST: Record<string, number> = { 'ask-uber': 0, 'ask-cannot-pay': 0, 'ask-relay-call': 3.07 }, restOf = (clip: string) => REST[clip.split('/').pop()!.replace('.mp4', '')];
 prompt.addEventListener('ended', () => { const clip = prompt.src, at = restOf(clip); if (at !== undefined) setTimeout(() => { if (prompt.ended && prompt.src === clip) prompt.currentTime = at; }, 1700); });
 /** People watch their own hands while they sign, not the text below. So the picture itself says when to wait, when to sign and how to stop. */
@@ -276,11 +276,17 @@ function typing(had = '') {
   input.focus(); youUnder.querySelector('.go')?.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'nearest' });
 }
 
+/** A sample is searched twice with the same words, once to check the reading and once to answer, so the last search is kept. A failed one is not. */
+let last: { text: string; found: Promise<Answer & { text: string }> } | null = null;
+function search(text: string): Promise<Answer & { text: string }> {
+  if (last?.text === text) return last.found;
+  const found = fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) }).then((r) => { if (!r.ok) throw new Error(); return r.json() as Promise<Answer & { text: string }>; });
+  last = { text, found }; found.catch(() => { if (last?.found === found) last = null; }); return found;
+}
 async function answer(asked: Asked) {
   place.classList.add('spare'); const me = ++run; clearInterval(ticking); room.dataset.state = 'reading'; understood(asked); waiting('Finding the closest IRS video');
   try {
-    const r = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: asked.text }) });
-    if (!r.ok) throw new Error(); const a = (await r.json()) as Answer & { text: string }; if (me !== run) return;
+    const a = await search(asked.text); if (me !== run) return;
     if (a.text !== asked.text) understood({ ...asked, text: a.text });
     show(a, { ...asked, text: a.text });
   } catch { if (me === run) trouble('Handask could not search just now. Your question is still here.', () => void answer(asked), asked.text); }
@@ -310,7 +316,7 @@ function listen(track: MediaStreamTrack, onReady?: () => void): Promise<Reading>
     onWords: (t) => { if (me !== run) return; words = t; if (camera) { panelCamera(status, t); picture = snapshot() || picture; if (t) told = true; if (told && room.dataset.state === 'signing') hint(); } else signingPanel('Reading the signing', t); },
   }, { clip, waitMs: clip ? 1500 : 3000 })).result;
   // Now and then a call never opens and the next one does, so there is one more try before a recording.
-  return open().catch((e: unknown) => { if (me === run && !ready && e instanceof LiveError && e.reason === 'no_connection') { if (!clip) signingPanel('Still getting ready. Do not sign yet'); return open(); } throw e; }).catch((e: unknown) => { if (e instanceof LiveError && e.reason === 'busy') takenUntil = Date.now() + 60_000; throw e; });
+  return warm().then(() => { if (me !== run) throw new LiveError('nothing_seen'); return open(); }).catch((e: unknown) => { if (me === run && !ready && e instanceof LiveError && e.reason === 'no_connection') { if (!clip) signingPanel('Still getting ready. Do not sign yet'); return open(); } throw e; }).catch((e: unknown) => { if (e instanceof LiveError && e.reason === 'busy') takenUntil = Date.now() + 60_000; throw e; });
 }
 function panelCamera(status: string, words: string) {
   const had = youUnder.querySelector<HTMLElement>('.heard.live');
@@ -400,25 +406,30 @@ function freeze() {
 /** True when these words lead to the video for this sample, or to another one that answers it too. For the one no video answers, any wrong reading leads nowhere too, so there its longest word has to be in it. When the search cannot say, it returns nothing: the reading is kept, but not called right. */
 async function leadsTo(text: string, { video, also = [], english }: Sample): Promise<boolean | undefined> {
   if (video === null) return loose(text).includes(loose(english).split(' ').sort((a, b) => b.length - a.length)[0]!);
-  const r = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) }).catch(() => null), a = r?.ok ? ((await r.json().catch(() => null)) as Answer | null) : null;
+  const a = await search(text).catch(() => null);
   return a ? a.kind === 'found' && [video, ...also].includes(a.results[0]!.id) : undefined;
 }
+/** Clips are fetched before the press, so the person is there at once. */
+const fetched = new Set<string>();
+async function ahead(name: string) { if (fetched.has(name)) return; fetched.add(name); await fetch(`/signs/${name}.mp4`).then((r) => r.blob()).catch(() => fetched.delete(name)); }
 async function playSample(s: Sample) {
   fresh(); const me = run;
-  prompt.onended = null; prompt.src = `/signs/${s.name}.mp4`; left('signer');
+  // The person on screen signs at once. The live reading takes a few seconds to open, so it gets its own copy of the clip, which starts when Sign-Speak is ready.
+  prompt.onended = null; prompt.src = `/signs/${s.name}.mp4`; left('signer'); void prompt.play().catch(() => undefined);
   signingPanel('Opening a live reading');
+  const copy = document.createElement('video'); copy.muted = true; copy.playsInline = true; copy.src = prompt.src;
   // An iPhone may load a clip only once it plays, so it plays during the press and stops on its first picture. A clip that does not load is read from the file.
-  const loaded = await new Promise<boolean>((r) => { prompt.onloadeddata = () => r(true); prompt.onerror = () => r(false); setTimeout(() => r(prompt.readyState >= 2), 6000); void prompt.play().catch(() => undefined); });
-  prompt.onloadeddata = prompt.onerror = null; if (me !== run) return;
-  prompt.pause(); if (!loaded) return void sendClip(s, 'no_connection'); if (restOf(prompt.src)) prompt.currentTime = restOf(prompt.src)!;
+  const loaded = await new Promise<boolean>((r) => { copy.onloadeddata = () => r(true); copy.onerror = () => r(false); setTimeout(() => r(copy.readyState >= 2), 6000); void copy.play().catch(() => undefined); });
+  copy.onloadeddata = copy.onerror = null; copy.pause(); if (me !== run) return;
+  if (!loaded) return void sendClip(s, 'no_connection');
   let c: ReturnType<typeof clipTrack>;
-  try { c = clipTrack(prompt); } catch { return void sendClip(s, 'no_connection'); } // a browser that cannot turn a clip into a live picture
-  stopClip = c.stop;
+  try { c = clipTrack(copy); } catch { return void sendClip(s, 'no_connection'); } // a browser that cannot turn a clip into a live picture
+  stopClip = () => { c.stop(); copy.pause(); };
   const roll = () => {
-    signingPanel('Reading the signing'); prompt.currentTime = 0;
+    signingPanel('Reading the signing'); copy.currentTime = 0;
     // The clips stop with the hands still up, so nothing tells Sign-Speak the question is over. The page does, a moment later, because the reading runs behind the picture.
-    prompt.onended = () => setTimeout(() => { if (me === run) live?.done(); }, 1500);
-    room.dataset.state = 'signing'; live?.start(); void prompt.play().catch(() => undefined);
+    copy.onended = () => setTimeout(() => { if (me === run) live?.done(); }, 1500);
+    room.dataset.state = 'signing'; live?.start(); void copy.play().catch(() => undefined);
   };
   try {
     const r = await listen(c.track, roll); if (me !== run) return; c.stop();
@@ -443,7 +454,10 @@ async function sendClip(s: Sample, why: LiveFailure | 'misread', misread?: strin
   } catch { await signed; if (me === run) await saved(); }
 }
 const real = [...new Set((samples as Sample[]).map((s) => (people as Record<string, string>)[s.name]))]; if (real.length > 1) $('tries-who').textContent = `${real.map((r) => r ?? 'a computer signer').join(' and ').replace(/^a/, 'A')} ${real.length > 1 ? 'sign' : 'signs'} these`;
-$('samples').append(...(samples as Sample[]).map((s) => el('li', {}, el('button', { type: 'button', class: 'try', onclick: () => void playSample(s) }, el('img', { src: `/signs/${s.name}.webp`, alt: '', width: 400, height: 400 }), el('span', {}, s.label)))));
+$('samples').append(...(samples as Sample[]).map((s) => el('li', {}, el('button', { type: 'button', class: 'try', onclick: () => void playSample(s), onpointerenter: () => void ahead(s.name), onfocus: () => void ahead(s.name) }, el('img', { src: `/signs/${s.name}.webp`, alt: '', width: 400, height: 400 }), el('span', {}, s.label)))));
+// Once the samples are in view, all their clips are fetched, one after the other. Not on a slow or metered line, where a clip waits for a press.
+const line = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+if (!line?.saveData && (line?.effectiveType ?? '4g') === '4g') new IntersectionObserver((seen, eye) => { if (!seen.some((e) => e.isIntersecting)) return; eye.disconnect(); void (async () => { for (const s of samples as Sample[]) await ahead(s.name); })(); }).observe($('samples'));
 
 /* ---------- library and list ---------- */
 const list = $('videos'), filter = $<HTMLInputElement>('filter');
@@ -467,3 +481,4 @@ void fetch('/api/unanswered').then((r) => r.json() as Promise<{ open?: boolean; 
 document.querySelector<HTMLAnchorElement>('.mark')!.onclick = (e) => { e.preventDefault(); idle(); scrollTo({ top: 0 }); };
 addEventListener('pagehide', stopAll);
 idle();
+void warm();

@@ -29,6 +29,13 @@ const keep = (parts: Reading[]) => (parts.some((p) => p.confidence != null && !d
 
 export interface LiveCall { result: Promise<Reading>; start(): void; done(): void; cancel(): void }
 
+/** The first live call makes the browser look up which video encoders it has. On Windows that froze the whole page for 1 to 4.6 seconds in my tests, right after the press. Asked this way, the browser does it in the background, and the call then opens in a few milliseconds. */
+let warming: Promise<unknown> | undefined;
+export function warm(): Promise<unknown> {
+  const look = async () => navigator.mediaCapabilities.encodingInfo({ type: 'webrtc', video: { contentType: 'video/VP8', width: 640, height: 522, bitrate: 1_000_000, framerate: 30 } });
+  return (warming ??= Promise.race([look().catch(() => undefined), new Promise((r) => setTimeout(r, 6000))]));
+}
+
 /** Browsers open a call at about 250 kbps and creep up, which blurs the first seconds of fingerspelling. This asks for a sharp picture from the start. The browser still backs off on a slow line. */
 export function sharpFromTheStart(sdp: string): string {
   const at = sdp.indexOf('m=video'); if (at < 0) return sdp;
@@ -107,7 +114,8 @@ export function readSigning(track: MediaStreamTrack, ev: LiveEvents = {}, { clip
     pc.addTransceiver('audio', { direction: 'recvonly' }); // Sign-Speak reads audio from the first media section and video from the second
     pc.addTransceiver(track, { direction: 'sendonly' });
     await pc.setLocalDescription(await pc.createOffer());
-    await new Promise<void>((r) => { if (pc.iceGatheringState === 'complete') return r(); pc.onicegatheringstatechange = () => { if (pc.iceGatheringState === 'complete') r(); }; timers.push(setTimeout(r, 1200)); });
+    // A relay address works on every network that lets a call through at all, so there is no need to wait for the rest once one is there.
+    await new Promise<void>((r) => { if (pc.iceGatheringState === 'complete') return r(); pc.onicegatheringstatechange = () => { if (pc.iceGatheringState === 'complete') r(); }; pc.onicecandidate = (e) => { if (e.candidate?.type === 'relay') r(); }; timers.push(setTimeout(r, 1200)); });
     if (closed) return;
     const a = await post({ ticket: s.ticket, sdp: pc.localDescription!.sdp }); end = a.end as string;
     if (closed) { void post({ end }).catch(() => undefined); return; }
