@@ -26,7 +26,7 @@ https://handask.vercel.app, no account needed. You don't need a camera, and you 
 You need Node 22.18 or later and a Sign-Speak API key. Python 3 is only needed for the claims check. If your computer has no `python` command, run `python3 scripts/check_claims.py` instead of `npm run claims`.
 
 ```bash
-git clone <this repository>
+git clone https://github.com/JonathanSolvesProblems/handask
 cd handask
 npm install
 cp .env.example .env          # then put your key in SIGNSPEAK_API_KEY
@@ -179,3 +179,7 @@ Sign-Speak keeps the video it reads. Its [terms](https://www.sign-speak.com/lega
 | `data/` | The video library, the search index, and the questions with no signed answer |
 | `eval/`, `results/` | The test questions, the answer keys, and every score |
 | `public/` | The computer signer clips |
+
+## License
+
+The code is under the [MIT license](LICENSE). The IRS videos and pages are the IRS's own work and play from its YouTube channel. The computer signer clips in `public/signs/` come from Sign-Speak, so its terms apply to them.
